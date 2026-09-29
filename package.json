@@ -19,7 +19,7 @@
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.12",
-    "vitest": "^4.1.10"
+    "vitest": "4.1.11"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -41,5 +41,10 @@
     "react-router-dom": "^7.15.0",
     "recharts": "^3.8.1",
     "remark-gfm": "^4.0.1"
-  }
+  },
+  "engines": {
+    "node": ">=22.12 <23",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.20.0"
 }
