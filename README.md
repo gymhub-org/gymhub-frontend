@@ -25,6 +25,42 @@ npx tsc --noEmit
 npm test                 # vitest run
 ```
 
+## Docker
+
+The image is built once and configured at start through environment variables (`env.js` is
+rendered by the entrypoint), so the same image runs in every environment.
+
+```bash
+docker build -t gymhub-frontend:local .
+docker run -p 8080:8080 \
+  -e API_URL=http://localhost:8000 \
+  -e AI_URL=http://localhost:8001 \
+  -e GOOGLE_CLIENT_ID=<client-id> \
+  gymhub-frontend:local          # http://localhost:8080
+```
+
+| Variable | Description |
+|---|---|
+| `API_URL` | Public URL of `gymhub-backend` |
+| `AI_URL` | Public URL of `gymhub-ai` |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
+
+The container runs as non-root and listens on port 8080. Published image:
+`ghcr.io/gymhub-org/gymhub-frontend:<X.Y.Z>` (and `:latest`).
+
+## Releases
+
+CI (`ci.yml`) runs on every PR and on `main`: commit lint, `tsc`, tests, build, Trivy report and a
+Docker build without push. To release, from an up-to-date `main`:
+
+```bash
+git tag vX.Y.Z && git push origin vX.Y.Z
+```
+
+`release.yml` validates the tag (semver, on `main`), builds the image, runs a blocking Trivy scan
+(CRITICAL/HIGH), publishes `:X.Y.Z` and `:latest` to GHCR and creates the GitHub Release. It does
+not deploy: Dokploy pulls the image by tag.
+
 ## Docs
 
 | File | Contents |
@@ -36,8 +72,8 @@ npm test                 # vitest run
 
 ## Branching and deploys
 
-Trunk-based on `main`: short branches → pull request → `main`. Production deploys only on a semver
-tag (CI/CD is pending).
+Trunk-based on `main`: short branches → pull request → `main`. Versions are semver tags only; an
+image is published only when a `vX.Y.Z` tag is pushed.
 
 ## License
 

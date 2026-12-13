@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Activity, Loader2 } from "lucide-react";
+import { config } from "../config";
 
-const HEALTH_URL = `${import.meta.env.VITE_API_URL ?? "http://localhost:8000"}/health`;
+const HEALTH_URL = `${config.apiUrl}/health`;
 
 const BackendWakeup: React.FC<{ children: React.ReactNode }> = ({
   children,

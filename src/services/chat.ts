@@ -1,6 +1,7 @@
 import { getToken } from "./tokenStore";
+import { config } from "../config";
 
-const AI_URL = import.meta.env.VITE_AI_URL || "http://localhost:8001";
+const AI_URL = config.aiUrl;
 
 export type ChatRole = "user" | "assistant";
 

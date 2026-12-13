@@ -1,13 +1,32 @@
 # Environment — gymhub-frontend
 
-Copy `.env.example` to `.env`. These are **Vite build-time variables**: they are embedded in the
-bundle at build time, not read at runtime.
+Configuration is resolved at **runtime** by `src/config.ts`: it reads `window.__ENV__` (from
+`env.js`) first and falls back to the Vite `VITE_*` variables. One Docker image therefore serves any
+environment. Only public values are allowed: everything here is visible in the browser.
 
-| Variable | Description |
-|---|---|
-| `VITE_API_URL` | Public URL of the backend API (`gymhub-backend`), default `http://localhost:8000` |
-| `VITE_AI_URL` | Public URL of the AI server (`gymhub-ai`, chat/SSE), default `http://localhost:8001` |
-| `VITE_GOOGLE_CLIENT_ID` | Google OAuth client ID used by the login flow |
+| Runtime variable (container) | Dev fallback (`.env`) | Description | Default |
+|---|---|---|---|
+| `API_URL` | `VITE_API_URL` | Public URL of `gymhub-backend` | `http://localhost:8000` |
+| `AI_URL` | `VITE_AI_URL` | Public URL of `gymhub-ai` (chat/SSE) | `http://localhost:8001` |
+| `GOOGLE_CLIENT_ID` | `VITE_GOOGLE_CLIENT_ID` | Google OAuth client ID for login | none (login screen shows a config error) |
 
-Planned (see the org roadmap): read the API URL at runtime (`env.js`) so one image works in every
-environment.
+Trailing slashes are removed. Empty values fall through to the next source.
+
+## Development
+
+Copy `.env.example` to `.env` and set the `VITE_*` variables. `public/env.js` is empty in
+development, so `npm run dev` uses them.
+
+## Docker
+
+`docker/entrypoint.sh` renders `/usr/share/nginx/html/env.js` from `API_URL`, `AI_URL` and
+`GOOGLE_CLIENT_ID` each time the container starts (values are JSON-escaped), then starts nginx.
+Changing a value only needs a container restart, not a rebuild.
+
+```bash
+docker run -p 8080:8080 \
+  -e API_URL=https://gymhub-api.ivansevill.com \
+  -e AI_URL=https://gymhub-ai.ivansevill.com \
+  -e GOOGLE_CLIENT_ID=<client-id> \
+  ghcr.io/gymhub-org/gymhub-frontend:latest
+```

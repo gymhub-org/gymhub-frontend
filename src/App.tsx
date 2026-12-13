@@ -21,6 +21,7 @@ import FitbitHealth from "./pages/FitbitHealth";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import { workoutService } from "./services/workout";
+import { config } from "./config";
 
 import "./App.css";
 
@@ -128,7 +129,7 @@ const AppContent: React.FC = () => {
 };
 
 function App() {
-  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const googleClientId = config.googleClientId;
   if (!googleClientId) {
     throw new Error("Missing VITE_GOOGLE_CLIENT_ID — check your .env file");
   }

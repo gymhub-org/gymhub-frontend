@@ -1,7 +1,8 @@
 import axios from "axios";
 import { getToken, setToken } from "./tokenStore";
+import { config } from "../config";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = config.apiUrl;
 
 const api = axios.create({
   baseURL: API_URL,

@@ -27,8 +27,9 @@ import {
   streamChat,
 } from "../../services/chat";
 import { SkeletonBlock } from "../ui/Skeleton";
+import { config } from "../../config";
 
-const AI_HEALTH_URL = `${import.meta.env.VITE_AI_URL ?? "http://localhost:8001"}/health`;
+const AI_HEALTH_URL = `${config.aiUrl}/health`;
 
 const HEALTH_POLL_INTERVAL_MS = 3000;
 const WAKEUP_SHOW_DELAY_MS = 1500;

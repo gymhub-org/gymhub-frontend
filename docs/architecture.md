@@ -3,9 +3,17 @@
 React/Vite/TypeScript single-page app. It consumes the REST API of `gymhub-backend` and the chat
 endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.github>.
 
+## Packaging and delivery
+
+- **`public/env.js`** — Loaded by `index.html` before the app; sets `window.__ENV__`. Empty in development.
+- **`Dockerfile`** — Multi-stage: Node build, then `nginx-unprivileged` (non-root, port 8080) serving `dist/` with SPA fallback.
+- **`docker/`** — `nginx.conf` (cache policy, gzip, SPA fallback), `security-headers.conf`, `entrypoint.sh` (renders `env.js` from `API_URL`, `AI_URL`, `GOOGLE_CLIENT_ID`, then starts nginx).
+- **`.github/workflows/`** — `ci.yml` (PR and push to `main`), `release.yml` (semver tag: scan, publish to GHCR, GitHub Release).
+
 ## Source (`src/`)
 
 - **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; redirects to `CalendarSetup` if no calendar connected). `CALENDAR_CACHE_KEY` constant exported here.
+- **`config.ts`** — Single source of runtime configuration (`config.apiUrl`, `config.aiUrl`, `config.googleClientId`). Reads `window.__ENV__` first, falls back to `import.meta.env.VITE_*`. Never read `import.meta.env` anywhere else.
 - **`context/AuthContext.tsx`** — Auth state: JWT in `localStorage`, `useAuth()` hook.
 - **`context/ToastContext.tsx`** — Global toast notifications with optional per-toast duration, `useToast()` hook.
 - **`context/ExerciseModalContext.tsx`** — Global exercise detail modal with in-memory cache, 4 states (loading/success/empty/error), `useExerciseModal()` hook.
