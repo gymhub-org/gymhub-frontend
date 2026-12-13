@@ -52,7 +52,9 @@ Trunk-based development on `main`.
 - Short-lived branches, prefix follows the commit type: `feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `perf/`, `style/`.
 - Merges use `--no-ff` to preserve branch history. Never squash or rebase.
 - Branches are deleted after merge.
-- Production deploys **only on a semver tag** (`vX.Y.Z`) on `main`. CI/CD (build on merge, deploy on tag) is pending; see the roadmap.
+- `main` is the only long-lived branch. PRs and merges to `main` run CI only (`ci.yml`).
+- Versions are semver tags only (`vX.Y.Z`) on `main`. Pushing the tag runs `release.yml`: validation, blocking Trivy image scan, publish `ghcr.io/gymhub-org/gymhub-frontend:X.Y.Z` and `:latest`, GitHub Release. There is no deploy step: Dokploy pulls the image by tag.
+- Release: `git tag vX.Y.Z && git push origin vX.Y.Z` from an up-to-date `main`.
 
 ---
 
@@ -107,7 +109,7 @@ Keep PRs small and focused.
 
 - All comments and identifiers in **English**.
 - SOLID principles and Clean Code are mandatory.
-- Never hardcode secrets — read configuration from `import.meta.env` (see `docs/environment.md`).
+- Never hardcode secrets, and never put them in the frontend: configuration is public. Read it only through `src/config.ts` (runtime `window.__ENV__` with `import.meta.env` fallback; see `docs/environment.md`), never `import.meta.env` directly.
 - External image URLs rendered in `<img src>` must be validated to start with `https://` before use.
 - **4-state component lifecycle (mandatory):** every component that loads data from the server must handle `loading`, `success`, `empty`, and `error`. See `docs/UI/`.
 - Scopes for commits: `auth`, `workouts`, `exercises`, `analytics`, `calendar`, `health`, `ui`, `ci`.
