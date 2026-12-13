@@ -28,5 +28,5 @@ docker run -p 8080:8080 \
   -e API_URL=https://gymhub-api.ivansevill.com \
   -e AI_URL=https://gymhub-ai.ivansevill.com \
   -e GOOGLE_CLIENT_ID=<client-id> \
-  ghcr.io/gymhub-org/gymhub-frontend:latest
+  ghcr.io/gymhub-org/gymhub-frontend:production
 ```

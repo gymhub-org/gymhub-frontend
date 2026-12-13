@@ -71,7 +71,7 @@ jobs:
           images: ${{ env.IMAGE }}
           tags: |
             type=raw,value=${{ needs.validate.outputs.version }}
-            type=raw,value=latest
+            type=raw,value=production
           labels: |
             org.opencontainers.image.title=gymhub-frontend
             org.opencontainers.image.version=${{ needs.validate.outputs.version }}

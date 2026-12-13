@@ -46,7 +46,7 @@ docker run -p 8080:8080 \
 | `GOOGLE_CLIENT_ID` | Google OAuth client ID |
 
 The container runs as non-root and listens on port 8080. Published image:
-`ghcr.io/gymhub-org/gymhub-frontend:<X.Y.Z>` (and `:latest`).
+`ghcr.io/gymhub-org/gymhub-frontend:<X.Y.Z>` (and `:production`).
 
 ## Releases
 
@@ -58,7 +58,7 @@ git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
 `release.yml` validates the tag (semver, on `main`), builds the image, runs a blocking Trivy scan
-(CRITICAL/HIGH), publishes `:X.Y.Z` and `:latest` to GHCR and creates the GitHub Release. It does
+(CRITICAL/HIGH), publishes `:X.Y.Z` and `:production` to GHCR and creates the GitHub Release. It does
 not deploy: Dokploy pulls the image by tag.
 
 ## Docs
