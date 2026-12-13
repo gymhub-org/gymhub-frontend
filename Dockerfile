@@ -11,13 +11,21 @@ COPY . .
 RUN npm run build
 
 # ---- runtime stage: non-root nginx on port 8080 ----
-FROM nginxinc/nginx-unprivileged:1.28-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.30-alpine AS runtime
 
 LABEL org.opencontainers.image.title="gymhub-frontend" \
       org.opencontainers.image.source="https://github.com/gymhub-org/gymhub-frontend"
 
 USER root
-RUN mkdir -p /etc/nginx/snippets
+# Pull in security fixes published after the base image was built. The base
+# image pins nginx and its (unused) dynamic modules to exact versions in
+# /etc/apk/world, which keeps `apk upgrade` from touching them: drop the
+# modules and the nginx pin first, then upgrade everything.
+RUN apk del --no-cache nginx-module-geoip nginx-module-image-filter \
+      nginx-module-njs nginx-module-xslt \
+ && sed -i -E 's/^nginx=.*/nginx/' /etc/apk/world \
+ && apk upgrade --no-cache \
+ && mkdir -p /etc/nginx/snippets
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY docker/entrypoint.sh /entrypoint.sh
