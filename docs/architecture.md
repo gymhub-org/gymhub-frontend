@@ -1,0 +1,44 @@
+# Architecture — gymhub-frontend
+
+React/Vite/TypeScript single-page app. It consumes the REST API of `gymhub-backend` and the chat
+endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.github>.
+
+## Source (`src/`)
+
+- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; redirects to `CalendarSetup` if no calendar connected). `CALENDAR_CACHE_KEY` constant exported here.
+- **`context/AuthContext.tsx`** — Auth state: JWT in `localStorage`, `useAuth()` hook.
+- **`context/ToastContext.tsx`** — Global toast notifications with optional per-toast duration, `useToast()` hook.
+- **`context/ExerciseModalContext.tsx`** — Global exercise detail modal with in-memory cache, 4 states (loading/success/empty/error), `useExerciseModal()` hook.
+- **`services/`** — Axios-based API clients: `api.ts` (base client + 401 interceptor), `auth.ts`, `workout.ts`, `exercise.ts`, `analytics.ts`. `syncDiagnostics.ts` validates correlation IDs, normalizes Google Calendar, Fitbit, persistence, HTTP, and UI sync failures, prioritizes issues, and selects safe Spanish copy.
+- **`test/setup.ts`** — Shared Vitest/jsdom cleanup for React Testing Library. Calendar diagnostics are covered at pure service, race-safe hook, and page orchestration boundaries.
+
+### Pages (all protected unless noted)
+
+| Route | Page | Purpose |
+|---|---|---|
+| `/` | `Analytics.tsx` | Dashboard with KPI cards, charts, Fitbit section |
+| `/workouts` | `Workouts.tsx` | Workout history with muscle/Fitbit filters and pagination |
+| `/calendar` | `Calendar.tsx` | Monthly calendar synced with Google Calendar |
+| `/ejercicios` | `Exercises.tsx` | Exercise library with muscle filter pills and media cards |
+| `/salud` | `FitbitHealth.tsx` | Fitbit health data: activity, sleep, heart rate charts |
+| `/settings` | `Settings.tsx` | Account, integrations, exercise management, admin panel |
+| `/login` | `Login.tsx` | Google OAuth sign-in *(public)* |
+| `/privacy` | `PrivacyPolicy.tsx` | Privacy policy *(public)* |
+| `/terms` | `TermsOfService.tsx` | Terms of service *(public)* |
+
+### Key Components
+
+- **`Layout.tsx`** — Wraps all authenticated pages; sidebar + main content area.
+- **`Sidebar.tsx`** — Navigation links, user avatar, logout.
+- **`BackendWakeup.tsx`** — Pings the backend health endpoint on load and shows an overlay while it is unreachable.
+- **`OnboardingTutorial.tsx`** — First-run guided tour.
+- **`ExerciseModal.tsx`** — Overlay with exercise media (Pexels image + 2 YouTube iframes); triggered via `ExerciseModalContext`.
+- **`components/analytics/`** — KPICards, WeightProgressCard, FrequencyAnalysisCard, WorkoutFrequencyChart, VolumeTrendChart, DurationHistogram, MuscleBalanceChart, FitbitSection.
+- **`components/calendar/`** — CalendarGrid, CalendarHeader, DayDetailModal, CreateEventModal, CardioUploadModal, WorkoutBodies, WorkoutIndicator, RouteMap.
+- **`components/health/`** — HealthKpiCards, ActivityCharts, SleepCharts, StepsChart, CaloriesHeartRateChart, ActivityTable, SleepTable, and sub-components.
+- **`components/workouts/`** — WorkoutCard (header + body + icon), FitbitMetricsCompact, FitbitMetricsGrid, FitbitZonesBar.
+- **`components/exercises/`** — FilterButton, RequestExerciseCTA (request-an-exercise/muscle entry point at the bottom of the Ejercicios page), ExerciseRequestModals (shared request modals, also imported by Settings' ExerciseRequestSection).
+- **`components/settings/`** — ExerciseManager, ExerciseLibrary, DataResetPanel, AdminPanel, ExerciseRequestSection.
+- **`components/ui/`** — ToastContainer, Skeleton, PeriodSelector, ErrorState (shared error view with a retry CTA, used across Analytics, Salud and Calendar).
+
+Key libraries: TanStack Query (server state), Recharts v3 (charts), Framer Motion (animations), Tailwind CSS v4, Lucide React (icons).
