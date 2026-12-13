@@ -53,7 +53,7 @@ Trunk-based development on `main`.
 - Merges use `--no-ff` to preserve branch history. Never squash or rebase.
 - Branches are deleted after merge.
 - `main` is the only long-lived branch. PRs and merges to `main` run CI only (`ci.yml`).
-- Versions are semver tags only (`vX.Y.Z`) on `main`. Pushing the tag runs `release.yml`: validation, blocking Trivy image scan, publish `ghcr.io/gymhub-org/gymhub-frontend:X.Y.Z` and `:latest`, GitHub Release. There is no deploy step: Dokploy pulls the image by tag.
+- Versions are semver tags only (`vX.Y.Z`) on `main`. Pushing the tag runs `release.yml`: validation, blocking Trivy image scan, publish `ghcr.io/gymhub-org/gymhub-frontend:X.Y.Z` and `:latest`, GitHub Release. It then calls the Dokploy deploy webhook (`DOKPLOY_WEBHOOK_URL` repository secret) after publishing, so Dokploy pulls the new `:latest`. Images are multi-arch (linux/amd64 + linux/arm64; the VPS is ARM).
 - Release: `git tag vX.Y.Z && git push origin vX.Y.Z` from an up-to-date `main`.
 
 ---

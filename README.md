@@ -58,8 +58,8 @@ git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
 `release.yml` validates the tag (semver, on `main`), builds the image, runs a blocking Trivy scan
-(CRITICAL/HIGH), publishes `:X.Y.Z` and `:latest` to GHCR and creates the GitHub Release. It does
-not deploy: Dokploy pulls the image by tag.
+(CRITICAL/HIGH), publishes `:X.Y.Z` and `:latest` to GHCR and creates the GitHub Release. It then
+calls the Dokploy deploy webhook (`DOKPLOY_WEBHOOK_URL` repository secret) after publishing, so Dokploy pulls the new `:latest`. Images are multi-arch (linux/amd64 + linux/arm64; the VPS is ARM).
 
 ## Docs
 
