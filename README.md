@@ -33,7 +33,7 @@ rendered by the entrypoint), so the same image runs in every environment.
 ```bash
 docker build -t gymhub-frontend:local .
 docker run -p 8080:8080 \
-  -e API_URL=http://localhost:8000 \
+  -e BACKEND_URL=http://localhost:8000 \
   -e AI_URL=http://localhost:8001 \
   -e GOOGLE_CLIENT_ID=<client-id> \
   gymhub-frontend:local          # http://localhost:8080
@@ -41,7 +41,7 @@ docker run -p 8080:8080 \
 
 | Variable | Description |
 |---|---|
-| `API_URL` | Public URL of `gymhub-backend` |
+| `BACKEND_URL` | Public URL of `gymhub-backend` (`API_URL` is a deprecated fallback) |
 | `AI_URL` | Public URL of `gymhub-ai` |
 | `GOOGLE_CLIENT_ID` | Google OAuth client ID |
 

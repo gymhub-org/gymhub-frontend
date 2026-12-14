@@ -36,9 +36,16 @@ COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
 USER 101
 
 # Runtime configuration (rendered into env.js at start). All optional.
-ENV API_URL="" \
+# BACKEND_URL replaces API_URL; the old name is still read as a fallback (deprecated).
+ENV BACKEND_URL="" \
     AI_URL="" \
     GOOGLE_CLIENT_ID=""
+
+# Deployed version, exposed at GET /health.
+ARG APP_VERSION=dev
+ARG GIT_COMMIT=local
+ENV APP_VERSION=$APP_VERSION \
+    GIT_COMMIT=$GIT_COMMIT
 
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \

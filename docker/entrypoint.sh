@@ -4,6 +4,7 @@
 set -eu
 
 ENV_FILE="/usr/share/nginx/html/env.js"
+HEALTH_FILE="/usr/share/nginx/html/health.json"
 
 # Escape a value for use inside a double-quoted JSON/JS string.
 json_escape() {
@@ -12,10 +13,16 @@ json_escape() {
 
 cat > "$ENV_FILE" <<JS
 window.__ENV__ = {
-  API_URL: "$(json_escape "${API_URL:-}")",
+  BACKEND_URL: "$(json_escape "${BACKEND_URL:-${API_URL:-}}")",
   AI_URL: "$(json_escape "${AI_URL:-}")",
   GOOGLE_CLIENT_ID: "$(json_escape "${GOOGLE_CLIENT_ID:-}")"
 };
 JS
+
+# Deployed version, served at GET /health (see nginx.conf). Values come from build args.
+COMMIT_FULL="${GIT_COMMIT:-local}"
+cat > "$HEALTH_FILE" <<JSON
+{"status":"ok","service":"gymhub-frontend","version":"$(json_escape "${APP_VERSION:-dev}")","commit":"$(json_escape "$(printf '%s' "$COMMIT_FULL" | cut -c1-7)")"}
+JSON
 
 exec nginx -g 'daemon off;'

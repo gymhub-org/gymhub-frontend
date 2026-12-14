@@ -7,6 +7,8 @@
  */
 
 export interface RuntimeEnv {
+  BACKEND_URL?: string;
+  /** @deprecated Use BACKEND_URL. */
   API_URL?: string;
   AI_URL?: string;
   GOOGLE_CLIENT_ID?: string;
@@ -42,7 +44,13 @@ export function resolveConfig(
 ): AppConfig {
   return {
     apiUrl: stripTrailingSlash(
-      pick(runtime?.API_URL, buildTime.VITE_API_URL, DEFAULT_API_URL),
+      pick(
+        runtime?.BACKEND_URL,
+        runtime?.API_URL,
+        buildTime.VITE_BACKEND_URL,
+        buildTime.VITE_API_URL,
+        DEFAULT_API_URL,
+      ),
     ),
     aiUrl: stripTrailingSlash(
       pick(runtime?.AI_URL, buildTime.VITE_AI_URL, DEFAULT_AI_URL),
