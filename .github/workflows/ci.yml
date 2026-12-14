@@ -1,24 +1,24 @@
+# CI: runs only on pull requests to main. It never publishes anything.
+# Nothing runs on pushes to main: the branch rule on main (required check `ci-ok` and
+# "branches must be up to date before merging") guarantees every merged commit already passed
+# CI on top of the latest main. Images are built and published only by release.yml on a vX.Y.Z tag.
+# Only the final `ci-ok` job is a required status check; skipped jobs count as passed.
 name: CI
 
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
 
 permissions:
   contents: read
 
-# Cancel superseded runs on pull requests only: every SHA on main keeps its own
-# complete CI run, because the release workflow gates on it.
+# A new push to the pull request cancels the previous, now obsolete, run.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
-  # Decides which heavy jobs run. Documentation-only changes skip them; pushes to
-  # main always run everything. Workflows, package*.json, Dockerfile and docker/**
-  # are not excluded by the filter, so changing them runs everything too.
+  # Decides which jobs are needed from the files the pull request changes.
   changes:
     name: Detect changes
     runs-on: ubuntu-24.04
@@ -28,36 +28,38 @@ jobs:
       pull-requests: read
     outputs:
       code: ${{ steps.filter.outputs.code }}
+      docker: ${{ steps.filter.outputs.docker }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
-
-      - name: Filter changed paths
+      # Every pattern of a filter must match (predicate-quantifier: every), so each multi-path
+      # filter is written as one brace pattern or as an include plus exclusions.
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
-        uses: dorny/paths-filter@0e4a8c6effa4802afeda77dc8d303f8176d7dfad # v3.0.4
         with:
+          predicate-quantifier: every
           filters: |
             code:
               - '**'
-              - '!docs/**'
               - '!**/*.md'
+              - '!docs/**'
+            docker:
+              - '{Dockerfile,.dockerignore,package.json,package-lock.json,docker/**,.github/workflows/**}'
+
 
   commits:
     name: Conventional Commits
-    if: github.event_name == 'pull_request'
-    uses: gymhub-org/.github/.github/workflows/reusable-conventional-commits.yml@3beb6e6addae18935aa108e36d6d38d3f65a3a20
+    uses: gymhub-org/.github/.github/workflows/reusable-conventional-commits.yml@3762bb6773dae527f1fd5b94ed438daad58e081d
     permissions:
       contents: read
 
   build:
     name: Lint, typecheck, test and build
     needs: changes
-    if: github.event_name == 'push' || needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Set up Node
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
@@ -80,36 +82,43 @@ jobs:
       - name: Build
         run: npm run build
 
-  security:
-    name: Trivy filesystem scan (report only)
+  trivy-fs:
+    name: Trivy filesystem scan
     needs: changes
-    if: github.event_name == 'push' || needs.changes.outputs.code == 'true'
-    uses: gymhub-org/.github/.github/workflows/reusable-trivy-fs.yml@3beb6e6addae18935aa108e36d6d38d3f65a3a20
+    if: needs.changes.outputs.code == 'true'
+    uses: gymhub-org/.github/.github/workflows/reusable-trivy-fs.yml@3762bb6773dae527f1fd5b94ed438daad58e081d
     permissions:
       contents: read
       security-events: write
 
+  # Only when the image definition or its dependencies change; the release builds the real image.
   docker:
-    name: Docker build and image scan (no push)
+    name: Docker build and Trivy image scan
     needs: changes
-    if: github.event_name == 'push' || needs.changes.outputs.code == 'true'
-    uses: gymhub-org/.github/.github/workflows/reusable-docker-ci.yml@3beb6e6addae18935aa108e36d6d38d3f65a3a20
+    if: needs.changes.outputs.docker == 'true'
+    uses: gymhub-org/.github/.github/workflows/reusable-docker-ci.yml@3762bb6773dae527f1fd5b94ed438daad58e081d
     with:
       image-name: gymhub-frontend
     permissions:
       contents: read
 
-  # Single required status check for branch protection. Skipped jobs count as passed.
+  # Single required check: fails if any needed job failed or was cancelled; skipped jobs are fine.
   ci-ok:
-    name: CI OK
+    name: ci-ok
     if: always()
-    needs: [changes, commits, build, security, docker]
+    needs: [changes, commits, build, trivy-fs, docker]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions: {}
     steps:
-      - name: Fail if any job failed or was cancelled
+      - name: Fail if any needed job failed or was cancelled
         env:
-          RESULTS: ${{ toJSON(needs.*.result) }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          echo "$RESULTS"
-          if echo "$RESULTS" | grep -Eq '"(failure|cancelled)"'; then exit 1; fi
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" = "failure" ] || [ "$result" = "cancelled" ]; then
+              echo "::error::At least one required job did not succeed."
+              exit 1
+            fi
+          done

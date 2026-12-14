@@ -50,18 +50,18 @@ The container runs as non-root and listens on port 8080. Published image:
 
 ## Releases
 
-CI (`ci.yml`) runs on every PR and on `main`: commit lint, `tsc`, tests, build, Trivy filesystem
-report and a Docker build with a report-only Trivy image scan (no push). A `changes` job skips the
-heavy jobs on documentation-only PRs; pushes to `main` always run everything. The single required
-status check is `CI OK` (`ci-ok`). Commit lint, Trivy and Docker CI are reusable workflows from
+CI (`ci.yml`) runs only on PRs to `main`: commit lint, `tsc`, tests, build, Trivy filesystem
+report and, when the Dockerfile, `package*.json` or `docker/**` change, a Docker build with a
+report-only Trivy image scan (no push). A `changes` job skips the checks on documentation-only PRs.
+The single required status check is `ci-ok`. Nothing runs on pushes to `main`: `main` has a branch rule: pull request required, required check `ci-ok`, and branches must be up to date before merging. Commit lint, Trivy and Docker CI are reusable workflows from
 `gymhub-org/.github` (see its `docs/ci-cd.md`), pinned to a commit SHA. To release, from an up-to-date `main`:
 
 ```bash
 git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
-`release.yml` calls the reusable release workflow: it validates the tag (semver, on `main`), checks
-that CI passed for that commit on `main` (tests are not repeated), builds each platform on a native
+`release.yml` calls the reusable release workflow: it validates the tag (semver, on `main`), does not
+repeat the tests (the branch rule already guarantees them), builds each platform on a native
 runner (amd64 and arm64, no QEMU), runs a blocking Trivy scan per platform (CRITICAL/HIGH) and
 publishes `:X.Y.Z` and `:latest` to GHCR as one multi-arch manifest. It then creates the GitHub
 Release and calls the Dokploy deploy webhook (`DOKPLOY_WEBHOOK_URL` repository secret), so Dokploy

@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   release:
-    uses: gymhub-org/.github/.github/workflows/reusable-release-image.yml@3beb6e6addae18935aa108e36d6d38d3f65a3a20
+    uses: gymhub-org/.github/.github/workflows/reusable-release-image.yml@3762bb6773dae527f1fd5b94ed438daad58e081d
     with:
       image: ghcr.io/gymhub-org/gymhub-frontend
       title: gymhub-frontend
@@ -22,4 +22,3 @@ jobs:
     permissions:
       contents: write
       packages: write
-      actions: read
