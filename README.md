@@ -59,7 +59,7 @@ git tag vX.Y.Z && git push origin vX.Y.Z
 
 `release.yml` validates the tag (semver, on `main`), builds the image, runs a blocking Trivy scan
 (CRITICAL/HIGH), publishes `:X.Y.Z` and `:latest` to GHCR and creates the GitHub Release. It then
-calls the Dokploy deploy webhook (`DOKPLOY_WEBHOOK_URL` repository secret) after publishing, so Dokploy pulls the new `:latest`. Images are multi-arch (linux/amd64 + linux/arm64; the VPS is ARM).
+calls the Dokploy deploy webhook (`DOKPLOY_WEBHOOK_URL` repository secret) after publishing, so Dokploy pulls the new `:latest`. It sends a GitHub-style payload so the Dokploy deployment is titled `vX.Y.Z` instead of `NEW CHANGES`. Images are multi-arch (linux/amd64 + linux/arm64; the VPS is ARM).
 
 ## Docs
 
