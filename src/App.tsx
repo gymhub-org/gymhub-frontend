@@ -131,7 +131,9 @@ const AppContent: React.FC = () => {
 function App() {
   const googleClientId = config.googleClientId;
   if (!googleClientId) {
-    throw new Error("Missing VITE_GOOGLE_CLIENT_ID — check your .env file");
+    throw new Error(
+      "Missing Google client ID — set GOOGLE_CLIENT_ID in the container environment (or VITE_GOOGLE_CLIENT_ID in .env for local dev)",
+    );
   }
 
   return (
