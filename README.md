@@ -50,16 +50,22 @@ The container runs as non-root and listens on port 8080. Published image:
 
 ## Releases
 
-CI (`ci.yml`) runs on every PR and on `main`: commit lint, `tsc`, tests, build, Trivy report and a
-Docker build without push. To release, from an up-to-date `main`:
+CI (`ci.yml`) runs on every PR and on `main`: commit lint, `tsc`, tests, build, Trivy filesystem
+report and a Docker build with a report-only Trivy image scan (no push). A `changes` job skips the
+heavy jobs on documentation-only PRs; pushes to `main` always run everything. The single required
+status check is `CI OK` (`ci-ok`). Commit lint, Trivy and Docker CI are reusable workflows from
+`gymhub-org/.github` (see its `docs/ci-cd.md`), pinned to a commit SHA. To release, from an up-to-date `main`:
 
 ```bash
 git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
-`release.yml` validates the tag (semver, on `main`), builds the image, runs a blocking Trivy scan
-(CRITICAL/HIGH), publishes `:X.Y.Z` and `:latest` to GHCR and creates the GitHub Release. It then
-calls the Dokploy deploy webhook (`DOKPLOY_WEBHOOK_URL` repository secret) after publishing, so Dokploy pulls the new `:latest`. It sends a GitHub-style payload so the Dokploy deployment is titled `vX.Y.Z` instead of `NEW CHANGES`. Images are multi-arch (linux/amd64 + linux/arm64; the VPS is ARM).
+`release.yml` calls the reusable release workflow: it validates the tag (semver, on `main`), checks
+that CI passed for that commit on `main` (tests are not repeated), builds each platform on a native
+runner (amd64 and arm64, no QEMU), runs a blocking Trivy scan per platform (CRITICAL/HIGH) and
+publishes `:X.Y.Z` and `:latest` to GHCR as one multi-arch manifest. It then creates the GitHub
+Release and calls the Dokploy deploy webhook (`DOKPLOY_WEBHOOK_URL` repository secret), so Dokploy
+pulls the new `:latest` (the VPS is ARM). Dependabot updates the pinned actions weekly.
 
 ## Docs
 

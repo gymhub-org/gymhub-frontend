@@ -9,48 +9,58 @@ on:
 permissions:
   contents: read
 
+# Cancel superseded runs on pull requests only: every SHA on main keeps its own
+# complete CI run, because the release workflow gates on it.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Decides which heavy jobs run. Documentation-only changes skip them; pushes to
+  # main always run everything. Workflows, package*.json, Dockerfile and docker/**
+  # are not excluded by the filter, so changing them runs everything too.
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+
+      - name: Filter changed paths
+        id: filter
+        uses: dorny/paths-filter@0e4a8c6effa4802afeda77dc8d303f8176d7dfad # v3.0.4
+        with:
+          filters: |
+            code:
+              - '**'
+              - '!docs/**'
+              - '!**/*.md'
+
   commits:
     name: Conventional Commits
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-
-      - name: Validate commit subjects
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          pattern='^(feat|fix|docs|style|refactor|test|chore|perf|build|ci|revert)(\([a-z0-9._-]+\))?!?: .+'
-          status=0
-          while IFS=$'\t' read -r sha subject; do
-            if [[ "$subject" == Merge\ * ]]; then continue; fi
-            if ! [[ "$subject" =~ $pattern ]]; then
-              echo "::error::${sha:0:7} is not a Conventional Commit: $subject"
-              status=1
-            fi
-          done < <(git log --no-merges --format='%H%x09%s' "$BASE_SHA..$HEAD_SHA")
-          exit $status
+    uses: gymhub-org/.github/.github/workflows/reusable-conventional-commits.yml@3beb6e6addae18935aa108e36d6d38d3f65a3a20
+    permissions:
+      contents: read
 
   build:
     name: Lint, typecheck, test and build
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
 
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -72,38 +82,34 @@ jobs:
 
   security:
     name: Trivy filesystem scan (report only)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Scan repository
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          scanners: vuln,secret,misconfig
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: '0'
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.code == 'true'
+    uses: gymhub-org/.github/.github/workflows/reusable-trivy-fs.yml@3beb6e6addae18935aa108e36d6d38d3f65a3a20
+    permissions:
+      contents: read
+      security-events: write
 
   docker:
-    name: Docker build (no push)
+    name: Docker build and image scan (no push)
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.code == 'true'
+    uses: gymhub-org/.github/.github/workflows/reusable-docker-ci.yml@3beb6e6addae18935aa108e36d6d38d3f65a3a20
+    with:
+      image-name: gymhub-frontend
+    permissions:
+      contents: read
+
+  # Single required status check for branch protection. Skipped jobs count as passed.
+  ci-ok:
+    name: CI OK
+    if: always()
+    needs: [changes, commits, build, security, docker]
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Set up Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Build image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: false
-          tags: gymhub-frontend:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+      - name: Fail if any job failed or was cancelled
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          if echo "$RESULTS" | grep -Eq '"(failure|cancelled)"'; then exit 1; fi
