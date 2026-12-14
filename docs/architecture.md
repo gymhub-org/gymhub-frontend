@@ -8,7 +8,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`public/env.js`** — Loaded by `index.html` before the app; sets `window.__ENV__`. Empty in development.
 - **`Dockerfile`** — Multi-stage: Node build, then `nginx-unprivileged` (non-root, port 8080) serving `dist/` with SPA fallback.
 - **`docker/`** — `nginx.conf` (cache policy, gzip, SPA fallback), `security-headers.conf`, `entrypoint.sh` (renders `env.js` from `BACKEND_URL` (fallback `API_URL`), `AI_URL`, `GOOGLE_CLIENT_ID` and `health.json` served at `GET /health` from `APP_VERSION`/`GIT_COMMIT`, then starts nginx).
-- **`.github/workflows/`** — `ci.yml` (PR and push to `main`), `release.yml` (semver tag: scan, publish to GHCR, GitHub Release).
+- **`.github/workflows/`** — `ci.yml` (PRs to `main` only: changes filter, Node checks, reusable commit lint / Trivy / Docker CI, `ci-ok` aggregator), `release.yml` (semver tag: calls the org reusable release workflow), `dependabot.yml` (weekly action updates).
 
 ## Source (`src/`)
 
