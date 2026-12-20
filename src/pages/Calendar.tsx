@@ -166,7 +166,7 @@ const Calendar: React.FC = () => {
         diagnostics.push(normalizeSyncError(syncError, correlationId));
       }
       // Step 2: attach Fitbit data to existing gym workouts
-      setSyncPhase("Fitbit");
+      setSyncPhase("Salud");
       try {
         bulkResult = await workoutService.syncFitbitBulk(correlationId);
         if (bulkResult.outcome === "partial") {

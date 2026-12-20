@@ -47,9 +47,10 @@ const PrivacyPolicy: React.FC = () => {
                 import and display your workout history inside GymHub.
               </li>
               <li>
-                <strong className="text-white">Fitbit activity data</strong>{" "}
-                (optional) — steps, heart rate, and sleep metrics if you connect
-                your Fitbit account.
+                <strong className="text-white">Google Health data</strong>{" "}
+                (optional) — workouts, steps, heart rate, and sleep metrics if
+                you connect your Google Health account (including data from your
+                Fitbit device).
               </li>
               <li>
                 <strong className="text-white">Workout records</strong> —
@@ -73,7 +74,7 @@ const PrivacyPolicy: React.FC = () => {
                 advertising.
               </li>
               <li>
-                We do not use your Google Calendar or Fitbit data for any
+                We do not use your Google Calendar or Google Health data for any
                 purpose beyond displaying it to you inside GymHub.
               </li>
             </ul>
@@ -86,8 +87,9 @@ const PrivacyPolicy: React.FC = () => {
             <p>
               Your data is stored in a secured database hosted on Render
               (render.com). OAuth tokens are stored encrypted and are only used
-              to fetch your data from Google and Fitbit on your behalf. We apply
-              industry-standard security practices to protect your information.
+              to fetch your data from Google (Calendar and Google Health) on
+              your behalf. We apply industry-standard security practices to
+              protect your information.
             </p>
           </div>
 
@@ -118,8 +120,8 @@ const PrivacyPolicy: React.FC = () => {
             </h2>
             <ul className="list-disc list-inside space-y-2">
               <li>
-                You can disconnect your Google or Fitbit account at any time
-                from the Settings page.
+                You can disconnect your Google Calendar or Google Health
+                connection at any time from the Settings page.
               </li>
               <li>
                 You can request deletion of all your data by contacting us at

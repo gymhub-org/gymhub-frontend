@@ -17,6 +17,7 @@ import Workouts from "./pages/Workouts";
 import Calendar from "./pages/Calendar";
 import Settings from "./pages/Settings";
 import Exercises from "./pages/Exercises";
+import { HealthSuccess, HealthError } from "./pages/HealthResult";
 import FitbitHealth from "./pages/FitbitHealth";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
@@ -119,6 +120,22 @@ const AppContent: React.FC = () => {
           element={
             <ProtectedRoute>
               <FitbitHealth />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/health-success"
+          element={
+            <ProtectedRoute>
+              <HealthSuccess />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/health-error"
+          element={
+            <ProtectedRoute>
+              <HealthError />
             </ProtectedRoute>
           }
         />

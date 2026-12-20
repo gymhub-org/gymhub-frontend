@@ -7,7 +7,10 @@ export interface User {
   picture_url?: string;
   is_root: number;
   has_calendar: boolean;
+  /** True when either Google Health or legacy Fitbit data is connected. */
   fitbit_connected: boolean;
+  health_connected?: boolean;
+  health_reconnect_required?: boolean;
   height_cm?: number | null;
 }
 
@@ -31,14 +34,6 @@ export const authService = {
   },
   getCurrentUser: async (): Promise<User> => {
     const response = await api.get<User>("/auth/me");
-    return response.data;
-  },
-  getFitbitAuthUrl: async (): Promise<{ url: string }> => {
-    const response = await api.get<{ url: string }>("/auth/fitbit");
-    return response.data;
-  },
-  disconnectFitbit: async (): Promise<{ message: string }> => {
-    const response = await api.delete<{ message: string }>("/auth/fitbit");
     return response.data;
   },
   updateProfile: async (data: { height_cm?: number }): Promise<User> => {

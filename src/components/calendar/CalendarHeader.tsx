@@ -56,7 +56,7 @@ const CalendarHeader: React.FC<Props> = ({
     <div className="flex items-center gap-1 sm:gap-2">
       <button
         onClick={onUploadCardio}
-        title="Subir cardio de Fitbit a Google Calendar"
+        title="Subir cardio de Google Health a Google Calendar"
         className="p-2 hover:bg-primary/10 rounded-xl transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20"
       >
         <Upload size={15} />
@@ -71,7 +71,7 @@ const CalendarHeader: React.FC<Props> = ({
       <button
         onClick={onSync}
         disabled={isSyncing}
-        title="Sincronizar con Google Calendar y Fitbit"
+        title="Sincronizar con Google Calendar y Google Health"
         className="p-2 hover:bg-primary/10 rounded-xl transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20 disabled:opacity-40"
       >
         <RefreshCw size={15} className={isSyncing ? "animate-spin" : ""} />

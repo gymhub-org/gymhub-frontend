@@ -44,7 +44,7 @@ const Login: React.FC = () => {
   const features = [
     { icon: <Zap size={14} />, text: "Sync con Google Calendar" },
     { icon: <BarChart3 size={14} />, text: "Analíticas en Tiempo Real" },
-    { icon: <ShieldCheck size={14} />, text: "Integración con Fitbit" },
+    { icon: <ShieldCheck size={14} />, text: "Integración con Google Health" },
   ];
 
   return (

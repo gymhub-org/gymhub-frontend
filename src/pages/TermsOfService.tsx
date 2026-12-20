@@ -36,8 +36,8 @@ const TermsOfService: React.FC = () => {
             <p>
               GymHub is a personal fitness tracking platform that lets you log
               workouts, view analytics, and optionally sync data with Google
-              Calendar and Fitbit. The Service is provided free of charge for
-              personal, non-commercial use.
+              Calendar and Google Health. The Service is provided free of charge
+              for personal, non-commercial use.
             </p>
           </div>
 
@@ -62,10 +62,10 @@ const TermsOfService: React.FC = () => {
               4. Third-Party Integrations
             </h2>
             <p>
-              The Service integrates with Google Calendar and Fitbit. Your use
-              of those integrations is also governed by Google's and Fitbit's
-              own Terms of Service and Privacy Policies. GymHub is not
-              affiliated with Google LLC or Fitbit, Inc.
+              The Service integrates with Google Calendar and Google Health.
+              Your use of those integrations is also governed by Google's own
+              Terms of Service and Privacy Policies. GymHub is not affiliated
+              with Google LLC.
             </p>
           </div>
 

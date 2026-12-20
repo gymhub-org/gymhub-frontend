@@ -37,7 +37,7 @@ const FitbitHealth: React.FC = () => {
       await syncData();
       addToast("Datos sincronizados correctamente", "success");
     } catch {
-      addToast("Error al sincronizar datos de Fitbit", "error");
+      addToast("Error al sincronizar datos de salud", "error");
     } finally {
       setManualSyncing(false);
     }

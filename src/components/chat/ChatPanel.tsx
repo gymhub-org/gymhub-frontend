@@ -46,7 +46,7 @@ interface ChatPanelProps {
 const EXAMPLE_PROMPTS = [
   "¿Cuántos entrenos hice este mes?",
   "¿Cuál es mi récord en press banca?",
-  "Sube los cardios pendientes de Fitbit",
+  "Sube los cardios pendientes de Google Health",
   "¿Qué músculos tengo descuidados?",
 ];
 
