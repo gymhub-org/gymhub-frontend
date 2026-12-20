@@ -41,12 +41,12 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`BackendWakeup.tsx`** — Pings the backend health endpoint on load and shows an overlay while it is unreachable.
 - **`OnboardingTutorial.tsx`** — First-run guided tour.
 - **`ExerciseModal.tsx`** — Overlay with exercise media (Pexels image + 2 YouTube iframes); triggered via `ExerciseModalContext`.
-- **`components/analytics/`** — KPICards, WeightProgressCard, FrequencyAnalysisCard, WorkoutFrequencyChart, VolumeTrendChart, DurationHistogram, MuscleBalanceChart, FitbitSection.
+- **`components/analytics/`** — KPICards, WeightProgressCard, FrequencyAnalysisCard, WorkoutFrequencyChart, VolumeTrendChart, DurationHistogram, MuscleBalanceChart.
 - **`components/calendar/`** — CalendarGrid, CalendarHeader, DayDetailModal, CreateEventModal, CardioUploadModal, WorkoutBodies, WorkoutIndicator, RouteMap.
-- **`components/health/`** — HealthKpiCards, ActivityCharts, SleepCharts, StepsChart, CaloriesHeartRateChart, ActivityTable, SleepTable, and sub-components.
+- **`components/health/`** — HealthKpiCards, ActivityCharts, SleepCharts, StepsChart, CaloriesHeartRateChart, and sub-components.
 - **`components/workouts/`** — WorkoutCard (header + body + icon), FitbitMetricsCompact, FitbitMetricsGrid, FitbitZonesBar.
 - **`components/exercises/`** — FilterButton, RequestExerciseCTA (request-an-exercise/muscle entry point at the bottom of the Ejercicios page), ExerciseRequestModals (shared request modals, also imported by Settings' ExerciseRequestSection).
-- **`components/settings/`** — ExerciseManager, ExerciseLibrary, DataResetPanel, AdminPanel, ExerciseRequestSection.
+- **`components/settings/`** — ExerciseLibrary, DataResetPanel, AdminPanel, ExerciseRequestSection.
 - **`components/ui/`** — ToastContainer, Skeleton, PeriodSelector, ErrorState (shared error view with a retry CTA, used across Analytics, Salud and Calendar).
 
 Key libraries: TanStack Query (server state), Recharts v3 (charts), Framer Motion (animations), Tailwind CSS v4, Lucide React (icons).
