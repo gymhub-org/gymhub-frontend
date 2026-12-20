@@ -287,14 +287,6 @@ export const workoutService = {
     );
     return response.data;
   },
-  resetExercisesAndResync: async (): Promise<{
-    deleted_sets: number;
-    deleted_exercises: number;
-    message: string;
-  }> => {
-    const response = await api.post("/exercises/reset-and-resync");
-    return response.data;
-  },
   getCardioPending: async (): Promise<CardioPendingWorkout[]> => {
     const response = await api.get<CardioPendingWorkout[]>(
       "/workouts/cardio-pending",
