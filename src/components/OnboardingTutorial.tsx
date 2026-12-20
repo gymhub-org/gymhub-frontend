@@ -48,7 +48,7 @@ const steps: Step[] = [
     label: "Calendario",
     title: "Calendario de Entrenamiento",
     description:
-      "Sincroniza con Google Calendar. Usa ↺ para sincronizar, + para crear eventos futuros y ↑ para subir cardio de Fitbit a Calendar.",
+      "Sincroniza con Google Calendar. Usa ↺ para sincronizar, + para crear eventos futuros y ↑ para subir cardio de Google Health a Calendar.",
   },
   {
     route: "/workouts",
@@ -56,7 +56,7 @@ const steps: Step[] = [
     label: "Historial",
     title: "Historial de Entrenamientos",
     description:
-      "Todos tus entrenos, pasados y futuros. Filtra por músculo o por datos Fitbit. Pulsa cualquier ejercicio para abrir su ficha multimedia.",
+      "Todos tus entrenos, pasados y futuros. Filtra por músculo o por datos de salud. Pulsa cualquier ejercicio para abrir su ficha multimedia.",
   },
   {
     route: "/ejercicios",
@@ -70,9 +70,9 @@ const steps: Step[] = [
     route: "/salud",
     icon: <Heart size={18} className="text-red-400" />,
     label: "Salud",
-    title: "Métricas de Salud Fitbit",
+    title: "Métricas de Salud",
     description:
-      "Conecta tu Fitbit desde Ajustes para ver pasos, frecuencia cardíaca, sueño, calorías y zonas activas en un único panel.",
+      "Conecta Google Health desde Ajustes para ver pasos, frecuencia cardíaca, sueño, calorías y zonas activas en un único panel.",
   },
   {
     route: "/settings",
@@ -88,7 +88,7 @@ const steps: Step[] = [
     label: "¡Listo!",
     title: "¡Ya conoces GymHub!",
     description:
-      "Empieza conectando Google Calendar y Fitbit desde Ajustes. El tutorial está siempre disponible allí si lo necesitas.",
+      "Empieza conectando Google Calendar y Google Health desde Ajustes. El tutorial está siempre disponible allí si lo necesitas.",
   },
 ];
 

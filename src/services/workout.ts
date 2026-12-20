@@ -208,7 +208,7 @@ export const workoutService = {
     return response.data;
   },
   syncFitbit: async (id: string): Promise<any> => {
-    const response = await api.post(`/workouts/${id}/sync-fitbit`);
+    const response = await api.post(`/workouts/${id}/sync-health`);
     return response.data;
   },
   syncAllFromCalendar: async (
@@ -228,7 +228,7 @@ export const workoutService = {
     correlationId: string,
   ): Promise<FitbitBulkSyncResponse> => {
     const response = await api.post<unknown>(
-      "/workouts/sync-fitbit-bulk",
+      "/workouts/sync-health-bulk",
       undefined,
       { headers: { "X-Correlation-ID": correlationId } },
     );
@@ -239,7 +239,7 @@ export const workoutService = {
     days: number = 30,
   ): Promise<FitbitCreateMissingResponse> => {
     const response = await api.post<unknown>(
-      `/workouts/sync-fitbit-create-missing?days=${days}`,
+      `/workouts/sync-health-create-missing?days=${days}`,
       undefined,
       { headers: { "X-Correlation-ID": correlationId } },
     );
