@@ -60,22 +60,22 @@ export interface WeightLogEntry {
 
 export const fitbitService = {
   sync: async (full = false): Promise<SyncResult> => {
-    const res = await api.post<SyncResult>(`/fitbit/sync?full=${full}`);
+    const res = await api.post<SyncResult>(`/health/sync?full=${full}`);
     return res.data;
   },
 
   getSyncStatus: async (): Promise<SyncStatus> => {
-    const res = await api.get<SyncStatus>("/fitbit/sync-status");
+    const res = await api.get<SyncStatus>("/health/sync-status");
     return res.data;
   },
 
   getSleep: async (days = 30): Promise<SleepLog[]> => {
-    const res = await api.get<SleepLog[]>(`/fitbit/sleep?days=${days}`);
+    const res = await api.get<SleepLog[]>(`/health/sleep?days=${days}`);
     return res.data;
   },
 
   getDaily: async (days = 30): Promise<DailyHealth[]> => {
-    const res = await api.get<DailyHealth[]>(`/fitbit/daily?days=${days}`);
+    const res = await api.get<DailyHealth[]>(`/health/daily?days=${days}`);
     return res.data;
   },
 

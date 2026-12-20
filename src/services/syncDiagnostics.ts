@@ -45,6 +45,14 @@ const SERVER_CODES = new Set([
   "FITBIT_MATCHING_FAILED",
   "FITBIT_PROCESSING_FAILED",
   "FITBIT_PERSISTENCE_FAILED",
+  "GOOGLE_HEALTH_REAUTH_REQUIRED",
+  "GOOGLE_HEALTH_ACCOUNT_NOT_LINKED",
+  "GOOGLE_HEALTH_SCOPE_MISSING",
+  "GOOGLE_HEALTH_RATE_LIMITED",
+  "GOOGLE_HEALTH_UNAVAILABLE",
+  "GOOGLE_HEALTH_REJECTED",
+  "GOOGLE_HEALTH_RESPONSE_INVALID",
+  "GOOGLE_HEALTH_ACTIVITY_PROCESSING_FAILED",
 ]);
 
 export class SyncDiagnosticError extends Error {
@@ -141,6 +149,13 @@ export function normalizeSyncError(
   };
 }
 
+/** Codes after which the user must reconnect (or re-grant scopes) in Settings. */
+const HEALTH_RECONNECT_CODES = new Set([
+  "FITBIT_REAUTH_REQUIRED",
+  "GOOGLE_HEALTH_REAUTH_REQUIRED",
+  "GOOGLE_HEALTH_SCOPE_MISSING",
+]);
+
 const STAGE_PRIORITY: Record<ClientSyncStage, number> = {
   database_persistence: 0,
   google_calendar: 1,
@@ -172,21 +187,30 @@ export function syncDiagnosticMessage(diagnostic: SyncDiagnostic): string {
     case "database_persistence":
       return `GymHub no pudo guardar los datos sincronizados. No se aplicaron los cambios pendientes.${reference}`;
     case "fitbit_auth":
-      return diagnostic.code === "FITBIT_REAUTH_REQUIRED"
-        ? `Fitbit necesita volver a conectarse.${reference}`
-        : `La autenticación de Fitbit no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
+      return HEALTH_RECONNECT_CODES.has(diagnostic.code)
+        ? `Google Health necesita volver a conectarse desde Ajustes.${reference}`
+        : `La autenticación de Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
     case "google_calendar":
       return diagnostic.code === "GOOGLE_CALENDAR_REAUTH_REQUIRED" ||
         diagnostic.code === "GOOGLE_CALENDAR_NOT_CONNECTED"
         ? `Google Calendar necesita volver a conectarse.${reference}`
         : `Google Calendar no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
     case "fitbit_api":
-      if (diagnostic.code === "FITBIT_API_RATE_LIMITED") {
-        return `Fitbit rate limit alcanzado. Algunos datos quedaron pendientes. Esperá ~1 hora y sincronizá de nuevo.${reference}`;
+      if (HEALTH_RECONNECT_CODES.has(diagnostic.code)) {
+        return `Google Health necesita volver a conectarse desde Ajustes.${reference}`;
       }
-      return `Fitbit no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
+      if (diagnostic.code === "GOOGLE_HEALTH_ACCOUNT_NOT_LINKED") {
+        return `Esa cuenta de Google no tiene un perfil de Google Health vinculado.${reference}`;
+      }
+      if (
+        diagnostic.code === "FITBIT_API_RATE_LIMITED" ||
+        diagnostic.code === "GOOGLE_HEALTH_RATE_LIMITED"
+      ) {
+        return `Se alcanzó el límite de peticiones de Google Health. Algunos datos quedaron pendientes. Espera unos minutos y sincroniza de nuevo.${reference}`;
+      }
+      return `Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
     case "processing":
-      return `GymHub no pudo procesar o asociar algunas actividades de Fitbit.${reference}`;
+      return `GymHub no pudo procesar o asociar algunas actividades de salud.${reference}`;
     case "http_request":
       return `No se pudo comunicar con GymHub. Comprueba tu conexión e inténtalo de nuevo.${reference}`;
     case "ui":

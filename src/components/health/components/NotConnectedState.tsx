@@ -18,9 +18,11 @@ const NotConnectedState: React.FC<Props> = ({ onNavigate }) => {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
-      <p className="text-white text-xl font-black">Fitbit no conectado</p>
+      <p className="text-white text-xl font-black">
+        Google Health no conectado
+      </p>
       <p className="text-slate-500 text-sm">
-        Conecta tu Fitbit para ver tus datos de salud.
+        Conecta Google Health para ver tus datos de salud.
       </p>
       <button
         onClick={handleClick}

@@ -146,4 +146,32 @@ describe("sync diagnostics", () => {
     expect(message).not.toContain("SQL");
     expect(message).not.toContain("token");
   });
+
+  it("accepts Google Health codes and tells the user to reconnect", () => {
+    const normalized = normalizeSyncError(
+      axiosError({
+        detail: {
+          stage: "fitbit_api",
+          code: "GOOGLE_HEALTH_REAUTH_REQUIRED",
+          correlation_id: serverId,
+          retryable: false,
+        },
+      }),
+      localId,
+    );
+    expect(normalized.code).toBe("GOOGLE_HEALTH_REAUTH_REQUIRED");
+    const message = syncDiagnosticMessage(normalized);
+    expect(message).toContain("Google Health necesita volver a conectarse");
+    expect(message).not.toMatch(/fitbit/i);
+  });
+
+  it("maps Google Health rate limiting to a neutral message", () => {
+    const message = syncDiagnosticMessage({
+      stage: "fitbit_api",
+      code: "GOOGLE_HEALTH_RATE_LIMITED",
+      retryable: true,
+      correlationId: serverId,
+    });
+    expect(message).toContain("límite de peticiones de Google Health");
+  });
 });

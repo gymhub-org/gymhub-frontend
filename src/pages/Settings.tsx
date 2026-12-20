@@ -11,9 +11,6 @@ import {
   ChevronUp,
   ChevronDown,
   CheckCircle2,
-  Watch,
-  ExternalLink,
-  Trash2,
   Mail,
   Shield,
   LogOut,
@@ -21,6 +18,7 @@ import {
   Save,
 } from "lucide-react";
 import { useToast } from "../context/ToastContext";
+import HealthConnectionSection from "../components/settings/HealthConnectionSection";
 import AdminPanel from "../components/settings/AdminPanel";
 import ExerciseRequestSection from "../components/settings/ExerciseRequestSection";
 import FeedbackSection from "../components/settings/FeedbackSection";
@@ -35,7 +33,6 @@ const Settings: React.FC = () => {
   const [calendarError, setCalendarError] = useState<string | null>(null);
   const [isCalendarListOpen, setIsCalendarListOpen] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
-  const [showDisconnectConfirm, setShowDisconnectConfirm] = useState(false);
   const [heightInput, setHeightInput] = useState("");
   const [heightSaving, setHeightSaving] = useState(false);
 
@@ -99,26 +96,6 @@ const Settings: React.FC = () => {
       addToast("Calendario configurado correctamente", "success");
     } catch {
       addToast("Error al configurar el calendario", "error");
-    }
-  };
-
-  const handleConnectFitbit = async () => {
-    try {
-      const { url } = await authService.getFitbitAuthUrl();
-      window.location.href = url;
-    } catch {
-      addToast("Error al conectar Fitbit", "error");
-    }
-  };
-
-  const handleDisconnectFitbit = async () => {
-    try {
-      await authService.disconnectFitbit();
-      await refreshUser();
-      setShowDisconnectConfirm(false);
-      addToast("Fitbit desconectado correctamente", "success");
-    } catch {
-      addToast("Error al desconectar Fitbit", "error");
     }
   };
 
@@ -335,90 +312,7 @@ const Settings: React.FC = () => {
           </button>
         </section>
 
-        {/* Fitbit */}
-        <section className="glass-card p-5 flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-accent/10 text-accent rounded-xl flex items-center justify-center border border-accent/20 shrink-0">
-              <Watch size={18} />
-            </div>
-            <div className="min-w-0">
-              <h3 className="text-sm font-black text-white uppercase tracking-tighter">
-                Fitbit Metrics
-              </h3>
-              <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
-                FC, calorías y minutos de actividad
-              </p>
-            </div>
-            {user?.fitbit_connected && (
-              <span className="ml-auto flex items-center gap-1.5 text-[9px] font-black text-accent uppercase tracking-widest shrink-0">
-                <CheckCircle2 size={11} />
-                Activo
-              </span>
-            )}
-          </div>
-
-          <div className="flex-1 flex items-center">
-            {user?.fitbit_connected ? (
-              <div className="w-full p-3 bg-accent/5 rounded-xl border border-accent/10 flex items-center gap-3">
-                <div className="w-8 h-8 bg-accent/20 text-accent rounded-lg flex items-center justify-center shrink-0">
-                  <CheckCircle2 size={16} />
-                </div>
-                <div>
-                  <p className="text-xs font-black text-white">
-                    Servicio Conectado
-                  </p>
-                  <p className="text-[9px] text-accent font-bold uppercase tracking-widest">
-                    Sincronización biométrica activa
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div className="w-full py-4 text-center bg-white/[0.01] rounded-xl border border-dashed border-white/5">
-                <p className="text-[10px] font-bold text-slate-600 uppercase tracking-[0.15em]">
-                  Sin dispositivos conectados
-                </p>
-              </div>
-            )}
-          </div>
-
-          {!user?.fitbit_connected ? (
-            <button
-              onClick={handleConnectFitbit}
-              className="w-full flex items-center justify-center gap-2 bg-accent text-white py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-accent/90 transition-all"
-            >
-              Vincular Fitbit
-              <ExternalLink size={13} />
-            </button>
-          ) : showDisconnectConfirm ? (
-            <div className="space-y-2">
-              <p className="text-[10px] font-black text-danger text-center uppercase tracking-wider">
-                ¿Desconectar? Se eliminarán los datos biométricos.
-              </p>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setShowDisconnectConfirm(false)}
-                  className="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all"
-                >
-                  Cancelar
-                </button>
-                <button
-                  onClick={handleDisconnectFitbit}
-                  className="flex-1 py-2 rounded-xl bg-danger text-white font-black text-[10px] uppercase tracking-widest hover:bg-danger/90 transition-all"
-                >
-                  Confirmar
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              onClick={() => setShowDisconnectConfirm(true)}
-              className="w-full flex items-center justify-center gap-2 bg-danger/10 text-danger border border-danger/20 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-danger hover:text-white transition-all"
-            >
-              <Trash2 size={13} />
-              Desvincular Dispositivo
-            </button>
-          )}
-        </section>
+        <HealthConnectionSection />
       </div>
 
       {/* Exercise requests — non-root only */}

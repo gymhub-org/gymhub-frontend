@@ -162,7 +162,7 @@ const Workouts: React.FC = () => {
         <div className="glass-card p-4 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">
-              Con datos Fitbit
+              Con datos de salud
             </span>
             <button
               onClick={() => setFitbitOnly((v) => !v)}
