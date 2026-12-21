@@ -14,6 +14,8 @@ export const HEALTH_ERROR_MESSAGES: Record<string, string> = {
     "La autorización caducó o fue revocada. Vuelve a conectar Google Health para continuar.",
   GOOGLE_HEALTH_SCOPE_MISSING:
     "Falta un permiso necesario en tu cuenta. Vuelve a conectar y acepta todos los permisos solicitados.",
+  GOOGLE_HEALTH_API_DISABLED:
+    "La API de Google Health no está activada en el proyecto de la app. No es un problema de tu cuenta: avisa al administrador.",
   GOOGLE_HEALTH_RATE_LIMITED:
     "Google Health recibió demasiadas peticiones. Espera unos minutos e inténtalo de nuevo.",
   GOOGLE_HEALTH_UNAVAILABLE:
