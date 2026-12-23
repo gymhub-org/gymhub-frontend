@@ -265,7 +265,9 @@ export const workoutService = {
   },
   setCalendar: async (calendarId: string): Promise<{ message: string }> => {
     const response = await api.post<{ message: string }>(
-      `/workouts/set-calendar?calendar_id=${calendarId}`,
+      "/workouts/set-calendar",
+      undefined,
+      { params: { calendar_id: calendarId } },
     );
     return response.data;
   },
