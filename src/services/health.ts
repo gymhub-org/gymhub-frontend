@@ -81,7 +81,7 @@ export const healthService = {
   },
 
   getWeightLogs: async (days = 90): Promise<WeightLogEntry[]> => {
-    const res = await api.get<WeightLogEntry[]>(`/weight?days=${days}`);
+    const res = await api.get<WeightLogEntry[]>(`/weight/?days=${days}`);
     return res.data;
   },
   logWeight: async (data: {
@@ -89,7 +89,7 @@ export const healthService = {
     weight_kg: number;
     body_fat_pct?: number;
   }): Promise<WeightLogEntry> => {
-    const res = await api.post<WeightLogEntry>("/weight", data);
+    const res = await api.post<WeightLogEntry>("/weight/", data);
     return res.data;
   },
   deleteWeightLog: async (id: string): Promise<void> => {
