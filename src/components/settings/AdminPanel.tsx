@@ -183,6 +183,7 @@ const RequestsPanel: React.FC = () => {
   const [requests, setRequests] = useState<ExerciseRequest[]>([]);
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [rejectReason, setRejectReason] = useState("");
   const [actioning, setActioning] = useState<string | null>(null);
@@ -190,9 +191,13 @@ const RequestsPanel: React.FC = () => {
 
   const loadRequests = async (status: FilterStatus) => {
     setLoading(true);
+    setLoadError(false);
     try {
       const data = await exerciseRequestService.getAllRequests(status);
       setRequests(data);
+    } catch {
+      setRequests([]);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -261,6 +266,18 @@ const RequestsPanel: React.FC = () => {
           {[1, 2].map((i) => (
             <div key={i} className="h-14 bg-white/5 rounded-xl animate-pulse" />
           ))}
+        </div>
+      ) : loadError ? (
+        <div role="alert" className="flex flex-col items-center gap-2 py-6">
+          <p className="text-[10px] font-black text-danger uppercase tracking-widest">
+            No se pudieron cargar las solicitudes
+          </p>
+          <button
+            onClick={() => loadRequests(filter)}
+            className="px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-black text-[9px] uppercase tracking-widest hover:bg-white/10 transition-all"
+          >
+            Reintentar
+          </button>
         </div>
       ) : requests.length === 0 ? (
         <p className="text-center text-[10px] font-black text-slate-600 uppercase tracking-widest py-6">
@@ -379,11 +396,7 @@ const RequestsPanel: React.FC = () => {
 // ─── Admin Panel ──────────────────────────────────────────────────────────────
 
 type AdminTab =
-  | "biblioteca"
-  | "estandarizar"
-  | "solicitudes"
-  | "datos"
-  | "feedback";
+  "biblioteca" | "estandarizar" | "solicitudes" | "datos" | "feedback";
 
 const AdminPanel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AdminTab>("biblioteca");

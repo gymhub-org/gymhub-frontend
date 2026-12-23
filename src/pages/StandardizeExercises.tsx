@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import api from "../services/api";
+import ErrorState from "../components/ui/ErrorState";
 import { Check, Loader2, Search, X, AlertTriangle, Link2 } from "lucide-react";
 
 interface Exercise {
@@ -26,6 +27,7 @@ const MUSCLE_ORDER = [
 export const StandardizeExercisesContent: React.FC = () => {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [standardName, setStandardName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,19 +39,21 @@ export const StandardizeExercisesContent: React.FC = () => {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    api.post("/exercises/cleanup-unused").then(() => fetchExercises());
+    // Cleanup is best effort: a failure must not stop the list from loading.
+    api
+      .post("/exercises/cleanup-unused")
+      .catch(() => {})
+      .then(() => fetchExercises());
   }, []);
 
   const fetchExercises = async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       const res = await api.get("/exercises/unique");
       setExercises(Array.isArray(res.data) ? res.data : []);
-    } catch (err: any) {
-      setMessage({
-        text: err.response?.data?.detail || "Error al cargar ejercicios",
-        type: "error",
-      });
+    } catch {
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -163,6 +167,15 @@ export const StandardizeExercisesContent: React.FC = () => {
       <div className="flex items-center justify-center h-64">
         <Loader2 className="animate-spin text-primary" size={32} />
       </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <ErrorState
+        title="No se pudieron cargar los ejercicios"
+        onRetry={fetchExercises}
+      />
     );
   }
 
