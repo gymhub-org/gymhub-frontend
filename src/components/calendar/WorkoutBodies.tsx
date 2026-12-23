@@ -181,7 +181,7 @@ const PlannedExerciseRow: React.FC<{
 };
 
 export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
-  const f = workout.fitbit_data!;
+  const f = workout.health_data!;
   const hasDistance = f.distance_km > 0;
   const hasElevation = f.elevation_gain_m > 0;
   return (
@@ -232,13 +232,13 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
         cardio={f.azm_cardio}
         peak={f.azm_peak}
       />
-      {f.fitbit_log_id && <RouteMap workoutId={workout.id} />}
+      {f.health_log_id && <RouteMap workoutId={workout.id} />}
     </div>
   );
 };
 
 export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
-  const f = workout.fitbit_data;
+  const f = workout.health_data;
   const muscleGroups = useMemo(
     () => groupWorkoutSets(workout.exercise_sets.filter((s) => s.is_completed)),
     [workout.exercise_sets],

@@ -12,12 +12,13 @@ import NotConnectedState from "../components/health/components/NotConnectedState
 import SyncStatusDisplay from "../components/health/components/SyncStatusDisplay";
 import ErrorState from "../components/ui/ErrorState";
 import { useToast } from "../context/ToastContext";
+import { getHealthConnectionState } from "../utils/healthConnection";
 
 const HealthPage: React.FC = () => {
   const { user } = useAuth();
   const { addToast } = useToast();
-  // `fitbit_connected` is a legacy API field name: true for any connected health provider.
-  const hasHealthProvider = !!user?.fitbit_connected;
+  const connectionState = getHealthConnectionState(user);
+  const hasHealthProvider = connectionState === "connected";
   const [manualSyncing, setManualSyncing] = useState(false);
 
   const {
@@ -60,7 +61,11 @@ const HealthPage: React.FC = () => {
   }, [allSleep, allDaily, days]);
 
   if (!hasHealthProvider) {
-    return <NotConnectedState />;
+    return (
+      <NotConnectedState
+        reconnectRequired={connectionState === "reconnect_required"}
+      />
+    );
   }
 
   const hasData = currentSleep.length > 0 || currentDaily.length > 0;

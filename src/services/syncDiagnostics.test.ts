@@ -52,8 +52,8 @@ describe("sync diagnostics", () => {
     const normalized = normalizeSyncError(
       axiosError({
         detail: {
-          stage: "fitbit_auth",
-          code: "FITBIT_REAUTH_REQUIRED",
+          stage: "health_auth",
+          code: "GOOGLE_HEALTH_REAUTH_REQUIRED",
           message: "raw provider body token=secret",
           correlation_id: serverId,
           retryable: false,
@@ -62,8 +62,8 @@ describe("sync diagnostics", () => {
       localId,
     );
     expect(normalized).toEqual({
-      stage: "fitbit_auth",
-      code: "FITBIT_REAUTH_REQUIRED",
+      stage: "health_auth",
+      code: "GOOGLE_HEALTH_REAUTH_REQUIRED",
       retryable: false,
       correlationId: serverId,
     });
@@ -151,7 +151,7 @@ describe("sync diagnostics", () => {
     const normalized = normalizeSyncError(
       axiosError({
         detail: {
-          stage: "fitbit_api",
+          stage: "health_api",
           code: "GOOGLE_HEALTH_REAUTH_REQUIRED",
           correlation_id: serverId,
           retryable: false,
@@ -167,11 +167,53 @@ describe("sync diagnostics", () => {
 
   it("maps Google Health rate limiting to a neutral message", () => {
     const message = syncDiagnosticMessage({
-      stage: "fitbit_api",
+      stage: "health_api",
       code: "GOOGLE_HEALTH_RATE_LIMITED",
       retryable: true,
       correlationId: serverId,
     });
     expect(message).toContain("límite de peticiones de Google Health");
+  });
+
+  it("accepts the renamed HEALTH_* codes", () => {
+    for (const code of [
+      "HEALTH_MATCHING_FAILED",
+      "HEALTH_PROCESSING_FAILED",
+      "HEALTH_PERSISTENCE_FAILED",
+      "GOOGLE_HEALTH_ACTIVITY_PROCESSING_FAILED",
+    ]) {
+      const normalized = normalizeSyncError(
+        axiosError({
+          detail: {
+            stage: "processing",
+            code,
+            correlation_id: serverId,
+            retryable: true,
+          },
+        }),
+        localId,
+      );
+      expect(normalized.code).toBe(code);
+      expect(syncDiagnosticMessage(normalized)).toContain(
+        "GymHub no pudo procesar",
+      );
+    }
+  });
+
+  it("rejects removed legacy codes and stages", () => {
+    for (const [stage, code] of [
+      ["health_api", "FITBIT_API_RATE_LIMITED"],
+      ["health_auth", "FITBIT_REAUTH_REQUIRED"],
+      ["fitbit_api", "GOOGLE_HEALTH_RATE_LIMITED"],
+      ["fitbit_auth", "GOOGLE_HEALTH_REAUTH_REQUIRED"],
+    ]) {
+      const normalized = normalizeSyncError(
+        axiosError({
+          detail: { stage, code, correlation_id: serverId, retryable: false },
+        }),
+        localId,
+      );
+      expect(normalized.code).toBe("HTTP_RESPONSE_INVALID");
+    }
   });
 });

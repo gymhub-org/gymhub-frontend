@@ -78,7 +78,7 @@ vi.mock("../components/calendar/DayDetailModal", () => ({
     selectedDay: { workouts: Workout[] } | null;
   }) => (
     <div data-testid="modal-calories">
-      {selectedDay?.workouts[0]?.fitbit_data?.calories ?? "none"}
+      {selectedDay?.workouts[0]?.health_data?.calories ?? "none"}
     </div>
   ),
 }));
@@ -98,7 +98,7 @@ const refreshedWorkout: Workout = {
   end_time: "2026-07-16T11:00:00",
   title: "Weights",
   exercise_sets: [],
-  fitbit_data: {
+  health_data: {
     calories: 420,
     heart_rate_avg: 130,
     duration_ms: 3600000,
@@ -184,7 +184,7 @@ describe("Calendar sync orchestration", () => {
       issues: [
         {
           stage: "processing",
-          code: "FITBIT_ACTIVITY_PROCESSING_FAILED",
+          code: "GOOGLE_HEALTH_ACTIVITY_PROCESSING_FAILED",
           retryable: false,
           count: 1,
         },
@@ -208,7 +208,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.syncHealthBulk).mockRejectedValue(
       new SyncDiagnosticError({
         stage: "database_persistence",
-        code: "FITBIT_PERSISTENCE_FAILED",
+        code: "HEALTH_PERSISTENCE_FAILED",
         retryable: true,
         correlationId,
       }),

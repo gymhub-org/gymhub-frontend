@@ -17,9 +17,10 @@ deployed; nothing has been checked manually in production yet.
 ## Cleanup
 
 - [x] Rename remaining Fitbit-labelled UI text and components to provider-neutral
-      wording. Only legacy API wire names remain (`fitbit_data`, `fitbit_log_id`,
-      `fitbit_connected`, `fitbit_auth`/`fitbit_api` stages, `FITBIT_*` codes);
-      they go when the backend renames them.
+      wording and rename the API contract fields, stages and codes (`health_data`,
+      `health_log_id`, `health_auth`/`health_api`, `HEALTH_*` codes; `fitbit_connected`
+      replaced by `health_connected` + `health_reconnect_required`). Ships together
+      with gymhub-backend#28.
 - [x] Stop calling deprecated `*-fitbit-*` backend routes (none remain: all calls
       use `/health/*` and `/workouts/*-health-*`).
 

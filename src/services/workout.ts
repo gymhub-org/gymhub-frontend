@@ -51,8 +51,8 @@ function isSyncIssue(value: unknown): value is SyncIssue {
   const issue = value as Record<string, unknown>;
   return (
     [
-      "fitbit_auth",
-      "fitbit_api",
+      "health_auth",
+      "health_api",
       "processing",
       "database_persistence",
     ].includes(String(issue.stage)) &&
@@ -136,9 +136,8 @@ export interface Workout {
   title: string;
   google_event_id?: string;
   exercise_sets: ExerciseSet[];
-  // `fitbit_data` / `fitbit_log_id` are legacy API field names (provider-neutral data).
-  fitbit_data?: {
-    fitbit_log_id?: string | null;
+  health_data?: {
+    health_log_id?: string | null;
     calories: number;
     heart_rate_avg: number;
     duration_ms: number;

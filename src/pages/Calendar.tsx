@@ -176,7 +176,7 @@ const Calendar: React.FC = () => {
               : [
                   {
                     stage: "processing" as const,
-                    code: "FITBIT_PROCESSING_FAILED",
+                    code: "HEALTH_PROCESSING_FAILED",
                     retryable: false,
                   },
                 ];
@@ -203,7 +203,7 @@ const Calendar: React.FC = () => {
               : [
                   {
                     stage: "processing" as const,
-                    code: "FITBIT_PROCESSING_FAILED",
+                    code: "HEALTH_PROCESSING_FAILED",
                     retryable: false,
                   },
                 ];

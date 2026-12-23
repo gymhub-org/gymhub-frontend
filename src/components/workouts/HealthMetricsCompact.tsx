@@ -3,7 +3,7 @@ import { Flame, Heart, Timer } from "lucide-react";
 import { Workout } from "../../services/workout";
 import { fmtDuration } from "../calendar/helpers";
 
-type HealthActivityData = NonNullable<Workout["fitbit_data"]>;
+type HealthActivityData = NonNullable<Workout["health_data"]>;
 
 const HealthMetricsCompact: React.FC<{ data: HealthActivityData }> = ({
   data: f,

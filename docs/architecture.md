@@ -17,7 +17,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`context/AuthContext.tsx`** — Auth state: JWT in `localStorage`, `useAuth()` hook.
 - **`context/ToastContext.tsx`** — Global toast notifications with optional per-toast duration, `useToast()` hook.
 - **`context/ExerciseModalContext.tsx`** — Global exercise detail modal with in-memory cache, 4 states (loading/success/empty/error), `useExerciseModal()` hook.
-- **`services/`** — Axios-based API clients: `api.ts` (base client + 401 interceptor), `auth.ts`, `healthConnection.ts` (Google Health OAuth: `/auth/health`, `/auth/health/status`), `health.ts` (provider-neutral `/health/*` data routes), `workout.ts`, `exercise.ts`, `analytics.ts`. `syncDiagnostics.ts` validates correlation IDs, normalizes Google Calendar, Google Health (legacy `FITBIT_*` and new `GOOGLE_HEALTH_*` codes), persistence, HTTP, and UI sync failures, prioritizes issues, and selects safe Spanish copy.
+- **`services/`** — Axios-based API clients: `api.ts` (base client + 401 interceptor), `auth.ts`, `healthConnection.ts` (Google Health OAuth: `/auth/health`, `/auth/health/status`), `health.ts` (provider-neutral `/health/*` data routes), `workout.ts`, `exercise.ts`, `analytics.ts`. `syncDiagnostics.ts` validates correlation IDs, normalizes Google Calendar, Google Health (`GOOGLE_HEALTH_*` and `HEALTH_*` codes), persistence, HTTP, and UI sync failures, prioritizes issues, and selects safe Spanish copy.
 - **`test/setup.ts`** — Shared Vitest/jsdom cleanup for React Testing Library. Calendar diagnostics are covered at pure service, race-safe hook, and page orchestration boundaries.
 
 ### Pages (all protected unless noted)

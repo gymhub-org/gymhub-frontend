@@ -39,11 +39,11 @@ function daysFromNow(n: number): string {
 }
 
 export const isCardioWorkout = (w: {
-  fitbit_data?: { activity_name?: string } | null;
+  health_data?: { activity_name?: string } | null;
 }) => {
-  const name = (w.fitbit_data?.activity_name ?? "").toLowerCase();
+  const name = (w.health_data?.activity_name ?? "").toLowerCase();
   return (
-    !!w.fitbit_data && name !== "" && name !== "weights" && name !== "walk"
+    !!w.health_data && name !== "" && name !== "weights" && name !== "walk"
   );
 };
 

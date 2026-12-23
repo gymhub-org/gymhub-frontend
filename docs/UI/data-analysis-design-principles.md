@@ -265,7 +265,7 @@ Compared to a real analytical dashboard, these are the gaps:
 ### Data already available in the backend to build all of these:
 - `ExerciseSet`: `exercise_id`, `value` (weight), `measurement` (kg/reps), `is_completed`
 - `Workout`: `start_time`, `exercise_sets[]`
-- `fitbit_data` (legacy API field name, on workouts): `calories`, `heart_rate_avg`, `duration_ms`, `azm_*`
+- `health_data` (on workouts): `calories`, `heart_rate_avg`, `duration_ms`, `azm_*`
 - `analyticsService.getWeightProgress(exerciseId, days)` — already returns time series
 - `analyticsService.getExerciseFrequency(exerciseId?, days)` — returns set counts
 
