@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, render, waitFor } from "@testing-library/react";
 import { AuthProvider, useAuth } from "./AuthContext";
 import { getToken, setToken } from "../services/tokenStore";
@@ -104,5 +104,19 @@ describe("AuthProvider", () => {
     expect(getToken()).toBeNull();
     expect(view.queryByText("Ana")).toBeNull();
     await waitFor(() => expect(view.getByText("anon")).toBeTruthy());
+  });
+});
+
+describe("useAuth", () => {
+  it("throws outside an AuthProvider instead of returning undefined", () => {
+    const Bare = () => {
+      useAuth();
+      return null;
+    };
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<Bare />)).toThrow(
+      "useAuth must be used within an AuthProvider",
+    );
+    spy.mockRestore();
   });
 });
