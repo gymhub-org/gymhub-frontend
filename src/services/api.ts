@@ -37,6 +37,10 @@ api.interceptors.response.use(
       !original.url?.includes("/auth/refresh") &&
       !window.location.pathname.includes("/login")
     ) {
+      // Mark before queueing: a retried request that gets 401 again must not
+      // trigger another refresh cycle.
+      original._retry = true;
+
       if (_isRefreshing) {
         return new Promise<string>((resolve, reject) => {
           _pendingQueue.push({ resolve, reject });
@@ -46,7 +50,6 @@ api.interceptors.response.use(
         });
       }
 
-      original._retry = true;
       _isRefreshing = true;
 
       try {
