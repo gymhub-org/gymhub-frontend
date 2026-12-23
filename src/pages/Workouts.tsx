@@ -13,8 +13,8 @@ import { exerciseService, Muscle } from "../services/exercise";
 import { isFuture } from "date-fns";
 import { parseWorkoutTime } from "../utils/dateUtils";
 import { AnimatePresence } from "framer-motion";
-import { useToast } from "../context/ToastContext";
 import { SkeletonWorkoutRow } from "../components/ui/Skeleton";
+import ErrorState from "../components/ui/ErrorState";
 import { useNavigate } from "react-router-dom";
 import WorkoutCard from "../components/workouts/WorkoutCard";
 import { filterByMuscle, filterByHealthData } from "../utils/workoutFilters";
@@ -59,11 +59,11 @@ const SectionHeader: React.FC<{
 
 /* ── Main page ────────────────────────────────────────────────── */
 const Workouts: React.FC = () => {
-  const { addToast } = useToast();
   const navigate = useNavigate();
 
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [showFilters, setShowFilters] = useState(false);
@@ -84,11 +84,13 @@ const Workouts: React.FC = () => {
   }, [healthDataOnly, selectedMuscles, muscleFilterMode]);
 
   const fetchWorkouts = async () => {
+    setLoading(true);
+    setLoadError(false);
     try {
       const data = await workoutService.getWorkouts();
       setWorkouts(data);
     } catch {
-      addToast("Error al cargar los entrenamientos", "error");
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -126,7 +128,7 @@ const Workouts: React.FC = () => {
         </p>
       </div>
 
-      {!loading && workouts.length > 0 && (
+      {!loading && !loadError && workouts.length > 0 && (
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowFilters((v) => !v)}
@@ -158,7 +160,7 @@ const Workouts: React.FC = () => {
         </div>
       )}
 
-      {showFilters && !loading && workouts.length > 0 && (
+      {showFilters && !loading && !loadError && workouts.length > 0 && (
         <div className="glass-card p-4 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">
@@ -237,6 +239,8 @@ const Workouts: React.FC = () => {
             <SkeletonWorkoutRow key={i} />
           ))}
         </div>
+      ) : loadError ? (
+        <ErrorState onRetry={fetchWorkouts} />
       ) : workouts.length === 0 ? (
         <div className="glass-card py-20 text-center">
           <div className="w-16 h-16 bg-white/[0.03] rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-600">
