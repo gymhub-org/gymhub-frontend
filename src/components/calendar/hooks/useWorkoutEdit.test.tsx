@@ -128,4 +128,32 @@ describe("useWorkoutEdit payload", () => {
       { exercise_id: "e1", is_completed: true, weight_kg: 40, reps: 10 },
     ]);
   });
+
+  it("uses the tracking_type the API declares on the workout's exercise over inference", async () => {
+    const http = installFakeHttp((req: RecordedRequest) =>
+      req.method === "get"
+        ? {
+            status: 200,
+            data: [{ id: "e1", name: "ejercicio", muscle_id: "m1" }],
+          }
+        : { status: 200, data: {} },
+    );
+    restore = http.restore;
+    const refresh = vi.fn().mockResolvedValue(undefined);
+    const hook = renderHook(() => useWorkoutEdit(refresh), { wrapper });
+    // Stored fields alone would be inferred as "reps"; the API says duration.
+    const workout = workoutWith([
+      {
+        reps: 5,
+        exercise: {
+          id: "e1",
+          name: "ejercicio",
+          tracking_type: "duration",
+          muscle: { id: "m1", name: "x" },
+        },
+      },
+    ]);
+    await act(() => hook.result.current.enterEditMode(workout));
+    expect(hook.result.current.draftSets[0].tracking_type).toBe("duration");
+  });
 });
