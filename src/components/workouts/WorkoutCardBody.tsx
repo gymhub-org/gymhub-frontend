@@ -2,6 +2,7 @@ import React from "react";
 import { Zap } from "lucide-react";
 import { Workout } from "../../services/workout";
 import { isCardioWorkout, groupWorkoutSets } from "../calendar/helpers";
+import { formatExerciseSets } from "../../utils/setModel";
 import { useExerciseModal } from "../../context/ExerciseModalContext";
 import HealthMetricsCompact from "./HealthMetricsCompact";
 import HealthMetricsGrid from "./HealthMetricsGrid";
@@ -74,39 +75,42 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
             {mg.name}
           </p>
           <div className="space-y-1.5">
-            {mg.exercises.map((eg) => (
-              <div key={eg.name} className="flex items-center gap-3 flex-wrap">
-                <button
-                  onClick={() =>
-                    openExerciseModal({
-                      id: eg.sets[0]?.exercise_id ?? "",
-                      name: eg.name,
-                      muscleName: mg.name,
-                    })
-                  }
-                  className="text-sm font-semibold text-white capitalize min-w-0 shrink-0 hover:text-primary transition-colors cursor-pointer"
+            {mg.exercises.map((eg) => {
+              const chips = formatExerciseSets(eg.completedSets);
+              return (
+                <div
+                  key={eg.name}
+                  className="flex items-center gap-3 flex-wrap"
                 >
-                  {eg.name}
-                </button>
-                <div className="flex flex-wrap gap-1">
-                  {eg.completedSets.map((s, i) => {
-                    const hasValue = s.value && s.value !== "0";
-                    return (
+                  <button
+                    onClick={() =>
+                      openExerciseModal({
+                        id: eg.sets[0]?.exercise_id ?? "",
+                        name: eg.name,
+                        muscleName: mg.name,
+                      })
+                    }
+                    className="text-sm font-semibold text-white capitalize min-w-0 shrink-0 hover:text-primary transition-colors cursor-pointer"
+                  >
+                    {eg.name}
+                  </button>
+                  <div className="flex flex-wrap gap-1">
+                    {(chips.length > 0 ? chips : ["✓"]).map((text, i) => (
                       <span
                         key={i}
                         className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums ${
-                          hasValue
+                          chips.length > 0
                             ? "bg-white/5 text-slate-400"
                             : "bg-primary/8 border border-primary/15 text-primary/60"
                         }`}
                       >
-                        {hasValue ? `${s.value}${s.measurement}` : "✓"}
+                        {text}
                       </span>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       ))}

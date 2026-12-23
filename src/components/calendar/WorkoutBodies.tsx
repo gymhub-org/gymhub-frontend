@@ -10,7 +10,8 @@ import {
   MapPin,
   MoveUpRight,
 } from "lucide-react";
-import type { Workout, ExerciseSet } from "../../services/workout";
+import type { Workout } from "../../services/workout";
+import { formatExerciseSets } from "../../utils/setModel";
 import { fmtDuration, groupWorkoutSets } from "./helpers";
 import type { ExerciseGroup, HealthActivityData } from "./types";
 import RouteMap from "./RouteMap";
@@ -100,24 +101,20 @@ export const AZMBar: React.FC<{
   );
 };
 
-const SetChip: React.FC<{ set: ExerciseSet; completed: boolean }> = ({
-  set,
+const SetChip: React.FC<{ text: string; completed: boolean }> = ({
+  text,
   completed,
-}) => {
-  if (!set.value || set.value === "0") return null;
-  return (
-    <span
-      className={`text-[10px] font-black tabular-nums rounded-lg px-1.5 py-0.5 ${
-        completed
-          ? "text-white bg-primary/20 border border-primary/30"
-          : "text-slate-500 bg-white/5 border border-white/[0.06]"
-      }`}
-    >
-      {set.value}
-      <span className="font-bold opacity-60 ml-0.5">{set.measurement}</span>
-    </span>
-  );
-};
+}) => (
+  <span
+    className={`text-[10px] font-black tabular-nums rounded-lg px-1.5 py-0.5 ${
+      completed
+        ? "text-white bg-primary/20 border border-primary/30"
+        : "text-slate-500 bg-white/5 border border-white/[0.06]"
+    }`}
+  >
+    {text}
+  </span>
+);
 
 const ExerciseRow: React.FC<{ group: ExerciseGroup; muscleName: string }> = ({
   group,
@@ -139,8 +136,8 @@ const ExerciseRow: React.FC<{ group: ExerciseGroup; muscleName: string }> = ({
         {group.name}
       </button>
       <div className="flex flex-wrap gap-1 justify-end">
-        {group.sets.map((s, i) => (
-          <SetChip key={i} set={s} completed />
+        {formatExerciseSets(group.sets).map((text, i) => (
+          <SetChip key={i} text={text} completed />
         ))}
       </div>
     </div>
@@ -152,7 +149,7 @@ const PlannedExerciseRow: React.FC<{
   muscleName: string;
 }> = ({ group, muscleName }) => {
   const { openExerciseModal } = useExerciseModal();
-  const ref = group.sets.find((s) => s.value && s.value !== "0");
+  const planned = formatExerciseSets(group.sets)[0];
   return (
     <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border border-white/[0.04] bg-white/[0.01]">
       <div className="flex items-center gap-2">
@@ -170,10 +167,9 @@ const PlannedExerciseRow: React.FC<{
           {group.name}
         </button>
       </div>
-      {ref && (
+      {planned && (
         <span className="text-[10px] font-bold text-slate-500 tabular-nums">
-          {ref.value}
-          <span className="ml-0.5">{ref.measurement}</span>
+          {planned}
         </span>
       )}
     </div>
