@@ -11,10 +11,10 @@ export interface FeedbackResponse {
 
 export const feedbackService = {
   submit: async (data: { message: string; rating?: number }): Promise<void> => {
-    await api.post("/feedback", data);
+    await api.post("/feedback/", data);
   },
   getAll: async (): Promise<FeedbackResponse[]> => {
-    const res = await api.get<FeedbackResponse[]>("/feedback");
+    const res = await api.get<FeedbackResponse[]>("/feedback/");
     return res.data;
   },
 };

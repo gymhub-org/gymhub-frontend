@@ -13,14 +13,14 @@ import {
 import { exerciseService } from "../../services/exercise";
 import type { Muscle, Exercise } from "../../services/exercise";
 import { useToast } from "../../context/ToastContext";
+import ErrorState from "../ui/ErrorState";
 
 interface MuscleWithExercises extends Muscle {
   exercises: Exercise[];
 }
 
 type EditTarget =
-  | { kind: "muscle"; id: string }
-  | { kind: "exercise"; id: string };
+  { kind: "muscle"; id: string } | { kind: "exercise"; id: string };
 type DeleteTarget =
   | { kind: "muscle"; id: string; name: string; exerciseCount: number }
   | { kind: "exercise"; id: string; name: string };
@@ -33,6 +33,7 @@ const ExerciseLibrary: React.FC = () => {
 
   const [muscles, setMuscles] = useState<MuscleWithExercises[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const [editTarget, setEditTarget] = useState<EditTarget | null>(null);
@@ -67,6 +68,7 @@ const ExerciseLibrary: React.FC = () => {
 
   const loadAll = async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       const [muscleList, exerciseList] = await Promise.all([
         exerciseService.getMuscles(),
@@ -86,7 +88,7 @@ const ExerciseLibrary: React.FC = () => {
         })),
       );
     } catch {
-      addToast("Error al cargar la biblioteca", "error");
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -247,6 +249,12 @@ const ExerciseLibrary: React.FC = () => {
       <div className="flex items-center justify-center h-32">
         <Loader2 size={24} className="animate-spin text-primary" />
       </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <ErrorState title="No se pudo cargar la biblioteca" onRetry={loadAll} />
     );
   }
 

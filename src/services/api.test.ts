@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import api from "./api";
 import { getToken, setToken } from "./tokenStore";
 import { installFakeHttp, type RecordedRequest } from "../test/fakeHttp";
@@ -113,4 +113,96 @@ describe("api 401 interceptor", () => {
     });
     expect(refreshCalls(http.requests)).toHaveLength(1);
   });
+});
+
+describe("api 401 interceptor and navigation", () => {
+  const unauthorizedUnlessNew = (refreshOk: boolean) =>
+    installFakeHttp((req) => {
+      if (req.url === "/auth/refresh")
+        return refreshOk
+          ? { status: 200, data: { access_token: "new" } }
+          : { status: 401 };
+      return req.authorization === "Bearer new"
+        ? { status: 200, data: {} }
+        : { status: 401 };
+    });
+
+  const stubLocation = (pathname: string) => {
+    const loc = { pathname, href: pathname };
+    vi.stubGlobal("location", loc);
+    return loc;
+  };
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("redirects to /login, clears the token and rejects the original when the refresh fails", async () => {
+    const loc = stubLocation("/workouts");
+    const http = unauthorizedUnlessNew(false);
+    restore = http.restore;
+
+    await expect(api.get("/x")).rejects.toMatchObject({
+      response: { status: 401 },
+    });
+
+    expect(loc.href).toBe("/login");
+    expect(getToken()).toBeNull();
+  });
+
+  it("does not redirect when the refresh succeeds", async () => {
+    const loc = stubLocation("/workouts");
+    const http = unauthorizedUnlessNew(true);
+    restore = http.restore;
+
+    await api.get("/x");
+
+    expect(loc.href).toBe("/workouts");
+  });
+
+  it("does not refresh or redirect on a 401 while the user is on /login", async () => {
+    const loc = stubLocation("/login");
+    const http = unauthorizedUnlessNew(true);
+    restore = http.restore;
+
+    await expect(api.get("/x")).rejects.toMatchObject({
+      response: { status: 401 },
+    });
+
+    expect(refreshCalls(http.requests)).toHaveLength(0);
+    expect(http.requests).toHaveLength(1);
+    expect(loc.href).toBe("/login");
+    expect(getToken()).toBe("old");
+  });
+
+  it("retries the original request once, with the refreshed Bearer header", async () => {
+    stubLocation("/workouts");
+    const http = unauthorizedUnlessNew(true);
+    restore = http.restore;
+
+    await api.get("/x");
+
+    expect(
+      http.requests.map((r) => `${r.method} ${r.url} ${r.authorization}`),
+    ).toEqual([
+      "get /x Bearer old",
+      "post /auth/refresh Bearer old",
+      "get /x Bearer new",
+    ]);
+  });
+
+  it.each([403, 404, 422, 500])(
+    "passes a %i through without refresh or redirect",
+    async (status) => {
+      const loc = stubLocation("/workouts");
+      const http = installFakeHttp(() => ({ status }));
+      restore = http.restore;
+
+      await expect(api.get("/x")).rejects.toMatchObject({
+        response: { status },
+      });
+
+      expect(http.requests).toHaveLength(1);
+      expect(loc.href).toBe("/workouts");
+      expect(getToken()).toBe("old");
+    },
+  );
 });

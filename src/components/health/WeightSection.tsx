@@ -16,6 +16,7 @@ import { useAuth } from "../../context/AuthContext";
 import ChartCard from "./components/ChartCard";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import PeriodSelector from "../ui/PeriodSelector";
+import ErrorState from "../ui/ErrorState";
 import { GLOBAL_PERIODS } from "../../constants/periods";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -237,11 +238,10 @@ const WeightSection: React.FC = () => {
       )}
 
       {state === "error" && (
-        <div className="glass-card p-8 text-center">
-          <p className="text-slate-400 text-sm">
-            Error al cargar los registros de peso.
-          </p>
-        </div>
+        <ErrorState
+          title="No se pudieron cargar los registros de peso"
+          onRetry={fetchLogs}
+        />
       )}
 
       {state === "empty" && (

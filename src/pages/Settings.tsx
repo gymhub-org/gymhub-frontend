@@ -233,6 +233,7 @@ const Settings: React.FC = () => {
                 </p>
                 <button
                   onClick={fetchCalendars}
+                  aria-label="Reintentar"
                   className="ml-auto text-amber-400 hover:text-amber-300 transition-colors shrink-0"
                 >
                   <RefreshCw size={13} />

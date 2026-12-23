@@ -9,6 +9,12 @@ export interface RecordedRequest {
   method: string;
   url: string;
   authorization: string | undefined;
+  /** Query params passed through the axios `params` option. */
+  params: Record<string, unknown> | undefined;
+  /** JSON body that was sent, parsed (undefined when there was none). */
+  body: unknown;
+  /** Value of the X-Correlation-ID header, when sent. */
+  correlationId: string | undefined;
 }
 
 type Reply = { status: number; data?: unknown };
@@ -28,6 +34,10 @@ export function installFakeHttp(handler: Handler) {
       method: (config.method ?? "get").toLowerCase(),
       url: config.url ?? "",
       authorization: config.headers?.Authorization as string | undefined,
+      params: config.params,
+      body:
+        typeof config.data === "string" ? JSON.parse(config.data) : config.data,
+      correlationId: config.headers?.["X-Correlation-ID"] as string | undefined,
     };
     requests.push(req);
     const reply = await handler(req);
