@@ -1,4 +1,5 @@
 import api from "./api";
+import type { TrackingType } from "../utils/setModel";
 import {
   invalidSyncResponse,
   isCanonicalUuid,
@@ -115,12 +116,20 @@ function validateCreateResponse(
 export interface ExerciseSet {
   id?: string;
   exercise_id: string;
+  /** Legacy pair, still returned (dual-write) and the only data of old rows. */
   value: string;
   measurement: string;
   is_completed: boolean;
+  /** Set model: one row per set. Absent or null on rows that predate it. */
+  set_number?: number | null;
+  reps?: number | null;
+  weight_kg?: number | null;
+  duration_s?: number | null;
+  distance_m?: number | null;
   exercise?: {
     id: string;
     name: string;
+    tracking_type?: TrackingType | null;
     muscle?: {
       id: string;
       name: string;
@@ -151,16 +160,26 @@ export interface Workout {
   };
 }
 
+/**
+ * A set to store: send either the set-model fields or the legacy
+ * `value` + `measurement` pair, never both.
+ */
+export interface ExerciseSetPayload {
+  exercise_id: string;
+  is_completed: boolean;
+  reps?: number;
+  weight_kg?: number;
+  duration_s?: number;
+  distance_m?: number;
+  value?: string;
+  measurement?: string;
+}
+
 export interface WorkoutCreate {
   start_time: string;
   end_time: string;
   title: string;
-  exercise_sets: {
-    exercise_id: string;
-    value: string;
-    measurement: string;
-    is_completed: boolean;
-  }[];
+  exercise_sets: ExerciseSetPayload[];
 }
 
 export interface CardioPendingWorkout {

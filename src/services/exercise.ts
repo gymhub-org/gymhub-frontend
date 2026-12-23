@@ -1,4 +1,5 @@
 import api from "./api";
+import type { TrackingType } from "../utils/setModel";
 
 export interface Muscle {
   id: string;
@@ -10,6 +11,8 @@ export interface Exercise {
   name: string;
   muscle_id: string;
   muscle?: Muscle;
+  /** Which inputs a set of this exercise needs; absent until the API exposes it. */
+  tracking_type?: TrackingType | null;
 }
 
 export interface ExerciseMedia {

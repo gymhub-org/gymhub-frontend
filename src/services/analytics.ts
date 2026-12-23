@@ -3,6 +3,9 @@ import api from "./api";
 export interface WeightProgressPoint {
   date: string;
   value: number;
+  /** Column charted (`weight_kg`, `reps`, `duration_s`...) and its unit. */
+  metric?: string;
+  unit?: string;
 }
 
 export interface ExerciseFrequency {
@@ -17,6 +20,7 @@ export interface MaxLift {
   muscle_name: string;
   max_value: number;
   measurement: string;
+  metric?: string;
   date: string;
 }
 
@@ -29,6 +33,12 @@ export interface AnalyticsSummary {
   prev_avg_duration_min: number | null;
   pr_count: number;
   prev_pr_count: number;
+  total_sets?: number;
+  prev_total_sets?: number;
+  total_time_s?: number;
+  prev_total_time_s?: number;
+  total_reps?: number;
+  prev_total_reps?: number;
 }
 
 export interface WorkoutFrequencyPoint {
@@ -36,15 +46,23 @@ export interface WorkoutFrequencyPoint {
   count: number;
 }
 
+/**
+ * `legacy` volume is the old estimate (value x fixed set count); `load` is
+ * reps x kg from real sets. The two are not comparable, never add them up.
+ */
+export type VolumeKind = "legacy" | "load";
+
 export interface VolumeTrendPoint {
   date: string;
   volume: number;
+  volume_kind: VolumeKind;
 }
 
 export interface MuscleBalancePoint {
   week: string;
   muscle: string;
   volume: number;
+  sets?: number;
 }
 
 export interface SessionDuration {
@@ -103,11 +121,14 @@ export const analyticsService = {
     return response.data;
   },
   getVolumeTrend: async (days: number = 90): Promise<VolumeTrendPoint[]> => {
-    const response = await api.get<VolumeTrendPoint[]>(
-      "/analytics/volume-trend",
-      { params: { days } },
-    );
-    return response.data;
+    const response = await api.get<
+      (Omit<VolumeTrendPoint, "volume_kind"> & { volume_kind?: VolumeKind })[]
+    >("/analytics/volume-trend", { params: { days } });
+    // Annotate at the boundary: older responses carry no kind and are legacy.
+    return response.data.map((p) => ({
+      ...p,
+      volume_kind: p.volume_kind === "load" ? "load" : "legacy",
+    }));
   },
   getMuscleBalance: async (
     days: number = 90,
