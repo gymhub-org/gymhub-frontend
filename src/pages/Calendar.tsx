@@ -27,6 +27,7 @@ import CreateEventModal, {
 import DayDetailModal from "../components/calendar/DayDetailModal";
 import CardioUploadModal from "../components/calendar/CardioUploadModal";
 import { useCalendarWorkouts } from "../components/calendar/hooks/useCalendarWorkouts";
+import { payloadFromStoredSet } from "../utils/setModel";
 import { useWorkoutEdit } from "../components/calendar/hooks/useWorkoutEdit";
 import { useCalendarModals } from "../components/calendar/hooks/useCalendarModals";
 import { MS_PER_DAY, CALENDAR_GRID_SIZE } from "../components/calendar/helpers";
@@ -298,12 +299,7 @@ const Calendar: React.FC = () => {
       start_time: startTime,
       end_time: endTime,
       title: workout.title,
-      exercise_sets: workout.exercise_sets.map((s) => ({
-        exercise_id: s.exercise_id,
-        value: s.value,
-        measurement: s.measurement,
-        is_completed: s.is_completed,
-      })),
+      exercise_sets: workout.exercise_sets.map(payloadFromStoredSet),
     });
     await refreshAll();
     addToast("Horario actualizado", "success");

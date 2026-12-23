@@ -1,7 +1,12 @@
 import React, { useMemo } from "react";
 import { X, Check, Plus } from "lucide-react";
 import type { DraftSet } from "./types";
-import { MEASUREMENTS } from "./types";
+import {
+  FIELDS_BY_TYPE,
+  FIELD_LABELS,
+  emptyInputs,
+  type TrackingType,
+} from "../../utils/setModel";
 import { groupDraftSets } from "./helpers";
 import { MuscleLabel } from "./WorkoutBodies";
 
@@ -13,6 +18,8 @@ const DraftSetRow: React.FC<{
   <div className="flex items-center gap-1.5 bg-black/20 rounded-lg px-2 py-1.5">
     <button
       onClick={() => onUpdate({ is_completed: !set.is_completed })}
+      aria-label="Completed"
+      aria-pressed={set.is_completed}
       className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
         set.is_completed
           ? "bg-primary border-primary"
@@ -21,26 +28,30 @@ const DraftSetRow: React.FC<{
     >
       {set.is_completed && <Check size={10} className="text-white" />}
     </button>
-    <input
-      type="text"
-      value={set.value}
-      onChange={(e) => onUpdate({ value: e.target.value })}
-      placeholder="0"
-      className="w-16 bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs font-black text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 text-center tabular-nums"
-    />
-    <select
-      value={set.measurement}
-      onChange={(e) => onUpdate({ measurement: e.target.value })}
-      className="bg-white/5 border border-white/10 rounded-md px-1.5 py-1 text-xs font-black text-slate-400 focus:outline-none focus:border-primary/50"
-    >
-      {MEASUREMENTS.map((m) => (
-        <option key={m} value={m} className="bg-surface text-white">
-          {m}
-        </option>
-      ))}
-    </select>
+    {FIELDS_BY_TYPE[set.tracking_type].map(({ field, required }) => (
+      <label key={field} className="flex items-center gap-1">
+        <input
+          type="number"
+          inputMode="decimal"
+          min={0}
+          step={field === "reps" ? 1 : "any"}
+          value={set.inputs[field]}
+          onChange={(e) =>
+            onUpdate({ inputs: { ...set.inputs, [field]: e.target.value } })
+          }
+          aria-label={FIELD_LABELS[field].label}
+          aria-required={required}
+          placeholder="0"
+          className="w-16 bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs font-black text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 text-center tabular-nums"
+        />
+        <span className="text-[10px] font-black text-slate-500">
+          {FIELD_LABELS[field].unit}
+        </span>
+      </label>
+    ))}
     <button
       onClick={onRemove}
+      aria-label="Remove set"
       className="ml-auto text-slate-700 hover:text-red-400 transition-colors"
     >
       <X size={13} />
@@ -69,10 +80,8 @@ const EditBody: React.FC<{
     exercise_name: string,
     muscle_name: string,
     muscle_id: string,
+    tracking_type: TrackingType,
   ) => {
-    const existing = draftSets.filter((s) => s.exercise_id === exercise_id);
-    const meas =
-      existing.length > 0 ? existing[existing.length - 1].measurement : "kg";
     onChange([
       ...draftSets,
       {
@@ -80,8 +89,8 @@ const EditBody: React.FC<{
         exercise_name,
         muscle_name,
         muscle_id,
-        value: "",
-        measurement: meas,
+        tracking_type,
+        inputs: emptyInputs(),
         is_completed: false,
       },
     ]);
@@ -118,7 +127,13 @@ const EditBody: React.FC<{
                     ))}
                     <button
                       onClick={() =>
-                        addSet(exId, exName, muscleName, muscle_id)
+                        addSet(
+                          exId,
+                          exName,
+                          muscleName,
+                          muscle_id,
+                          sets[0].tracking_type,
+                        )
                       }
                       className="flex items-center gap-1 text-[10px] font-black text-slate-600 hover:text-primary transition-colors px-1 pt-0.5"
                     >

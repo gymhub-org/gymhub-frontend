@@ -1,8 +1,20 @@
 import { useState, useCallback } from "react";
-import { workoutService, Workout } from "../../../services/workout";
+import {
+  workoutService,
+  Workout,
+  ExerciseSet,
+  ExerciseSetPayload,
+} from "../../../services/workout";
 import { exerciseService, Exercise } from "../../../services/exercise";
 import { useToast } from "../../../context/ToastContext";
 import type { DraftSet } from "../types";
+import {
+  buildSetFields,
+  emptyInputs,
+  inputsFromSet,
+  isBlank,
+  resolveTrackingType,
+} from "../../../utils/setModel";
 
 export function useWorkoutEdit(refresh: () => Promise<void>) {
   const { addToast } = useToast();
@@ -16,14 +28,21 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
   const enterEditMode = useCallback(
     async (workout: Workout) => {
       const existingByExId: Record<string, DraftSet[]> = {};
+      const storedByExId: Record<string, ExerciseSet[]> = {};
+      for (const s of workout.exercise_sets) {
+        (storedByExId[s.exercise_id] ??= []).push(s);
+      }
       const draft: DraftSet[] = workout.exercise_sets.map((s) => {
         const d: DraftSet = {
           exercise_id: s.exercise_id,
           exercise_name: s.exercise?.name ?? "",
           muscle_name: s.exercise?.muscle?.name ?? "",
           muscle_id: s.exercise?.muscle?.id ?? "",
-          value: s.value,
-          measurement: s.measurement,
+          tracking_type: resolveTrackingType(
+            s.exercise?.tracking_type,
+            storedByExId[s.exercise_id],
+          ),
+          inputs: inputsFromSet(s),
           is_completed: s.is_completed,
         };
         if (!existingByExId[d.exercise_id]) existingByExId[d.exercise_id] = [];
@@ -42,6 +61,15 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
       );
       setMuscleExercises(cache);
 
+      // The exercise list is the authority on the tracking type once the API
+      // exposes it; keep the inferred one for exercises that do not declare it.
+      for (const d of draft) {
+        const declared = (cache[d.muscle_id] ?? []).find(
+          (e) => e.id === d.exercise_id,
+        )?.tracking_type;
+        if (declared) d.tracking_type = resolveTrackingType(declared);
+      }
+
       const muscleIdToName: Record<string, string> = {};
       for (const d of draft) {
         if (d.muscle_id && d.muscle_name)
@@ -58,8 +86,8 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
               exercise_name: ex.name,
               muscle_name: muscleName,
               muscle_id: mid,
-              value: "",
-              measurement: "kg",
+              tracking_type: resolveTrackingType(ex.tracking_type),
+              inputs: emptyInputs(),
               is_completed: false,
             });
           }
@@ -79,21 +107,29 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
 
   const saveEdit = useCallback(
     async (workout: Workout) => {
+      // A row is kept when it is completed or has something typed; kept rows
+      // must hold every field their tracking type requires.
+      const payload: ExerciseSetPayload[] = [];
+      for (const s of draftSets) {
+        if (!s.is_completed && isBlank(s.inputs)) continue;
+        const built = buildSetFields(s.tracking_type, s.inputs);
+        if (!built.ok) {
+          addToast(`Completa los datos de ${s.exercise_name}`, "error");
+          return;
+        }
+        payload.push({
+          exercise_id: s.exercise_id,
+          is_completed: s.is_completed,
+          ...built.fields,
+        });
+      }
       setIsSaving(true);
       try {
-        const setsToSave = draftSets.filter(
-          (s) => s.is_completed || (s.value !== "" && s.value !== "0"),
-        );
         await workoutService.updateWorkout(workout.id, {
           start_time: workout.start_time,
           end_time: workout.end_time,
           title: workout.title,
-          exercise_sets: setsToSave.map((s) => ({
-            exercise_id: s.exercise_id,
-            value: s.value || "0",
-            measurement: s.measurement,
-            is_completed: s.is_completed,
-          })),
+          exercise_sets: payload,
         });
         await refresh();
         setEditingWorkoutId(null);
