@@ -1,4 +1,5 @@
 import type { Workout } from "../../services/workout";
+import type { SetInputs, TrackingType } from "../../utils/setModel";
 
 export interface TimeEdit {
   startH: number;
@@ -17,8 +18,10 @@ export interface DraftSet {
   exercise_name: string;
   muscle_name: string;
   muscle_id: string;
-  value: string;
-  measurement: string;
+  /** Decides which inputs the row shows and which fields are saved. */
+  tracking_type: TrackingType;
+  /** What the user typed, one entry per set-model field. */
+  inputs: SetInputs;
   is_completed: boolean;
 }
 
@@ -34,5 +37,4 @@ export interface MuscleGroup {
 
 export type HealthActivityData = NonNullable<Workout["health_data"]>;
 
-export const MEASUREMENTS = ["kg", "reps", "s", "min"];
 export const WEEKDAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];

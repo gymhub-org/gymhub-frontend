@@ -625,7 +625,7 @@ describe("analyticsService contract", () => {
     [
       "getVolumeTrend",
       "/analytics/volume-trend",
-      [{ date: "2026-12-01T00:00:00", volume: 1200 }],
+      [{ date: "2026-12-01T00:00:00", volume: 1200, volume_kind: "legacy" }],
     ],
     [
       "getMuscleBalance",
@@ -840,5 +840,23 @@ describe("workoutService contract", () => {
       url: "/workouts/sync-cardio-to-calendar",
       body: { workout_ids: ["w2"] },
     });
+  });
+});
+
+describe("analyticsService volume_kind annotation", () => {
+  it("keeps load volume and marks responses without a kind as legacy", async () => {
+    const http = installFakeHttp(() => ({
+      status: 200,
+      data: [
+        { date: "2026-12-01T00:00:00", volume: 1200, volume_kind: "load" },
+        { date: "2026-12-02T00:00:00", volume: 900 },
+      ],
+    }));
+    try {
+      const points = await analyticsService.getVolumeTrend(30);
+      expect(points.map((p) => p.volume_kind)).toEqual(["load", "legacy"]);
+    } finally {
+      http.restore();
+    }
   });
 });

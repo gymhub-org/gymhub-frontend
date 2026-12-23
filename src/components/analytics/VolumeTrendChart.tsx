@@ -12,12 +12,16 @@ import {
 import { BarChart2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
-import { CHART_TOOLTIP_CONFIG, AXIS_TICK_STYLE } from "../../constants/chartStyles";
+import {
+  CHART_TOOLTIP_CONFIG,
+  AXIS_TICK_STYLE,
+} from "../../constants/chartStyles";
 import { fmtVolume } from "../../utils/chartFormatters";
 
 interface DataPoint {
   date: string;
   volume: number;
+  volume_kind?: "legacy" | "load";
   formattedDate: string;
 }
 
@@ -27,8 +31,21 @@ interface Props {
 }
 
 const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
+  // Legacy (estimated) and load (reps x kg) volume are different formulas: they
+  // get their own series and the average only uses the current formula.
+  const series = data.map((d) => ({
+    ...d,
+    loadVolume: d.volume_kind === "load" ? d.volume : null,
+    legacyVolume: d.volume_kind === "load" ? null : d.volume,
+  }));
+  const loadPoints = data.filter((d) => d.volume_kind === "load");
+  const averaged = loadPoints.length > 0 ? loadPoints : data;
   const avg =
-    data.length > 0 ? data.reduce((s, d) => s + d.volume, 0) / data.length : 0;
+    averaged.length > 0
+      ? averaged.reduce((s, d) => s + d.volume, 0) / averaged.length
+      : 0;
+  const hasLegacy = series.some((d) => d.legacyVolume !== null);
+  const hasLoad = loadPoints.length > 0;
   const xInterval = Math.max(0, Math.ceil(data.length / 8) - 1);
 
   return (
@@ -49,6 +66,11 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
             Carga total acumulada por entrenamiento (kg)
           </p>
+          {hasLegacy && hasLoad && (
+            <p className="text-[10px] text-slate-600 mt-1">
+              Línea punteada: estimación anterior, no comparable
+            </p>
+          )}
         </div>
         {avg > 0 && (
           <div className="ml-auto text-right shrink-0">
@@ -71,7 +93,7 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
       ) : (
         <div className="h-[200px] w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data}>
+            <AreaChart data={series}>
               <defs>
                 <linearGradient id="volGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#f97316" stopOpacity={0.25} />
@@ -119,13 +141,26 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
                 strokeOpacity={0.5}
                 strokeWidth={1.5}
               />
+              {hasLegacy && (
+                <Area
+                  type="monotone"
+                  dataKey="legacyVolume"
+                  stroke="#64748b"
+                  strokeDasharray="4 3"
+                  strokeWidth={2}
+                  fill="none"
+                  dot={false}
+                  connectNulls={false}
+                />
+              )}
               <Area
                 type="monotone"
-                dataKey="volume"
+                dataKey="loadVolume"
                 stroke="#f97316"
                 strokeWidth={2.5}
                 fill="url(#volGrad)"
                 dot={false}
+                connectNulls={false}
                 activeDot={{
                   r: 6,
                   fill: "#f97316",

@@ -8,11 +8,13 @@ import {
   WorkoutFrequencyPoint,
   MuscleBalancePoint,
   SessionDuration,
+  VolumeKind,
 } from "../../../services/analytics";
 
 interface VolumeTrendDataPoint {
   date: string;
   volume: number;
+  volume_kind: VolumeKind;
   formattedDate: string;
 }
 
