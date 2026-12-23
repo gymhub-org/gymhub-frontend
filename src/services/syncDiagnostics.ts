@@ -1,10 +1,9 @@
 import axios from "axios";
 
-// `fitbit_*` stage values and `FITBIT_*` codes are legacy wire values emitted by the backend.
 export type ServerSyncStage =
   | "google_calendar"
-  | "fitbit_auth"
-  | "fitbit_api"
+  | "health_auth"
+  | "health_api"
   | "processing"
   | "database_persistence";
 export type ClientSyncStage = "ui" | "http_request" | ServerSyncStage;
@@ -21,8 +20,8 @@ const UUID_V4_PATTERN =
 
 const SERVER_STAGES = new Set<ServerSyncStage>([
   "google_calendar",
-  "fitbit_auth",
-  "fitbit_api",
+  "health_auth",
+  "health_api",
   "processing",
   "database_persistence",
 ]);
@@ -34,18 +33,9 @@ const SERVER_CODES = new Set([
   "GOOGLE_CALENDAR_API_UNAVAILABLE",
   "GOOGLE_CALENDAR_API_TIMEOUT",
   "GOOGLE_CALENDAR_API_REJECTED",
-  "FITBIT_REAUTH_REQUIRED",
-  "FITBIT_AUTH_UNAVAILABLE",
-  "FITBIT_AUTH_TIMEOUT",
-  "FITBIT_API_RATE_LIMITED",
-  "FITBIT_API_UNAVAILABLE",
-  "FITBIT_API_TIMEOUT",
-  "FITBIT_API_REJECTED",
-  "FITBIT_RESPONSE_INVALID",
-  "FITBIT_ACTIVITY_PROCESSING_FAILED",
-  "FITBIT_MATCHING_FAILED",
-  "FITBIT_PROCESSING_FAILED",
-  "FITBIT_PERSISTENCE_FAILED",
+  "HEALTH_MATCHING_FAILED",
+  "HEALTH_PROCESSING_FAILED",
+  "HEALTH_PERSISTENCE_FAILED",
   "GOOGLE_HEALTH_REAUTH_REQUIRED",
   "GOOGLE_HEALTH_ACCOUNT_NOT_LINKED",
   "GOOGLE_HEALTH_SCOPE_MISSING",
@@ -153,7 +143,6 @@ export function normalizeSyncError(
 
 /** Codes after which the user must reconnect (or re-grant scopes) in Settings. */
 const HEALTH_RECONNECT_CODES = new Set([
-  "FITBIT_REAUTH_REQUIRED",
   "GOOGLE_HEALTH_REAUTH_REQUIRED",
   "GOOGLE_HEALTH_SCOPE_MISSING",
 ]);
@@ -161,8 +150,8 @@ const HEALTH_RECONNECT_CODES = new Set([
 const STAGE_PRIORITY: Record<ClientSyncStage, number> = {
   database_persistence: 0,
   google_calendar: 1,
-  fitbit_auth: 2,
-  fitbit_api: 3,
+  health_auth: 2,
+  health_api: 3,
   processing: 4,
   http_request: 5,
   ui: 6,
@@ -188,7 +177,7 @@ export function syncDiagnosticMessage(diagnostic: SyncDiagnostic): string {
   switch (diagnostic.stage) {
     case "database_persistence":
       return `GymHub no pudo guardar los datos sincronizados. No se aplicaron los cambios pendientes.${reference}`;
-    case "fitbit_auth":
+    case "health_auth":
       return HEALTH_RECONNECT_CODES.has(diagnostic.code)
         ? `Google Health necesita volver a conectarse desde Ajustes.${reference}`
         : `La autenticación de Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
@@ -197,17 +186,14 @@ export function syncDiagnosticMessage(diagnostic: SyncDiagnostic): string {
         diagnostic.code === "GOOGLE_CALENDAR_NOT_CONNECTED"
         ? `Google Calendar necesita volver a conectarse.${reference}`
         : `Google Calendar no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
-    case "fitbit_api":
+    case "health_api":
       if (HEALTH_RECONNECT_CODES.has(diagnostic.code)) {
         return `Google Health necesita volver a conectarse desde Ajustes.${reference}`;
       }
       if (diagnostic.code === "GOOGLE_HEALTH_ACCOUNT_NOT_LINKED") {
         return `Esa cuenta de Google no tiene un perfil de Google Health vinculado.${reference}`;
       }
-      if (
-        diagnostic.code === "FITBIT_API_RATE_LIMITED" ||
-        diagnostic.code === "GOOGLE_HEALTH_RATE_LIMITED"
-      ) {
+      if (diagnostic.code === "GOOGLE_HEALTH_RATE_LIMITED") {
         return `Se alcanzó el límite de peticiones de Google Health. Algunos datos quedaron pendientes. Espera unos minutos y sincroniza de nuevo.${reference}`;
       }
       return `Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;

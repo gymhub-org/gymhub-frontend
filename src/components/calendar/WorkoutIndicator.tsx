@@ -8,7 +8,7 @@ import { isCardioWorkout } from "./helpers";
 const WorkoutIndicator: React.FC<{ workout: Workout }> = ({ workout }) => {
   const future = isFuture(parseWorkoutTime(workout.start_time));
   const cardio = isCardioWorkout(workout);
-  const hasHealthData = !!workout.fitbit_data;
+  const hasHealthData = !!workout.health_data;
   const hasSets = workout.exercise_sets.length > 0;
 
   if (future)

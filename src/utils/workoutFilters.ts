@@ -23,7 +23,7 @@ export function filterByHealthData(
   showOnlyHealthData: boolean,
 ): Workout[] {
   if (!showOnlyHealthData) return workouts;
-  return workouts.filter((w) => w.fitbit_data != null);
+  return workouts.filter((w) => w.health_data != null);
 }
 
 export function filterByDateRange(

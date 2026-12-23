@@ -2,10 +2,14 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 
 interface Props {
+  reconnectRequired?: boolean;
   onNavigate?: () => void;
 }
 
-const NotConnectedState: React.FC<Props> = ({ onNavigate }) => {
+const NotConnectedState: React.FC<Props> = ({
+  onNavigate,
+  reconnectRequired = false,
+}) => {
   const navigate = useNavigate();
 
   const handleClick = (): void => {
@@ -19,16 +23,20 @@ const NotConnectedState: React.FC<Props> = ({ onNavigate }) => {
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
       <p className="text-white text-xl font-black">
-        Google Health no conectado
+        {reconnectRequired
+          ? "Reconecta Google Health"
+          : "Google Health no conectado"}
       </p>
       <p className="text-slate-500 text-sm">
-        Conecta Google Health para ver tus datos de salud.
+        {reconnectRequired
+          ? "Tu conexión anterior ya no es válida. Vuelve a conectar Google Health para ver tus datos de salud."
+          : "Conecta Google Health para ver tus datos de salud."}
       </p>
       <button
         onClick={handleClick}
         className="px-5 py-2.5 bg-primary text-white font-bold rounded-xl text-sm hover:bg-primary/80 transition-colors"
       >
-        Ir a Ajustes →
+        {reconnectRequired ? "Reconectar en Ajustes →" : "Ir a Ajustes →"}
       </button>
     </div>
   );

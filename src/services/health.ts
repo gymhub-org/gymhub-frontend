@@ -4,7 +4,7 @@ export interface SleepLog {
   id: string;
   user_id: string;
   // Legacy API field name; holds the provider log id.
-  fitbit_log_id: string | null;
+  health_log_id: string | null;
   date: string;
   start_time: string | null;
   end_time: string | null;

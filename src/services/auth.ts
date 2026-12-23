@@ -7,10 +7,10 @@ export interface User {
   picture_url?: string;
   is_root: number;
   has_calendar: boolean;
-  /** Legacy API field name: true when any health provider is connected. */
-  fitbit_connected: boolean;
-  health_connected?: boolean;
-  health_reconnect_required?: boolean;
+  /** True only when Google Health is linked. */
+  health_connected: boolean;
+  /** True for users with legacy tokens only, who must reconnect through Google Health. */
+  health_reconnect_required: boolean;
   height_cm?: number | null;
 }
 

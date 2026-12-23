@@ -116,7 +116,7 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
 
 /* ── Cardio info card ── */
 const CardioCard: React.FC<{ workout: Workout }> = ({ workout }) => {
-  const f = workout.fitbit_data!;
+  const f = workout.health_data!;
   return (
     <div className="mt-4 rounded-2xl bg-accent/5 border border-accent/15 p-4 space-y-3">
       <div className="flex items-center gap-2">
@@ -135,8 +135,8 @@ const CardioCard: React.FC<{ workout: Workout }> = ({ workout }) => {
 
 /* ── Health compact strip ── */
 const HealthStrip: React.FC<{ workout: Workout }> = ({ workout }) => {
-  if (!workout.fitbit_data) return null;
-  return <HealthMetricsCompact data={workout.fitbit_data} />;
+  if (!workout.health_data) return null;
+  return <HealthMetricsCompact data={workout.health_data} />;
 };
 
 interface WorkoutCardBodyProps {

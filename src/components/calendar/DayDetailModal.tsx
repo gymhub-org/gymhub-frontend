@@ -152,7 +152,7 @@ const DayDetailModal: React.FC<Props> = ({
                       </span>
                     </span>
                   )}
-                  {selectedDay.workouts.some((w) => w.fitbit_data) && (
+                  {selectedDay.workouts.some((w) => w.health_data) && (
                     <span className="flex items-center gap-1">
                       <Activity size={9} className="text-blue-400/70" />
                       <span className="text-[8px] font-bold text-blue-400/70 uppercase tracking-widest">
