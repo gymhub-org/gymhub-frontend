@@ -98,10 +98,11 @@ export async function getMemories(): Promise<ChatMemoryItem[]> {
 export async function deleteMemoryItem(id: string): Promise<void> {
   const token = getToken();
   if (!token) return;
-  await fetch(`${AI_URL}/chat/memory/${id}`, {
+  const res = await fetch(`${AI_URL}/chat/memory/${id}`, {
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
   });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
 }
 
 export async function saveMemoryItem(

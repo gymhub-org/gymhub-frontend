@@ -616,7 +616,12 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                             </button>
                             <button
                               onClick={async () => {
-                                await deleteMemoryItem(mem.id);
+                                try {
+                                  await deleteMemoryItem(mem.id);
+                                } catch {
+                                  // Keep the item visible: it was not deleted.
+                                  return;
+                                }
                                 setMemories((prev) =>
                                   prev.filter((m) => m.id !== mem.id),
                                 );
