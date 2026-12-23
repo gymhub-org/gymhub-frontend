@@ -3,6 +3,7 @@ import { Dumbbell, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 import type { Exercise } from "../services/exercise";
 import { SkeletonBlock } from "../components/ui/Skeleton";
+import ErrorState from "../components/ui/ErrorState";
 import { useExerciseModal } from "../context/ExerciseModalContext";
 import { useExerciseData } from "../components/exercises/hooks/useExerciseData";
 import FilterButton from "../components/exercises/FilterButton";
@@ -11,8 +12,15 @@ import { MEASUREMENT_LABELS } from "../constants/measurements";
 
 const Exercises: React.FC = () => {
   const { openExerciseModal } = useExerciseModal();
-  const { exercises, prsMap, selectedMuscleId, setSelectedMuscleId, loading } =
-    useExerciseData();
+  const {
+    exercises,
+    prsMap,
+    selectedMuscleId,
+    setSelectedMuscleId,
+    loading,
+    error,
+    reload,
+  } = useExerciseData();
 
   const derivedMuscles = useMemo(() => {
     const map = new Map(
@@ -62,7 +70,7 @@ const Exercises: React.FC = () => {
         </p>
       </div>
 
-      {!loading && derivedMuscles.length > 0 && (
+      {!loading && !error && derivedMuscles.length > 0 && (
         <div className="flex flex-wrap gap-2">
           <FilterButton
             label="Todos"
@@ -93,6 +101,8 @@ const Exercises: React.FC = () => {
             </div>
           ))}
         </div>
+      ) : error ? (
+        <ErrorState onRetry={reload} />
       ) : grouped.length === 0 ? (
         <div className="glass-card py-20 text-center">
           <div className="w-16 h-16 bg-white/[0.03] rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-600">
@@ -186,7 +196,7 @@ const Exercises: React.FC = () => {
       )}
 
       {/* Entry point to request an exercise/muscle when it's not in the catalog */}
-      {!loading && <RequestExerciseCTA />}
+      {!loading && !error && <RequestExerciseCTA />}
     </div>
   );
 };

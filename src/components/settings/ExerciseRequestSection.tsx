@@ -99,6 +99,7 @@ const ExerciseRequestSection: React.FC = () => {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [requests, setRequests] = useState<ExerciseRequest[]>([]);
   const [musclesError, setMusclesError] = useState(false);
+  const [requestsError, setRequestsError] = useState(false);
   const [showExerciseModal, setShowExerciseModal] = useState(false);
   const [showMuscleModal, setShowMuscleModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -115,13 +116,19 @@ const ExerciseRequestSection: React.FC = () => {
     }
   };
 
+  const loadRequests = async () => {
+    try {
+      setRequests(await exerciseRequestService.getMyRequests());
+      setRequestsError(false);
+    } catch {
+      setRequestsError(true);
+    }
+  };
+
   const loadData = async () => {
     await Promise.all([
       loadMuscles(),
-      exerciseRequestService
-        .getMyRequests()
-        .then(setRequests)
-        .catch(() => {}),
+      loadRequests(),
       exerciseService
         .getExercises()
         .then(setExercises)
@@ -186,6 +193,18 @@ const ExerciseRequestSection: React.FC = () => {
             <span>Error cargando músculos — el servidor está arrancando</span>
             <button
               onClick={loadMuscles}
+              className="ml-2 underline hover:text-amber-300 transition-colors shrink-0"
+            >
+              Reintentar
+            </button>
+          </div>
+        )}
+
+        {requestsError && (
+          <div className="flex items-center justify-between px-3 py-2 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[10px] font-bold text-amber-400">
+            <span>Error cargando solicitudes</span>
+            <button
+              onClick={loadRequests}
               className="ml-2 underline hover:text-amber-300 transition-colors shrink-0"
             >
               Reintentar

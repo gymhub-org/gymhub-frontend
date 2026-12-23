@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { exerciseService } from "../../../services/exercise";
 import type { Exercise } from "../../../services/exercise";
 import { analyticsService, MaxLift } from "../../../services/analytics";
@@ -10,6 +10,8 @@ interface UseExerciseDataResult {
   selectedMuscleId: string | null;
   setSelectedMuscleId: (id: string | null) => void;
   loading: boolean;
+  error: boolean;
+  reload: () => void;
 }
 
 export function useExerciseData(): UseExerciseDataResult {
@@ -18,31 +20,62 @@ export function useExerciseData(): UseExerciseDataResult {
   const [prsMap, setPrsMap] = useState<Record<string, MaxLift>>({});
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  // Only the latest request may write state (guards the visibility refetch race).
+  const requestId = useRef(0);
 
-  useEffect(() => {
-    const fetchData = () => {
-      setLoading(true);
+  const fetchData = useCallback(
+    (background: boolean) => {
+      const id = ++requestId.current;
+      if (!background) {
+        setLoading(true);
+        setError(false);
+      }
       Promise.all([
         exerciseService.getExercises(),
         analyticsService.getMaxLifts(),
       ])
         .then(([exs, lifts]) => {
+          if (id !== requestId.current) return;
           setExercises(exs.sort((a, b) => a.name.localeCompare(b.name)));
           setPrsMap(Object.fromEntries(lifts.map((l) => [l.exercise_id, l])));
+          setError(false);
         })
-        .catch(() => addToast("Error al cargar los ejercicios", "error"))
-        .finally(() => setLoading(false));
-    };
+        .catch(() => {
+          if (id !== requestId.current) return;
+          // A failed background refresh keeps the data already on screen.
+          if (background)
+            addToast("Error al actualizar los ejercicios", "error");
+          else setError(true);
+        })
+        .finally(() => {
+          if (id === requestId.current) setLoading(false);
+        });
+    },
+    [addToast],
+  );
 
-    fetchData();
+  useEffect(() => {
+    fetchData(false);
 
     const handleVisibility = () => {
-      if (document.visibilityState === "visible") fetchData();
+      if (document.visibilityState === "visible") fetchData(true);
     };
     document.addEventListener("visibilitychange", handleVisibility);
     return () =>
       document.removeEventListener("visibilitychange", handleVisibility);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { exercises, prsMap, selectedMuscleId, setSelectedMuscleId, loading };
+  const reload = useCallback(() => fetchData(false), [fetchData]);
+
+  return {
+    exercises,
+    prsMap,
+    selectedMuscleId,
+    setSelectedMuscleId,
+    loading,
+    error,
+    reload,
+  };
 }

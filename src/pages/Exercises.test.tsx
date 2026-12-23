@@ -1,0 +1,48 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import Exercises from "./Exercises";
+import { ToastProvider } from "../context/ToastContext";
+import { installFakeHttp } from "../test/fakeHttp";
+
+let restore = () => {};
+afterEach(() => restore());
+
+const renderPage = () =>
+  render(
+    <MemoryRouter>
+      <ToastProvider>
+        <Exercises />
+      </ToastProvider>
+    </MemoryRouter>,
+  );
+
+describe("Exercises page states", () => {
+  it("shows the empty state (not an error) when there are no exercises", async () => {
+    const http = installFakeHttp(() => ({ status: 200, data: [] }));
+    restore = http.restore;
+    renderPage();
+    await screen.findByText("Sin ejercicios");
+    expect(screen.queryByText("Reintentar")).toBeNull();
+  });
+
+  it("shows an error with retry (not the empty state) when the load fails", async () => {
+    let failing = true;
+    const http = installFakeHttp((req) =>
+      req.url === "/exercises" && failing
+        ? { status: 500 }
+        : { status: 200, data: [] },
+    );
+    restore = http.restore;
+    renderPage();
+
+    await screen.findByText("No se pudieron cargar los datos");
+    expect(screen.queryByText("Sin ejercicios")).toBeNull();
+
+    failing = false;
+    fireEvent.click(screen.getByText("Reintentar"));
+
+    await screen.findByText("Sin ejercicios");
+    expect(screen.queryByText("No se pudieron cargar los datos")).toBeNull();
+  });
+});

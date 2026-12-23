@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { AlertCircle, Dumbbell, Play, Trophy, Video, X } from "lucide-react";
 import { useExerciseModal } from "../context/ExerciseModalContext";
 import { SkeletonBlock } from "./ui/Skeleton";
+import { safeHttpsUrl, safeImageUrl, youtubeEmbedId } from "../utils/url";
 
 const MEASUREMENT_LABELS: Record<string, string> = {
   kg: "kg",
@@ -24,6 +25,7 @@ const ExerciseModal: React.FC = () => {
     return () => window.removeEventListener("keydown", handler);
   }, [modalInfo, closeModal]);
 
+  const imageUrl = safeImageUrl(media?.image_url);
   const videos =
     mediaState === "success"
       ? [media?.video_url_1, media?.video_url_2].filter(Boolean)
@@ -132,18 +134,18 @@ const ExerciseModal: React.FC = () => {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:h-88">
-                    {media?.image_url && (
+                    {imageUrl && (
                       <div className="relative rounded-2xl overflow-hidden border border-white/8 bg-black flex items-center justify-center h-56 sm:h-full">
                         {/* Blurred background */}
                         <img
-                          src={media.image_url}
+                          src={imageUrl}
                           alt=""
                           aria-hidden
                           className="absolute inset-0 w-full h-full object-cover scale-110 blur-lg opacity-60"
                         />
                         {/* Main image with vignette edges */}
                         <img
-                          src={media.image_url}
+                          src={imageUrl}
                           alt={modalInfo.name}
                           className="relative z-10 w-full h-full object-cover"
                           style={{
@@ -161,7 +163,8 @@ const ExerciseModal: React.FC = () => {
                     )}
                     <div className="flex flex-col gap-3 sm:h-full">
                       {videos.map((url, vi) => {
-                        const videoId = url?.split("v=")[1]?.split("&")[0];
+                        const videoId = youtubeEmbedId(url);
+                        const linkUrl = safeHttpsUrl(url);
                         return videoId ? (
                           <div
                             key={vi}
@@ -175,10 +178,10 @@ const ExerciseModal: React.FC = () => {
                               allowFullScreen
                             />
                           </div>
-                        ) : (
+                        ) : linkUrl ? (
                           <a
                             key={vi}
-                            href={url!}
+                            href={linkUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-3 p-4 rounded-2xl bg-white/[0.03] border border-white/8 hover:border-primary/30 transition-all group"
@@ -188,7 +191,7 @@ const ExerciseModal: React.FC = () => {
                               Ver video {vi + 1} en YouTube
                             </span>
                           </a>
-                        );
+                        ) : null;
                       })}
                     </div>
                   </div>

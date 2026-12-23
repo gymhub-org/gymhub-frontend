@@ -28,6 +28,12 @@ import {
 } from "../../services/chat";
 import { SkeletonBlock } from "../ui/Skeleton";
 import { config } from "../../config";
+import {
+  CHAT_COUNTER_THRESHOLD,
+  CHAT_MESSAGE_MAX_LENGTH,
+  MEMORY_KEY_MAX_LENGTH,
+  MEMORY_VALUE_MAX_LENGTH,
+} from "../../constants/chatLimits";
 
 const AI_HEALTH_URL = `${config.aiUrl}/health`;
 
@@ -136,6 +142,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
   const [memFormKey, setMemFormKey] = useState("");
   const [memFormValue, setMemFormValue] = useState("");
   const [memFormSaving, setMemFormSaving] = useState(false);
+  const [memFormError, setMemFormError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const hasLoadedHistoryRef = useRef(false);
@@ -313,6 +320,12 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
           getMemories().then(setMemories);
           break;
         } else if (event.type === "error") {
+          if (event.status === 422) {
+            // The server rejected the message itself (too long / empty): keep
+            // what the user typed so they can fix it instead of retyping.
+            setMessages(messages);
+            setInput(trimmed);
+          }
           setErrorMessage(event.message ?? "Error desconocido");
           setStreamingContent("");
           setStreaming(false);
@@ -333,7 +346,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     const el = e.target;
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
-    setInput(el.value);
+    setInput(el.value.slice(0, CHAT_MESSAGE_MAX_LENGTH));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -531,16 +544,37 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                               type="text"
                               placeholder="Clave (ej: objetivo)"
                               value={memFormKey}
-                              onChange={(e) => setMemFormKey(e.target.value)}
+                              maxLength={MEMORY_KEY_MAX_LENGTH}
+                              onChange={(e) =>
+                                setMemFormKey(
+                                  e.target.value.slice(
+                                    0,
+                                    MEMORY_KEY_MAX_LENGTH,
+                                  ),
+                                )
+                              }
                               className="input-field text-xs py-1 px-2"
                             />
                             <input
                               type="text"
                               placeholder="Valor (ej: ganar masa muscular)"
                               value={memFormValue}
-                              onChange={(e) => setMemFormValue(e.target.value)}
+                              maxLength={MEMORY_VALUE_MAX_LENGTH}
+                              onChange={(e) =>
+                                setMemFormValue(
+                                  e.target.value.slice(
+                                    0,
+                                    MEMORY_VALUE_MAX_LENGTH,
+                                  ),
+                                )
+                              }
                               className="input-field text-xs py-1 px-2"
                             />
+                            {memFormError && (
+                              <p className="text-xs text-red-300">
+                                {memFormError}
+                              </p>
+                            )}
                             <div className="flex gap-1.5 justify-end">
                               <button
                                 onClick={() => setMemFormOpen(false)}
@@ -561,6 +595,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                                   )
                                     return;
                                   setMemFormSaving(true);
+                                  setMemFormError(null);
                                   try {
                                     await saveMemoryItem(
                                       memFormKey,
@@ -569,6 +604,13 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                                     const updated = await getMemories();
                                     setMemories(updated);
                                     setMemFormOpen(false);
+                                  } catch (err) {
+                                    // Keep the form open with the typed values.
+                                    setMemFormError(
+                                      err instanceof Error
+                                        ? err.message
+                                        : "No se pudo guardar el recuerdo",
+                                    );
                                   } finally {
                                     setMemFormSaving(false);
                                   }
@@ -616,7 +658,12 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                             </button>
                             <button
                               onClick={async () => {
-                                await deleteMemoryItem(mem.id);
+                                try {
+                                  await deleteMemoryItem(mem.id);
+                                } catch {
+                                  // Keep the item visible: it was not deleted.
+                                  return;
+                                }
                                 setMemories((prev) =>
                                   prev.filter((m) => m.id !== mem.id),
                                 );
@@ -795,7 +842,18 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                 </div>
               </div>
             ) : (
-              <div className="p-4 border-t border-white/8 flex gap-2 items-end shrink-0">
+              <div className="p-4 border-t border-white/8 flex gap-2 items-end shrink-0 relative">
+                {input.length >= CHAT_COUNTER_THRESHOLD && (
+                  <span
+                    className={`absolute right-16 top-0.5 text-[10px] tabular-nums ${
+                      input.length >= CHAT_MESSAGE_MAX_LENGTH
+                        ? "text-red-300"
+                        : "text-slate-500"
+                    }`}
+                  >
+                    {input.length}/{CHAT_MESSAGE_MAX_LENGTH}
+                  </span>
+                )}
                 <textarea
                   ref={textareaRef}
                   value={input}
@@ -805,6 +863,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   placeholder={
                     aiReady ? "Escribe un mensaje..." : "Iniciando asistente…"
                   }
+                  maxLength={CHAT_MESSAGE_MAX_LENGTH}
                   className="input-field flex-1 resize-none min-h-[42px] max-h-[120px] py-2.5 px-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{ lineHeight: "1.5" }}
                 />

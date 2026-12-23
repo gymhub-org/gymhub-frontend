@@ -16,6 +16,33 @@ export interface ChatEvent {
   type: ChatEventType;
   text?: string;
   message?: string;
+  /** HTTP status when the error came from a rejected request. */
+  status?: number;
+}
+
+/**
+ * Reads the human-readable `detail` of an error response. FastAPI sends a
+ * string for HTTPException and a list of `{ msg }` for validation errors (422).
+ */
+async function readErrorDetail(
+  response: Response,
+  fallback: string,
+): Promise<string> {
+  try {
+    const body = await response.json();
+    if (typeof body?.detail === "string") return body.detail;
+    if (Array.isArray(body?.detail)) {
+      const msgs = body.detail
+        .map((d: { msg?: unknown }) =>
+          typeof d?.msg === "string" ? d.msg : "",
+        )
+        .filter(Boolean);
+      if (msgs.length > 0) return msgs.join(". ");
+    }
+  } catch {
+    // use fallback
+  }
+  return fallback;
 }
 
 function authHeaders(): HeadersInit {
@@ -98,10 +125,11 @@ export async function getMemories(): Promise<ChatMemoryItem[]> {
 export async function deleteMemoryItem(id: string): Promise<void> {
   const token = getToken();
   if (!token) return;
-  await fetch(`${AI_URL}/chat/memory/${id}`, {
+  const res = await fetch(`${AI_URL}/chat/memory/${id}`, {
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
   });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
 }
 
 export async function saveMemoryItem(
@@ -118,7 +146,9 @@ export async function saveMemoryItem(
     },
     body: JSON.stringify({ key: key.trim(), value: value.trim() }),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) {
+    throw new Error(await readErrorDetail(res, `HTTP ${res.status}`));
+  }
 }
 
 export async function* streamChat(
@@ -156,14 +186,8 @@ export async function* streamChat(
   }
 
   if (!response.ok) {
-    let detail = `Error ${response.status}`;
-    try {
-      const body = await response.json();
-      if (typeof body?.detail === "string") detail = body.detail;
-    } catch {
-      // use default
-    }
-    yield { type: "error", message: detail };
+    const detail = await readErrorDetail(response, `Error ${response.status}`);
+    yield { type: "error", message: detail, status: response.status };
     return;
   }
 
