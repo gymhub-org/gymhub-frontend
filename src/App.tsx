@@ -28,7 +28,7 @@ import "./App.css";
 
 export const CALENDAR_CACHE_KEY = "gymhub_selected_calendar_id";
 
-const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
+export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { user, loading } = useAuth();
@@ -68,82 +68,86 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
   return <Layout>{children}</Layout>;
 };
 
-const AppContent: React.FC = () => {
+export const AppRoutes: React.FC = () => {
   return (
-    <Router>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/privacy" element={<PrivacyPolicy />} />
-        <Route path="/terms" element={<TermsOfService />} />
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Analytics />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/workouts"
-          element={
-            <ProtectedRoute>
-              <Workouts />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/calendar"
-          element={
-            <ProtectedRoute>
-              <Calendar />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/settings"
-          element={
-            <ProtectedRoute>
-              <Settings />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/ejercicios"
-          element={
-            <ProtectedRoute>
-              <Exercises />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/salud"
-          element={
-            <ProtectedRoute>
-              <HealthPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/health-success"
-          element={
-            <ProtectedRoute>
-              <HealthSuccess />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/health-error"
-          element={
-            <ProtectedRoute>
-              <HealthError />
-            </ProtectedRoute>
-          }
-        />
-        <Route path="*" element={<Navigate to="/" />} />
-      </Routes>
-    </Router>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/terms" element={<TermsOfService />} />
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <Analytics />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/workouts"
+        element={
+          <ProtectedRoute>
+            <Workouts />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/calendar"
+        element={
+          <ProtectedRoute>
+            <Calendar />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/settings"
+        element={
+          <ProtectedRoute>
+            <Settings />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/ejercicios"
+        element={
+          <ProtectedRoute>
+            <Exercises />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/salud"
+        element={
+          <ProtectedRoute>
+            <HealthPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/health-success"
+        element={
+          <ProtectedRoute>
+            <HealthSuccess />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/health-error"
+        element={
+          <ProtectedRoute>
+            <HealthError />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" />} />
+    </Routes>
   );
 };
+
+const AppContent: React.FC = () => (
+  <Router>
+    <AppRoutes />
+  </Router>
+);
 
 function App() {
   const googleClientId = config.googleClientId;
