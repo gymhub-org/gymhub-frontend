@@ -156,7 +156,7 @@ const DayDetailModal: React.FC<Props> = ({
                     <span className="flex items-center gap-1">
                       <Activity size={9} className="text-blue-400/70" />
                       <span className="text-[8px] font-bold text-blue-400/70 uppercase tracking-widest">
-                        Fitbit
+                        Health
                       </span>
                     </span>
                   )}

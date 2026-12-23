@@ -1,6 +1,6 @@
 import React from "react";
 import { Activity } from "lucide-react";
-import type { DailyHealth } from "../../services/fitbit";
+import type { DailyHealth } from "../../services/health";
 import SectionHeader from "./components/SectionHeader";
 import StepsChart from "./StepsChart";
 import ActivityDistributionChart from "./ActivityDistributionChart";

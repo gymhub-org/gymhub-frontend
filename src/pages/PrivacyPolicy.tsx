@@ -50,7 +50,7 @@ const PrivacyPolicy: React.FC = () => {
                 <strong className="text-white">Google Health data</strong>{" "}
                 (optional) — workouts, steps, heart rate, and sleep metrics if
                 you connect your Google Health account (including data from your
-                Fitbit device).
+                wearable device).
               </li>
               <li>
                 <strong className="text-white">Workout records</strong> —

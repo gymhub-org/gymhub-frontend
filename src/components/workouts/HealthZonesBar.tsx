@@ -2,9 +2,11 @@ import React from "react";
 import { TrendingUp } from "lucide-react";
 import { Workout } from "../../services/workout";
 
-type FitbitData = NonNullable<Workout["fitbit_data"]>;
+type HealthActivityData = NonNullable<Workout["fitbit_data"]>;
 
-const FitbitZonesBar: React.FC<{ data: FitbitData }> = ({ data: f }) => {
+const HealthZonesBar: React.FC<{ data: HealthActivityData }> = ({
+  data: f,
+}) => {
   const totalAzm = f.azm_fat_burn + f.azm_cardio + f.azm_peak;
   if (totalAzm <= 0) return null;
 
@@ -60,4 +62,4 @@ const FitbitZonesBar: React.FC<{ data: FitbitData }> = ({ data: f }) => {
   );
 };
 
-export default FitbitZonesBar;
+export default HealthZonesBar;

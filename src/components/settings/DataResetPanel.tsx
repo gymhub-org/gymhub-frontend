@@ -77,7 +77,7 @@ const DataResetPanel: React.FC = () => {
           <p className="text-[10px] font-bold text-danger/60 leading-relaxed">
             Borra <strong className="text-danger">todos</strong> los
             entrenamientos, series, ejercicios, grupos musculares y datos de
-            Fitbit. Tu cuenta y la conexión con Google Calendar se conservan.
+            salud. Tu cuenta y la conexión con Google Calendar se conservan.
           </p>
         </div>
 

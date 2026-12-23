@@ -1,5 +1,5 @@
 import React from "react";
-import type { SyncStatus } from "../../../services/fitbit";
+import type { SyncStatus } from "../../../services/health";
 
 interface Props {
   autoSyncing: boolean;

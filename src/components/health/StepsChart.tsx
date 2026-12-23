@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
-import type { DailyHealth } from "../../services/fitbit";
+import type { DailyHealth } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
 

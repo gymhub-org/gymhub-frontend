@@ -3,9 +3,9 @@ import { Zap } from "lucide-react";
 import { Workout } from "../../services/workout";
 import { isCardioWorkout, groupWorkoutSets } from "../calendar/helpers";
 import { useExerciseModal } from "../../context/ExerciseModalContext";
-import FitbitMetricsCompact from "./FitbitMetricsCompact";
-import FitbitMetricsGrid from "./FitbitMetricsGrid";
-import FitbitZonesBar from "./FitbitZonesBar";
+import HealthMetricsCompact from "./HealthMetricsCompact";
+import HealthMetricsGrid from "./HealthMetricsGrid";
+import HealthZonesBar from "./HealthZonesBar";
 
 /* ── Planned exercise chips (upcoming workouts) ── */
 const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
@@ -126,17 +126,17 @@ const CardioCard: React.FC<{ workout: Workout }> = ({ workout }) => {
         </span>
       </div>
       <div className="space-y-3">
-        <FitbitMetricsGrid data={f} />
-        <FitbitZonesBar data={f} />
+        <HealthMetricsGrid data={f} />
+        <HealthZonesBar data={f} />
       </div>
     </div>
   );
 };
 
-/* ── Fitbit compact strip ── */
-const FitbitStrip: React.FC<{ workout: Workout }> = ({ workout }) => {
+/* ── Health compact strip ── */
+const HealthStrip: React.FC<{ workout: Workout }> = ({ workout }) => {
   if (!workout.fitbit_data) return null;
-  return <FitbitMetricsCompact data={workout.fitbit_data} />;
+  return <HealthMetricsCompact data={workout.fitbit_data} />;
 };
 
 interface WorkoutCardBodyProps {
@@ -155,7 +155,7 @@ const WorkoutCardBody: React.FC<WorkoutCardBodyProps> = ({
   return (
     <>
       <ExerciseList workout={workout} />
-      <FitbitStrip workout={workout} />
+      <HealthStrip workout={workout} />
     </>
   );
 };

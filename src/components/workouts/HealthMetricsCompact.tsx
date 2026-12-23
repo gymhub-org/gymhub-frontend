@@ -3,9 +3,11 @@ import { Flame, Heart, Timer } from "lucide-react";
 import { Workout } from "../../services/workout";
 import { fmtDuration } from "../calendar/helpers";
 
-type FitbitData = NonNullable<Workout["fitbit_data"]>;
+type HealthActivityData = NonNullable<Workout["fitbit_data"]>;
 
-const FitbitMetricsCompact: React.FC<{ data: FitbitData }> = ({ data: f }) => (
+const HealthMetricsCompact: React.FC<{ data: HealthActivityData }> = ({
+  data: f,
+}) => (
   <div className="mt-3 flex flex-wrap gap-2">
     {f.calories > 0 && (
       <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500/10 border border-orange-500/15 text-[10px] font-black text-orange-400 tabular-nums">
@@ -28,4 +30,4 @@ const FitbitMetricsCompact: React.FC<{ data: FitbitData }> = ({ data: f }) => (
   </div>
 );
 
-export default FitbitMetricsCompact;
+export default HealthMetricsCompact;

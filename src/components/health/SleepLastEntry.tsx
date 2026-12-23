@@ -2,7 +2,7 @@ import React from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { motion } from "framer-motion";
 import { Moon } from "lucide-react";
-import type { SleepLog } from "../../services/fitbit";
+import type { SleepLog } from "../../services/health";
 import ChartCard from "./components/ChartCard";
 
 interface Props {

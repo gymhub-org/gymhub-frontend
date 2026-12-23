@@ -17,7 +17,7 @@ import { useToast } from "../context/ToastContext";
 import { SkeletonWorkoutRow } from "../components/ui/Skeleton";
 import { useNavigate } from "react-router-dom";
 import WorkoutCard from "../components/workouts/WorkoutCard";
-import { filterByMuscle, filterByFitbit } from "../utils/workoutFilters";
+import { filterByMuscle, filterByHealthData } from "../utils/workoutFilters";
 
 const ITEMS_PER_PAGE = 10;
 const SKELETON_COUNT = 5;
@@ -67,7 +67,7 @@ const Workouts: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [showFilters, setShowFilters] = useState(false);
-  const [fitbitOnly, setFitbitOnly] = useState(false);
+  const [healthDataOnly, setHealthDataOnly] = useState(false);
   const [selectedMuscles, setSelectedMuscles] = useState<string[]>([]);
   const [muscleFilterMode, setMuscleFilterMode] = useState<"and" | "or">("or");
 
@@ -81,7 +81,7 @@ const Workouts: React.FC = () => {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [fitbitOnly, selectedMuscles, muscleFilterMode]);
+  }, [healthDataOnly, selectedMuscles, muscleFilterMode]);
 
   const fetchWorkouts = async () => {
     try {
@@ -100,13 +100,13 @@ const Workouts: React.FC = () => {
     muscleFilterMode,
   );
 
-  const history = filterByFitbit(
+  const history = filterByHealthData(
     filterByMuscle(
       workouts.filter((w) => !isFuture(parseWorkoutTime(w.start_time))),
       selectedMuscles,
       muscleFilterMode,
     ),
-    fitbitOnly,
+    healthDataOnly,
   );
 
   const totalPages = Math.ceil(history.length / ITEMS_PER_PAGE);
@@ -131,23 +131,23 @@ const Workouts: React.FC = () => {
           <button
             onClick={() => setShowFilters((v) => !v)}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[9px] font-black uppercase tracking-[0.2em] transition-all ${
-              showFilters || fitbitOnly || selectedMuscles.length > 0
+              showFilters || healthDataOnly || selectedMuscles.length > 0
                 ? "bg-primary/10 border-primary/30 text-primary"
                 : "bg-white/[0.03] border-white/8 text-slate-500 hover:text-white"
             }`}
           >
             <Filter size={11} />
             Filtros
-            {(fitbitOnly || selectedMuscles.length > 0) && (
+            {(healthDataOnly || selectedMuscles.length > 0) && (
               <span className="px-1.5 py-0.5 rounded-md bg-primary/20 text-primary tabular-nums text-[10px] font-black">
-                {(fitbitOnly ? 1 : 0) + selectedMuscles.length}
+                {(healthDataOnly ? 1 : 0) + selectedMuscles.length}
               </span>
             )}
           </button>
-          {!showFilters && (fitbitOnly || selectedMuscles.length > 0) && (
+          {!showFilters && (healthDataOnly || selectedMuscles.length > 0) && (
             <button
               onClick={() => {
-                setFitbitOnly(false);
+                setHealthDataOnly(false);
                 setSelectedMuscles([]);
               }}
               className="flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.03] border border-white/8 text-[9px] text-slate-500 hover:text-white"
@@ -165,14 +165,14 @@ const Workouts: React.FC = () => {
               Con datos de salud
             </span>
             <button
-              onClick={() => setFitbitOnly((v) => !v)}
+              onClick={() => setHealthDataOnly((v) => !v)}
               className={`relative w-10 h-5 rounded-full transition-colors shrink-0 ${
-                fitbitOnly ? "bg-primary" : "bg-white/10"
+                healthDataOnly ? "bg-primary" : "bg-white/10"
               }`}
             >
               <span
                 className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-all ${
-                  fitbitOnly ? "left-5" : "left-0.5"
+                  healthDataOnly ? "left-5" : "left-0.5"
                 }`}
               />
             </button>
@@ -271,7 +271,7 @@ const Workouts: React.FC = () => {
               </p>
               <button
                 onClick={() => {
-                  setFitbitOnly(false);
+                  setHealthDataOnly(false);
                   setSelectedMuscles([]);
                 }}
                 className="btn-secondary text-xs px-5 py-2 rounded-xl"

@@ -3,6 +3,7 @@ import api from "./api";
 export interface SleepLog {
   id: string;
   user_id: string;
+  // Legacy API field name; holds the provider log id.
   fitbit_log_id: string | null;
   date: string;
   start_time: string | null;
@@ -58,7 +59,7 @@ export interface WeightLogEntry {
   created_at: string;
 }
 
-export const fitbitService = {
+export const healthService = {
   sync: async (full = false): Promise<SyncResult> => {
     const res = await api.post<SyncResult>(`/health/sync?full=${full}`);
     return res.data;

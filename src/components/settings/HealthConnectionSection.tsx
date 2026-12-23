@@ -130,8 +130,9 @@ const HealthConnectionSection: React.FC = () => {
             </p>
             {status.reconnect_required && (
               <p className="text-[10px] text-slate-500 mt-2 normal-case tracking-normal">
-                Fitbit dejó de estar disponible. Conecta Google Health para
-                seguir sincronizando; tus datos anteriores se conservan.
+                La conexión anterior dejó de estar disponible. Conecta Google
+                Health para seguir sincronizando; tus datos anteriores se
+                conservan.
               </p>
             )}
           </div>

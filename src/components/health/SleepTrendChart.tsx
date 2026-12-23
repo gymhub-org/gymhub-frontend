@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import type { SleepLog } from "../../services/fitbit";
+import type { SleepLog } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
 

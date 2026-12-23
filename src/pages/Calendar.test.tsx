@@ -15,8 +15,8 @@ vi.mock("../services/workout", () => ({
   workoutService: {
     getWorkouts: vi.fn(),
     syncAllFromCalendar: vi.fn(),
-    syncFitbitBulk: vi.fn(),
-    syncFitbitCreate: vi.fn(),
+    syncHealthBulk: vi.fn(),
+    syncHealthCreate: vi.fn(),
     deleteWorkout: vi.fn(),
     createWorkout: vi.fn(),
     updateWorkout: vi.fn(),
@@ -125,7 +125,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.syncAllFromCalendar).mockResolvedValue({
       message: "ok",
     });
-    vi.mocked(workoutService.syncFitbitBulk).mockImplementation(async (id) => ({
+    vi.mocked(workoutService.syncHealthBulk).mockImplementation(async (id) => ({
       synced: 0,
       not_found: 0,
       total: 0,
@@ -134,7 +134,7 @@ describe("Calendar sync orchestration", () => {
       correlation_id: id,
       issues: [],
     }));
-    vi.mocked(workoutService.syncFitbitCreate).mockImplementation(
+    vi.mocked(workoutService.syncHealthCreate).mockImplementation(
       async (id) => ({
         created: 0,
         created_activities: [],
@@ -162,19 +162,19 @@ describe("Calendar sync orchestration", () => {
     firstStep.resolve({ message: "ok" });
 
     await waitFor(() =>
-      expect(workoutService.syncFitbitCreate).toHaveBeenCalledTimes(1),
+      expect(workoutService.syncHealthCreate).toHaveBeenCalledTimes(1),
     );
     const correlationIds = [
       vi.mocked(workoutService.syncAllFromCalendar).mock.calls[0][0],
-      vi.mocked(workoutService.syncFitbitBulk).mock.calls[0][0],
-      vi.mocked(workoutService.syncFitbitCreate).mock.calls[0][0],
+      vi.mocked(workoutService.syncHealthBulk).mock.calls[0][0],
+      vi.mocked(workoutService.syncHealthCreate).mock.calls[0][0],
     ];
     expect(new Set(correlationIds).size).toBe(1);
     expect(addToast).toHaveBeenCalledTimes(1);
   });
 
   it("treats partial 200 responses as stage-aware diagnostics", async () => {
-    vi.mocked(workoutService.syncFitbitBulk).mockImplementation(async (id) => ({
+    vi.mocked(workoutService.syncHealthBulk).mockImplementation(async (id) => ({
       synced: 1,
       not_found: 0,
       total: 2,
@@ -205,7 +205,7 @@ describe("Calendar sync orchestration", () => {
 
   it("shows a safe thrown stage and releases the spinner", async () => {
     const correlationId = "50debc2b-c826-46d0-9b6e-bf2a4dd9257f";
-    vi.mocked(workoutService.syncFitbitBulk).mockRejectedValue(
+    vi.mocked(workoutService.syncHealthBulk).mockRejectedValue(
       new SyncDiagnosticError({
         stage: "database_persistence",
         code: "FITBIT_PERSISTENCE_FAILED",
@@ -257,7 +257,7 @@ describe("Calendar sync orchestration", () => {
 
   it("treats malformed success responses as HTTP diagnostics", async () => {
     const correlationId = "50debc2b-c826-46d0-9b6e-bf2a4dd9257f";
-    vi.mocked(workoutService.syncFitbitBulk).mockRejectedValue(
+    vi.mocked(workoutService.syncHealthBulk).mockRejectedValue(
       invalidSyncResponse(correlationId),
     );
     render(<Calendar />);

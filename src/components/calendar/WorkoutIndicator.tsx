@@ -8,7 +8,7 @@ import { isCardioWorkout } from "./helpers";
 const WorkoutIndicator: React.FC<{ workout: Workout }> = ({ workout }) => {
   const future = isFuture(parseWorkoutTime(workout.start_time));
   const cardio = isCardioWorkout(workout);
-  const hasFitbit = !!workout.fitbit_data;
+  const hasHealthData = !!workout.fitbit_data;
   const hasSets = workout.exercise_sets.length > 0;
 
   if (future)
@@ -16,7 +16,7 @@ const WorkoutIndicator: React.FC<{ workout: Workout }> = ({ workout }) => {
       <div className="w-2.5 h-2.5 rounded-full border-2 border-primary/60" />
     );
   if (cardio) return <Zap size={11} className="text-accent fill-accent" />;
-  if (hasFitbit)
+  if (hasHealthData)
     return (
       <div className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(249,115,22,0.6)]" />
     );

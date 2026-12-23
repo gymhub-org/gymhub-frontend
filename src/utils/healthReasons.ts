@@ -9,7 +9,7 @@ export const HEALTH_ERROR_MESSAGES: Record<string, string> = {
   SCOPES_MISSING:
     "Faltan permisos obligatorios. Al conectar, deja marcadas todas las casillas de acceso a tus datos de salud.",
   GOOGLE_HEALTH_ACCOUNT_NOT_LINKED:
-    "Esa cuenta de Google no tiene un perfil de Google Health o Fitbit vinculado. Prueba con la cuenta donde usas tu dispositivo.",
+    "Esa cuenta de Google no tiene un perfil de Google Health vinculado. Prueba con la cuenta donde usas tu dispositivo.",
   GOOGLE_HEALTH_REAUTH_REQUIRED:
     "La autorización caducó o fue revocada. Vuelve a conectar Google Health para continuar.",
   GOOGLE_HEALTH_SCOPE_MISSING:

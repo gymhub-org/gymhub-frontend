@@ -17,20 +17,20 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`context/AuthContext.tsx`** — Auth state: JWT in `localStorage`, `useAuth()` hook.
 - **`context/ToastContext.tsx`** — Global toast notifications with optional per-toast duration, `useToast()` hook.
 - **`context/ExerciseModalContext.tsx`** — Global exercise detail modal with in-memory cache, 4 states (loading/success/empty/error), `useExerciseModal()` hook.
-- **`services/`** — Axios-based API clients: `api.ts` (base client + 401 interceptor), `auth.ts`, `healthConnection.ts` (Google Health OAuth: `/auth/health`, `/auth/health/status`), `fitbit.ts` (neutral `/health/*` data routes; file name kept), `workout.ts`, `exercise.ts`, `analytics.ts`. `syncDiagnostics.ts` validates correlation IDs, normalizes Google Calendar, Google Health (legacy `FITBIT_*` and new `GOOGLE_HEALTH_*` codes), persistence, HTTP, and UI sync failures, prioritizes issues, and selects safe Spanish copy.
+- **`services/`** — Axios-based API clients: `api.ts` (base client + 401 interceptor), `auth.ts`, `healthConnection.ts` (Google Health OAuth: `/auth/health`, `/auth/health/status`), `health.ts` (provider-neutral `/health/*` data routes), `workout.ts`, `exercise.ts`, `analytics.ts`. `syncDiagnostics.ts` validates correlation IDs, normalizes Google Calendar, Google Health (legacy `FITBIT_*` and new `GOOGLE_HEALTH_*` codes), persistence, HTTP, and UI sync failures, prioritizes issues, and selects safe Spanish copy.
 - **`test/setup.ts`** — Shared Vitest/jsdom cleanup for React Testing Library. Calendar diagnostics are covered at pure service, race-safe hook, and page orchestration boundaries.
 
 ### Pages (all protected unless noted)
 
 | Route | Page | Purpose |
 |---|---|---|
-| `/` | `Analytics.tsx` | Dashboard with KPI cards, charts, Fitbit section |
-| `/workouts` | `Workouts.tsx` | Workout history with muscle/Fitbit filters and pagination |
+| `/` | `Analytics.tsx` | Dashboard with KPI cards, charts, health section |
+| `/workouts` | `Workouts.tsx` | Workout history with muscle/health-data filters and pagination |
 | `/calendar` | `Calendar.tsx` | Monthly calendar synced with Google Calendar |
 | `/ejercicios` | `Exercises.tsx` | Exercise library with muscle filter pills and media cards |
 | `/health-success` | `HealthResult.tsx` | Landing page after the Google Health consent succeeds |
 | `/health-error` | `HealthResult.tsx` | Landing page after a failed consent; `?reason=<CODE>` is mapped to a fixed message by `utils/healthReasons.ts` (never rendered raw) |
-| `/salud` | `FitbitHealth.tsx` | Google Health data: activity, sleep, heart rate charts |
+| `/salud` | `HealthPage.tsx` | Google Health data: activity, sleep, heart rate charts |
 | `/settings` | `Settings.tsx` | Account, integrations, exercise management, admin panel |
 | `/login` | `Login.tsx` | Google OAuth sign-in *(public)* |
 | `/privacy` | `PrivacyPolicy.tsx` | Privacy policy *(public)* |
@@ -46,7 +46,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`components/analytics/`** — KPICards, WeightProgressCard, FrequencyAnalysisCard, WorkoutFrequencyChart, VolumeTrendChart, DurationHistogram, MuscleBalanceChart.
 - **`components/calendar/`** — CalendarGrid, CalendarHeader, DayDetailModal, CreateEventModal, CardioUploadModal, WorkoutBodies, WorkoutIndicator, RouteMap.
 - **`components/health/`** — HealthKpiCards, ActivityCharts, SleepCharts, StepsChart, CaloriesHeartRateChart, and sub-components.
-- **`components/workouts/`** — WorkoutCard (header + body + icon), FitbitMetricsCompact, FitbitMetricsGrid, FitbitZonesBar.
+- **`components/workouts/`** — WorkoutCard (header + body + icon), HealthMetricsCompact, HealthMetricsGrid, HealthZonesBar.
 - **`components/exercises/`** — FilterButton, RequestExerciseCTA (request-an-exercise/muscle entry point at the bottom of the Ejercicios page), ExerciseRequestModals (shared request modals, also imported by Settings' ExerciseRequestSection).
 - **`components/settings/`** — HealthConnectionSection (connect / reconnect / missing scopes / disconnect, driven by `/auth/health/status`), ExerciseLibrary, DataResetPanel, AdminPanel, ExerciseRequestSection.
 - **`components/ui/`** — ToastContainer, Skeleton, PeriodSelector, ErrorState (shared error view with a retry CTA, used across Analytics, Salud and Calendar).
