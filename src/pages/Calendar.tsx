@@ -59,7 +59,7 @@ const Calendar: React.FC = () => {
   } = useCalendarModals();
 
   // The open day-modal is derived from the live workout list, so any refresh
-  // (calendar pull, Fitbit sync, edit, delete) flows into it automatically.
+  // (calendar pull, health sync, edit, delete) flows into it automatically.
   // A day left with no workouts collapses to null, which closes the modal.
   const selectedDayWorkouts = useMemo(() => {
     if (!selectedDayDate) return null;
@@ -151,10 +151,10 @@ const Calendar: React.FC = () => {
     const correlationId = createCorrelationId();
     const diagnostics: SyncDiagnostic[] = [];
     let bulkResult: Awaited<
-      ReturnType<typeof workoutService.syncFitbitBulk>
+      ReturnType<typeof workoutService.syncHealthBulk>
     > | null = null;
-    let fitbitResult: Awaited<
-      ReturnType<typeof workoutService.syncFitbitCreate>
+    let createResult: Awaited<
+      ReturnType<typeof workoutService.syncHealthCreate>
     > | null = null;
     setIsSyncing(true);
     try {
@@ -165,10 +165,10 @@ const Calendar: React.FC = () => {
       } catch (syncError) {
         diagnostics.push(normalizeSyncError(syncError, correlationId));
       }
-      // Step 2: attach Fitbit data to existing gym workouts
+      // Step 2: attach health data to existing gym workouts
       setSyncPhase("Salud");
       try {
-        bulkResult = await workoutService.syncFitbitBulk(correlationId);
+        bulkResult = await workoutService.syncHealthBulk(correlationId);
         if (bulkResult.outcome === "partial") {
           const issues =
             bulkResult.issues.length > 0
@@ -192,14 +192,14 @@ const Calendar: React.FC = () => {
       } catch (syncError) {
         diagnostics.push(normalizeSyncError(syncError, correlationId));
       }
-      // Step 3: create standalone workouts for Fitbit activities not yet in DB
+      // Step 3: create standalone workouts for health activities not yet in DB
       setSyncPhase("Act. nuevas");
       try {
-        fitbitResult = await workoutService.syncFitbitCreate(correlationId);
-        if (fitbitResult.outcome === "partial") {
+        createResult = await workoutService.syncHealthCreate(correlationId);
+        if (createResult.outcome === "partial") {
           const issues =
-            fitbitResult.issues.length > 0
-              ? fitbitResult.issues
+            createResult.issues.length > 0
+              ? createResult.issues
               : [
                   {
                     stage: "processing" as const,
@@ -212,7 +212,7 @@ const Calendar: React.FC = () => {
               stage: issue.stage,
               code: issue.code,
               retryable: issue.retryable,
-              correlationId: fitbitResult!.correlation_id,
+              correlationId: createResult!.correlation_id,
             })),
           );
         }
@@ -237,14 +237,14 @@ const Calendar: React.FC = () => {
       } else {
         // Prefer the backend's human-readable message when available
         const bulkMsg = bulkResult?.message;
-        const fitbitMsg = fitbitResult?.message;
+        const createMsg = createResult?.message;
         let displayMsg = "";
-        if (bulkMsg && fitbitMsg) {
-          displayMsg = `${bulkMsg} ${fitbitMsg}`;
+        if (bulkMsg && createMsg) {
+          displayMsg = `${bulkMsg} ${createMsg}`;
         } else if (bulkMsg) {
           displayMsg = bulkMsg;
-        } else if (fitbitMsg) {
-          displayMsg = fitbitMsg;
+        } else if (createMsg) {
+          displayMsg = createMsg;
         } else {
           displayMsg = "Sincronización completada";
         }
@@ -259,11 +259,11 @@ const Calendar: React.FC = () => {
                 message: bulkResult.message,
               }
             : null,
-          fitbit: fitbitResult
+          createMissing: createResult
             ? {
-                outcome: fitbitResult.outcome,
-                created: fitbitResult.created,
-                message: fitbitResult.message,
+                outcome: createResult.outcome,
+                created: createResult.created,
+                message: createResult.message,
               }
             : null,
         });

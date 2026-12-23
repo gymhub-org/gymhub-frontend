@@ -32,7 +32,7 @@ export interface MuscleGroup {
   exercises: ExerciseGroup[];
 }
 
-export type FitbitData = NonNullable<Workout["fitbit_data"]>;
+export type HealthActivityData = NonNullable<Workout["fitbit_data"]>;
 
 export const MEASUREMENTS = ["kg", "reps", "s", "min"];
 export const WEEKDAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];

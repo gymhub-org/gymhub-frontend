@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  fitbitService,
+  healthService,
   SleepLog,
   DailyHealth,
   SyncStatus,
-} from "../../../services/fitbit";
+} from "../../../services/health";
 
-interface FitbitHealthData {
+interface HealthData {
   days: string;
   setDays: (d: string) => void;
   allSleep: SleepLog[];
@@ -21,9 +21,7 @@ interface FitbitHealthData {
   syncData: () => Promise<void>;
 }
 
-export function useFitbitHealthData(
-  fitbitConnected: boolean,
-): FitbitHealthData {
+export function useHealthData(hasHealthData: boolean): HealthData {
   const [days, setDays] = useState("30");
   const [allSleep, setAllSleep] = useState<SleepLog[]>([]);
   const [allDaily, setAllDaily] = useState<DailyHealth[]>([]);
@@ -42,9 +40,9 @@ export function useFitbitHealthData(
     // periods (>= 365) there is no meaningful "previous" so fetch as-is.
     const extDays = d < 365 ? d * 2 : d;
     const [s, h, status] = await Promise.all([
-      fitbitService.getSleep(extDays),
-      fitbitService.getDaily(extDays),
-      fitbitService.getSyncStatus(),
+      healthService.getSleep(extDays),
+      healthService.getDaily(extDays),
+      healthService.getSyncStatus(),
     ]);
     setAllSleep(s);
     setAllDaily(h);
@@ -53,7 +51,7 @@ export function useFitbitHealthData(
   };
 
   useEffect(() => {
-    if (!fitbitConnected) return;
+    if (!hasHealthData) return;
 
     const d = Number(days);
     const firstLoad = isFirstLoad.current;
@@ -73,11 +71,11 @@ export function useFitbitHealthData(
       setLoading(false); // show cached data immediately
 
       // On first page visit: incremental sync in the background.
-      // _determine_sync_range ensures only the delta is fetched from Fitbit.
+      // _determine_sync_range ensures only the delta is fetched from the provider.
       if (firstLoad && status.has_data) {
         setAutoSyncing(true);
         try {
-          await fitbitService.sync();
+          await healthService.sync();
           await fetchData(d);
         } catch {
           // silent — stale data already visible
@@ -89,15 +87,15 @@ export function useFitbitHealthData(
 
     run();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [days, fitbitConnected, reloadKey]);
+  }, [days, hasHealthData, reloadKey]);
 
   const reload = (): void => setReloadKey((k) => k + 1);
 
   const syncData = async (): Promise<void> => {
     const d = Number(days);
     // Manual sync forces a full re-fetch so days stored incomplete earlier
-    // (late-arriving Fitbit data) get corrected, not just the recent delta.
-    await fitbitService.sync(true);
+    // (late-arriving provider data) get corrected, not just the recent delta.
+    await healthService.sync(true);
     await fetchData(d);
   };
 

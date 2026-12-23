@@ -69,7 +69,7 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
                     Subir cardio a Google Calendar
                   </p>
                   <p className="text-[10px] text-slate-500 mt-0.5">
-                    Actividades Fitbit sin evento en Calendar
+                    Actividades de salud sin evento en Calendar
                   </p>
                 </div>
                 <button
@@ -113,7 +113,7 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
                       No hay actividades de cardio pendientes de subir
                     </p>
                     <p className="text-[10px] text-slate-600 max-w-xs">
-                      Todas tus actividades Fitbit ya tienen evento en Google
+                      Todas tus actividades de salud ya tienen evento en Google
                       Calendar, o no tienes actividades de cardio registradas.
                     </p>
                   </div>

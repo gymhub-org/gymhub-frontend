@@ -7,7 +7,7 @@ export interface User {
   picture_url?: string;
   is_root: number;
   has_calendar: boolean;
-  /** True when either Google Health or legacy Fitbit data is connected. */
+  /** Legacy API field name: true when any health provider is connected. */
   fitbit_connected: boolean;
   health_connected?: boolean;
   health_reconnect_required?: boolean;

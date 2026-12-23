@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Activity, Flame, Moon, Clock } from "lucide-react";
-import type { SleepLog, DailyHealth } from "../../services/fitbit";
+import type { SleepLog, DailyHealth } from "../../services/health";
 import {
   SLEEP_QUALITY,
   TARGET_SLEEP_HOURS,

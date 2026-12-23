@@ -241,7 +241,7 @@ if (isFirstLoad) {
 }
 ```
 
-**Applied in Salud:** FitbitHealth.tsx — charts appear from DB instantly, Fitbit API syncs in background.
+**Applied in Salud:** HealthPage.tsx — charts appear from DB instantly, the provider API syncs in background.
 
 **Apply to Análisis:** if analytics data ever comes from a slow aggregation query, show a stale result immediately and revalidate. TanStack Query's `staleTime` + `refetchOnWindowFocus` handles this automatically.
 
@@ -265,7 +265,7 @@ Compared to a real analytical dashboard, these are the gaps:
 ### Data already available in the backend to build all of these:
 - `ExerciseSet`: `exercise_id`, `value` (weight), `measurement` (kg/reps), `is_completed`
 - `Workout`: `start_time`, `exercise_sets[]`
-- `FitbitData` (on workouts): `calories`, `heart_rate_avg`, `duration_ms`, `azm_*`
+- `fitbit_data` (legacy API field name, on workouts): `calories`, `heart_rate_avg`, `duration_ms`, `azm_*`
 - `analyticsService.getWeightProgress(exerciseId, days)` — already returns time series
 - `analyticsService.getExerciseFrequency(exerciseId?, days)` — returns set counts
 

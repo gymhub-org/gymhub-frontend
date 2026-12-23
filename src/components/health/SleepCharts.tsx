@@ -1,6 +1,6 @@
 import React from "react";
 import { Moon } from "lucide-react";
-import type { SleepLog } from "../../services/fitbit";
+import type { SleepLog } from "../../services/health";
 import SectionHeader from "./components/SectionHeader";
 import SleepTrendChart from "./SleepTrendChart";
 import EfficiencyHistogram from "./EfficiencyHistogram";

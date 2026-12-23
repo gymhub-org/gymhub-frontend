@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { Workout, ExerciseSet } from "../../services/workout";
 import { fmtDuration, groupWorkoutSets } from "./helpers";
-import type { ExerciseGroup, FitbitData } from "./types";
+import type { ExerciseGroup, HealthActivityData } from "./types";
 import RouteMap from "./RouteMap";
 import { useExerciseModal } from "../../context/ExerciseModalContext";
 
@@ -22,10 +22,10 @@ export const MuscleLabel: React.FC<{ name: string }> = ({ name }) => (
   </p>
 );
 
-export const FitbitStats: React.FC<{ data: FitbitData; small?: boolean }> = ({
-  data,
-  small,
-}) => {
+export const HealthStats: React.FC<{
+  data: HealthActivityData;
+  small?: boolean;
+}> = ({ data, small }) => {
   const p = small ? "p-2.5 rounded-xl" : "p-3 rounded-2xl";
   const num = small ? "text-base" : "text-lg";
   const sz = small ? 12 : 14;
@@ -200,7 +200,7 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
           </p>
         </div>
       </div>
-      <FitbitStats data={f} />
+      <HealthStats data={f} />
       {(hasDistance || hasElevation) && (
         <div className="grid grid-cols-2 gap-2">
           {hasDistance && (
@@ -247,7 +247,7 @@ export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
     <div className="space-y-5">
       {f && (
         <div className="pb-1 border-b border-white/5">
-          <FitbitStats data={f} small />
+          <HealthStats data={f} small />
         </div>
       )}
       {muscleGroups.length === 0 ? (

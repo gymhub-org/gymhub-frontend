@@ -18,7 +18,7 @@ import Calendar from "./pages/Calendar";
 import Settings from "./pages/Settings";
 import Exercises from "./pages/Exercises";
 import { HealthSuccess, HealthError } from "./pages/HealthResult";
-import FitbitHealth from "./pages/FitbitHealth";
+import HealthPage from "./pages/HealthPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import { workoutService } from "./services/workout";
@@ -119,7 +119,7 @@ const AppContent: React.FC = () => {
           path="/salud"
           element={
             <ProtectedRoute>
-              <FitbitHealth />
+              <HealthPage />
             </ProtectedRoute>
           }
         />

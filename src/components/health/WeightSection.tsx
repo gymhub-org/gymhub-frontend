@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import { Loader2, Plus } from "lucide-react";
 import { motion } from "framer-motion";
-import { fitbitService, WeightLogEntry } from "../../services/fitbit";
+import { healthService, WeightLogEntry } from "../../services/health";
 import { useToast } from "../../context/ToastContext";
 import { useAuth } from "../../context/AuthContext";
 import ChartCard from "./components/ChartCard";
@@ -49,7 +49,7 @@ const WeightSection: React.FC = () => {
   const fetchLogs = useCallback(async () => {
     setState("loading");
     try {
-      const data = await fitbitService.getWeightLogs(Number(days));
+      const data = await healthService.getWeightLogs(Number(days));
       setLogs(data);
       setState(data.length === 0 ? "empty" : "success");
     } catch {
@@ -74,7 +74,7 @@ const WeightSection: React.FC = () => {
     }
     setSaving(true);
     try {
-      await fitbitService.logWeight({
+      await healthService.logWeight({
         date: dateInput,
         weight_kg: kg,
         body_fat_pct: fat,

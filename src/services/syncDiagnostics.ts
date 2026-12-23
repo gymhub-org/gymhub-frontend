@@ -1,5 +1,6 @@
 import axios from "axios";
 
+// `fitbit_*` stage values and `FITBIT_*` codes are legacy wire values emitted by the backend.
 export type ServerSyncStage =
   | "google_calendar"
   | "fitbit_auth"

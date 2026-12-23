@@ -3,9 +3,11 @@ import { Timer, Flame, Heart, MapPin } from "lucide-react";
 import { Workout } from "../../services/workout";
 import { fmtDuration } from "../calendar/helpers";
 
-type FitbitData = NonNullable<Workout["fitbit_data"]>;
+type HealthActivityData = NonNullable<Workout["fitbit_data"]>;
 
-const FitbitMetricsGrid: React.FC<{ data: FitbitData }> = ({ data: f }) => (
+const HealthMetricsGrid: React.FC<{ data: HealthActivityData }> = ({
+  data: f,
+}) => (
   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
     {f.duration_ms > 0 && (
       <div className="flex items-center gap-2 bg-black/20 rounded-xl px-3 py-2">
@@ -62,4 +64,4 @@ const FitbitMetricsGrid: React.FC<{ data: FitbitData }> = ({ data: f }) => (
   </div>
 );
 
-export default FitbitMetricsGrid;
+export default HealthMetricsGrid;

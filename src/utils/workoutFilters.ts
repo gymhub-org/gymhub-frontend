@@ -18,11 +18,11 @@ export function filterByMuscle(
   });
 }
 
-export function filterByFitbit(
+export function filterByHealthData(
   workouts: Workout[],
-  showOnlyFitbit: boolean,
+  showOnlyHealthData: boolean,
 ): Workout[] {
-  if (!showOnlyFitbit) return workouts;
+  if (!showOnlyHealthData) return workouts;
   return workouts.filter((w) => w.fitbit_data != null);
 }
 

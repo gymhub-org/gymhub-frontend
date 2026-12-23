@@ -22,21 +22,21 @@ interface SyncResponseBase {
   message?: string;
 }
 
-export interface FitbitBulkSyncResponse extends SyncResponseBase {
+export interface HealthBulkSyncResponse extends SyncResponseBase {
   synced: number;
   not_found: number;
   total: number;
   skipped?: string;
 }
 
-export interface CreatedFitbitActivity {
+export interface CreatedHealthActivity {
   activity_name: string;
   date: string;
 }
 
-export interface FitbitCreateMissingResponse extends SyncResponseBase {
+export interface HealthCreateMissingResponse extends SyncResponseBase {
   created: number;
-  created_activities: CreatedFitbitActivity[];
+  created_activities: CreatedHealthActivity[];
 }
 
 const SYNC_OUTCOMES = new Set<SyncOutcome>([
@@ -78,7 +78,7 @@ function isSyncResponseBase(value: unknown): value is Record<string, unknown> {
 function validateBulkResponse(
   value: unknown,
   correlationId: string,
-): FitbitBulkSyncResponse {
+): HealthBulkSyncResponse {
   if (
     !isSyncResponseBase(value) ||
     typeof value.synced !== "number" ||
@@ -87,13 +87,13 @@ function validateBulkResponse(
   ) {
     throw invalidSyncResponse(correlationId);
   }
-  return value as unknown as FitbitBulkSyncResponse;
+  return value as unknown as HealthBulkSyncResponse;
 }
 
 function validateCreateResponse(
   value: unknown,
   correlationId: string,
-): FitbitCreateMissingResponse {
+): HealthCreateMissingResponse {
   if (
     !isSyncResponseBase(value) ||
     typeof value.created !== "number" ||
@@ -109,7 +109,7 @@ function validateCreateResponse(
   ) {
     throw invalidSyncResponse(correlationId);
   }
-  return value as unknown as FitbitCreateMissingResponse;
+  return value as unknown as HealthCreateMissingResponse;
 }
 
 export interface ExerciseSet {
@@ -136,6 +136,7 @@ export interface Workout {
   title: string;
   google_event_id?: string;
   exercise_sets: ExerciseSet[];
+  // `fitbit_data` / `fitbit_log_id` are legacy API field names (provider-neutral data).
   fitbit_data?: {
     fitbit_log_id?: string | null;
     calories: number;
@@ -207,7 +208,7 @@ export const workoutService = {
     const response = await api.delete<{ message: string }>(`/workouts/${id}`);
     return response.data;
   },
-  syncFitbit: async (id: string): Promise<any> => {
+  syncHealth: async (id: string): Promise<any> => {
     const response = await api.post(`/workouts/${id}/sync-health`);
     return response.data;
   },
@@ -224,9 +225,9 @@ export const workoutService = {
     });
     return response.data;
   },
-  syncFitbitBulk: async (
+  syncHealthBulk: async (
     correlationId: string,
-  ): Promise<FitbitBulkSyncResponse> => {
+  ): Promise<HealthBulkSyncResponse> => {
     const response = await api.post<unknown>(
       "/workouts/sync-health-bulk",
       undefined,
@@ -234,10 +235,10 @@ export const workoutService = {
     );
     return validateBulkResponse(response.data, correlationId);
   },
-  syncFitbitCreate: async (
+  syncHealthCreate: async (
     correlationId: string,
     days: number = 30,
-  ): Promise<FitbitCreateMissingResponse> => {
+  ): Promise<HealthCreateMissingResponse> => {
     const response = await api.post<unknown>(
       `/workouts/sync-health-create-missing?days=${days}`,
       undefined,

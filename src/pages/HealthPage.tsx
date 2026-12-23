@@ -7,15 +7,17 @@ import HealthKpiCards from "../components/health/HealthKpiCards";
 import ActivityCharts from "../components/health/ActivityCharts";
 import SleepCharts from "../components/health/SleepCharts";
 import WeightSection from "../components/health/WeightSection";
-import { useFitbitHealthData } from "../components/health/hooks/useFitbitHealthData";
+import { useHealthData } from "../components/health/hooks/useHealthData";
 import NotConnectedState from "../components/health/components/NotConnectedState";
 import SyncStatusDisplay from "../components/health/components/SyncStatusDisplay";
 import ErrorState from "../components/ui/ErrorState";
 import { useToast } from "../context/ToastContext";
 
-const FitbitHealth: React.FC = () => {
+const HealthPage: React.FC = () => {
   const { user } = useAuth();
   const { addToast } = useToast();
+  // `fitbit_connected` is a legacy API field name: true for any connected health provider.
+  const hasHealthProvider = !!user?.fitbit_connected;
   const [manualSyncing, setManualSyncing] = useState(false);
 
   const {
@@ -29,7 +31,7 @@ const FitbitHealth: React.FC = () => {
     reload,
     autoSyncing,
     syncData,
-  } = useFitbitHealthData(!!user?.fitbit_connected);
+  } = useHealthData(hasHealthProvider);
 
   const handleManualSync = async () => {
     setManualSyncing(true);
@@ -57,7 +59,7 @@ const FitbitHealth: React.FC = () => {
     };
   }, [allSleep, allDaily, days]);
 
-  if (!user?.fitbit_connected) {
+  if (!hasHealthProvider) {
     return <NotConnectedState />;
   }
 
@@ -110,7 +112,7 @@ const FitbitHealth: React.FC = () => {
           </p>
           <p className="text-slate-500 text-sm mb-6">
             {!syncStatus?.has_data
-              ? "Importa tu historial completo de Fitbit"
+              ? "Importa tu historial completo de salud"
               : "Prueba a ampliar el período de tiempo."}
           </p>
           {!syncStatus?.has_data && (
@@ -147,4 +149,4 @@ const FitbitHealth: React.FC = () => {
   );
 };
 
-export default FitbitHealth;
+export default HealthPage;

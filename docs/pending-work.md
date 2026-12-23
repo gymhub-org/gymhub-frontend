@@ -16,10 +16,12 @@ deployed; nothing has been checked manually in production yet.
 
 ## Cleanup
 
-- [ ] Rename remaining Fitbit-labelled UI text and components to provider-neutral
-      wording.
-- [ ] Stop calling deprecated `*-fitbit-*` backend routes, if any remain, before
-      the backend removes them.
+- [x] Rename remaining Fitbit-labelled UI text and components to provider-neutral
+      wording. Only legacy API wire names remain (`fitbit_data`, `fitbit_log_id`,
+      `fitbit_connected`, `fitbit_auth`/`fitbit_api` stages, `FITBIT_*` codes);
+      they go when the backend renames them.
+- [x] Stop calling deprecated `*-fitbit-*` backend routes (none remain: all calls
+      use `/health/*` and `/workouts/*-health-*`).
 
 ## Product backlog
 
