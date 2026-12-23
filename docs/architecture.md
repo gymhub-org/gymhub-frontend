@@ -12,14 +12,14 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 
 ## Source (`src/`)
 
-- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; redirects to `CalendarSetup` if no calendar connected). `CALENDAR_CACHE_KEY` constant exported here.
+- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; redirects to `CalendarSetup` if no calendar connected). `ProtectedRoute` and `AppRoutes` are exported for tests. `CALENDAR_CACHE_KEY` constant exported here.
 - **`config.ts`** — Single source of runtime configuration (`config.apiUrl`, `config.aiUrl`, `config.googleClientId`). Reads `window.__ENV__` first, falls back to `import.meta.env.VITE_*`. Never read `import.meta.env` anywhere else.
 - **`context/AuthContext.tsx`** — Auth state: JWT in `localStorage`, `useAuth()` hook.
 - **`context/ToastContext.tsx`** — Global toast notifications with optional per-toast duration, `useToast()` hook.
 - **`context/ExerciseModalContext.tsx`** — Global exercise detail modal with in-memory cache, 4 states (loading/success/empty/error), `useExerciseModal()` hook.
 - **`services/`** — Axios-based API clients: `api.ts` (base client + 401 interceptor), `auth.ts`, `healthConnection.ts` (Google Health OAuth: `/auth/health`, `/auth/health/status`), `health.ts` (provider-neutral `/health/*` data routes), `workout.ts`, `exercise.ts`, `analytics.ts`. `syncDiagnostics.ts` validates correlation IDs, normalizes Google Calendar, Google Health (`GOOGLE_HEALTH_*` and `HEALTH_*` codes), persistence, HTTP, and UI sync failures, prioritizes issues, and selects safe Spanish copy.
 - **`test/setup.ts`** — Shared Vitest/jsdom cleanup for React Testing Library.
-- **`test/fakeHttp.ts`** — `installFakeHttp(handler)` swaps the transport of the real axios instance (network boundary) so tests exercise interceptors and services unmocked.
+- **`test/fakeHttp.ts`** — `installFakeHttp(handler)` swaps the transport of the real axios instance (network boundary) so tests exercise interceptors and services unmocked. Records method, url, params, body, `Authorization` and `X-Correlation-ID` of each request.
 - **`utils/url.ts`** — `safeHttpsUrl` / `safeImageUrl` (https-only) and `youtubeEmbedId` (validated 11-char id), used by `ExerciseModal`, `Layout`, `Sidebar`, `Settings`. Calendar diagnostics are covered at pure service, race-safe hook, and page orchestration boundaries.
 
 ### Pages (all protected unless noted)

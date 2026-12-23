@@ -10,7 +10,23 @@ Findings closed by PR `fix/audit-phase1-regressions` (phase 1), each with a regr
 - [x] **H2 (partial)** — error state with retry in `Workouts`, `Exercises` (`useExerciseData`) and the request list of `ExerciseRequestSection`.
 - [x] **M3 (detail)** — `deleteMemoryItem` rejects on non-OK, and `ChatPanel` keeps the memory when the delete fails.
 
-Still open (phase 2): C1/C2/C3 broad coverage, rest of H2 (`Settings`, `AdminPanel`, `ExerciseLibrary`, `WeightSection`, `StandardizeExercises`), H3–H5, M1–M7, timezone cases, E2E smoke.
+Findings closed by PR `test/auth-routes-services` (phase 2):
+
+- [x] **C1** — full `api.ts` interceptor set (retry with the new header, redirect to `/login` on refresh failure, concurrent 401s, 401 on `/auth/refresh`, 401 on `/login`, pass-through of 403/404/422/500, Bearer from `tokenStore`).
+- [x] **C2** — `ProtectedRoute` and route table (`App.test.tsx`: spinner without redirect, `/login`, `CalendarSetup`, layout, unknown route → `/`); `useAuth` outside the provider. `ProtectedRoute` and `AppRoutes` are now exported so they can run under a `MemoryRouter`.
+- [x] **C3** — root vs normal: `is_root` is `int` (0/1) in the backend `User` schema and `bool` in the AI server's `/chat/usage`; both frontend types were already correct, and the UI only treats the integer `1` as root (a boolean `true` is not). Pair-wise set of 12 cases over role × health × calendar × data for `Settings` (`Settings.test.tsx`, which also checks that the 12 cases cover all pairs) and role × usage for `ChatPanel` (`ChatPanel.roles.test.tsx`).
+- [x] **M1** — contract tests for every service in `services/` except `chat.ts` and `syncDiagnostics.ts` (`contracts.test.ts`); `chat.ts` talks to gymhub-ai with `fetch` and keeps its own tests.
+- [x] **H2 (rest)** — error state with retry in `AdminPanel` (requests tab), `ExerciseLibrary`, `StandardizeExercises` and `WeightSection`; `Settings` already had it (retry button now has an accessible name).
+
+Real bugs found and fixed (each with its regression test, own commit):
+
+- `/weight` and `/feedback` were called without the trailing slash the backend registers (307 redirect on every call).
+- `setCalendar` interpolated the calendar id raw into the URL (`#` in holiday calendar ids cut the query string).
+- `StandardizeExercises` never loaded its list when the best-effort `/exercises/cleanup-unused` request failed (spinner forever).
+
+Noted, not changed: `ChatUsage.limit` is typed `number` but the AI server sends `null` for root users (root short-circuits before `limit` is used, so no runtime effect); `AdminPanel` still swallows a failed muscle list load for the edit form.
+
+Still open: H3–H5, M2–M7, timezone cases, E2E smoke.
 
 ---
 
