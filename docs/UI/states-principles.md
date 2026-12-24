@@ -1,5 +1,7 @@
 # States Principles — Component Lifecycle
 
+> Also read [anti-slop-principles.md](./anti-slop-principles.md): the binding visual rules for any UI work.
+
 Every component that loads data from the server must handle exactly four states. Skipping any one causes silent failures or confusing blank screens for the user.
 
 ---

@@ -1,5 +1,7 @@
 # Data Analysis Design Principles — GymHub
 
+> Also read [anti-slop-principles.md](./anti-slop-principles.md): the binding visual rules for any UI work.
+
 Extracted from the Salud dashboard redesign. Use these as a framework to redesign the Análisis de Rendimiento section.
 
 ---
