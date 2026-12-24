@@ -100,12 +100,6 @@ const ExerciseModal: React.FC = () => {
                   <p className="text-sm text-slate-500">
                     {t("exercise.modal.noMedia")}
                   </p>
-                  <p className="text-[10px] text-slate-600 max-w-xs">
-                    {t("exercise.modal.configure", {
-                      youtube: "YOUTUBE_API_KEY",
-                      google: "GOOGLE_SEARCH_API_KEY",
-                    })}
-                  </p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:h-88">

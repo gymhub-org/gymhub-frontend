@@ -542,8 +542,6 @@ export const es = {
   // Exercise modal
   "exercise.modal.videoTitle": "{name} video {n}",
   "exercise.modal.watchOnYoutube": "Ver video {n} en YouTube",
-  "exercise.modal.configure":
-    "Configura {youtube} y {google} en el backend para activar esta función.",
   "exercise.modal.mediaError": "Error al cargar los recursos multimedia",
   "exercise.modal.noMedia": "No hay media disponible para este ejercicio",
 
