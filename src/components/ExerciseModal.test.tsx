@@ -102,3 +102,47 @@ describe("ExerciseModal external media", () => {
     expect(document.querySelector("a[href^='javascript:']")).toBeNull();
   });
 });
+
+describe("ExerciseModal detail", () => {
+  it("shows the exercise detail above the unchanged media block", async () => {
+    const http = installFakeHttp((req) =>
+      req.url.endsWith("/media")
+        ? {
+            status: 200,
+            data: {
+              video_url_1: null,
+              video_url_2: null,
+              image_url: "https://cdn.example.com/a.png",
+            },
+          }
+        : {
+            status: 200,
+            data: {
+              id: "x",
+              name: "Press banca",
+              muscles: [
+                { slug: "chest", display_name: "Pecho", role: "primary" },
+              ],
+              info: { level: "expert" },
+              instructions: ["Press it."],
+            },
+          },
+    );
+    restore = http.restore;
+    const view = render(
+      <ExerciseModalProvider>
+        <Opener id={`ex-${Math.random()}`} />
+        <ExerciseModal />
+      </ExerciseModalProvider>,
+    );
+    await act(async () => {
+      view.getByText("open").click();
+    });
+    await screen.findByText("Press it.");
+    expect(screen.getByText("Experto")).toBeTruthy();
+    await waitFor(() =>
+      expect(document.querySelectorAll("img").length).toBe(2),
+    );
+    expect(http.requests.some((r) => r.url.endsWith("/media"))).toBe(true);
+  });
+});
