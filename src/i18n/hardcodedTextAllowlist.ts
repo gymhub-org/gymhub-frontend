@@ -4,8 +4,7 @@
  */
 
 /** Whole files exempt from the scan (path relative to `src/`). */
-export const ALLOWED_FILES = new Set<string>([
-]);
+export const ALLOWED_FILES = new Set<string>([]);
 
 /** Single literals exempt from the scan, as `path::text`. */
 export const ALLOWED_TEXTS = new Set<string>([
