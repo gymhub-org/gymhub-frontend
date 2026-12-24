@@ -292,6 +292,7 @@ const Workouts: React.FC = () => {
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
+                    aria-label={t("common.previous")}
                     className="p-2 btn-secondary rounded-xl disabled:opacity-30"
                   >
                     <ChevronLeft size={18} />
@@ -307,6 +308,7 @@ const Workouts: React.FC = () => {
                       setCurrentPage((p) => Math.min(totalPages, p + 1))
                     }
                     disabled={currentPage === totalPages}
+                    aria-label={t("common.next")}
                     className="p-2 btn-secondary rounded-xl disabled:opacity-30"
                   >
                     <ChevronRight size={18} />
