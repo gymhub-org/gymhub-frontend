@@ -74,11 +74,16 @@ vi.mock("../components/ui/ErrorState", () => ({
 vi.mock("../components/calendar/DayDetailModal", () => ({
   default: ({
     selectedDay,
+    onDelete,
   }: {
     selectedDay: { workouts: Workout[] } | null;
+    onDelete: (id: string) => Promise<void>;
   }) => (
-    <div data-testid="modal-calories">
-      {selectedDay?.workouts[0]?.health_data?.calories ?? "none"}
+    <div>
+      <div data-testid="modal-calories">
+        {selectedDay?.workouts[0]?.health_data?.calories ?? "none"}
+      </div>
+      <button data-testid="delete" onClick={() => onDelete("workout-1")} />
     </div>
   ),
 }));
@@ -315,5 +320,39 @@ describe("Calendar sync orchestration", () => {
     );
     expect(addToast.mock.calls[0][1]).toBe("error");
     expect(screen.getByTestId("modal-calories").textContent).toBe("420");
+  });
+
+  it("deletes the workout, refreshes the list and confirms with a success toast", async () => {
+    vi.mocked(workoutService.deleteWorkout).mockResolvedValue({
+      message: "ok",
+    });
+    render(<Calendar />);
+    await waitFor(() =>
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
+    );
+    fireEvent.click(screen.getByTestId("delete"));
+
+    await waitFor(() =>
+      expect(addToast).toHaveBeenCalledWith(expect.any(String), "success"),
+    );
+    expect(workoutService.deleteWorkout).toHaveBeenCalledWith("workout-1");
+    expect(
+      vi.mocked(workoutService.getWorkouts).mock.calls.length,
+    ).toBeGreaterThan(3);
+  });
+
+  it("shows an error toast and does not refresh when the delete fails", async () => {
+    vi.mocked(workoutService.deleteWorkout).mockRejectedValue(new Error("x"));
+    render(<Calendar />);
+    await waitFor(() =>
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
+    );
+    fireEvent.click(screen.getByTestId("delete"));
+
+    await waitFor(() =>
+      expect(addToast).toHaveBeenCalledWith(expect.any(String), "error"),
+    );
+    expect(addToast).not.toHaveBeenCalledWith(expect.any(String), "success");
+    expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3);
   });
 });
