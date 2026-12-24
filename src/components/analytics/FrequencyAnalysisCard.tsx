@@ -51,12 +51,12 @@ const FrequencyAnalysisCard: React.FC = () => {
 
   const chartData =
     viewType === "muscle"
-      ? aggregateByMuscle(frequency)
+      ? aggregateByMuscle(frequency, t)
       : aggregateByExercise(frequency);
 
   const tableRows =
     viewType === "muscle"
-      ? aggregateByMuscle(frequency).map(({ name, count }) => [name, count])
+      ? aggregateByMuscle(frequency, t).map(({ name, count }) => [name, count])
       : aggregateByExercise(frequency).map(({ name, count }) => [name, count]);
 
   return (

@@ -1,10 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   startOfMonth,
   endOfMonth,
@@ -26,32 +20,21 @@ import CreateEventModal, {
 } from "../components/calendar/CreateEventModal";
 import DayDetailModal from "../components/calendar/DayDetailModal";
 import CardioUploadModal from "../components/calendar/CardioUploadModal";
+import { useCalendarSync } from "../components/calendar/hooks/useCalendarSync";
 import { useCalendarWorkouts } from "../components/calendar/hooks/useCalendarWorkouts";
 import { payloadFromStoredSet } from "../utils/setModel";
 import { useWorkoutEdit } from "../components/calendar/hooks/useWorkoutEdit";
 import { useCalendarModals } from "../components/calendar/hooks/useCalendarModals";
 import { MS_PER_DAY, CALENDAR_GRID_SIZE } from "../components/calendar/helpers";
 import ErrorState from "../components/ui/ErrorState";
-import {
-  createCorrelationId,
-  normalizeSyncError,
-  prioritizeDiagnostics,
-  syncDiagnosticMessage,
-  type SyncDiagnostic,
-} from "../services/syncDiagnostics";
 import { useT } from "../i18n/I18nContext";
 
 const Calendar: React.FC = () => {
   const { t } = useT();
   const { addToast } = useToast();
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [isSyncing, setIsSyncing] = useState(false);
-  const [syncPhase, setSyncPhase] = useState("");
-  const syncInFlight = useRef(false);
-  const syncSequence = useRef(0);
-  const mounted = useRef(true);
-
   const { workouts, loading, error, fetchWorkouts } = useCalendarWorkouts();
+  const { isSyncing, syncPhase, handleSync } = useCalendarSync(fetchWorkouts);
   const {
     selectedDayDate,
     setSelectedDayDate,
@@ -79,15 +62,7 @@ const Calendar: React.FC = () => {
     await fetchWorkouts();
   }, [fetchWorkouts]);
 
-  const {
-    editingWorkoutId,
-    draftSets,
-    isSaving,
-    enterEditMode,
-    cancelEdit,
-    saveEdit,
-    setDraftSets,
-  } = useWorkoutEdit(refreshAll);
+  const workoutEdit = useWorkoutEdit(refreshAll);
 
   const daysInGrid = useMemo(() => {
     const monthStart = startOfMonth(currentDate);
@@ -106,13 +81,6 @@ const Calendar: React.FC = () => {
   useEffect(() => {
     fetchWorkouts();
   }, [currentDate]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
 
   const handleDeleteWorkout = async (workoutId: string) => {
     try {
@@ -147,149 +115,6 @@ const Calendar: React.FC = () => {
     );
   };
 
-  const handleSync = async () => {
-    if (syncInFlight.current) return;
-    syncInFlight.current = true;
-    const operationId = ++syncSequence.current;
-    const correlationId = createCorrelationId();
-    const diagnostics: SyncDiagnostic[] = [];
-    let bulkResult: Awaited<
-      ReturnType<typeof workoutService.syncHealthBulk>
-    > | null = null;
-    let createResult: Awaited<
-      ReturnType<typeof workoutService.syncHealthCreate>
-    > | null = null;
-    setIsSyncing(true);
-    try {
-      // Step 1: pull calendar events into DB
-      setSyncPhase(t("calendar.phase.calendar"));
-      try {
-        await workoutService.syncAllFromCalendar(correlationId);
-      } catch (syncError) {
-        diagnostics.push(normalizeSyncError(syncError, correlationId));
-      }
-      // Step 2: attach health data to existing gym workouts
-      setSyncPhase(t("calendar.phase.health"));
-      try {
-        bulkResult = await workoutService.syncHealthBulk(correlationId);
-        if (bulkResult.outcome === "partial") {
-          const issues =
-            bulkResult.issues.length > 0
-              ? bulkResult.issues
-              : [
-                  {
-                    stage: "processing" as const,
-                    code: "HEALTH_PROCESSING_FAILED",
-                    retryable: false,
-                  },
-                ];
-          diagnostics.push(
-            ...issues.map((issue) => ({
-              stage: issue.stage,
-              code: issue.code,
-              retryable: issue.retryable,
-              correlationId: bulkResult!.correlation_id,
-            })),
-          );
-        }
-      } catch (syncError) {
-        diagnostics.push(normalizeSyncError(syncError, correlationId));
-      }
-      // Step 3: create standalone workouts for health activities not yet in DB
-      setSyncPhase(t("calendar.phase.newActivities"));
-      try {
-        createResult = await workoutService.syncHealthCreate(correlationId);
-        if (createResult.outcome === "partial") {
-          const issues =
-            createResult.issues.length > 0
-              ? createResult.issues
-              : [
-                  {
-                    stage: "processing" as const,
-                    code: "HEALTH_PROCESSING_FAILED",
-                    retryable: false,
-                  },
-                ];
-          diagnostics.push(
-            ...issues.map((issue) => ({
-              stage: issue.stage,
-              code: issue.code,
-              retryable: issue.retryable,
-              correlationId: createResult!.correlation_id,
-            })),
-          );
-        }
-      } catch (syncError) {
-        diagnostics.push(normalizeSyncError(syncError, correlationId));
-      }
-      try {
-        await fetchWorkouts({ propagateError: true });
-      } catch (refreshError) {
-        diagnostics.push(normalizeSyncError(refreshError, correlationId));
-      }
-
-      if (!mounted.current || syncSequence.current !== operationId) return;
-      const primaryDiagnostic = prioritizeDiagnostics(diagnostics);
-      if (primaryDiagnostic) {
-        const errMsg = syncDiagnosticMessage(primaryDiagnostic, t);
-        console.log("[Sync error]", {
-          diagnostic: primaryDiagnostic,
-          message: errMsg,
-        });
-        addToast(errMsg, "error", 10000);
-      } else {
-        // Prefer the backend's human-readable message when available
-        const bulkMsg = bulkResult?.message;
-        const createMsg = createResult?.message;
-        let displayMsg = "";
-        if (bulkMsg && createMsg) {
-          displayMsg = `${bulkMsg} ${createMsg}`;
-        } else if (bulkMsg) {
-          displayMsg = bulkMsg;
-        } else if (createMsg) {
-          displayMsg = createMsg;
-        } else {
-          displayMsg = t("calendar.syncDone");
-        }
-        console.log("[Sync OK]", {
-          message: displayMsg,
-          bulk: bulkResult
-            ? {
-                outcome: bulkResult.outcome,
-                synced: bulkResult.synced,
-                not_found: bulkResult.not_found,
-                total: bulkResult.total,
-                message: bulkResult.message,
-              }
-            : null,
-          createMissing: createResult
-            ? {
-                outcome: createResult.outcome,
-                created: createResult.created,
-                message: createResult.message,
-              }
-            : null,
-        });
-        addToast(displayMsg, "success");
-      }
-    } catch (uiError) {
-      if (mounted.current && syncSequence.current === operationId) {
-        const diagnostic = normalizeSyncError(uiError, correlationId);
-        const errMsg = syncDiagnosticMessage(diagnostic, t);
-        console.log("[Sync exception]", { diagnostic, message: errMsg });
-        addToast(errMsg, "error", 10000);
-      }
-    } finally {
-      if (syncSequence.current === operationId) {
-        syncInFlight.current = false;
-        if (mounted.current) {
-          setIsSyncing(false);
-          setSyncPhase("");
-        }
-      }
-    }
-  };
-
   const handleUpdateTime = async (
     workoutId: string,
     startTime: string,
@@ -304,12 +129,12 @@ const Calendar: React.FC = () => {
       exercise_sets: workout.exercise_sets.map(payloadFromStoredSet),
     });
     await refreshAll();
-    addToast("Horario actualizado", "success");
+    addToast(t("calendar.timeUpdated"), "success");
   };
 
   const closeModal = () => {
     setSelectedDayDate(null);
-    cancelEdit();
+    workoutEdit.cancelEdit();
   };
 
   return (
@@ -358,14 +183,8 @@ const Calendar: React.FC = () => {
 
       <DayDetailModal
         selectedDay={selectedDayWorkouts}
-        editingWorkoutId={editingWorkoutId}
-        draftSets={draftSets}
-        isSaving={isSaving}
+        edit={workoutEdit}
         onClose={closeModal}
-        onEnterEdit={enterEditMode}
-        onCancelEdit={cancelEdit}
-        onSaveEdit={saveEdit}
-        onDraftChange={setDraftSets}
         onDelete={handleDeleteWorkout}
         onUpdateTime={handleUpdateTime}
       />
