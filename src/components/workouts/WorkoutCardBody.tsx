@@ -30,7 +30,7 @@ const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
       {exercises.map((chip) => (
         <span
           key={chip.name}
-          className="px-2 py-1 rounded-lg bg-white/[0.04] border border-white/8 text-[10px] text-slate-500 inline-block"
+          className="px-2 py-1 rounded-md bg-white/[0.04] border border-white/8 text-xs text-slate-500 inline-block"
         >
           {capitalizeFirst(chip.name)}
           {chip.sets > 1 && (
@@ -75,7 +75,7 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
           key={mg.name}
           className={gi > 0 ? "pt-3 border-t border-white/5" : ""}
         >
-          <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-2">
+          <p className="text-xs font-bold text-slate-600 tracking-wide mb-2">
             {mg.name}
           </p>
           <div className="space-y-1.5">
@@ -102,7 +102,7 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
                     {(chips.length > 0 ? chips : ["✓"]).map((text, i) => (
                       <span
                         key={i}
-                        className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums ${
+                        className={`px-1.5 py-0.5 rounded-md text-xs font-mono tabular-nums ${
                           chips.length > 0
                             ? "bg-white/5 text-slate-400"
                             : "bg-primary/8 border border-primary/15 text-primary/60"
@@ -126,10 +126,10 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
 const CardioCard: React.FC<{ workout: Workout }> = ({ workout }) => {
   const f = workout.health_data!;
   return (
-    <div className="mt-4 rounded-2xl bg-accent/5 border border-accent/15 p-4 space-y-3">
+    <div className="mt-4 rounded-lg bg-accent/5 border border-accent/15 p-4 space-y-3">
       <div className="flex items-center gap-2">
         <Zap size={13} className="text-accent fill-accent shrink-0" />
-        <span className="text-xs font-black text-accent uppercase tracking-widest">
+        <span className="text-xs font-bold text-accent tracking-wide">
           {f.activity_name}
         </span>
       </div>

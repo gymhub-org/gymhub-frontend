@@ -17,9 +17,7 @@ const WorkoutIndicator: React.FC<{ workout: Workout }> = ({ workout }) => {
     );
   if (cardio) return <Zap size={11} className="text-accent fill-accent" />;
   if (hasHealthData)
-    return (
-      <div className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(249,115,22,0.6)]" />
-    );
+    return <div className="w-2.5 h-2.5 rounded-full bg-primary" />;
   if (hasSets)
     return (
       <div className="w-2.5 h-2.5 rounded-full bg-primary/40 border border-primary/40" />

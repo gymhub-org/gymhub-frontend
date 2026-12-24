@@ -66,10 +66,10 @@ const BackendWakeup: React.FC<{ children: React.ReactNode }> = ({
   return (
     <div className="min-h-screen bg-neutral-950 flex flex-col items-center justify-center gap-6 p-6">
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
           <Activity size={20} className="text-primary" />
         </div>
-        <span className="text-white font-black text-2xl tracking-tight uppercase">
+        <span className="text-white font-bold text-2xl tracking-tight">
           GymHub
         </span>
       </div>
@@ -94,7 +94,7 @@ const BackendWakeup: React.FC<{ children: React.ReactNode }> = ({
             />
           ))}
         </div>
-        <span className="text-slate-600 text-[10px] font-mono mt-2">
+        <span className="text-slate-600 text-xs font-mono mt-2">
           {elapsed}s
         </span>
       </div>

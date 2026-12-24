@@ -16,10 +16,10 @@ const Settings: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-8">
       <div>
-        <h1 className="text-4xl font-black text-white tracking-tight">
+        <h1 className="text-4xl font-bold text-white tracking-tight">
           {t("settings.title")}
         </h1>
-        <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">
+        <p className="text-slate-500 font-bold text-xs tracking-wide mt-2">
           {t("settings.subtitle")}
         </p>
       </div>

@@ -104,16 +104,16 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
             style={{ borderLeft: `2px solid ${card.borderHex}` }}
           >
             <div
-              className={`w-12 h-12 ${card.bg} ${card.color} rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-110`}
+              className={`w-12 h-12 ${card.bg} ${card.color} rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-110`}
             >
               <card.icon size={22} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase text-slate-500 tracking-widest truncate">
+              <p className="text-xs font-semibold text-slate-500 tracking-wide truncate">
                 {card.label}
               </p>
               <div className="flex items-baseline gap-2 mt-1">
-                <p className="text-3xl font-black text-white tabular-nums leading-none">
+                <p className="text-3xl font-bold text-white tabular-nums leading-none">
                   <AnimatedNumber value={card.value} format={card.format} />
                 </p>
                 {pct !== null && (
@@ -129,7 +129,7 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
                   </span>
                 )}
               </div>
-              <p className="text-[9px] text-slate-600 mt-0.5 truncate">
+              <p className="text-xs text-slate-600 mt-0.5 truncate">
                 {card.sub}
               </p>
             </div>

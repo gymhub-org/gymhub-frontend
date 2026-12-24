@@ -34,12 +34,12 @@ const RequestModal: React.FC<ModalProps> = ({
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-primary/10 text-primary rounded-xl flex items-center justify-center border border-primary/20 shrink-0">
+          <div className="w-8 h-8 bg-primary/10 text-primary rounded-md flex items-center justify-center border border-primary/20 shrink-0">
             {icon}
           </div>
           <h3
             id={titleId}
-            className="text-sm font-black text-white uppercase tracking-tighter"
+            className="text-sm font-bold text-white tracking-tighter"
           >
             {title}
           </h3>
@@ -106,7 +106,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
     >
       <div className="flex flex-col gap-3">
         <div>
-          <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
+          <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
             {t("exercises.request.muscleGroup")}
           </p>
           <MuscleSelect
@@ -117,7 +117,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
         </div>
 
         <div>
-          <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
+          <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
             {t("exercises.request.exerciseName")}
           </p>
           <input
@@ -125,14 +125,14 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
             value={exerciseName}
             onChange={(e) => setExerciseName(e.target.value)}
             placeholder={t("exercises.request.exercisePlaceholder")}
-            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-xl text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
 
         <button
           onClick={handleSubmit}
           disabled={!muscleId || !exerciseName.trim() || loading}
-          className="w-full py-2.5 rounded-xl bg-primary text-white font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-full py-2.5 rounded-md bg-primary text-white font-bold text-xs tracking-wide hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
           {loading
             ? t("exercises.request.sending")
@@ -190,7 +190,7 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
     >
       <div className="flex flex-col gap-3">
         <div>
-          <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
+          <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
             {t("exercises.request.muscleName")}
           </p>
           <input
@@ -198,12 +198,12 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
             value={muscleName}
             onChange={(e) => setMuscleName(e.target.value)}
             placeholder={t("exercises.request.musclePlaceholder")}
-            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-xl text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
 
         <div>
-          <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
+          <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
             {t("exercises.request.firstExercise")}
           </p>
           <input
@@ -211,14 +211,14 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
             value={exerciseName}
             onChange={(e) => setExerciseName(e.target.value)}
             placeholder={t("exercises.request.firstPlaceholder")}
-            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-xl text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
 
         <button
           onClick={handleSubmit}
           disabled={!muscleName.trim() || !exerciseName.trim() || loading}
-          className="w-full py-2.5 rounded-xl bg-primary text-white font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-full py-2.5 rounded-md bg-primary text-white font-bold text-xs tracking-wide hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
           {loading
             ? t("exercises.request.sending")

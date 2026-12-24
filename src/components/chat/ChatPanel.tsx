@@ -39,7 +39,7 @@ const EXAMPLE_PROMPT_KEYS = [
 ] as const;
 
 const ThinkingDots: React.FC = () => (
-  <div className="mr-auto max-w-[80%] px-4 py-3 rounded-2xl rounded-tl-sm bg-white/5 border border-white/8 flex items-center gap-1.5">
+  <div className="mr-auto max-w-[80%] px-4 py-3 rounded-lg rounded-tl-sm bg-white/5 border border-white/8 flex items-center gap-1.5">
     <span
       className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"
       style={{ animationDelay: "0ms" }}
@@ -68,7 +68,7 @@ const AssistantBubble: React.FC<{ content: string; cursor?: boolean }> = ({
   content,
   cursor = false,
 }) => (
-  <div className="mr-auto max-w-[80%] px-4 py-2.5 rounded-2xl rounded-tl-sm bg-white/5 border border-white/8 text-slate-200 text-sm">
+  <div className="mr-auto max-w-[80%] px-4 py-2.5 rounded-lg rounded-tl-sm bg-white/5 border border-white/8 text-slate-200 text-sm">
     <div className="prose prose-invert prose-sm max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
@@ -312,7 +312,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
             {/* Header */}
             <div className="p-4 border-b border-white/8 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-primary/20 border border-primary/30 rounded-xl flex items-center justify-center">
+                <div className="w-8 h-8 bg-primary/20 border border-primary/30 rounded-md flex items-center justify-center">
                   <Bot size={16} className="text-primary" />
                 </div>
                 <div>
@@ -348,7 +348,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                 {aiReady && (
                   <button
                     onClick={() => setMemoryOpen((v) => !v)}
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+                    className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors ${
                       memoryOpen
                         ? "text-primary bg-primary/15"
                         : "text-slate-500 hover:text-primary hover:bg-white/8"
@@ -365,14 +365,14 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                     message={t("chat.clearConfirm")}
                     onConfirm={handleClearHistory}
                     triggerLabel={t("chat.clear")}
-                    triggerClassName="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-red-400 hover:bg-white/8 transition-colors"
+                    triggerClassName="w-8 h-8 rounded-md flex items-center justify-center text-slate-500 hover:text-red-400 hover:bg-white/8 transition-colors"
                   >
                     <Trash2 size={15} />
                   </ConfirmButton>
                 )}
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/8 transition-colors"
+                  className="w-8 h-8 rounded-md flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/8 transition-colors"
                   aria-label={t("chat.close")}
                 >
                   <X size={18} />
@@ -399,7 +399,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                       <div
                         className={`${
                           i % 2 === 0 ? "mr-auto" : "ml-auto"
-                        } max-w-[80%] px-4 py-3 rounded-2xl ${
+                        } max-w-[80%] px-4 py-3 rounded-lg ${
                           i % 2 === 0
                             ? "rounded-tl-sm bg-white/5 border border-white/8"
                             : "rounded-tr-sm bg-primary/20 border border-primary/20"
@@ -418,7 +418,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
               ) : isEmpty && aiFailed ? (
                 /* The ai-server never responded — surface an explicit error */
                 <div className="flex flex-col items-center justify-center h-full gap-4 py-8">
-                  <div className="w-14 h-14 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center justify-center">
+                  <div className="w-14 h-14 bg-red-500/10 border border-red-500/20 rounded-lg flex items-center justify-center">
                     <Bot size={24} className="text-red-400" />
                   </div>
                   <div className="text-center">
@@ -431,7 +431,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   </div>
                   <button
                     onClick={handleRetryWakeup}
-                    className="btn-primary px-4 py-2 rounded-xl text-sm font-semibold"
+                    className="btn-primary px-4 py-2 rounded-md text-sm font-semibold"
                   >
                     {t("common.retry")}
                   </button>
@@ -458,7 +458,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                         />
                       ))}
                     </div>
-                    <span className="text-slate-600 text-[10px] font-mono mt-2">
+                    <span className="text-slate-600 text-xs font-mono mt-2">
                       {aiElapsed}s
                     </span>
                   </div>
@@ -466,7 +466,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
               ) : isEmpty ? (
                 /* Empty state */
                 <div className="flex flex-col items-center justify-center h-full gap-6 py-8">
-                  <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center">
+                  <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center">
                     <Sparkles size={28} className="text-primary" />
                   </div>
                   <div className="text-center">
@@ -482,7 +482,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                       <button
                         key={key}
                         onClick={() => handleExampleClick(t(key))}
-                        className="cursor-pointer px-3 py-2 rounded-xl bg-white/5 border border-white/8 text-sm text-slate-300 hover:bg-white/10 hover:border-primary/30 transition-all text-left"
+                        className="cursor-pointer px-3 py-2 rounded-md bg-white/5 border border-white/8 text-sm text-slate-300 hover:bg-white/10 hover:border-primary/30 transition-all text-left"
                       >
                         {t(key)}
                       </button>
@@ -495,7 +495,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                     msg.role === "user" ? (
                       <div
                         key={i}
-                        className="ml-auto max-w-[80%] px-4 py-2.5 rounded-2xl rounded-tr-sm bg-primary/20 border border-primary/20 text-white text-sm whitespace-pre-wrap"
+                        className="ml-auto max-w-[80%] px-4 py-2.5 rounded-lg rounded-tr-sm bg-primary/20 border border-primary/20 text-white text-sm whitespace-pre-wrap"
                       >
                         {msg.content}
                       </div>
@@ -514,7 +514,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
 
                   {/* Error message */}
                   {errorMessage && (
-                    <div className="mr-auto max-w-[80%] px-4 py-2.5 rounded-2xl rounded-tl-sm bg-danger/10 border border-danger/20 text-red-300 text-sm">
+                    <div className="mr-auto max-w-[80%] px-4 py-2.5 rounded-lg rounded-tl-sm bg-danger/10 border border-danger/20 text-red-300 text-sm">
                       {errorMessage}
                     </div>
                   )}
@@ -527,7 +527,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                 allowance is spent, so the history stays visible above it. */}
             {rateLimitReached ? (
               <div className="p-4 border-t border-white/8 shrink-0 flex items-center gap-3">
-                <div className="w-10 h-10 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 bg-amber-500/10 border border-amber-500/20 rounded-md flex items-center justify-center shrink-0">
                   <span className="text-xl">⏳</span>
                 </div>
                 <div className="min-w-0">
@@ -549,7 +549,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
               <div className="p-4 border-t border-white/8 flex gap-2 items-end shrink-0 relative">
                 {input.length >= CHAT_COUNTER_THRESHOLD && (
                   <span
-                    className={`absolute right-16 top-0.5 text-[10px] tabular-nums ${
+                    className={`absolute right-16 top-0.5 text-xs tabular-nums ${
                       input.length >= CHAT_MESSAGE_MAX_LENGTH
                         ? "text-red-300"
                         : "text-slate-500"
@@ -574,7 +574,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                 <button
                   onClick={handleSend}
                   disabled={isInputBlocked || !input.trim()}
-                  className="btn-primary w-10 h-10 rounded-xl flex items-center justify-center shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="btn-primary w-10 h-10 rounded-md flex items-center justify-center shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                   aria-label={t("chat.send")}
                 >
                   <Send size={16} />

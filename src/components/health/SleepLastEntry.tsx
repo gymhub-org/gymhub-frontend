@@ -60,14 +60,14 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
       <ChartCard>
         {/* Header */}
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-8 h-8 bg-blue-500/10 rounded-xl flex items-center justify-center border border-blue-500/20 shrink-0">
+          <div className="w-8 h-8 bg-blue-500/10 rounded-md flex items-center justify-center border border-blue-500/20 shrink-0">
             <Moon size={14} className="text-blue-400" />
           </div>
           <div>
-            <h3 className="font-black text-white text-sm tracking-tight">
+            <h3 className="font-bold text-white text-sm tracking-tight">
               {t("health.sleep.lastNight")}
             </h3>
-            <p className="text-[10px] text-slate-500">{last.date}</p>
+            <p className="text-xs text-slate-500">{last.date}</p>
           </div>
         </div>
 
@@ -122,7 +122,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
                       style={{ background: p.color }}
                     />
                     <div className="min-w-0">
-                      <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+                      <p className="text-xs font-bold text-slate-500 tracking-wide">
                         {t(p.labelKey)}
                       </p>
                       <p className="text-xs font-bold text-white">
@@ -140,26 +140,26 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
             {/* Summary stats */}
             <div className="border-t border-white/[0.06] pt-3 grid grid-cols-3 gap-2">
               <div>
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+                <p className="text-xs font-bold text-slate-500 tracking-wide">
                   {t("health.sleep.total")}
                 </p>
-                <p className="text-sm font-black text-white">
+                <p className="text-sm font-bold text-white">
                   {fmtMin(last.minutes_asleep)}
                 </p>
               </div>
               <div>
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+                <p className="text-xs font-bold text-slate-500 tracking-wide">
                   {t("health.sleep.efficiency")}
                 </p>
-                <p className="text-sm font-black text-white">
+                <p className="text-sm font-bold text-white">
                   {last.efficiency}%
                 </p>
               </div>
               <div>
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+                <p className="text-xs font-bold text-slate-500 tracking-wide">
                   {t("health.sleep.inBed")}
                 </p>
-                <p className="text-sm font-black text-white">
+                <p className="text-sm font-bold text-white">
                   {fmtMin(last.time_in_bed)}
                 </p>
               </div>

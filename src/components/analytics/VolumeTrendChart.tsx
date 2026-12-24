@@ -65,28 +65,28 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
       className="glass-card p-6 md:p-8"
     >
       <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary border border-primary/20">
+        <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary border border-primary/20">
           <BarChart2 size={22} />
         </div>
         <div>
-          <h3 className="font-black text-white text-lg tracking-tight">
+          <h3 className="font-bold text-white text-lg tracking-tight">
             {t("analytics.volume.title")}
           </h3>
-          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
+          <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
             {t("analytics.volume.subtitle")}
           </p>
           {hasLegacy && hasLoad && (
-            <p className="text-[10px] text-slate-600 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               {t("analytics.volume.legacyNote")}
             </p>
           )}
         </div>
         {avg > 0 && (
           <div className="ml-auto text-right shrink-0">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+            <p className="text-xs font-bold text-slate-500 tracking-wide">
               {t("analytics.average")}
             </p>
-            <p className="text-2xl font-black text-primary tabular-nums">
+            <p className="text-2xl font-bold text-primary tabular-nums">
               {fmtVolume(avg, decimal)}
             </p>
           </div>

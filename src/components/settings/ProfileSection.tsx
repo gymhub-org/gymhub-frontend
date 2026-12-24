@@ -52,10 +52,10 @@ const ProfileSection: React.FC = () => {
             <img
               src={safeImageUrl(user?.picture_url)}
               alt={user?.name}
-              className="w-20 h-20 rounded-[1.5rem] shadow-2xl border-4 border-white/5"
+              className="w-20 h-20 rounded-lg shadow-lg border-4 border-white/5"
             />
           ) : (
-            <div className="w-20 h-20 bg-gradient-to-br from-primary to-secondary text-white rounded-[1.5rem] flex items-center justify-center text-3xl font-black shadow-2xl">
+            <div className="w-20 h-20 bg-primary text-white rounded-lg flex items-center justify-center text-3xl font-bold shadow-lg">
               {user?.name?.charAt(0)}
             </div>
           )}
@@ -65,16 +65,16 @@ const ProfileSection: React.FC = () => {
         </div>
 
         <div className="text-center md:text-left flex-1 space-y-3">
-          <h2 className="text-2xl font-black text-white tracking-tight">
+          <h2 className="text-2xl font-bold text-white tracking-tight">
             {user?.name}
           </h2>
           <div className="flex flex-wrap justify-center md:justify-start gap-2">
-            <span className="px-3 py-1 bg-white/5 text-[9px] font-black text-slate-400 rounded-lg border border-white/5 uppercase tracking-widest flex items-center gap-2">
+            <span className="px-3 py-1 bg-white/5 text-xs font-bold text-slate-400 rounded-md border border-white/5 tracking-wide flex items-center gap-2">
               <Mail size={11} />
               {user?.email}
             </span>
             {user?.is_root === 1 && (
-              <span className="px-3 py-1 bg-danger/10 text-[9px] font-black text-danger rounded-lg border border-danger/20 uppercase tracking-widest flex items-center gap-2">
+              <span className="px-3 py-1 bg-danger/10 text-xs font-bold text-danger rounded-md border border-danger/20 tracking-wide flex items-center gap-2">
                 <Shield size={11} />
                 {t("settings.admin")}
               </span>
@@ -83,7 +83,7 @@ const ProfileSection: React.FC = () => {
 
           {/* Height field */}
           <div className="flex items-center gap-2 justify-center md:justify-start">
-            <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl px-2 py-1.5">
+            <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-md px-2 py-1.5">
               <Ruler size={13} className="text-slate-500 shrink-0" />
               <input
                 type="number"
@@ -92,14 +92,14 @@ const ProfileSection: React.FC = () => {
                 placeholder={t("settings.height.placeholder")}
                 value={heightInput}
                 onChange={(e) => setHeightInput(e.target.value)}
-                className="w-16 bg-transparent text-xs text-white font-black outline-none placeholder:text-slate-600"
+                className="w-16 bg-transparent text-xs text-white font-bold outline-none placeholder:text-slate-600"
               />
-              <span className="text-[10px] text-slate-500 font-bold">cm</span>
+              <span className="text-xs text-slate-500 font-bold">cm</span>
             </div>
             <button
               onClick={handleSaveHeight}
               disabled={heightSaving || !heightInput}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-wider hover:bg-primary hover:text-white transition-all disabled:opacity-40"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-md bg-primary/10 text-primary border border-primary/20 text-xs font-bold tracking-wide hover:bg-primary hover:text-white transition-all disabled:opacity-40"
             >
               {heightSaving ? (
                 <RefreshCw size={11} className="animate-spin" />
@@ -113,13 +113,12 @@ const ProfileSection: React.FC = () => {
 
         <button
           onClick={logout}
-          className="flex items-center gap-2 px-5 py-3 rounded-xl bg-danger/10 text-danger border border-danger/20 hover:bg-danger hover:text-white transition-all font-black text-[10px] uppercase tracking-[0.2em] shrink-0"
+          className="flex items-center gap-2 px-5 py-3 rounded-md bg-danger/10 text-danger border border-danger/20 hover:bg-danger hover:text-white transition-all font-bold text-xs tracking-wide shrink-0"
         >
           <LogOut size={14} />
           {t("settings.logout")}
         </button>
       </div>
-      <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 blur-[60px] -z-10 group-hover:bg-primary/10 transition-all duration-700" />
     </section>
   );
 };

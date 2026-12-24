@@ -44,14 +44,14 @@ const ExerciseRequestSection: React.FC = () => {
     <>
       <section className="glass-card p-5 flex flex-col gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-primary/10 text-primary rounded-xl flex items-center justify-center border border-primary/20 shrink-0">
+          <div className="w-9 h-9 bg-primary/10 text-primary rounded-md flex items-center justify-center border border-primary/20 shrink-0">
             <Dumbbell size={18} />
           </div>
           <div>
-            <h3 className="text-sm font-black text-white uppercase tracking-tighter">
+            <h3 className="text-sm font-bold text-white tracking-tighter">
               {t("settings.requests.title")}
             </h3>
-            <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
+            <p className="text-xs text-slate-500 leading-snug mt-0.5">
               {t("settings.requests.subtitle")}
             </p>
           </div>
@@ -76,14 +76,14 @@ const ExerciseRequestSection: React.FC = () => {
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => setShowExerciseModal(true)}
-            className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-primary/10 hover:border-primary/30 text-slate-400 hover:text-primary font-black text-[9px] uppercase tracking-widest transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-md bg-white/5 border border-white/5 hover:bg-primary/10 hover:border-primary/30 text-slate-400 hover:text-primary font-bold text-xs tracking-wide transition-all"
           >
             <Plus size={12} />
             {t("exercises.cta.exercise")}
           </button>
           <button
             onClick={() => setShowMuscleModal(true)}
-            className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-primary/10 hover:border-primary/30 text-slate-400 hover:text-primary font-black text-[9px] uppercase tracking-widest transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-md bg-white/5 border border-white/5 hover:bg-primary/10 hover:border-primary/30 text-slate-400 hover:text-primary font-bold text-xs tracking-wide transition-all"
           >
             <Plus size={12} />
             {t("exercises.cta.muscle")}
@@ -93,14 +93,14 @@ const ExerciseRequestSection: React.FC = () => {
         {/* Pendientes */}
         {pending.length > 0 && (
           <div className="flex flex-col gap-2">
-            <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em]">
+            <p className="text-xs font-bold text-slate-600 tracking-wide">
               {t("settings.requests.pendingHeader")}
             </p>
             <div className="flex flex-col gap-1.5">
               {pending.map((req) => (
                 <div
                   key={req.id}
-                  className="flex flex-col px-3 py-2 bg-white/[0.02] rounded-xl border border-white/[0.04]"
+                  className="flex flex-col px-3 py-2 bg-white/[0.02] rounded-md border border-white/[0.04]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <RequestSummary
@@ -108,7 +108,7 @@ const ExerciseRequestSection: React.FC = () => {
                       muscleKey="settings.requests.newMuscle"
                     />
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="flex items-center gap-1 text-[9px] font-black text-amber-400 uppercase tracking-widest">
+                      <span className="flex items-center gap-1 text-xs font-bold text-amber-400 tracking-wide">
                         <Clock size={10} />
                         {t("settings.requests.pending")}
                       </span>
@@ -116,14 +116,14 @@ const ExerciseRequestSection: React.FC = () => {
                         onClick={() =>
                           setEditingId(editingId === req.id ? null : req.id)
                         }
-                        className="p-1 rounded-lg text-slate-500 hover:text-primary hover:bg-primary/10 transition-all"
+                        className="p-1 rounded-md text-slate-500 hover:text-primary hover:bg-primary/10 transition-all"
                         title={t("settings.requests.editName")}
                       >
                         <Pencil size={11} />
                       </button>
                       <button
                         onClick={() => handleDelete(req.id)}
-                        className="p-1 rounded-lg text-slate-500 hover:text-danger hover:bg-danger/10 transition-all"
+                        className="p-1 rounded-md text-slate-500 hover:text-danger hover:bg-danger/10 transition-all"
                         title={t("common.delete")}
                       >
                         <Trash2 size={11} />
@@ -155,19 +155,19 @@ const ExerciseRequestSection: React.FC = () => {
               {rejected.map((req) => (
                 <div
                   key={req.id}
-                  className="flex items-center justify-between px-3 py-2 bg-danger/[0.03] rounded-xl border border-danger/[0.08]"
+                  className="flex items-center justify-between px-3 py-2 bg-danger/[0.03] rounded-md border border-danger/[0.08]"
                 >
                   <RequestSummary
                     req={req}
                     muscleKey="settings.requests.newMuscle"
                   >
                     {req.rejection_reason && (
-                      <span className="text-[9px] text-danger/70 truncate">
+                      <span className="text-xs text-danger/70 truncate">
                         {req.rejection_reason}
                       </span>
                     )}
                   </RequestSummary>
-                  <span className="flex items-center gap-1 text-[9px] font-black text-danger uppercase tracking-widest shrink-0">
+                  <span className="flex items-center gap-1 text-xs font-bold text-danger tracking-wide shrink-0">
                     <XCircle size={10} />
                     {t("settings.requests.rejectedOne")}
                   </span>
@@ -186,19 +186,19 @@ const ExerciseRequestSection: React.FC = () => {
               {approved.map((req) => (
                 <div
                   key={req.id}
-                  className="flex items-center justify-between px-3 py-2 bg-accent/[0.03] rounded-xl border border-accent/[0.08]"
+                  className="flex items-center justify-between px-3 py-2 bg-accent/[0.03] rounded-md border border-accent/[0.08]"
                 >
                   <RequestSummary
                     req={req}
                     muscleKey="settings.requests.muscle"
                   >
                     {req.reviewed_at && (
-                      <span className="text-[9px] text-slate-600 truncate">
+                      <span className="text-xs text-slate-600 truncate">
                         {shortDate(new Date(req.reviewed_at))}
                       </span>
                     )}
                   </RequestSummary>
-                  <span className="flex items-center gap-1 text-[9px] font-black text-accent uppercase tracking-widest shrink-0">
+                  <span className="flex items-center gap-1 text-xs font-bold text-accent tracking-wide shrink-0">
                     <CheckCircle2 size={10} />
                     {t("settings.requests.approvedOne")}
                   </span>

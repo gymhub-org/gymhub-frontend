@@ -118,31 +118,31 @@ const DayDetailModal: React.FC<Props> = ({
           onClose={handleClose}
           labelledBy={titleId}
           backdropClassName="bg-black/95"
-          panelClassName="bg-surface rounded-t-[2.5rem] sm:rounded-[2.5rem] border border-white/10 shadow-2xl w-full sm:max-w-md max-h-[90vh] flex flex-col"
+          panelClassName="bg-surface rounded-t-lg sm:rounded-lg border border-white/10 shadow-lg w-full sm:max-w-md max-h-[90vh] flex flex-col"
         >
           {/* Modal header */}
-          <div className="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02] rounded-t-[2.5rem]">
+          <div className="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02] rounded-t-lg">
             <div>
-              <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-widest mb-0.5">
+              <p className="text-xs font-semibold text-slate-500 tracking-wide mb-0.5">
                 {date(selectedDay.date, "PPP")}
               </p>
               <h3
                 id={titleId}
-                className="text-lg font-black text-white tracking-tight uppercase leading-none"
+                className="text-lg font-bold text-white tracking-tight leading-none"
               >
                 {selectedDay.workouts[0]?.title || t("calendar.day.session")}
               </h3>
               <div className="flex items-center gap-2 mt-1.5">
                 <span className="flex items-center gap-1">
                   <div className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-                  <span className="text-[8px] font-bold text-slate-600 uppercase tracking-widest">
+                  <span className="text-xs font-bold text-slate-600 tracking-wide">
                     {t("calendar.day.sourceDb")}
                   </span>
                 </span>
                 {selectedDay.workouts.some((w) => w.google_event_id) && (
                   <span className="flex items-center gap-1">
                     <CalIcon size={9} className="text-slate-500" />
-                    <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">
+                    <span className="text-xs font-bold text-slate-500 tracking-wide">
                       {t("calendar.day.sourceCalendar")}
                     </span>
                   </span>
@@ -150,7 +150,7 @@ const DayDetailModal: React.FC<Props> = ({
                 {selectedDay.workouts.some((w) => w.health_data) && (
                   <span className="flex items-center gap-1">
                     <Activity size={9} className="text-blue-400/70" />
-                    <span className="text-[8px] font-bold text-blue-400/70 uppercase tracking-widest">
+                    <span className="text-xs font-bold text-blue-400/70 tracking-wide">
                       {t("calendar.day.sourceHealth")}
                     </span>
                   </span>
@@ -168,7 +168,7 @@ const DayDetailModal: React.FC<Props> = ({
                     {!future && !isCardioWorkout(w) && notEditing && (
                       <button
                         onClick={() => onEnterEdit(w)}
-                        className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
+                        className="p-2 hover:bg-white/5 rounded-md transition-colors text-slate-500 hover:text-primary"
                         title={t("calendar.day.editExercises")}
                         aria-label={t("calendar.day.editExercises")}
                       >
@@ -178,7 +178,7 @@ const DayDetailModal: React.FC<Props> = ({
                     {future && notEditing && (
                       <button
                         onClick={() => startTimeEdit(w)}
-                        className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
+                        className="p-2 hover:bg-white/5 rounded-md transition-colors text-slate-500 hover:text-primary"
                         title={t("calendar.day.editTime")}
                         aria-label={t("calendar.day.editTime")}
                       >
@@ -188,7 +188,7 @@ const DayDetailModal: React.FC<Props> = ({
                     {notEditing && (
                       <button
                         onClick={() => toggleConfirm(w.id)}
-                        className={`p-2 rounded-xl transition-colors ${
+                        className={`p-2 rounded-md transition-colors ${
                           deleteConfirmId === w.id
                             ? "bg-danger/15 text-danger"
                             : "hover:bg-white/5 text-slate-500 hover:text-danger"
@@ -204,7 +204,7 @@ const DayDetailModal: React.FC<Props> = ({
               })}
               <button
                 onClick={handleClose}
-                className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-white ml-1"
+                className="p-2 hover:bg-white/5 rounded-md transition-colors text-slate-500 hover:text-white ml-1"
                 title={t("common.close")}
                 aria-label={t("common.close")}
               >
@@ -224,7 +224,7 @@ const DayDetailModal: React.FC<Props> = ({
               return (
                 <div key={wIdx}>
                   {selectedDay.workouts.length > 1 && (
-                    <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-3">
+                    <p className="text-xs font-bold text-slate-600 tracking-wide mb-3">
                       {workout.title} ·{" "}
                       {format(parseWorkoutTime(workout.start_time), "HH:mm")}
                     </p>
@@ -251,10 +251,10 @@ const DayDetailModal: React.FC<Props> = ({
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 border-t border-white/5 bg-black/20 rounded-b-[2.5rem]">
+          <div className="px-6 py-4 border-t border-white/5 bg-black/20 rounded-b-lg">
             {deleteConfirmId ? (
               <div className="space-y-3">
-                <p className="text-[10px] font-bold text-danger text-center leading-relaxed">
+                <p className="text-xs font-bold text-danger text-center leading-relaxed">
                   {t("calendar.day.deleteTitle")}
                   {selectedDay.workouts.find((w) => w.id === deleteConfirmId)
                     ?.google_event_id && (
@@ -296,7 +296,7 @@ const DayDetailModal: React.FC<Props> = ({
             ) : (
               <button
                 onClick={handleClose}
-                className="w-full py-3 rounded-2xl bg-primary text-white font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:bg-primary/90 transition-all"
+                className="w-full py-3 rounded-lg bg-primary text-white font-bold text-xs tracking-wide shadow-xl hover:bg-primary/90 transition-all"
               >
                 {t("common.close")}
               </button>
@@ -331,11 +331,11 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col items-center gap-2">
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+          <p className="text-xs font-bold text-slate-500 tracking-wide">
             {t("calendar.day.start")}
           </p>
           <div
-            className="flex items-center gap-1 rounded-2xl px-2 py-1"
+            className="flex items-center gap-1 rounded-lg px-2 py-1"
             style={{ background: "rgba(255,255,255,0.03)" }}
           >
             <WheelPicker
@@ -343,7 +343,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
               selectedIndex={timeEdit.startH}
               onChange={(h) => onChange({ ...timeEdit, startH: h })}
             />
-            <span className="text-2xl font-black text-slate-600 pb-0.5">:</span>
+            <span className="text-2xl font-bold text-slate-600 pb-0.5">:</span>
             <WheelPicker
               items={MINUTES}
               selectedIndex={timeEdit.startM}
@@ -353,11 +353,11 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
         </div>
 
         <div className="flex flex-col items-center gap-2">
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+          <p className="text-xs font-bold text-slate-500 tracking-wide">
             {t("calendar.day.end")}
           </p>
           <div
-            className="flex items-center gap-1 rounded-2xl px-2 py-1"
+            className="flex items-center gap-1 rounded-lg px-2 py-1"
             style={{ background: "rgba(255,255,255,0.03)" }}
           >
             <WheelPicker
@@ -365,7 +365,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
               selectedIndex={timeEdit.endH}
               onChange={(h) => onChange({ ...timeEdit, endH: h })}
             />
-            <span className="text-2xl font-black text-slate-600 pb-0.5">:</span>
+            <span className="text-2xl font-bold text-slate-600 pb-0.5">:</span>
             <WheelPicker
               items={MINUTES}
               selectedIndex={timeEdit.endM}
@@ -377,7 +377,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
 
       {muscleGroups.length > 0 && (
         <div className="space-y-3">
-          <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest">
+          <p className="text-xs font-bold text-slate-600 tracking-wide">
             {t("calendar.day.muscleGroups")}
           </p>
           {muscleGroups.map((mg) => (
@@ -387,7 +387,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
                 {mg.exercises.map((eg) => (
                   <span
                     key={eg.name}
-                    className="px-2.5 py-1 rounded-xl bg-white/[0.04] border border-white/8 text-[10px] font-semibold text-slate-400 first-letter:uppercase inline-block"
+                    className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/8 text-xs font-semibold text-slate-400 first-letter:uppercase inline-block"
                   >
                     {eg.name}
                   </span>

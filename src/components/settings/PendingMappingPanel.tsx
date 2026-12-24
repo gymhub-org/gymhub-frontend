@@ -61,15 +61,13 @@ const MergeForm: React.FC<{
 
   if (state === "loading")
     return (
-      <p className="text-[10px] text-slate-500">
-        {t("pending.targetsLoading")}
-      </p>
+      <p className="text-xs text-slate-500">{t("pending.targetsLoading")}</p>
     );
   if (state === "error")
     return <ErrorState title={t("pending.targetsError")} onRetry={load} />;
   if (targets.length === 0)
     return (
-      <p className="text-[10px] text-slate-500">{t("pending.targetsEmpty")}</p>
+      <p className="text-xs text-slate-500">{t("pending.targetsEmpty")}</p>
     );
 
   return (
@@ -78,7 +76,7 @@ const MergeForm: React.FC<{
         aria-label={t("pending.mergeInto", { name: pending.name })}
         value={targetName}
         onChange={(e) => setTargetName(e.target.value)}
-        className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-xs text-white"
+        className="bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs text-white"
       >
         <option value="" className="bg-surface">
           {t("pending.mergePick")}
@@ -92,13 +90,13 @@ const MergeForm: React.FC<{
       <button
         onClick={merge}
         disabled={!targetName || busy}
-        className="px-3 py-1 rounded-lg bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-wider disabled:opacity-40"
+        className="px-3 py-1 rounded-md bg-primary/10 text-primary border border-primary/20 text-xs font-bold tracking-wide disabled:opacity-40"
       >
         {t("pending.mergeConfirm")}
       </button>
       <button
         onClick={onCancel}
-        className="text-[10px] font-black text-slate-500 hover:text-white"
+        className="text-xs font-bold text-slate-500 hover:text-white"
       >
         {t("common.cancel")}
       </button>
@@ -162,14 +160,14 @@ const PendingMappingPanel: React.FC = () => {
       {items.map((item) => (
         <li
           key={item.id}
-          className="bg-white/[0.02] border border-white/5 rounded-xl p-3 space-y-2"
+          className="bg-white/[0.02] border border-white/5 rounded-md p-3 space-y-2"
         >
           <div className="flex flex-wrap items-center gap-2">
             <div className="min-w-0 mr-auto">
-              <p className="text-sm font-black text-white truncate">
+              <p className="text-sm font-bold text-white truncate">
                 {item.name}
               </p>
-              <p className="text-[10px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 {t("pending.summary", {
                   muscle: item.muscle_name ?? t("pending.noMuscle"),
                   sets: item.sets,
@@ -180,14 +178,14 @@ const PendingMappingPanel: React.FC = () => {
             <button
               onClick={() => approve(item)}
               disabled={approving === item.id}
-              className="flex items-center gap-1 px-3 py-1 rounded-lg bg-accent/10 text-accent border border-accent/20 text-[10px] font-black uppercase tracking-wider disabled:opacity-40"
+              className="flex items-center gap-1 px-3 py-1 rounded-md bg-accent/10 text-accent border border-accent/20 text-xs font-bold tracking-wide disabled:opacity-40"
             >
               <Check size={11} />
               {t("pending.approve")}
             </button>
             <button
               onClick={() => setMerging(merging === item.id ? null : item.id)}
-              className="flex items-center gap-1 px-3 py-1 rounded-lg bg-white/5 text-slate-300 border border-white/10 text-[10px] font-black uppercase tracking-wider"
+              className="flex items-center gap-1 px-3 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10 text-xs font-bold tracking-wide"
             >
               <GitMerge size={11} />
               {t("pending.merge")}

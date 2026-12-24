@@ -68,14 +68,14 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary border border-primary/20">
+          <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary border border-primary/20">
             <TrendingUp size={24} />
           </div>
           <div>
-            <h3 className="font-black text-white text-lg tracking-tight">
+            <h3 className="font-bold text-white text-lg tracking-tight">
               {t("analytics.weight.title")}
             </h3>
-            <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
+            <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
               {t("analytics.weight.subtitle")}
             </p>
           </div>
@@ -92,7 +92,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
         <div className="relative w-full sm:w-80">
           <button
             onClick={() => setIsOpen((o) => !o)}
-            className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-white/10 bg-black/30 text-sm font-semibold text-white hover:border-primary/40 transition-all"
+            className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-lg border border-white/10 bg-black/30 text-sm font-semibold text-white hover:border-primary/40 transition-all"
           >
             <span className="truncate">
               {selectedEx
@@ -112,7 +112,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.15 }}
-                className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl border border-white/10 overflow-hidden shadow-2xl"
+                className="absolute top-full left-0 right-0 mt-2 z-50 rounded-lg border border-white/10 overflow-hidden shadow-lg"
                 style={{ background: "#0d1526" }}
               >
                 <div className="max-h-64 overflow-y-auto no-scrollbar py-1">
@@ -145,7 +145,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
 
       {!selectedExercise && !loading ? (
         <div
-          className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-4 text-center border border-dashed border-white/[0.06] rounded-2xl`}
+          className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-4 text-center border border-dashed border-white/[0.06] rounded-lg`}
         >
           <TrendingUp size={36} className="text-slate-700" />
           <p className="text-slate-500 text-sm">{t("analytics.weight.pick")}</p>
@@ -154,7 +154,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
         <SkeletonChartArea height={CHART_HEIGHTS.LARGE} />
       ) : weightError ? (
         <div
-          className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-2xl`}
+          className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-lg`}
         >
           <AlertCircle size={28} className="text-red-500/50" />
           <p className="text-slate-500 text-sm">
@@ -171,7 +171,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
         </div>
       ) : weightData.length === 0 ? (
         <div
-          className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-4 text-center border border-dashed border-white/[0.06] rounded-2xl`}
+          className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-4 text-center border border-dashed border-white/[0.06] rounded-lg`}
         >
           <TrendingUp size={36} className="text-slate-700" />
           <p className="text-slate-500 text-sm">

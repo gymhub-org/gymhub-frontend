@@ -29,23 +29,23 @@ const ExerciseModal: React.FC = () => {
           labelledBy={titleId}
           layer="stacked"
           backdropClassName="bg-black/75"
-          panelClassName="glass-card w-full sm:max-w-4xl max-h-[90vh] overflow-y-auto rounded-b-none sm:rounded-2xl"
+          panelClassName="glass-card w-full sm:max-w-4xl max-h-[90vh] overflow-y-auto rounded-b-none sm:rounded-lg"
         >
           <div>
             {/* Title bar */}
             <div className="flex items-center gap-3 px-5 py-4 border-b border-white/[0.06]">
-              <div className="w-8 h-8 bg-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/15 shrink-0">
+              <div className="w-8 h-8 bg-primary/10 rounded-md flex items-center justify-center text-primary border border-primary/15 shrink-0">
                 <Dumbbell size={14} />
               </div>
               <div className="flex-1 min-w-0">
                 <p
                   id={titleId}
-                  className="text-sm font-black text-white first-letter:uppercase tracking-tight truncate"
+                  className="text-sm font-bold text-white first-letter:uppercase tracking-tight truncate"
                 >
                   {modalInfo.name}
                 </p>
                 {modalInfo.muscleName && (
-                  <p className="text-[10px] text-slate-500 first-letter:uppercase mt-0.5">
+                  <p className="text-xs text-slate-500 first-letter:uppercase mt-0.5">
                     {modalInfo.muscleName}
                   </p>
                 )}
@@ -53,9 +53,9 @@ const ExerciseModal: React.FC = () => {
               {modalInfo.pr && (
                 <div className="flex items-center gap-1.5 shrink-0">
                   <Trophy size={12} className="text-primary" />
-                  <span className="text-sm font-black text-white tabular-nums">
+                  <span className="text-sm font-bold text-white tabular-nums">
                     {modalInfo.pr.max_value}
-                    <span className="text-[10px] text-slate-400 font-semibold ml-0.5">
+                    <span className="text-xs text-slate-400 font-semibold ml-0.5">
                       {measurementLabel(modalInfo.pr.measurement, t)}
                     </span>
                   </span>
@@ -64,7 +64,7 @@ const ExerciseModal: React.FC = () => {
               <button
                 onClick={closeModal}
                 aria-label={t("common.close")}
-                className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all shrink-0 ml-1"
+                className="w-7 h-7 rounded-md bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all shrink-0 ml-1"
               >
                 <X size={14} />
               </button>
@@ -76,11 +76,11 @@ const ExerciseModal: React.FC = () => {
             </div>
 
             {/* Media: same card style as the detail above */}
-            <div className="m-5 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+            <div className="m-5 p-4 rounded-lg bg-white/[0.02] border border-white/[0.06]">
               {mediaState === "loading" ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <SkeletonBlock className="h-48 rounded-2xl" />
-                  <SkeletonBlock className="h-48 rounded-2xl" />
+                  <SkeletonBlock className="h-48 rounded-lg" />
+                  <SkeletonBlock className="h-48 rounded-lg" />
                 </div>
               ) : mediaState === "error" ? (
                 <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
@@ -105,7 +105,7 @@ const ExerciseModal: React.FC = () => {
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:h-88">
                   {imageUrl && (
-                    <div className="relative rounded-2xl overflow-hidden border border-white/8 bg-black flex items-center justify-center h-56 sm:h-full">
+                    <div className="relative rounded-lg overflow-hidden border border-white/8 bg-black flex items-center justify-center h-56 sm:h-full">
                       {/* Blurred background */}
                       <img
                         src={imageUrl}
@@ -138,7 +138,7 @@ const ExerciseModal: React.FC = () => {
                       return videoId ? (
                         <div
                           key={vi}
-                          className="sm:flex-1 rounded-2xl overflow-hidden border border-white/8"
+                          className="sm:flex-1 rounded-lg overflow-hidden border border-white/8"
                         >
                           <iframe
                             src={`https://www.youtube.com/embed/${videoId}`}
@@ -157,7 +157,7 @@ const ExerciseModal: React.FC = () => {
                           href={linkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-3 p-4 rounded-2xl bg-white/[0.03] border border-white/8 hover:border-primary/30 transition-all group"
+                          className="flex items-center gap-3 p-4 rounded-lg bg-white/[0.03] border border-white/8 hover:border-primary/30 transition-all group"
                         >
                           <Play size={16} className="text-primary shrink-0" />
                           <span className="text-xs text-slate-400 group-hover:text-white transition-colors">

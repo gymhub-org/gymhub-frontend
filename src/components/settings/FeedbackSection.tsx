@@ -39,14 +39,14 @@ const FeedbackSection: React.FC = () => {
   return (
     <section className="glass-card p-5 flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center border border-secondary/20 shrink-0">
+        <div className="w-9 h-9 bg-secondary/10 text-secondary rounded-md flex items-center justify-center border border-secondary/20 shrink-0">
           <MessageSquare size={18} />
         </div>
         <div>
-          <h3 className="text-sm font-black text-white uppercase tracking-tighter">
+          <h3 className="text-sm font-bold text-white tracking-tighter">
             {t("settings.feedback.title")}
           </h3>
-          <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
+          <p className="text-xs text-slate-500 leading-snug mt-0.5">
             {t("settings.feedback.subtitle")}
           </p>
         </div>
@@ -54,7 +54,7 @@ const FeedbackSection: React.FC = () => {
 
       {sent ? (
         <div className="py-6 text-center">
-          <p className="text-white font-black text-base mb-1">
+          <p className="text-white font-bold text-base mb-1">
             {t("settings.feedback.thanks")}
           </p>
           <p className="text-slate-500 text-sm mb-4">
@@ -62,7 +62,7 @@ const FeedbackSection: React.FC = () => {
           </p>
           <button
             onClick={() => setSent(false)}
-            className="text-[10px] font-black text-primary hover:text-primary/80 uppercase tracking-wider transition-colors"
+            className="text-xs font-bold text-primary hover:text-primary/80 tracking-wide transition-colors"
           >
             {t("settings.feedback.another")}
           </button>
@@ -71,7 +71,7 @@ const FeedbackSection: React.FC = () => {
         <>
           {/* Star rating */}
           <div className="flex flex-col gap-1.5">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+            <p className="text-xs font-bold text-slate-500 tracking-wide">
               {t("settings.feedback.rating")}
             </p>
             <div className="flex gap-1.5">
@@ -99,7 +99,7 @@ const FeedbackSection: React.FC = () => {
 
           {/* Message */}
           <div className="flex flex-col gap-1.5">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+            <p className="text-xs font-bold text-slate-500 tracking-wide">
               {t("settings.feedback.message")}
             </p>
             <textarea
@@ -114,7 +114,7 @@ const FeedbackSection: React.FC = () => {
           <button
             onClick={handleSubmit}
             disabled={sending || message.trim().length < 5}
-            className="self-end flex items-center gap-2 px-5 py-2.5 rounded-xl bg-secondary text-white text-[10px] font-black uppercase tracking-[0.2em] hover:bg-secondary/90 transition-all disabled:opacity-40"
+            className="self-end flex items-center gap-2 px-5 py-2.5 rounded-md bg-secondary text-white text-xs font-bold tracking-wide hover:bg-secondary/90 transition-all disabled:opacity-40"
           >
             {sending && <Loader2 size={12} className="animate-spin" />}
             {t("settings.feedback.title")}

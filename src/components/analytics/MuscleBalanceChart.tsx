@@ -77,14 +77,14 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
       className="glass-card p-6 md:p-8"
     >
       <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary border border-secondary/20">
+        <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary border border-secondary/20">
           <Layers size={22} />
         </div>
         <div>
-          <h3 className="font-black text-white text-lg tracking-tight">
+          <h3 className="font-bold text-white text-lg tracking-tight">
             {t("analytics.balance.title")}
           </h3>
-          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
+          <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
             {t("analytics.balance.subtitle")}
           </p>
         </div>

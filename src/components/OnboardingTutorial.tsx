@@ -126,7 +126,7 @@ const OnboardingTutorial: React.FC = () => {
             className="pointer-events-auto w-full sm:w-[calc(100%-2rem)] sm:max-w-lg"
           >
             <div
-              className="border-t sm:border border-white/10 shadow-2xl sm:rounded-3xl overflow-hidden"
+              className="border-t sm:border border-white/10 shadow-lg sm:rounded-lg overflow-hidden"
               style={{
                 background: "rgba(8, 12, 20, 0.97)",
                 backdropFilter: "blur(32px)",
@@ -139,7 +139,7 @@ const OnboardingTutorial: React.FC = () => {
                   <button
                     key={i}
                     onClick={() => setStep(i)}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-t-xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all shrink-0 ${
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-t-md text-xs font-bold tracking-wide whitespace-nowrap transition-all shrink-0 ${
                       i === step
                         ? "bg-primary/10 text-primary border-b-2 border-primary"
                         : "text-slate-600 hover:text-slate-400"
@@ -151,7 +151,7 @@ const OnboardingTutorial: React.FC = () => {
                 ))}
                 <button
                   onClick={dismiss}
-                  className="ml-auto shrink-0 w-7 h-7 flex items-center justify-center rounded-xl text-slate-600 hover:text-white hover:bg-white/10 transition-all mr-2 mb-1"
+                  className="ml-auto shrink-0 w-7 h-7 flex items-center justify-center rounded-md text-slate-600 hover:text-white hover:bg-white/10 transition-all mr-2 mb-1"
                 >
                   <X size={13} />
                 </button>
@@ -159,15 +159,15 @@ const OnboardingTutorial: React.FC = () => {
 
               {/* ── Mobile: compact header ── */}
               <div className="flex sm:hidden items-center gap-3 px-4 pt-4 pb-2">
-                <div className="w-7 h-7 bg-white/5 rounded-xl flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 bg-white/5 rounded-md flex items-center justify-center shrink-0">
                   {current.icon}
                 </div>
-                <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest flex-1">
+                <span className="text-xs font-bold text-slate-500 tracking-wide flex-1">
                   {step + 1} / {steps.length} — {t(current.labelKey)}
                 </span>
                 <button
                   onClick={dismiss}
-                  className="w-7 h-7 flex items-center justify-center rounded-xl text-slate-600 hover:text-white hover:bg-white/10 transition-all"
+                  className="w-7 h-7 flex items-center justify-center rounded-md text-slate-600 hover:text-white hover:bg-white/10 transition-all"
                 >
                   <X size={13} />
                 </button>
@@ -184,7 +184,7 @@ const OnboardingTutorial: React.FC = () => {
                     transition={{ duration: 0.15, ease: "easeOut" }}
                     className="space-y-1"
                   >
-                    <p className="text-sm font-black text-white tracking-tight">
+                    <p className="text-sm font-bold text-white tracking-tight">
                       {t(current.titleKey)}
                     </p>
                     <p className="text-xs text-slate-400 leading-relaxed">
@@ -221,7 +221,7 @@ const OnboardingTutorial: React.FC = () => {
                   {step > 0 && (
                     <button
                       onClick={prev}
-                      className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 transition-all"
+                      className="flex items-center gap-1 px-3 py-2 rounded-md text-xs font-bold text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 transition-all"
                     >
                       <ChevronLeft size={13} />
                       <span className="hidden sm:inline">
@@ -231,7 +231,7 @@ const OnboardingTutorial: React.FC = () => {
                   )}
                   <button
                     onClick={next}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black text-white transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold text-white transition-all"
                     style={{ background: "rgba(249,115,22,0.9)" }}
                   >
                     {isLast ? t("onboarding.start") : t("common.next")}

@@ -16,7 +16,7 @@ const HealthZonesBar: React.FC<{ data: HealthActivityData }> = ({
     <div className="space-y-1.5">
       <div className="flex items-center gap-1.5 mb-1">
         <TrendingUp size={11} className="text-slate-500" />
-        <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+        <span className="text-xs font-bold text-slate-500 tracking-wide">
           {t("workouts.zones", { total: totalAzm })}
         </span>
       </div>
@@ -45,17 +45,17 @@ const HealthZonesBar: React.FC<{ data: HealthActivityData }> = ({
       </div>
       <div className="flex gap-3">
         {f.azm_fat_burn > 0 && (
-          <span className="text-[9px] text-yellow-400/70 font-bold">
+          <span className="text-xs text-yellow-400/70 font-bold">
             {t("workouts.zoneFat", { min: f.azm_fat_burn })}
           </span>
         )}
         {f.azm_cardio > 0 && (
-          <span className="text-[9px] text-orange-400/80 font-bold">
+          <span className="text-xs text-orange-400/80 font-bold">
             {t("workouts.zoneCardio", { min: f.azm_cardio })}
           </span>
         )}
         {f.azm_peak > 0 && (
-          <span className="text-[9px] text-red-400 font-bold">
+          <span className="text-xs text-red-400 font-bold">
             {t("workouts.zonePeak", { min: f.azm_peak })}
           </span>
         )}

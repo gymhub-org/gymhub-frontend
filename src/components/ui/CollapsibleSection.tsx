@@ -9,7 +9,7 @@ interface CollapsibleSectionProps {
   children: React.ReactNode;
 }
 
-/** A small uppercase toggle that shows or hides a list underneath. */
+/** A small toggle that shows or hides a list underneath. */
 const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
   title,
   defaultOpen = false,
@@ -21,7 +21,7 @@ const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex items-center gap-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] hover:text-slate-400 transition-colors"
+        className="flex items-center gap-2 text-xs font-bold text-slate-600 tracking-wide hover:text-slate-400 transition-colors"
       >
         <motion.span
           animate={{ rotate: open ? 90 : 0 }}

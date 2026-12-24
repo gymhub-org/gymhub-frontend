@@ -81,14 +81,14 @@ const ConfirmButton: React.FC<ConfirmButtonProps> = ({
       role={popover ? "alertdialog" : undefined}
       aria-label={popover ? message : undefined}
     >
-      <p className="text-[10px] font-black text-danger text-center uppercase tracking-wider">
+      <p className="text-xs font-bold text-danger text-center tracking-wide">
         {message}
       </p>
       <div className="flex gap-2">
         <button
           onClick={() => setAsking(false)}
           disabled={busy}
-          className="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all"
+          className="flex-1 py-2 rounded-md bg-white/5 border border-white/10 text-slate-400 font-bold text-xs tracking-wide hover:bg-white/10 transition-all"
         >
           {t("common.cancel")}
         </button>
@@ -97,7 +97,7 @@ const ConfirmButton: React.FC<ConfirmButtonProps> = ({
             if ((await onConfirm()) !== false) setAsking(false);
           }}
           disabled={busy}
-          className="flex-1 py-2 rounded-xl bg-danger text-white font-black text-[10px] uppercase tracking-widest hover:bg-danger/90 transition-all disabled:opacity-40"
+          className="flex-1 py-2 rounded-md bg-danger text-white font-bold text-xs tracking-wide hover:bg-danger/90 transition-all disabled:opacity-40"
         >
           {t("common.confirm")}
         </button>

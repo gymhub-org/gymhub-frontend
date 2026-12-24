@@ -124,7 +124,7 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
           ? "↓"
           : "→";
     changeEl = (
-      <p className={`text-[10px] font-bold ${colorClass}`}>
+      <p className={`text-xs font-bold ${colorClass}`}>
         {arrow} {decimal(Math.abs(change), 1)}%{" "}
         <span className="text-slate-600 font-normal">
           {t("health.kpi.vsPrev")}
@@ -141,15 +141,15 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
       className={`glass-card p-5 border-l-2 ${borderColor} flex flex-col gap-2`}
     >
       <div
-        className={`w-9 h-9 ${iconBg} ${iconColor} ${iconBorder} rounded-xl flex items-center justify-center border transition-transform hover:scale-110`}
+        className={`w-9 h-9 ${iconBg} ${iconColor} ${iconBorder} rounded-md flex items-center justify-center border transition-transform hover:scale-110`}
       >
         {icon}
       </div>
-      <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">
+      <p className="text-xs tracking-wide text-slate-500 font-bold mt-1">
         {label}
       </p>
-      <p className="text-2xl font-black text-white leading-none">{value}</p>
-      {subValue && <p className="text-[10px] text-slate-500">{subValue}</p>}
+      <p className="text-2xl font-bold text-white leading-none">{value}</p>
+      {subValue && <p className="text-xs text-slate-500">{subValue}</p>}
       {changeEl}
     </motion.div>
   );
