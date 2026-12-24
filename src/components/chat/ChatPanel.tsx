@@ -482,7 +482,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                         : "text-slate-500 hover:text-primary hover:bg-white/8"
                     }`}
                     aria-label={t("chat.memory.aria")}
-                    title="Memoria"
+                    title={t("chat.memory.title")}
                   >
                     <Brain size={15} />
                   </button>

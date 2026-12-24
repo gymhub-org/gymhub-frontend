@@ -59,7 +59,9 @@ const Settings: React.FC = () => {
         }
       }
     } catch (err: any) {
-      setCalendarError(err.response?.data?.detail || "Error loading calendars");
+      setCalendarError(
+        err.response?.data?.detail || t("settings.calendarsError"),
+      );
     } finally {
       setLoadingCalendars(false);
     }

@@ -153,7 +153,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
       >
         <CalendarDays size={14} className="text-slate-400 shrink-0" />
         <span className="capitalize">
-          {value ? fmtDate(value, date) : "Seleccionar fecha"}
+          {value ? fmtDate(value, date) : t("calendar.create.selectDate")}
         </span>
       </button>
       <input

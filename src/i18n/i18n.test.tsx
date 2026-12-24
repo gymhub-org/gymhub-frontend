@@ -43,6 +43,23 @@ describe("translate", () => {
     const missing = Object.keys(es).filter((k) => !(k in en));
     expect(missing).toEqual([]);
   });
+
+  it("has no English text without a Spanish key", () => {
+    const orphans = Object.keys(en).filter((k) => !(k in es));
+    expect(orphans).toEqual([]);
+  });
+
+  it("uses the same {placeholders} in both languages", () => {
+    const names = (text: string) =>
+      [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    const mismatched = Object.keys(es).filter(
+      (k) =>
+        k in en &&
+        JSON.stringify(names(es[k as keyof typeof es])) !==
+          JSON.stringify(names((en as Record<string, string>)[k])),
+    );
+    expect(mismatched).toEqual([]);
+  });
 });
 
 let restore = () => {};

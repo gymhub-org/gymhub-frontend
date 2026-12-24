@@ -207,7 +207,7 @@ const DayDetailModal: React.FC<Props> = ({
                 <button
                   onClick={handleClose}
                   className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-white ml-1"
-                  title="Cerrar"
+                  title={t("common.close")}
                 >
                   <X size={18} />
                 </button>

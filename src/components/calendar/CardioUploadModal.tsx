@@ -76,7 +76,7 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
                 </div>
                 <button
                   onClick={onClose}
-                  aria-label="Cerrar"
+                  aria-label={t("common.close")}
                   className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all shrink-0"
                 >
                   <X size={14} />

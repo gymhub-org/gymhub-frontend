@@ -169,14 +169,18 @@ describe.each(CASES)(
         case "loading":
           expect(screen.queryByText("Seleccionar Calendario")).toBeNull();
           expect(screen.queryByText("Mi calendario")).toBeNull();
-          expect(screen.queryByText("Error loading calendars")).toBeNull();
+          expect(
+            screen.queryByText("Error al cargar los calendarios"),
+          ).toBeNull();
           break;
         case "empty":
           await screen.findByText("Seleccionar Calendario");
-          expect(screen.queryByText("Error loading calendars")).toBeNull();
+          expect(
+            screen.queryByText("Error al cargar los calendarios"),
+          ).toBeNull();
           break;
         case "error":
-          await screen.findByText("Error loading calendars");
+          await screen.findByText("Error al cargar los calendarios");
           expect(
             screen.getByRole("button", { name: "Reintentar" }),
           ).toBeTruthy();
@@ -219,14 +223,14 @@ describe("Settings calendar error", () => {
       calendarsFail: () => failing,
     });
     await renderSettings();
-    await screen.findByText("Error loading calendars");
+    await screen.findByText("Error al cargar los calendarios");
 
     failing = false;
     fireEvent.click(screen.getByRole("button", { name: "Reintentar" }));
 
     await screen.findByText("Mi calendario");
     await waitFor(() =>
-      expect(screen.queryByText("Error loading calendars")).toBeNull(),
+      expect(screen.queryByText("Error al cargar los calendarios")).toBeNull(),
     );
   });
 });

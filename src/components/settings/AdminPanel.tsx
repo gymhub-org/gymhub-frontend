@@ -124,10 +124,7 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
       addToast(t("settings.requests.updated"), "success");
       onSaved();
     } catch (err: any) {
-      addToast(
-        err.response?.data?.detail || t("admin.editError"),
-        "error",
-      );
+      addToast(err.response?.data?.detail || t("admin.editError"), "error");
     } finally {
       setSaving(false);
     }
@@ -183,7 +180,7 @@ const FILTER_LABELS: { id: FilterStatus; labelKey: MessageKey }[] = [
 ];
 
 const RequestsPanel: React.FC = () => {
-  const { t } = useT();
+  const { t, shortDate } = useT();
   const { addToast } = useToast();
   const [filter, setFilter] = useState<FilterStatus>("pending");
   const [requests, setRequests] = useState<ExerciseRequest[]>([]);
@@ -306,7 +303,9 @@ const RequestsPanel: React.FC = () => {
                       ? t("admin.requests.muscle", {
                           name: req.muscle?.name ?? req.muscle_id ?? "—",
                         })
-                      : t("admin.requests.newMuscle", { name: req.muscle_name ?? "—" })}
+                      : t("admin.requests.newMuscle", {
+                          name: req.muscle_name ?? "—",
+                        })}
                   </span>
                   <span className="text-[9px] text-slate-600 truncate">
                     {req.requested_by.name} · {req.requested_by.email}
@@ -320,7 +319,7 @@ const RequestsPanel: React.FC = () => {
                   )}
                 </div>
                 <span className="text-[9px] text-slate-600 shrink-0 mt-0.5">
-                  {new Date(req.created_at).toLocaleDateString()}
+                  {shortDate(new Date(req.created_at))}
                 </span>
               </div>
 
@@ -387,7 +386,7 @@ const RequestsPanel: React.FC = () => {
                         disabled={!!actioning}
                         onClick={() => setEditingId(req.id)}
                         className="flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-white/5 text-slate-400 border border-white/[0.06] font-black text-[9px] uppercase tracking-widest hover:bg-primary/10 hover:text-primary hover:border-primary/20 transition-all disabled:opacity-30"
-                        title="Editar antes de aprobar"
+                        title={t("admin.editBeforeApprove")}
                       >
                         <Pencil size={10} />
                       </button>
@@ -426,8 +425,16 @@ const AdminPanel: React.FC = () => {
   }, []);
 
   const TABS: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
-    { id: "biblioteca", label: t("admin.tab.library"), icon: <Dumbbell size={11} /> },
-    { id: "estandarizar", label: t("admin.tab.standardize"), icon: <GitMerge size={11} /> },
+    {
+      id: "biblioteca",
+      label: t("admin.tab.library"),
+      icon: <Dumbbell size={11} />,
+    },
+    {
+      id: "estandarizar",
+      label: t("admin.tab.standardize"),
+      icon: <GitMerge size={11} />,
+    },
     { id: "pendientes", label: t("pending.tab"), icon: <Inbox size={11} /> },
     {
       id: "solicitudes",
@@ -443,7 +450,11 @@ const AdminPanel: React.FC = () => {
         </span>
       ),
     },
-    { id: "datos", label: t("admin.tab.data"), icon: <DatabaseZap size={11} /> },
+    {
+      id: "datos",
+      label: t("admin.tab.data"),
+      icon: <DatabaseZap size={11} />,
+    },
     {
       id: "feedback",
       label: t("admin.tab.feedback"),

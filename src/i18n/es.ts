@@ -848,6 +848,29 @@ export const es = {
   "chat.example.record": "¿Cuál es mi récord en press banca?",
   "chat.example.cardio": "Sube los cardios pendientes de Google Health",
   "chat.example.neglected": "¿Qué músculos tengo descuidados?",
+
+  // Layout
+  "layout.openAssistant": "Abrir asistente IA",
+  "settings.calendarsError": "Error al cargar los calendarios",
+
+  // Standardize exercises
+  "standardize.search": "Buscar en {muscle}…",
+  "standardize.selected": "Seleccionados ({count})",
+  "standardize.merge": "Unificar ({count})",
+  "standardize.pickTwo": "Selecciona al menos 2 ejercicios",
+  "standardize.needName": "Escribe el nombre canónico",
+  "standardize.error": "Error al estandarizar",
+  "standardize.loadError": "No se pudieron cargar los ejercicios",
+  "standardize.noMatches": "Sin coincidencias",
+  "standardize.noExercises": "Sin ejercicios",
+  "standardize.hint":
+    "Haz clic en dos o más ejercicios equivalentes para unificarlos",
+  "standardize.mixedMuscles": "Ejercicios de grupos musculares distintos",
+  "standardize.canonicalName": "Nombre canónico",
+  "standardize.canonicalPlaceholder": "ej: press de banca",
+  "standardize.title": "Estandarizar ejercicios",
+  "standardize.subtitle":
+    "Selecciona ejercicios equivalentes y unifícalos bajo un nombre canónico",
 } as const;
 
 export type MessageKey = keyof typeof es;

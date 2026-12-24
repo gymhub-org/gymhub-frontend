@@ -831,4 +831,26 @@ export const en: Partial<Record<MessageKey, string>> = {
   "chat.example.record": "What is my bench press record?",
   "chat.example.cardio": "Upload my pending Google Health cardio",
   "chat.example.neglected": "Which muscles am I neglecting?",
+
+  // Layout
+  "layout.openAssistant": "Open the AI assistant",
+  "settings.calendarsError": "Could not load the calendars",
+
+  // Standardize exercises
+  "standardize.search": "Search in {muscle}…",
+  "standardize.selected": "Selected ({count})",
+  "standardize.merge": "Merge ({count})",
+  "standardize.pickTwo": "Select at least 2 exercises",
+  "standardize.needName": "Enter the canonical name",
+  "standardize.error": "Could not standardize",
+  "standardize.loadError": "Could not load the exercises",
+  "standardize.noMatches": "No matches",
+  "standardize.noExercises": "No exercises",
+  "standardize.hint": "Click two or more equivalent exercises to merge them",
+  "standardize.mixedMuscles": "Exercises from different muscle groups",
+  "standardize.canonicalName": "Canonical name",
+  "standardize.canonicalPlaceholder": "e.g. bench press",
+  "standardize.title": "Standardize exercises",
+  "standardize.subtitle":
+    "Select equivalent exercises and merge them under one canonical name",
 };

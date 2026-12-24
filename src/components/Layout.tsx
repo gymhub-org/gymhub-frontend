@@ -117,7 +117,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <button
             onClick={() => setChatOpen(true)}
             className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-primary rounded-2xl shadow-lg shadow-primary/30 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform md:bottom-8 md:right-8"
-            aria-label="Abrir asistente IA"
+            aria-label={t("layout.openAssistant")}
           >
             <MessageCircle size={20} />
           </button>

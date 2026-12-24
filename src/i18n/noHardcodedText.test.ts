@@ -67,6 +67,10 @@ const BRANDS =
   /Google Calendar|Google Health|Google|GymHub|GymChat|YouTube|Render|Fitbit|Gym|Hub/g;
 /** Units and symbols that read the same in every language. */
 const NEUTRAL_WORDS = new Set([
+  "error",
+  "success",
+  "info",
+  "warning",
   "kg",
   "kcal",
   "km",
@@ -267,7 +271,7 @@ describe("no hard-coded user-visible text", () => {
       .filter(
         ([, text]) =>
           /from\s+["']date-fns\/locale["']/.test(text) ||
-          /toLocale\w*String\(\s*["'`]/.test(text),
+          /toLocale(Date|Time)String\(|toLocaleString\(\s*["'`]/.test(text),
       )
       .map(([rel]) => rel);
     expect(offenders).toEqual([]);
