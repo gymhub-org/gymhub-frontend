@@ -1,3 +1,5 @@
+import { Z } from "../../constants/zIndex";
+import { useEscapeKey } from "../ui/useEscapeKey";
 import React, { type ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
@@ -266,6 +268,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     usage !== null &&
     usage.used >= usage.limit &&
     !windowElapsed;
+  useEscapeKey(open, onClose);
   const isEmpty = messages.length === 0 && !streaming && !errorMessage;
   const isInputBlocked = streaming || !aiReady || rateLimitReached;
 
@@ -276,7 +279,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
           {/* Backdrop overlay */}
           <motion.div
             key="chat-overlay"
-            className="fixed inset-0 bg-black/40 z-40"
+            className={`fixed inset-0 bg-black/40 ${Z.backdrop}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -287,7 +290,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
           {/* Chat panel */}
           <motion.div
             key="chat-panel"
-            className="fixed right-0 top-0 h-full w-full sm:w-[420px] z-50 flex flex-col"
+            className={`fixed right-0 top-0 h-full w-full sm:w-[420px] ${Z.drawer} flex flex-col`}
             style={{
               background: "rgba(15, 23, 41, 0.95)",
               backdropFilter: "blur(24px)",
