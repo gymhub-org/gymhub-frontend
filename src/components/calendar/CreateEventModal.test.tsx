@@ -27,7 +27,7 @@ const open = (onSubmit = vi.fn().mockResolvedValue(undefined)) => {
 describe("CreateEventModal", () => {
   it("asks for a muscle group before creating a single event", async () => {
     const onSubmit = open();
-    await screen.findByText("pecho");
+    await screen.findByText("Pecho");
     fireEvent.click(screen.getByRole("button", { name: "Crear evento" }));
     await screen.findByText("Selecciona al menos un grupo muscular");
     expect(onSubmit).not.toHaveBeenCalled();
@@ -35,7 +35,7 @@ describe("CreateEventModal", () => {
 
   it("submits a single event titled after the picked muscle", async () => {
     const onSubmit = open();
-    fireEvent.click(await screen.findByText("pecho"));
+    fireEvent.click(await screen.findByText("Pecho"));
     fireEvent.click(screen.getByRole("button", { name: "Crear evento" }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit.mock.calls[0][0]).toEqual([
@@ -75,6 +75,6 @@ describe("CreateEventModal", () => {
     expect(screen.queryByText("Cargando grupos musculares…")).toBeNull();
     failing = false;
     fireEvent.click(screen.getByRole("button", { name: "Reintentar" }));
-    await screen.findByText("pecho");
+    await screen.findByText("Pecho");
   });
 });

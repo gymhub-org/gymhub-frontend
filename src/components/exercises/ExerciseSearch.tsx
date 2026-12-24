@@ -4,6 +4,7 @@ import ErrorState from "../ui/ErrorState";
 import { SkeletonBlock } from "../ui/Skeleton";
 import { useT } from "../../i18n/I18nContext";
 import {
+  capitalizeFirst,
   displayName,
   exerciseService,
   type ExerciseSearchHit,
@@ -187,13 +188,13 @@ const MuscleChip: React.FC<{
     type="button"
     onClick={onClick}
     aria-pressed={active}
-    className={`px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-widest transition-all ${
+    className={`px-2.5 py-1 rounded-lg border text-[10px] font-black tracking-wide transition-all ${
       active
         ? "bg-primary/15 border-primary/40 text-primary"
         : "bg-white/[0.02] border-white/5 text-slate-500 hover:text-white hover:border-white/15"
     }`}
   >
-    {children}
+    {typeof children === "string" ? capitalizeFirst(children) : children}
   </button>
 );
 
@@ -216,12 +217,10 @@ const ResultRow: React.FC<{
       onClick={() => onSelect(hit)}
       className="w-full text-left px-3 py-2 rounded-xl bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-white/5 transition-all"
     >
-      <span className="block text-sm font-bold text-white first-letter:uppercase">
-        {name}
-      </span>
+      <span className="block text-sm font-bold text-white">{name}</span>
       <span className="flex flex-wrap gap-x-2 text-[10px] text-slate-500">
         {muscle && (
-          <span className="first-letter:uppercase inline-block">{muscle}</span>
+          <span className="inline-block">{capitalizeFirst(muscle)}</span>
         )}
         {hit.equipment && (
           <span>{infoValueLabel(t, "equipment", hit.equipment)}</span>
