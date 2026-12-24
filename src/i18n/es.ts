@@ -522,6 +522,83 @@ export const es = {
   "calendar.create.single": "Evento único",
   "calendar.create.weekly": "Planificación semanal",
   "calendar.create.error": "Error al crear los eventos",
+
+  // Units
+  "unit.kg": "kg",
+  "unit.reps": "reps",
+  "unit.seconds": "seg",
+  "unit.minutes": "min",
+
+  // Exercise modal
+  "exercise.modal.videoTitle": "{name} video {n}",
+  "exercise.modal.watchOnYoutube": "Ver video {n} en YouTube",
+  "exercise.modal.configure":
+    "Configura {youtube} y {google} en el backend para activar esta función.",
+  "exercise.modal.mediaError": "Error al cargar los recursos multimedia",
+  "exercise.modal.noMedia": "No hay media disponible para este ejercicio",
+
+  // Exercises page
+  "exercises.countOne": "{count} ejercicio",
+  "exercises.countMany": "{count} ejercicios",
+
+  // Exercises page
+  "exercises.subtitle":
+    "Biblioteca de ejercicios con récords personales y recursos multimedia",
+  "exercises.all": "Todos",
+  "exercises.emptyTitle": "Sin ejercicios",
+  "exercises.emptyBody":
+    "Sincroniza tus entrenamientos desde Google Calendar para ver tu biblioteca de ejercicios.",
+  "exercises.noRecord": "Sin récord",
+
+  // Exercise request CTA
+  "exercises.cta.title": "¿No encuentras tu ejercicio?",
+  "exercises.cta.body": "Solicítalo y el administrador lo añadirá al catálogo",
+  "exercises.cta.exercise": "Solicitar ejercicio",
+  "exercises.cta.muscle": "Solicitar músculo",
+
+  // Exercise data
+  "exercises.refreshError": "Error al actualizar los ejercicios",
+
+  // Workouts
+  "workouts.page": "Página {current} de {total}",
+  "workouts.mode.or": "O",
+  "workouts.mode.and": "Y",
+  "workouts.today": "Hoy",
+  "workouts.tomorrow": "Mañana",
+  "workouts.exerciseCount": "{count} ejercicios",
+  "workouts.zones": "Zonas activas ({total} min)",
+  "workouts.zoneFatBurnTitle": "Quema de grasa: {min} min",
+  "workouts.zoneCardioTitle": "Cardio: {min} min",
+  "workouts.zonePeakTitle": "Pico: {min} min",
+  "workouts.zoneFat": "Grasa {min}m",
+  "workouts.zoneCardio": "Cardio {min}m",
+  "workouts.zonePeak": "Pico {min}m",
+
+  // Workouts page
+  "nav.workouts": "Entrenamientos",
+  "workouts.subtitle":
+    "Historial de sesiones — sincronizado desde Google Calendar",
+  "workouts.filters": "Filtros",
+  "workouts.clear": "Limpiar",
+  "workouts.byMuscle": "Por músculo",
+  "workouts.emptyTitle": "Sin entrenamientos",
+  "workouts.emptyBody":
+    "Sincroniza tus sesiones desde Google Calendar en Ajustes.",
+  "workouts.goSettings": "Ir a Ajustes",
+  "workouts.noResults": "Sin resultados",
+  "workouts.noMatch": "Ningún entrenamiento coincide con los filtros activos.",
+  "workouts.clearFilters": "Limpiar filtros",
+  "workouts.upcoming": "Próximos",
+
+  // Workout health metrics
+  "workouts.metric.duration": "Duración",
+  "workouts.metric.calories": "Calorías",
+  "workouts.metric.avgHr": "FC Media",
+  "workouts.metric.distance": "Distancia",
+
+  // Workout card
+  "workouts.defaultTitle": "Entrenamiento",
+  "workouts.exercisesWord": "ejercicios",
 } as const;
 
 export type MessageKey = keyof typeof es;

@@ -511,4 +511,79 @@ export const en: Partial<Record<MessageKey, string>> = {
   "calendar.create.single": "Single event",
   "calendar.create.weekly": "Weekly planning",
   "calendar.create.error": "Could not create the events",
+
+  // Units
+  "unit.kg": "kg",
+  "unit.reps": "reps",
+  "unit.seconds": "sec",
+  "unit.minutes": "min",
+
+  // Exercise modal
+  "exercise.modal.videoTitle": "{name} video {n}",
+  "exercise.modal.watchOnYoutube": "Watch video {n} on YouTube",
+  "exercise.modal.configure":
+    "Set {youtube} and {google} on the backend to enable this feature.",
+  "exercise.modal.mediaError": "Could not load the media",
+  "exercise.modal.noMedia": "No media available for this exercise",
+
+  // Exercises page
+  "exercises.countOne": "{count} exercise",
+  "exercises.countMany": "{count} exercises",
+
+  // Exercises page
+  "exercises.subtitle": "Exercise library with personal records and media",
+  "exercises.all": "All",
+  "exercises.emptyTitle": "No exercises",
+  "exercises.emptyBody":
+    "Sync your workouts from Google Calendar to see your exercise library.",
+  "exercises.noRecord": "No record",
+
+  // Exercise request CTA
+  "exercises.cta.title": "Can't find your exercise?",
+  "exercises.cta.body":
+    "Request it and the administrator will add it to the catalog",
+  "exercises.cta.exercise": "Request exercise",
+  "exercises.cta.muscle": "Request muscle",
+
+  // Exercise data
+  "exercises.refreshError": "Could not refresh the exercises",
+
+  // Workouts
+  "workouts.page": "Page {current} of {total}",
+  "workouts.mode.or": "OR",
+  "workouts.mode.and": "AND",
+  "workouts.today": "Today",
+  "workouts.tomorrow": "Tomorrow",
+  "workouts.exerciseCount": "{count} exercises",
+  "workouts.zones": "Active zones ({total} min)",
+  "workouts.zoneFatBurnTitle": "Fat burn: {min} min",
+  "workouts.zoneCardioTitle": "Cardio: {min} min",
+  "workouts.zonePeakTitle": "Peak: {min} min",
+  "workouts.zoneFat": "Fat {min}m",
+  "workouts.zoneCardio": "Cardio {min}m",
+  "workouts.zonePeak": "Peak {min}m",
+
+  // Workouts page
+  "nav.workouts": "Workouts",
+  "workouts.subtitle": "Session history — synced from Google Calendar",
+  "workouts.filters": "Filters",
+  "workouts.clear": "Clear",
+  "workouts.byMuscle": "By muscle",
+  "workouts.emptyTitle": "No workouts",
+  "workouts.emptyBody": "Sync your sessions from Google Calendar in Settings.",
+  "workouts.goSettings": "Go to Settings",
+  "workouts.noResults": "No results",
+  "workouts.noMatch": "No workout matches the active filters.",
+  "workouts.clearFilters": "Clear filters",
+  "workouts.upcoming": "Upcoming",
+
+  // Workout health metrics
+  "workouts.metric.duration": "Duration",
+  "workouts.metric.calories": "Calories",
+  "workouts.metric.avgHr": "Avg HR",
+  "workouts.metric.distance": "Distance",
+
+  // Workout card
+  "workouts.defaultTitle": "Workout",
+  "workouts.exercisesWord": "exercises",
 };

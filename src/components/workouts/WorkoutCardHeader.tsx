@@ -1,17 +1,22 @@
 import React from "react";
 import { Clock } from "lucide-react";
-import { format, formatDistanceToNow, isToday, isTomorrow } from "date-fns";
-import { es } from "date-fns/locale";
+import { isToday, isTomorrow } from "date-fns";
+import type { Translate } from "../../i18n";
 import { parseWorkoutTime } from "../../utils/dateUtils";
 import { Workout } from "../../services/workout";
 import { isCardioWorkout } from "../calendar/helpers";
 import WorkoutCardIcon from "./WorkoutCardIcon";
+import { useT } from "../../i18n/I18nContext";
 
-const relativeDate = (dateStr: string): string => {
+const relativeDate = (
+  dateStr: string,
+  t: Translate,
+  relative: (date: Date) => string,
+): string => {
   const d = parseWorkoutTime(dateStr);
-  if (isToday(d)) return "Hoy";
-  if (isTomorrow(d)) return "Mañana";
-  return formatDistanceToNow(d, { locale: es, addSuffix: true });
+  if (isToday(d)) return t("workouts.today");
+  if (isTomorrow(d)) return t("workouts.tomorrow");
+  return relative(d);
 };
 
 interface WorkoutCardHeaderProps {
@@ -23,6 +28,7 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
   workout,
   isUpcoming,
 }) => {
+  const { t, date, relative } = useT();
   const cardio = isCardioWorkout(workout);
 
   return (
@@ -42,20 +48,18 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap mb-1">
           <h3 className="text-base font-black text-white tracking-tight">
-            {workout.title || "Entrenamiento"}
+            {workout.title || t("workouts.defaultTitle")}
           </h3>
           {isUpcoming && (
             <span className="px-2 py-0.5 bg-primary/10 text-primary text-[8px] font-black uppercase tracking-widest rounded-lg border border-primary/20">
-              {relativeDate(workout.start_time)}
+              {relativeDate(workout.start_time, t, relative)}
             </span>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-medium text-slate-500">
           <span className="flex items-center gap-1.5">
             <Clock size={11} className="text-primary" />
-            {format(parseWorkoutTime(workout.start_time), "PPP · HH:mm", {
-              locale: es,
-            })}
+            {date(parseWorkoutTime(workout.start_time), "PPP · HH:mm")}
           </span>
           {!cardio && workout.exercise_sets.length > 0 && (
             <span className="text-slate-600">
@@ -69,7 +73,7 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
                     .filter(Boolean),
                 ).size
               }{" "}
-              ejercicios
+              {t("workouts.exercisesWord")}
             </span>
           )}
         </div>

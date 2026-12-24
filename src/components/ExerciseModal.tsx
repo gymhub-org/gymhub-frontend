@@ -1,3 +1,4 @@
+import { measurementLabel } from "../constants/measurements";
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertCircle, Dumbbell, Play, Trophy, Video, X } from "lucide-react";
@@ -5,15 +6,10 @@ import { useExerciseModal } from "../context/ExerciseModalContext";
 import ExerciseDetail from "./exercises/ExerciseDetail";
 import { SkeletonBlock } from "./ui/Skeleton";
 import { safeHttpsUrl, safeImageUrl, youtubeEmbedId } from "../utils/url";
-
-const MEASUREMENT_LABELS: Record<string, string> = {
-  kg: "kg",
-  reps: "reps",
-  s: "seg",
-  min: "min",
-};
+import { useT } from "../i18n/I18nContext";
 
 const ExerciseModal: React.FC = () => {
+  const { t } = useT();
   const { modalInfo, media, mediaState, retryMedia, closeModal } =
     useExerciseModal();
 
@@ -81,8 +77,7 @@ const ExerciseModal: React.FC = () => {
                     <span className="text-sm font-black text-white tabular-nums">
                       {modalInfo.pr.max_value}
                       <span className="text-[10px] text-slate-400 font-semibold ml-0.5">
-                        {MEASUREMENT_LABELS[modalInfo.pr.measurement] ??
-                          modalInfo.pr.measurement}
+                        {measurementLabel(modalInfo.pr.measurement, t)}
                       </span>
                     </span>
                   </div>
@@ -111,31 +106,26 @@ const ExerciseModal: React.FC = () => {
                   <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
                     <AlertCircle size={28} className="text-red-500/60" />
                     <p className="text-sm text-slate-500">
-                      Error al cargar los recursos multimedia
+                      {t("exercise.modal.mediaError")}
                     </p>
                     <button
                       onClick={retryMedia}
                       className="text-xs text-primary hover:underline font-semibold"
                     >
-                      Reintentar
+                      {t("common.retry")}
                     </button>
                   </div>
                 ) : mediaState === "empty" ? (
                   <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
                     <Video size={28} className="text-slate-700" />
                     <p className="text-sm text-slate-500">
-                      No hay media disponible para este ejercicio
+                      {t("exercise.modal.noMedia")}
                     </p>
                     <p className="text-[10px] text-slate-600 max-w-xs">
-                      Configura{" "}
-                      <span className="font-mono text-slate-500">
-                        YOUTUBE_API_KEY
-                      </span>{" "}
-                      y{" "}
-                      <span className="font-mono text-slate-500">
-                        GOOGLE_SEARCH_API_KEY
-                      </span>{" "}
-                      en el backend para activar esta función.
+                      {t("exercise.modal.configure", {
+                        youtube: "YOUTUBE_API_KEY",
+                        google: "GOOGLE_SEARCH_API_KEY",
+                      })}
                     </p>
                   </div>
                 ) : (
@@ -178,7 +168,10 @@ const ExerciseModal: React.FC = () => {
                           >
                             <iframe
                               src={`https://www.youtube.com/embed/${videoId}`}
-                              title={`${modalInfo.name} video ${vi + 1}`}
+                              title={t("exercise.modal.videoTitle", {
+                                name: modalInfo.name,
+                                n: vi + 1,
+                              })}
                               className="w-full h-44 sm:h-full"
                               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                               allowFullScreen
@@ -194,7 +187,9 @@ const ExerciseModal: React.FC = () => {
                           >
                             <Play size={16} className="text-primary shrink-0" />
                             <span className="text-xs text-slate-400 group-hover:text-white transition-colors">
-                              Ver video {vi + 1} en YouTube
+                              {t("exercise.modal.watchOnYoutube", {
+                                n: vi + 1,
+                              })}
                             </span>
                           </a>
                         ) : null;

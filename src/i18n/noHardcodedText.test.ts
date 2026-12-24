@@ -62,6 +62,9 @@ const TEXT_PROPERTIES = new Set([
 /** Calls whose first argument is shown to the user. */
 const TEXT_CALL =
   /^(addToast|alert|set\w*(Error|Message|Msg|Phase|Status|Text|Title|Label|Notice|Feedback))$/;
+/** Product names that are written the same in every language. */
+const BRANDS =
+  /Google Calendar|Google Health|Google|GymHub|GymChat|YouTube|Render|Fitbit|Gym|Hub/g;
 /** Units and symbols that read the same in every language. */
 const NEUTRAL_WORDS = new Set([
   "kg",
@@ -89,6 +92,10 @@ const NEUTRAL_WORDS = new Set([
 
 /** True when `text` holds a real word (not just units, digits or symbols). */
 function hasWords(text: string): boolean {
+  // A message key (`nav.history`) or an ALL_CAPS identifier is not prose.
+  if (/^[a-z][A-Za-z0-9]*(\.[A-Za-z0-9_]+)+\.?$/.test(text.trim()))
+    return false;
+  text = text.replace(BRANDS, " ").replace(/\b[A-Z][A-Z0-9_]{2,}\b/g, " ");
   const words = text.match(/\p{L}{2,}/gu) ?? [];
   return words.some((w) => !NEUTRAL_WORDS.has(w.toLowerCase()));
 }

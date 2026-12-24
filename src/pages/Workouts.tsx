@@ -18,6 +18,7 @@ import ErrorState from "../components/ui/ErrorState";
 import { useNavigate } from "react-router-dom";
 import WorkoutCard from "../components/workouts/WorkoutCard";
 import { filterByMuscle, filterByHealthData } from "../utils/workoutFilters";
+import { useT } from "../i18n/I18nContext";
 
 const ITEMS_PER_PAGE = 10;
 const SKELETON_COUNT = 5;
@@ -59,6 +60,7 @@ const SectionHeader: React.FC<{
 
 /* ── Main page ────────────────────────────────────────────────── */
 const Workouts: React.FC = () => {
+  const { t } = useT();
   const navigate = useNavigate();
 
   const [workouts, setWorkouts] = useState<Workout[]>([]);
@@ -121,10 +123,10 @@ const Workouts: React.FC = () => {
     <div className="space-y-8">
       <div>
         <h1 className="text-4xl font-black text-white tracking-tight">
-          Entrenamientos
+          {t("nav.workouts")}
         </h1>
         <p className="text-slate-500 text-xs font-medium mt-2">
-          Historial de sesiones — sincronizado desde Google Calendar
+          {t("workouts.subtitle")}
         </p>
       </div>
 
@@ -139,7 +141,7 @@ const Workouts: React.FC = () => {
             }`}
           >
             <Filter size={11} />
-            Filtros
+            {t("workouts.filters")}
             {(healthDataOnly || selectedMuscles.length > 0) && (
               <span className="px-1.5 py-0.5 rounded-md bg-primary/20 text-primary tabular-nums text-[10px] font-black">
                 {(healthDataOnly ? 1 : 0) + selectedMuscles.length}
@@ -154,7 +156,7 @@ const Workouts: React.FC = () => {
               }}
               className="flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.03] border border-white/8 text-[9px] text-slate-500 hover:text-white"
             >
-              <X size={9} /> Limpiar
+              <X size={9} /> {t("workouts.clear")}
             </button>
           )}
         </div>
@@ -164,7 +166,7 @@ const Workouts: React.FC = () => {
         <div className="glass-card p-4 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">
-              Con datos de salud
+              {t("calendar.legend.withHealth")}
             </span>
             <button
               onClick={() => setHealthDataOnly((v) => !v)}
@@ -184,7 +186,7 @@ const Workouts: React.FC = () => {
             <div className="space-y-2">
               <div className="flex items-center gap-3">
                 <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">
-                  Por músculo
+                  {t("workouts.byMuscle")}
                 </span>
                 {selectedMuscles.length > 1 && (
                   <div className="flex bg-black/20 p-0.5 rounded-lg border border-white/5">
@@ -198,7 +200,9 @@ const Workouts: React.FC = () => {
                             : "text-slate-500 hover:text-white"
                         }`}
                       >
-                        {mode === "or" ? "O" : "Y"}
+                        {mode === "or"
+                          ? t("workouts.mode.or")
+                          : t("workouts.mode.and")}
                       </button>
                     ))}
                   </div>
@@ -247,16 +251,16 @@ const Workouts: React.FC = () => {
             <Dumbbell size={32} />
           </div>
           <h3 className="text-xl font-black text-white tracking-tight mb-2">
-            Sin entrenamientos
+            {t("workouts.emptyTitle")}
           </h3>
           <p className="text-slate-500 text-sm max-w-xs mx-auto mb-6">
-            Sincroniza tus sesiones desde Google Calendar en Ajustes.
+            {t("workouts.emptyBody")}
           </p>
           <button
             onClick={() => navigate("/settings")}
             className="btn-primary px-6 py-2.5 text-xs"
           >
-            Ir a Ajustes
+            {t("workouts.goSettings")}
           </button>
         </div>
       ) : (
@@ -268,10 +272,10 @@ const Workouts: React.FC = () => {
                 <Filter size={22} />
               </div>
               <h3 className="text-base font-black text-white tracking-tight mb-1">
-                Sin resultados
+                {t("workouts.noResults")}
               </h3>
               <p className="text-slate-500 text-xs mb-5">
-                Ningún entrenamiento coincide con los filtros activos.
+                {t("workouts.noMatch")}
               </p>
               <button
                 onClick={() => {
@@ -280,7 +284,7 @@ const Workouts: React.FC = () => {
                 }}
                 className="btn-secondary text-xs px-5 py-2 rounded-xl"
               >
-                Limpiar filtros
+                {t("workouts.clearFilters")}
               </button>
             </div>
           )}
@@ -290,7 +294,7 @@ const Workouts: React.FC = () => {
             <div className="space-y-3">
               <SectionHeader
                 icon={<CalendarIcon size={11} className="text-primary" />}
-                label="Próximos"
+                label={t("workouts.upcoming")}
                 count={upcoming.length}
                 accent
               />
@@ -307,7 +311,7 @@ const Workouts: React.FC = () => {
             <div className="space-y-3">
               <SectionHeader
                 icon={<History size={11} className="text-slate-500" />}
-                label="Historial"
+                label={t("nav.history")}
                 count={history.length}
               />
               <div className="grid gap-4">
@@ -333,7 +337,10 @@ const Workouts: React.FC = () => {
                     <ChevronLeft size={18} />
                   </button>
                   <span className="text-xs font-medium text-slate-500">
-                    Página {currentPage} de {totalPages}
+                    {t("workouts.page", {
+                      current: currentPage,
+                      total: totalPages,
+                    })}
                   </span>
                   <button
                     onClick={() =>

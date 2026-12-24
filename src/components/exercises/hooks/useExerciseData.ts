@@ -3,6 +3,7 @@ import { exerciseService } from "../../../services/exercise";
 import type { Exercise } from "../../../services/exercise";
 import { analyticsService, MaxLift } from "../../../services/analytics";
 import { useToast } from "../../../context/ToastContext";
+import { useT } from "../../../i18n/I18nContext";
 
 interface UseExerciseDataResult {
   exercises: Exercise[];
@@ -16,6 +17,7 @@ interface UseExerciseDataResult {
 
 export function useExerciseData(): UseExerciseDataResult {
   const { addToast } = useToast();
+  const { t } = useT();
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [prsMap, setPrsMap] = useState<Record<string, MaxLift>>({});
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null);
@@ -44,15 +46,14 @@ export function useExerciseData(): UseExerciseDataResult {
         .catch(() => {
           if (id !== requestId.current) return;
           // A failed background refresh keeps the data already on screen.
-          if (background)
-            addToast("Error al actualizar los ejercicios", "error");
+          if (background) addToast(t("exercises.refreshError"), "error");
           else setError(true);
         })
         .finally(() => {
           if (id === requestId.current) setLoading(false);
         });
     },
-    [addToast],
+    [addToast, t],
   );
 
   useEffect(() => {

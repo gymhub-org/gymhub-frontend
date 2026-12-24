@@ -8,9 +8,11 @@ import { useExerciseModal } from "../context/ExerciseModalContext";
 import { useExerciseData } from "../components/exercises/hooks/useExerciseData";
 import FilterButton from "../components/exercises/FilterButton";
 import RequestExerciseCTA from "../components/exercises/RequestExerciseCTA";
-import { MEASUREMENT_LABELS } from "../constants/measurements";
+import { measurementLabel } from "../constants/measurements";
+import { useT } from "../i18n/I18nContext";
 
 const Exercises: React.FC = () => {
+  const { t } = useT();
   const { openExerciseModal } = useExerciseModal();
   const {
     exercises,
@@ -63,17 +65,17 @@ const Exercises: React.FC = () => {
     <div className="space-y-8">
       <div>
         <h1 className="text-4xl font-black text-white tracking-tight">
-          Ejercicios
+          {t("nav.exercises")}
         </h1>
         <p className="text-slate-500 text-xs font-medium mt-2">
-          Biblioteca de ejercicios con récords personales y recursos multimedia
+          {t("exercises.subtitle")}
         </p>
       </div>
 
       {!loading && !error && derivedMuscles.length > 0 && (
         <div className="flex flex-wrap gap-2">
           <FilterButton
-            label="Todos"
+            label={t("exercises.all")}
             active={selectedMuscleId === null}
             onClick={() => setSelectedMuscleId(null)}
           />
@@ -109,11 +111,10 @@ const Exercises: React.FC = () => {
             <Dumbbell size={32} />
           </div>
           <h3 className="text-xl font-black text-white tracking-tight mb-2">
-            Sin ejercicios
+            {t("exercises.emptyTitle")}
           </h3>
           <p className="text-slate-500 text-sm max-w-xs mx-auto">
-            Sincroniza tus entrenamientos desde Google Calendar para ver tu
-            biblioteca de ejercicios.
+            {t("exercises.emptyBody")}
           </p>
         </div>
       ) : (
@@ -134,8 +135,12 @@ const Exercises: React.FC = () => {
                 </h2>
                 <div className="flex-1 h-px bg-white/5" />
                 <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-wider">
-                  {groupExs.length} ejercicio
-                  {groupExs.length !== 1 ? "s" : ""}
+                  {t(
+                    groupExs.length === 1
+                      ? "exercises.countOne"
+                      : "exercises.countMany",
+                    { count: groupExs.length },
+                  )}
                 </span>
               </div>
 
@@ -175,13 +180,12 @@ const Exercises: React.FC = () => {
                               />
                               <p className="text-[10px] text-slate-500">
                                 {pr.max_value}{" "}
-                                {MEASUREMENT_LABELS[pr.measurement] ??
-                                  pr.measurement}
+                                {measurementLabel(pr.measurement, t)}
                               </p>
                             </div>
                           ) : (
                             <p className="text-[10px] text-slate-600 mt-0.5">
-                              Sin récord
+                              {t("exercises.noRecord")}
                             </p>
                           )}
                         </div>
