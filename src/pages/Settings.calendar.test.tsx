@@ -21,7 +21,11 @@ const Toasts = () => {
   );
 };
 
-function setup(opts: { createFails?: boolean; hasCalendar?: boolean }) {
+function setup(opts: {
+  createFails?: boolean;
+  hasCalendar?: boolean;
+  listFails?: boolean;
+}) {
   let hasCalendar = opts.hasCalendar ?? false;
   let calendars = [
     { id: "c1", summary: "Personal", selected: false },
@@ -46,6 +50,7 @@ function setup(opts: { createFails?: boolean; hasCalendar?: boolean }) {
       case "/auth/me":
         return { status: 200, data: user() };
       case "/workouts/calendars":
+        if (opts.listFails) return { status: 500 };
         return { status: 200, data: calendars };
       case "/workouts/create-calendar":
         if (opts.createFails) return { status: 500 };
@@ -120,6 +125,31 @@ describe("Settings calendar section", () => {
       expect(screen.queryByLabelText("Nombre del calendario")).toBeNull(),
     );
     await screen.findByText("GymHub");
+  });
+
+  it("restores the locally remembered calendar when the server has none selected", async () => {
+    localStorage.setItem("gymhub_selected_calendar_id", "c2");
+    const http = setup({});
+    await waitFor(() =>
+      expect(
+        http.requests.find((r) => r.url === "/workouts/set-calendar")?.params,
+      ).toEqual({ calendar_id: "c2" }),
+    );
+  });
+
+  it("shows the load error with a retry when the calendars cannot be listed", async () => {
+    const http = setup({ listFails: true });
+    await screen.findByText("Error al cargar los calendarios");
+    const before = http.requests.filter((r) =>
+      r.url.startsWith("/workouts/calendars"),
+    ).length;
+    fireEvent.click(screen.getByRole("button", { name: /Reintentar/ }));
+    await waitFor(() =>
+      expect(
+        http.requests.filter((r) => r.url.startsWith("/workouts/calendars"))
+          .length,
+      ).toBeGreaterThan(before),
+    );
   });
 
   it("selects an existing calendar", async () => {

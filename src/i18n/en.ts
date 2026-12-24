@@ -25,6 +25,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "settings.calendar.withoutIt": "You can log workouts without connecting it.",
   "settings.calendar.active": "Active calendar",
   "settings.calendar.select": "Select calendar",
+  "settings.calendar.created": "Calendar created and set up",
   "settings.calendar.configured": "Calendar configured",
   "settings.calendar.configureError": "Could not configure the calendar",
   "settings.calendar.syncHistory": "Sync history",
