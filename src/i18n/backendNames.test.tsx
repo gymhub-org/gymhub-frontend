@@ -151,6 +151,8 @@ describe("language and the API", () => {
   });
 
   it("refetches the screens that carry names when the language changes", async () => {
+    // A Spanish browser: before sign-in the page asks in es, like the profile.
+    vi.stubGlobal("navigator", { languages: ["es-ES"], language: "es-ES" });
     const { workoutsRequests } = setup("es");
     const select = (await screen.findByLabelText(
       "Idioma",

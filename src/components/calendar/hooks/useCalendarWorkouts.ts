@@ -1,95 +1,45 @@
-import { useState, useCallback, useEffect, useRef } from "react";
-import { workoutService, Workout } from "../../../services/workout";
-import { useOnLocaleChange } from "../../../i18n/useOnLocaleChange";
-import { parseWorkoutTime } from "../../../utils/dateUtils";
-import {
-  monthKey,
-  monthWindow,
-  spanOfMonths,
-  toApiDate,
-} from "../../../utils/dateRange";
+import { useCallback, useMemo } from "react";
+import type { Workout } from "../../../services/workout";
+import { useWorkoutMonthQueries } from "../../../hooks/useCachedQueries";
+import { monthKey, monthWindow } from "../../../utils/dateRange";
 
 /**
- * Workouts of the visible month and its neighbours only (the grid shows their
- * spill-over days). Months already loaded are not asked for again when the user
- * navigates; `fetchWorkouts` refreshes the visible window after a write.
+ * Workouts of the visible month and its neighbours (the grid shows their
+ * spill-over days), one cached query per month: navigating asks only for the
+ * months not seen yet, and a write invalidates them all. `fetchWorkouts`
+ * refreshes the visible window and resolves with the fresh list.
  */
 export function useCalendarWorkouts(visibleDate: Date = new Date()) {
-  const [workouts, setWorkouts] = useState<Workout[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const requestSequence = useRef(0);
-  const loadedMonths = useRef(new Set<string>());
-  const visible = useRef(visibleDate);
-  visible.current = visibleDate;
-  const latestWorkouts = useRef<Workout[]>([]);
-
-  const load = useCallback(
-    async (
-      options: { force?: boolean; propagateError?: boolean } = {},
-    ): Promise<Workout[]> => {
-      const wanted = monthWindow(visible.current);
-      const missing = options.force
-        ? wanted
-        : wanted.filter((m) => !loadedMonths.current.has(monthKey(m)));
-      if (missing.length === 0) return latestWorkouts.current;
-
-      const { start, end } = spanOfMonths(missing);
-      const requestId = ++requestSequence.current;
-      setLoading(true);
-      setError(false);
-      try {
-        const fresh = await workoutService.getWorkouts(
-          toApiDate(start),
-          toApiDate(end),
-        );
-        if (requestId === requestSequence.current) {
-          // A forced refresh replaces everything; a navigation merges the new
-          // span into what is already loaded, swapping any overlap.
-          const kept = options.force
-            ? []
-            : latestWorkouts.current.filter((w) => {
-                const t = parseWorkoutTime(w.start_time).getTime();
-                return t < start.getTime() || t > end.getTime();
-              });
-          const merged = [...kept, ...fresh];
-          latestWorkouts.current = merged;
-          setWorkouts(merged);
-          if (options.force) loadedMonths.current.clear();
-          missing.forEach((m) => loadedMonths.current.add(monthKey(m)));
-        }
-        return fresh;
-      } catch (requestError) {
-        if (requestId === requestSequence.current) {
-          setError(true);
-        }
-        if (options.propagateError) throw requestError;
-        return [];
-      } finally {
-        if (requestId === requestSequence.current) {
-          setLoading(false);
-        }
-      }
-    },
-    [],
-  );
-
-  const fetchWorkouts = useCallback(
-    (options: { propagateError?: boolean } = {}): Promise<Workout[]> =>
-      load({ ...options, force: true }),
-    [load],
-  );
-
-  // Navigating asks only for the months not loaded yet.
   const visibleMonth = monthKey(visibleDate);
-  useEffect(() => {
-    void load();
-  }, [visibleMonth, load]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const months = useMemo(() => monthWindow(visibleDate), [visibleMonth]);
+  const queries = useWorkoutMonthQueries(months);
 
-  // Exercise and muscle names come back in the request language.
-  useOnLocaleChange(() => {
-    void fetchWorkouts();
-  });
+  // Months arrive in order; a month with no data yet contributes nothing.
+  const workouts = useMemo(
+    () => queries.flatMap((q) => q.data ?? []),
+    // `data` identities change only when a month's data does.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [queries.map((q) => q.dataUpdatedAt).join(",")],
+  );
+  const loading = queries.some((q) => q.data === undefined && q.isFetching);
+  const error = queries.some((q) => q.isError);
+
+  const refetchers = queries.map((q) => q.refetch);
+  const fetchWorkouts = useCallback(
+    async (options: { propagateError?: boolean } = {}): Promise<Workout[]> => {
+      const results = await Promise.all(refetchers.map((refetch) => refetch()));
+      const failed = results.find((r) => r.isError);
+      if (failed) {
+        if (options.propagateError) throw failed.error;
+        return [];
+      }
+      return results.flatMap((r) => r.data ?? []);
+    },
+    // The refetch functions are stable per query observer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [visibleMonth],
+  );
 
   return { workouts, loading, error, fetchWorkouts };
 }
