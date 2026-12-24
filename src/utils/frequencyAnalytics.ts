@@ -1,11 +1,13 @@
 import type { ExerciseFrequency } from "../services/analytics";
-import { capitalize } from "./chartFormatters";
+import { localizedName } from "../services/exercise";
 
 export function aggregateByMuscle(
   data: ExerciseFrequency[],
 ): { name: string; count: number }[] {
   const acc = data.reduce((map: Record<string, number>, curr) => {
-    const m = curr.muscle_name ? capitalize(curr.muscle_name) : "Otro";
+    const m = curr.muscle_name
+      ? localizedName(curr.muscle_name, curr.muscle_display_name)
+      : "Otro";
     map[m] = (map[m] || 0) + curr.count;
     return map;
   }, {});
@@ -22,8 +24,8 @@ export function aggregateByExercise(
     .slice(0, 10)
     .map((d) => ({
       name: d.muscle_name
-        ? `${capitalize(d.muscle_name)} — ${capitalize(d.exercise_name)}`
-        : capitalize(d.exercise_name),
+        ? `${localizedName(d.muscle_name, d.muscle_display_name)} — ${localizedName(d.exercise_name, d.exercise_display_name)}`
+        : localizedName(d.exercise_name, d.exercise_display_name),
       count: d.count,
     }));
 }

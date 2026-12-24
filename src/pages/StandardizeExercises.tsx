@@ -3,12 +3,17 @@ import api from "../services/api";
 import ErrorState from "../components/ui/ErrorState";
 import { Check, Loader2, Search, X, AlertTriangle, Link2 } from "lucide-react";
 import { useT } from "../i18n/I18nContext";
+import { useOnLocaleChange } from "../i18n/useOnLocaleChange";
+import { displayName, localizedName } from "../services/exercise";
 
 interface Exercise {
   id: string;
   name: string;
   muscle_id: string;
   muscle_name: string;
+  /** In the user's language; the stored names stay the keys. */
+  display_name?: string | null;
+  muscle_display_name?: string | null;
   usage_count: number;
 }
 
@@ -61,6 +66,16 @@ export const StandardizeExercisesContent: React.FC = () => {
     }
   };
 
+  useOnLocaleChange(() => {
+    fetchExercises();
+  });
+
+  /** The muscle in the user's language, from any of its exercises. */
+  const muscleLabel = (stored: string): string => {
+    const sample = exercises.find((e) => e.muscle_name === stored);
+    return localizedName(stored, sample?.muscle_display_name);
+  };
+
   const grouped = useMemo(() => {
     const g: Record<string, Exercise[]> = {};
     for (const ex of exercises) {
@@ -93,7 +108,11 @@ export const StandardizeExercisesContent: React.FC = () => {
     const list = grouped[activeMuscle] || [];
     if (!search.trim()) return list;
     const s = search.toLowerCase();
-    return list.filter((ex) => ex.name.toLowerCase().includes(s));
+    return list.filter(
+      (ex) =>
+        ex.name.toLowerCase().includes(s) ||
+        displayName(ex).toLowerCase().includes(s),
+    );
   }, [grouped, activeMuscle, search]);
 
   const selectedExercises = useMemo(
@@ -149,8 +168,9 @@ export const StandardizeExercisesContent: React.FC = () => {
         exercise_ids_to_merge: Array.from(selectedIds),
         muscle_id: firstSelected.muscle_id,
       });
-      setMessage({ text: res.data.message, type: "success" });
+      // clearSelection also clears the message, so it must run first.
       clearSelection();
+      setMessage({ text: res.data.message, type: "success" });
       await fetchExercises();
     } catch (err: unknown) {
       const msg =
@@ -202,7 +222,7 @@ export const StandardizeExercisesContent: React.FC = () => {
               }`}
             >
               <span className="first-letter:uppercase inline-block">
-                {muscle}
+                {muscleLabel(muscle)}
               </span>
               <div className="flex items-center gap-1.5">
                 {hasSelected && (
@@ -229,7 +249,7 @@ export const StandardizeExercisesContent: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("standardize.search", {
-                muscle: activeMuscle ?? "",
+                muscle: activeMuscle ? muscleLabel(activeMuscle) : "",
               })}
               className="flex-1 bg-transparent text-white placeholder:text-slate-600 focus:outline-none text-sm"
             />
@@ -275,7 +295,7 @@ export const StandardizeExercisesContent: React.FC = () => {
                         isSelected ? "text-white font-medium" : "text-slate-300"
                       }`}
                     >
-                      {ex.name}
+                      {displayName(ex)}
                     </span>
                     <span
                       className={`text-[11px] font-mono px-2 py-0.5 rounded-full tabular-nums ${
@@ -321,10 +341,10 @@ export const StandardizeExercisesContent: React.FC = () => {
                 <div key={ex.id} className="flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                   <span className="flex-1 text-xs text-white first-letter:uppercase truncate">
-                    {ex.name}
+                    {displayName(ex)}
                   </span>
                   <span className="text-[10px] text-slate-600 shrink-0">
-                    {ex.muscle_name}
+                    {localizedName(ex.muscle_name, ex.muscle_display_name)}
                   </span>
                   <button
                     onClick={(e) => {

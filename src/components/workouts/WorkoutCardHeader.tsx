@@ -69,7 +69,7 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
                     ? workout.exercise_sets
                     : workout.exercise_sets.filter((s) => s.is_completed)
                   )
-                    .map((s) => s.exercise?.name)
+                    .map((s) => s.exercise?.display_name || s.exercise?.name)
                     .filter(Boolean),
                 ).size
               }{" "}

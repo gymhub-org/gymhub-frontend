@@ -129,10 +129,13 @@ export interface ExerciseSet {
   exercise?: {
     id: string;
     name: string;
+    /** Name in the user's language; fall back to `name` when absent. */
+    display_name?: string | null;
     tracking_type?: TrackingType | null;
     muscle?: {
       id: string;
       name: string;
+      display_name?: string | null;
     };
   };
 }

@@ -18,7 +18,8 @@ import {
   AXIS_TICK_STYLE,
 } from "../../constants/chartStyles";
 import { MUSCLE_COLORS } from "../../constants/colors";
-import { capitalize, formatWeek, fmtVolume } from "../../utils/chartFormatters";
+import { localizedName } from "../../services/exercise";
+import { formatWeek, fmtVolume } from "../../utils/chartFormatters";
 import { useT } from "../../i18n/I18nContext";
 
 const FALLBACK_COLORS = [
@@ -38,13 +39,16 @@ interface Props {
 
 const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
   const { t } = useT();
-  const { pivotData, muscles } = useMemo(() => {
+  const { pivotData, muscles, storedByLabel } = useMemo(() => {
+    // Bars are named in the user's language; colours are keyed by the stored name.
+    const stored: Record<string, string> = {};
     const map: Record<string, Record<string, number>> = {};
     const muscleSet = new Set<string>();
     for (const row of data) {
       if (row.volume <= 0) continue;
       if (!map[row.week]) map[row.week] = {};
-      const m = capitalize(row.muscle);
+      const m = localizedName(row.muscle, row.muscle_display_name);
+      stored[m] = row.muscle;
       map[row.week][m] = (map[row.week][m] || 0) + row.volume;
       muscleSet.add(m);
     }
@@ -52,13 +56,14 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
     return {
       pivotData: weeks.map((week) => ({ week, ...map[week] })),
       muscles: [...muscleSet],
+      storedByLabel: stored,
     };
   }, [data]);
 
   const xInterval = Math.max(0, Math.ceil(pivotData.length / 8) - 1);
 
   const getColor = (muscle: string, i: number) =>
-    MUSCLE_COLORS[muscle.toLowerCase()] ??
+    MUSCLE_COLORS[(storedByLabel[muscle] ?? muscle).toLowerCase()] ??
     FALLBACK_COLORS[i % FALLBACK_COLORS.length];
 
   return (

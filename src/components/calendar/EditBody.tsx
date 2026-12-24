@@ -114,7 +114,7 @@ const EditBody: React.FC<{
     addSet(
       hit.id,
       existing?.exercise_name ?? displayName(hit),
-      existing?.muscle_name ?? hit.muscle?.name ?? "",
+      existing?.muscle_name ?? (hit.muscle ? displayName(hit.muscle) : ""),
       existing?.muscle_id ?? hit.muscle_id,
       existing?.tracking_type ?? resolveTrackingType(hit.tracking_type),
     );

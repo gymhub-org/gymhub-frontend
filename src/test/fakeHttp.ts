@@ -15,6 +15,8 @@ export interface RecordedRequest {
   body: unknown;
   /** Value of the X-Correlation-ID header, when sent. */
   correlationId: string | undefined;
+  /** Value of the Accept-Language header the client sent. */
+  acceptLanguage: string | undefined;
 }
 
 type Reply = { status: number; data?: unknown };
@@ -38,6 +40,7 @@ export function installFakeHttp(handler: Handler) {
       body:
         typeof config.data === "string" ? JSON.parse(config.data) : config.data,
       correlationId: config.headers?.["X-Correlation-ID"] as string | undefined,
+      acceptLanguage: config.headers?.["Accept-Language"] as string | undefined,
     };
     requests.push(req);
     const reply = await handler(req);

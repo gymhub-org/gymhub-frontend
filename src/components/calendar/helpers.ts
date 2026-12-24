@@ -1,4 +1,5 @@
 import type { ExerciseSet } from "../../services/workout";
+import { displayName } from "../../services/exercise";
 import type {
   DraftSet,
   ExerciseGroup,
@@ -58,8 +59,10 @@ export const groupWorkoutSets = (sets: ExerciseSet[]): MuscleGroup[] => {
   const map: Record<string, MuscleGroup> = {};
   for (const s of sets) {
     if (!s.exercise?.name) continue; // skip sets with missing exercise data
-    const mName = s.exercise.muscle?.name ?? "Sin grupo";
-    const eName = s.exercise.name;
+    const mName = s.exercise.muscle
+      ? displayName(s.exercise.muscle)
+      : "Sin grupo";
+    const eName = displayName(s.exercise);
     if (!map[mName]) map[mName] = { name: mName, exercises: [] };
     const mg = map[mName];
     let eg: ExerciseGroup | undefined = mg.exercises.find(

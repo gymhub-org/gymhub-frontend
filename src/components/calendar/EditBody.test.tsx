@@ -112,7 +112,7 @@ describe("EditBody catalog search", () => {
     expect(latest[1]).toMatchObject({
       exercise_id: "e9",
       exercise_name: "Peso muerto",
-      muscle_name: "espalda",
+      muscle_name: "Espalda",
       muscle_id: "m2",
       tracking_type: "weight_reps",
       is_completed: false,
