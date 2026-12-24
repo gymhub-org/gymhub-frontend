@@ -203,6 +203,7 @@ export const es = {
   "analytics.balance.empty": "Sin datos en este período",
   "analytics.page.title": "Análisis de Rendimiento",
   "analytics.page.subtitle": "Inteligencia de entrenamiento basada en datos",
+  "analytics.page.sectionError": "No se pudo cargar esta sección",
   "analytics.page.loadError":
     "No se pudieron cargar tus analíticas. Comprueba tu conexión e inténtalo de nuevo.",
   "analytics.page.trends": "Tendencias",
