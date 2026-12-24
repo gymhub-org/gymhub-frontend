@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import ChatPanel from "./ChatPanel";
+import { ToastProvider } from "../../context/ToastContext";
+import ToastContainer from "../ui/ToastContainer";
 import { setToken } from "../../services/tokenStore";
 
 // The AI service is reached with fetch: that is the network boundary.
@@ -13,6 +15,10 @@ const json = (status: number, body: Json) => ({
 
 let chatReply = () => json(200, {});
 let memoryPostReply = () => json(200, {});
+let historyBody: unknown[] = [];
+let historyDeleteReply = () => json(200, {});
+let memoryBody: unknown[] = [];
+let memoryDeleteReply = () => json(200, {});
 const calls: { url: string; method: string; body?: string }[] = [];
 
 beforeEach(() => {
@@ -20,13 +26,19 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = () => {};
   setToken("tok");
   calls.length = 0;
+  historyBody = [];
+  historyDeleteReply = () => json(200, {});
+  memoryBody = [];
+  memoryDeleteReply = () => json(200, {});
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string, init?: RequestInit) => {
       const method = init?.method ?? "GET";
       calls.push({ url, method, body: init?.body as string | undefined });
       if (url.endsWith("/health")) return json(200, {});
-      if (url.endsWith("/chat/history")) return json(200, []);
+      if (url.endsWith("/chat/history") && method === "DELETE")
+        return historyDeleteReply();
+      if (url.endsWith("/chat/history")) return json(200, historyBody);
       if (url.endsWith("/chat/usage"))
         return json(200, {
           used: 0,
@@ -35,7 +47,9 @@ beforeEach(() => {
           is_root: false,
         });
       if (url.endsWith("/chat/memory") && method === "GET")
-        return json(200, []);
+        return json(200, memoryBody);
+      if (url.includes("/chat/memory/") && method === "DELETE")
+        return memoryDeleteReply();
       if (url.endsWith("/chat/memory") && method === "POST")
         return memoryPostReply();
       if (url.endsWith("/chat") && method === "POST") return chatReply();
@@ -49,7 +63,12 @@ afterEach(() => {
 });
 
 const renderPanel = async () => {
-  render(<ChatPanel open onClose={() => {}} />);
+  render(
+    <ToastProvider>
+      <ChatPanel open onClose={() => {}} />
+      <ToastContainer />
+    </ToastProvider>,
+  );
   const box = (await screen.findByPlaceholderText(
     "Escribe un mensaje...",
   )) as HTMLTextAreaElement;
@@ -161,5 +180,48 @@ describe("chat memory form limits", () => {
     await screen.findByText("Valor demasiado largo");
     expect(key.value).toBe("objetivo");
     expect(value.value).toBe("ganar masa");
+  });
+});
+
+describe("destructive chat actions", () => {
+  const withHistory = () => {
+    historyBody = [{ role: "user", content: "mensaje viejo" }];
+  };
+
+  it("asks first, deletes on the backend and only then clears the view", async () => {
+    withHistory();
+    await renderPanel();
+    await screen.findByText("mensaje viejo");
+    fireEvent.click(screen.getByLabelText("Borrar historial"));
+    expect(calls.some((c) => c.method === "DELETE")).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+    await waitFor(() => expect(screen.queryByText("mensaje viejo")).toBeNull());
+    expect(
+      calls.some(
+        (c) => c.method === "DELETE" && c.url.endsWith("/chat/history"),
+      ),
+    ).toBe(true);
+  });
+
+  it("keeps the history and tells the user when the backend refuses", async () => {
+    withHistory();
+    historyDeleteReply = () => json(500, {});
+    await renderPanel();
+    await screen.findByText("mensaje viejo");
+    fireEvent.click(screen.getByLabelText("Borrar historial"));
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+    await screen.findByText("No se pudo borrar el historial");
+    screen.getByText("mensaje viejo");
+  });
+
+  it("keeps a memory and tells the user when deleting it fails", async () => {
+    memoryBody = [{ id: "m1", key: "objetivo", value: "fuerza" }];
+    memoryDeleteReply = () => json(500, {});
+    await renderPanel();
+    fireEvent.click(screen.getByLabelText("Memoria del asistente"));
+    fireEvent.click(await screen.findByLabelText("Borrar recuerdo: objetivo"));
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+    await screen.findByText("No se pudo borrar el recuerdo");
+    screen.getByText("fuerza");
   });
 });

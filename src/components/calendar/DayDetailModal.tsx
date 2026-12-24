@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useId } from "react";
 import { format, isFuture } from "date-fns";
 import { parseWorkoutTime } from "../../utils/dateUtils";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import {
   X,
   Check,
@@ -19,6 +19,7 @@ import {
   MuscleLabel,
   WeightsBody,
 } from "./WorkoutBodies";
+import Modal from "../ui/Modal";
 import EditBody from "./EditBody";
 import WheelPicker from "./WheelPicker";
 import { groupWorkoutSets, isCardioWorkout, HOURS, MINUTES } from "./helpers";
@@ -47,6 +48,7 @@ const DayDetailModal: React.FC<Props> = ({
   onUpdateTime,
 }) => {
   const { t, date } = useT();
+  const titleId = useId();
   const {
     editingWorkoutId,
     draftSets,
@@ -112,200 +114,191 @@ const DayDetailModal: React.FC<Props> = ({
   return (
     <AnimatePresence>
       {selectedDay && (
-        <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={handleClose}
-            className="absolute inset-0 bg-black/95 backdrop-blur-sm"
-          />
-          <motion.div
-            initial={{ scale: 0.95, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.95, opacity: 0, y: 20 }}
-            className="bg-surface rounded-t-[2.5rem] sm:rounded-[2.5rem] border border-white/10 shadow-2xl w-full sm:max-w-md max-h-[90vh] flex flex-col z-10"
-          >
-            {/* Modal header */}
-            <div className="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02] rounded-t-[2.5rem]">
-              <div>
-                <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-widest mb-0.5">
-                  {date(selectedDay.date, "PPP")}
-                </p>
-                <h3 className="text-lg font-black text-white tracking-tight uppercase leading-none">
-                  {selectedDay.workouts[0]?.title || t("calendar.day.session")}
-                </h3>
-                <div className="flex items-center gap-2 mt-1.5">
+        <Modal
+          onClose={handleClose}
+          labelledBy={titleId}
+          backdropClassName="bg-black/95"
+          panelClassName="bg-surface rounded-t-[2.5rem] sm:rounded-[2.5rem] border border-white/10 shadow-2xl w-full sm:max-w-md max-h-[90vh] flex flex-col"
+        >
+          {/* Modal header */}
+          <div className="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02] rounded-t-[2.5rem]">
+            <div>
+              <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-widest mb-0.5">
+                {date(selectedDay.date, "PPP")}
+              </p>
+              <h3
+                id={titleId}
+                className="text-lg font-black text-white tracking-tight uppercase leading-none"
+              >
+                {selectedDay.workouts[0]?.title || t("calendar.day.session")}
+              </h3>
+              <div className="flex items-center gap-2 mt-1.5">
+                <span className="flex items-center gap-1">
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+                  <span className="text-[8px] font-bold text-slate-600 uppercase tracking-widest">
+                    {t("calendar.day.sourceDb")}
+                  </span>
+                </span>
+                {selectedDay.workouts.some((w) => w.google_event_id) && (
                   <span className="flex items-center gap-1">
-                    <div className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-                    <span className="text-[8px] font-bold text-slate-600 uppercase tracking-widest">
-                      {t("calendar.day.sourceDb")}
+                    <CalIcon size={9} className="text-slate-500" />
+                    <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">
+                      {t("calendar.day.sourceCalendar")}
                     </span>
                   </span>
-                  {selectedDay.workouts.some((w) => w.google_event_id) && (
-                    <span className="flex items-center gap-1">
-                      <CalIcon size={9} className="text-slate-500" />
-                      <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">
-                        {t("calendar.day.sourceCalendar")}
-                      </span>
+                )}
+                {selectedDay.workouts.some((w) => w.health_data) && (
+                  <span className="flex items-center gap-1">
+                    <Activity size={9} className="text-blue-400/70" />
+                    <span className="text-[8px] font-bold text-blue-400/70 uppercase tracking-widest">
+                      {t("calendar.day.sourceHealth")}
                     </span>
-                  )}
-                  {selectedDay.workouts.some((w) => w.health_data) && (
-                    <span className="flex items-center gap-1">
-                      <Activity size={9} className="text-blue-400/70" />
-                      <span className="text-[8px] font-bold text-blue-400/70 uppercase tracking-widest">
-                        {t("calendar.day.sourceHealth")}
-                      </span>
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1">
-                {selectedDay.workouts.map((w) => {
-                  const future = isFuture(parseWorkoutTime(w.start_time));
-                  const notEditing =
-                    editingWorkoutId !== w.id && timeEditId !== w.id;
-                  return (
-                    <React.Fragment key={w.id}>
-                      {!future && !isCardioWorkout(w) && notEditing && (
-                        <button
-                          onClick={() => onEnterEdit(w)}
-                          className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
-                          title={t("calendar.day.editExercises")}
-                        >
-                          <Pencil size={15} />
-                        </button>
-                      )}
-                      {future && notEditing && (
-                        <button
-                          onClick={() => startTimeEdit(w)}
-                          className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
-                          title={t("calendar.day.editTime")}
-                        >
-                          <Clock size={15} />
-                        </button>
-                      )}
-                      {notEditing && (
-                        <button
-                          onClick={() => toggleConfirm(w.id)}
-                          className={`p-2 rounded-xl transition-colors ${
-                            deleteConfirmId === w.id
-                              ? "bg-danger/15 text-danger"
-                              : "hover:bg-white/5 text-slate-500 hover:text-danger"
-                          }`}
-                          title={t("common.delete")}
-                        >
-                          <Trash2 size={15} />
-                        </button>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-                <button
-                  onClick={handleClose}
-                  className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-white ml-1"
-                  title={t("common.close")}
-                >
-                  <X size={18} />
-                </button>
+                  </span>
+                )}
               </div>
             </div>
 
-            {/* Workout bodies */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-8">
-              {selectedDay.workouts.map((workout, wIdx) => {
-                const future = isFuture(parseWorkoutTime(workout.start_time));
-                const cardio = isCardioWorkout(workout);
-                const isEditing = editingWorkoutId === workout.id;
-                const isTimeEditing = isInTimeEdit(workout.id);
-
+            <div className="flex items-center gap-1">
+              {selectedDay.workouts.map((w) => {
+                const future = isFuture(parseWorkoutTime(w.start_time));
+                const notEditing =
+                  editingWorkoutId !== w.id && timeEditId !== w.id;
                 return (
-                  <div key={wIdx}>
-                    {selectedDay.workouts.length > 1 && (
-                      <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-3">
-                        {workout.title} ·{" "}
-                        {format(parseWorkoutTime(workout.start_time), "HH:mm")}
-                      </p>
+                  <React.Fragment key={w.id}>
+                    {!future && !isCardioWorkout(w) && notEditing && (
+                      <button
+                        onClick={() => onEnterEdit(w)}
+                        className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
+                        title={t("calendar.day.editExercises")}
+                      >
+                        <Pencil size={15} />
+                      </button>
                     )}
-
-                    {isTimeEditing && timeEdit ? (
-                      <TimeEditView
-                        workout={workout}
-                        timeEdit={timeEdit}
-                        onChange={setTimeEdit}
-                      />
-                    ) : isEditing ? (
-                      <EditBody
-                        draftSets={draftSets}
-                        onChange={onDraftChange}
-                      />
-                    ) : future ? (
-                      <FutureBody workout={workout} />
-                    ) : cardio ? (
-                      <CardioBody workout={workout} />
-                    ) : (
-                      <WeightsBody workout={workout} />
+                    {future && notEditing && (
+                      <button
+                        onClick={() => startTimeEdit(w)}
+                        className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
+                        title={t("calendar.day.editTime")}
+                      >
+                        <Clock size={15} />
+                      </button>
                     )}
-                  </div>
+                    {notEditing && (
+                      <button
+                        onClick={() => toggleConfirm(w.id)}
+                        className={`p-2 rounded-xl transition-colors ${
+                          deleteConfirmId === w.id
+                            ? "bg-danger/15 text-danger"
+                            : "hover:bg-white/5 text-slate-500 hover:text-danger"
+                        }`}
+                        title={t("common.delete")}
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    )}
+                  </React.Fragment>
                 );
               })}
+              <button
+                onClick={handleClose}
+                className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-white ml-1"
+                title={t("common.close")}
+              >
+                <X size={18} />
+              </button>
             </div>
+          </div>
 
-            {/* Footer */}
-            <div className="px-6 py-4 border-t border-white/5 bg-black/20 rounded-b-[2.5rem]">
-              {deleteConfirmId ? (
-                <div className="space-y-3">
-                  <p className="text-[10px] font-bold text-danger text-center leading-relaxed">
-                    {t("calendar.day.deleteTitle")}
-                    {selectedDay.workouts.find((w) => w.id === deleteConfirmId)
-                      ?.google_event_id && (
-                      <span className="block text-slate-500 mt-0.5">
-                        {t("calendar.day.deleteBody")}
-                      </span>
-                    )}
-                  </p>
-                  <ModalFooter
-                    onCancel={clearDelete}
-                    onConfirm={() => confirmDelete(onDelete)}
-                    confirmLabel={t("common.delete")}
-                    confirmIcon={<Trash2 size={13} />}
-                    variant="danger"
-                    isLoading={isDeleting}
-                  />
+          {/* Workout bodies */}
+          <div className="flex-1 overflow-y-auto p-6 space-y-8">
+            {selectedDay.workouts.map((workout, wIdx) => {
+              const future = isFuture(parseWorkoutTime(workout.start_time));
+              const cardio = isCardioWorkout(workout);
+              const isEditing = editingWorkoutId === workout.id;
+              const isTimeEditing = isInTimeEdit(workout.id);
+
+              return (
+                <div key={wIdx}>
+                  {selectedDay.workouts.length > 1 && (
+                    <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-3">
+                      {workout.title} ·{" "}
+                      {format(parseWorkoutTime(workout.start_time), "HH:mm")}
+                    </p>
+                  )}
+
+                  {isTimeEditing && timeEdit ? (
+                    <TimeEditView
+                      workout={workout}
+                      timeEdit={timeEdit}
+                      onChange={setTimeEdit}
+                    />
+                  ) : isEditing ? (
+                    <EditBody draftSets={draftSets} onChange={onDraftChange} />
+                  ) : future ? (
+                    <FutureBody workout={workout} />
+                  ) : cardio ? (
+                    <CardioBody workout={workout} />
+                  ) : (
+                    <WeightsBody workout={workout} />
+                  )}
                 </div>
-              ) : timeEditId ? (
+              );
+            })}
+          </div>
+
+          {/* Footer */}
+          <div className="px-6 py-4 border-t border-white/5 bg-black/20 rounded-b-[2.5rem]">
+            {deleteConfirmId ? (
+              <div className="space-y-3">
+                <p className="text-[10px] font-bold text-danger text-center leading-relaxed">
+                  {t("calendar.day.deleteTitle")}
+                  {selectedDay.workouts.find((w) => w.id === deleteConfirmId)
+                    ?.google_event_id && (
+                    <span className="block text-slate-500 mt-0.5">
+                      {t("calendar.day.deleteBody")}
+                    </span>
+                  )}
+                </p>
                 <ModalFooter
-                  onCancel={handleCancelTimeEdit}
-                  onConfirm={handleSaveTime}
-                  confirmLabel={t("calendar.day.saveTime")}
-                  confirmIcon={<Check size={13} />}
-                  isLoading={isSavingTime}
+                  onCancel={clearDelete}
+                  onConfirm={() => confirmDelete(onDelete)}
+                  confirmLabel={t("common.delete")}
+                  confirmIcon={<Trash2 size={13} />}
+                  variant="danger"
+                  isLoading={isDeleting}
                 />
-              ) : editingWorkoutId ? (
-                <ModalFooter
-                  onCancel={onCancelEdit}
-                  onConfirm={() => {
-                    const w = selectedDay.workouts.find(
-                      (w) => w.id === editingWorkoutId,
-                    );
-                    if (w) onSaveEdit(w);
-                  }}
-                  confirmLabel={t("common.save")}
-                  confirmIcon={<Check size={13} />}
-                  isLoading={isSaving}
-                />
-              ) : (
-                <button
-                  onClick={handleClose}
-                  className="w-full py-3 rounded-2xl bg-primary text-white font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:bg-primary/90 transition-all"
-                >
-                  {t("common.close")}
-                </button>
-              )}
-            </div>
-          </motion.div>
-        </div>
+              </div>
+            ) : timeEditId ? (
+              <ModalFooter
+                onCancel={handleCancelTimeEdit}
+                onConfirm={handleSaveTime}
+                confirmLabel={t("calendar.day.saveTime")}
+                confirmIcon={<Check size={13} />}
+                isLoading={isSavingTime}
+              />
+            ) : editingWorkoutId ? (
+              <ModalFooter
+                onCancel={onCancelEdit}
+                onConfirm={() => {
+                  const w = selectedDay.workouts.find(
+                    (w) => w.id === editingWorkoutId,
+                  );
+                  if (w) onSaveEdit(w);
+                }}
+                confirmLabel={t("common.save")}
+                confirmIcon={<Check size={13} />}
+                isLoading={isSaving}
+              />
+            ) : (
+              <button
+                onClick={handleClose}
+                className="w-full py-3 rounded-2xl bg-primary text-white font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:bg-primary/90 transition-all"
+              >
+                {t("common.close")}
+              </button>
+            )}
+          </div>
+        </Modal>
       )}
     </AnimatePresence>
   );

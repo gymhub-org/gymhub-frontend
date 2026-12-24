@@ -114,17 +114,17 @@ const OnboardingTutorial: React.FC = () => {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
-          key="onboarding"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 40 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-0 sm:bottom-6 left-0 sm:left-1/2 z-[200] w-full sm:w-[calc(100%-2rem)] sm:max-w-lg"
-          style={{ transform: "translateX(0)" }}
+        <div
+          className={`fixed inset-x-0 bottom-0 sm:bottom-6 z-[200] flex justify-center pointer-events-none`}
         >
-          {/* Outer wrapper handles the sm:translate */}
-          <div className="sm:translate-x-0">
+          <motion.div
+            key="onboarding"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 40 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-auto w-full sm:w-[calc(100%-2rem)] sm:max-w-lg"
+          >
             <div
               className="border-t sm:border border-white/10 shadow-2xl sm:rounded-3xl overflow-hidden"
               style={{
@@ -240,8 +240,8 @@ const OnboardingTutorial: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );

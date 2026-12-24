@@ -1,10 +1,10 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useId, useState } from "react";
 import { Dumbbell, Layers, X } from "lucide-react";
 import { useToast } from "../../context/ToastContext";
 import { exerciseRequestService } from "../../services/exerciseRequests";
 import type { Muscle } from "../../services/exercise";
 import { useT } from "../../i18n/I18nContext";
+import Modal from "../ui/Modal";
 import MuscleSelect from "./MuscleSelect";
 
 // ─── Modal shell ──────────────────────────────────────────────────────────────
@@ -16,42 +16,46 @@ interface ModalProps {
   children: React.ReactNode;
 }
 
-const Modal: React.FC<ModalProps> = ({ title, icon, onClose, children }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-      onClick={onClose}
-    />
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 12 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95, y: 12 }}
-      transition={{ duration: 0.18 }}
-      className="relative z-10 w-full max-w-sm glass-card p-6 flex flex-col gap-5"
+const RequestModal: React.FC<ModalProps> = ({
+  title,
+  icon,
+  onClose,
+  children,
+}) => {
+  const { t } = useT();
+  const titleId = useId();
+  return (
+    <Modal
+      onClose={onClose}
+      labelledBy={titleId}
+      placement="center"
+      backdropClassName="bg-black/60"
+      panelClassName="w-full max-w-sm glass-card p-6 flex flex-col gap-5"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-primary/10 text-primary rounded-xl flex items-center justify-center border border-primary/20 shrink-0">
             {icon}
           </div>
-          <h3 className="text-sm font-black text-white uppercase tracking-tighter">
+          <h3
+            id={titleId}
+            className="text-sm font-black text-white uppercase tracking-tighter"
+          >
             {title}
           </h3>
         </div>
         <button
           onClick={onClose}
+          aria-label={t("common.close")}
           className="text-slate-500 hover:text-slate-300 transition-colors"
         >
           <X size={16} />
         </button>
       </div>
       {children}
-    </motion.div>
-  </div>
-);
+    </Modal>
+  );
+};
 
 // ─── Exercise Request Modal ───────────────────────────────────────────────────
 
@@ -95,7 +99,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
   };
 
   return (
-    <Modal
+    <RequestModal
       title={t("exercises.cta.exercise")}
       icon={<Dumbbell size={15} />}
       onClose={onClose}
@@ -135,7 +139,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
             : t("exercises.request.submit")}
         </button>
       </div>
-    </Modal>
+    </RequestModal>
   );
 };
 
@@ -179,7 +183,7 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
   };
 
   return (
-    <Modal
+    <RequestModal
       title={t("exercises.request.muscleTitle")}
       icon={<Layers size={15} />}
       onClose={onClose}
@@ -221,6 +225,6 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
             : t("exercises.request.submit")}
         </button>
       </div>
-    </Modal>
+    </RequestModal>
   );
 };
