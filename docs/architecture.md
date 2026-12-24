@@ -54,6 +54,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`BackendWakeup.tsx`** — Pings the backend health endpoint on load and shows an overlay while it is unreachable.
 - **`OnboardingTutorial.tsx`** — First-run guided tour.
 - **`ExerciseModal.tsx`** — Overlay with exercise media (Pexels image + 2 YouTube iframes); triggered via `ExerciseModalContext`.
+- **`components/ui/CollapsibleSection.tsx`** — toggle + animated body (`aria-expanded`), used for the approved/rejected request lists.
 - **`components/chat/`** — `ChatPanel` (layout, messages, streaming) composed from `hooks/useAiWakeup` (ai-server cold-start health polling, retry, failure window), `hooks/useChatUsage` (message allowance + reset countdown) and `ChatMemoryPanel` (remembered facts: list, add/edit/delete).
 - **`components/analytics/`** — KPICards, WeightProgressCard, FrequencyAnalysisCard, WorkoutFrequencyChart, VolumeTrendChart, DurationHistogram, MuscleBalanceChart.
 - **`components/calendar/`** — CalendarGrid, CalendarHeader, DayDetailModal, CreateEventModal (modal shell + submit; `eventBuilders.ts` holds the pure split/title/time builders and validation, `EventDatePicker`, `SingleEventPanel` and `WeeklySplitPanel` are the presentational parts), CardioUploadModal, WorkoutBodies, WorkoutIndicator, RouteMap.

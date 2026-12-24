@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
-  ChevronRight,
   Clock,
   Dumbbell,
   Pencil,
@@ -15,6 +14,7 @@ import {
   MuscleRequestModal,
 } from "../exercises/ExerciseRequestModals";
 import { useT } from "../../i18n/I18nContext";
+import CollapsibleSection from "../ui/CollapsibleSection";
 import RequestSummary from "./RequestSummary";
 import RequestInlineEditForm from "./RequestInlineEditForm";
 import { useExerciseRequests } from "./hooks/useExerciseRequests";
@@ -26,8 +26,6 @@ const ExerciseRequestSection: React.FC = () => {
   const [showExerciseModal, setShowExerciseModal] = useState(false);
   const [showMuscleModal, setShowMuscleModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [approvedOpen, setApprovedOpen] = useState(false);
-  const [rejectedOpen, setRejectedOpen] = useState(false);
   const {
     muscles,
     musclesError,
@@ -157,110 +155,64 @@ const ExerciseRequestSection: React.FC = () => {
 
         {/* Denegadas — collapsible */}
         {rejected.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <button
-              onClick={() => setRejectedOpen((v) => !v)}
-              className="flex items-center gap-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] hover:text-slate-400 transition-colors"
-            >
-              <motion.span
-                animate={{ rotate: rejectedOpen ? 90 : 0 }}
-                transition={{ duration: 0.15 }}
-                className="inline-flex"
-              >
-                <ChevronRight size={11} />
-              </motion.span>
-              {t("settings.requests.rejected", { count: rejected.length })}
-            </button>
-            <AnimatePresence initial={false}>
-              {rejectedOpen && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden"
+          <CollapsibleSection
+            title={t("settings.requests.rejected", { count: rejected.length })}
+          >
+            <div className="flex flex-col gap-1.5">
+              {rejected.map((req) => (
+                <div
+                  key={req.id}
+                  className="flex items-center justify-between px-3 py-2 bg-danger/[0.03] rounded-xl border border-danger/[0.08]"
                 >
-                  <div className="flex flex-col gap-1.5">
-                    {rejected.map((req) => (
-                      <div
-                        key={req.id}
-                        className="flex items-center justify-between px-3 py-2 bg-danger/[0.03] rounded-xl border border-danger/[0.08]"
-                      >
-                        <RequestSummary
-                          req={req}
-                          muscleKey="settings.requests.newMuscle"
-                        >
-                          {req.rejection_reason && (
-                            <span className="text-[9px] text-danger/70 truncate">
-                              {req.rejection_reason}
-                            </span>
-                          )}
-                        </RequestSummary>
-                        <span className="flex items-center gap-1 text-[9px] font-black text-danger uppercase tracking-widest shrink-0">
-                          <XCircle size={10} />
-                          {t("settings.requests.rejectedOne")}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                  <RequestSummary
+                    req={req}
+                    muscleKey="settings.requests.newMuscle"
+                  >
+                    {req.rejection_reason && (
+                      <span className="text-[9px] text-danger/70 truncate">
+                        {req.rejection_reason}
+                      </span>
+                    )}
+                  </RequestSummary>
+                  <span className="flex items-center gap-1 text-[9px] font-black text-danger uppercase tracking-widest shrink-0">
+                    <XCircle size={10} />
+                    {t("settings.requests.rejectedOne")}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </CollapsibleSection>
         )}
 
         {/* Aprobadas — collapsible, only shows if exercise still in catalog */}
         {approved.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <button
-              onClick={() => setApprovedOpen((v) => !v)}
-              className="flex items-center gap-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] hover:text-slate-400 transition-colors"
-            >
-              <motion.span
-                animate={{ rotate: approvedOpen ? 90 : 0 }}
-                transition={{ duration: 0.15 }}
-                className="inline-flex"
-              >
-                <ChevronRight size={11} />
-              </motion.span>
-              {t("settings.requests.approved", { count: approved.length })}
-            </button>
-            <AnimatePresence initial={false}>
-              {approvedOpen && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden"
+          <CollapsibleSection
+            title={t("settings.requests.approved", { count: approved.length })}
+          >
+            <div className="flex flex-col gap-1.5">
+              {approved.map((req) => (
+                <div
+                  key={req.id}
+                  className="flex items-center justify-between px-3 py-2 bg-accent/[0.03] rounded-xl border border-accent/[0.08]"
                 >
-                  <div className="flex flex-col gap-1.5">
-                    {approved.map((req) => (
-                      <div
-                        key={req.id}
-                        className="flex items-center justify-between px-3 py-2 bg-accent/[0.03] rounded-xl border border-accent/[0.08]"
-                      >
-                        <RequestSummary
-                          req={req}
-                          muscleKey="settings.requests.muscle"
-                        >
-                          {req.reviewed_at && (
-                            <span className="text-[9px] text-slate-600 truncate">
-                              {shortDate(new Date(req.reviewed_at))}
-                            </span>
-                          )}
-                        </RequestSummary>
-                        <span className="flex items-center gap-1 text-[9px] font-black text-accent uppercase tracking-widest shrink-0">
-                          <CheckCircle2 size={10} />
-                          {t("settings.requests.approvedOne")}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                  <RequestSummary
+                    req={req}
+                    muscleKey="settings.requests.muscle"
+                  >
+                    {req.reviewed_at && (
+                      <span className="text-[9px] text-slate-600 truncate">
+                        {shortDate(new Date(req.reviewed_at))}
+                      </span>
+                    )}
+                  </RequestSummary>
+                  <span className="flex items-center gap-1 text-[9px] font-black text-accent uppercase tracking-widest shrink-0">
+                    <CheckCircle2 size={10} />
+                    {t("settings.requests.approvedOne")}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </CollapsibleSection>
         )}
       </section>
 
