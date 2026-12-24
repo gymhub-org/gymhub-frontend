@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertCircle, Dumbbell, Play, Trophy, Video, X } from "lucide-react";
 import { useExerciseModal } from "../context/ExerciseModalContext";
+import ExerciseDetail from "./exercises/ExerciseDetail";
 import { SkeletonBlock } from "./ui/Skeleton";
 import { safeHttpsUrl, safeImageUrl, youtubeEmbedId } from "../utils/url";
 
@@ -92,6 +93,11 @@ const ExerciseModal: React.FC = () => {
                 >
                   <X size={14} />
                 </button>
+              </div>
+
+              {/* Detail: muscles, info, instructions */}
+              <div className="p-5 pb-0">
+                <ExerciseDetail key={modalInfo.id} exerciseId={modalInfo.id} />
               </div>
 
               {/* Media */}

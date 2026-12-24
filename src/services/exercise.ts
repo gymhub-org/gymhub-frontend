@@ -25,6 +25,35 @@ export interface PendingExercise {
   users: number;
 }
 
+export type MuscleRole = "primary" | "secondary";
+
+export interface ExerciseDetailMuscle {
+  slug: string;
+  display_name?: string | null;
+  role: MuscleRole;
+}
+
+/** Library codes of an exercise; every field is null for legacy or custom ones. */
+export interface ExerciseInfo {
+  level?: string | null;
+  equipment?: string | null;
+  mechanic?: string | null;
+  force?: string | null;
+  category?: string | null;
+}
+
+export interface ExerciseDetail {
+  id: string;
+  slug?: string | null;
+  name: string;
+  display_name?: string | null;
+  tracking_type?: TrackingType | null;
+  muscles: ExerciseDetailMuscle[];
+  info: ExerciseInfo;
+  instructions: string[];
+  instructions_locale?: string | null;
+}
+
 export interface ExerciseMedia {
   video_url_1: string | null;
   video_url_2: string | null;
@@ -71,6 +100,22 @@ export const exerciseService = {
   },
   deleteExercise: async (exerciseId: string): Promise<void> => {
     await api.delete(`/exercises/${exerciseId}`);
+  },
+  /** One exercise with its muscles by role, info codes and instructions. */
+  getExerciseDetail: async (exerciseId: string): Promise<ExerciseDetail> => {
+    const response = await api.get<Partial<ExerciseDetail>>(
+      `/exercises/${exerciseId}`,
+    );
+    const d = response.data;
+    // Legacy exercises answer with empty parts; never trust a part to exist.
+    return {
+      ...d,
+      id: d.id ?? exerciseId,
+      name: d.name ?? "",
+      muscles: Array.isArray(d.muscles) ? d.muscles : [],
+      info: d.info ?? {},
+      instructions: Array.isArray(d.instructions) ? d.instructions : [],
+    };
   },
   getPending: async (): Promise<PendingExercise[]> => {
     const response = await api.get<PendingExercise[]>("/exercises/pending");
