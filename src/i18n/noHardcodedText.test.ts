@@ -440,7 +440,7 @@ describe("no hard-coded user-visible text", () => {
     }
     expect(
       findings.map((f) => `${f.file}:${f.line}: ${f.text}`),
-      "Move these strings into src/i18n/es.ts and en.ts (or allowlist them with a reason)",
+      "Move these strings into the files of src/i18n/locales/ (or allowlist them with a reason)",
     ).toEqual([]);
   });
 

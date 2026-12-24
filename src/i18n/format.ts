@@ -1,11 +1,7 @@
 import { format, formatDistanceToNow } from "date-fns";
-import { enUS, es } from "date-fns/locale";
-import type { Locale as DateFnsLocale } from "date-fns";
-import type { Locale } from "../services/auth";
+import { getLocale, type Locale } from "./registry";
 
 /** The only place that picks a date-fns locale or an Intl locale tag. */
-const DATE_FNS_LOCALES: Record<Locale, DateFnsLocale> = { es, en: enUS };
-const INTL_TAGS: Record<Locale, string> = { es: "es-ES", en: "en-US" };
 
 export interface Formatters {
   /** date-fns `format` in the active language (`PPP`, `MMMM yyyy`, ...). */
@@ -24,8 +20,7 @@ export interface Formatters {
 }
 
 export function makeFormatters(locale: Locale): Formatters {
-  const dfLocale = DATE_FNS_LOCALES[locale];
-  const tag = INTL_TAGS[locale];
+  const { dateFns: dfLocale, intlTag: tag } = getLocale(locale);
   return {
     date: (date, pattern) => format(date, pattern, { locale: dfLocale }),
     relative: (date) =>
