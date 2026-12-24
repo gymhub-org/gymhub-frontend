@@ -3,12 +3,8 @@ import { Languages } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { useT } from "../../i18n/I18nContext";
-import { LOCALES, authService, type Locale } from "../../services/auth";
-
-const LOCALE_NAMES: Record<Locale, string> = {
-  es: "Español",
-  en: "English",
-};
+import { LOCALE_DEFINITIONS, isLocale } from "../../i18n/registry";
+import { authService } from "../../services/auth";
 
 /**
  * Language selector. The saved choice is read back from the server profile
@@ -21,10 +17,10 @@ const LanguageSection: React.FC = () => {
   const [saving, setSaving] = useState(false);
 
   const change = async (value: string) => {
-    if (!(LOCALES as readonly string[]).includes(value)) return;
+    if (!isLocale(value)) return;
     setSaving(true);
     try {
-      await authService.setLocale(value as Locale);
+      await authService.setLocale(value);
       await refreshUser();
       addToast(t("language.saved"), "success");
     } catch {
@@ -57,9 +53,9 @@ const LanguageSection: React.FC = () => {
             {t("language.choose")}
           </option>
         )}
-        {LOCALES.map((l) => (
-          <option key={l} value={l} className="bg-surface text-white">
-            {LOCALE_NAMES[l]}
+        {LOCALE_DEFINITIONS.map(({ code, nativeName }) => (
+          <option key={code} value={code} className="bg-surface text-white">
+            {nativeName}
           </option>
         ))}
       </select>

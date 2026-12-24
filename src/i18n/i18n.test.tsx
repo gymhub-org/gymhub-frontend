@@ -1,14 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { detectBrowserLocale, translate } from "./index";
-import { en } from "./en";
-import { es } from "./es";
+import enLocale from "./locales/en";
+import esLocale from "./locales/es";
 import { I18nProvider, useT } from "./I18nContext";
 import { AuthProvider } from "../context/AuthContext";
 import { ToastProvider } from "../context/ToastContext";
 import LanguageSection from "../components/settings/LanguageSection";
 import { installFakeHttp } from "../test/fakeHttp";
 import type { User } from "../services/auth";
+
+const en = enLocale.messages as Record<string, string>;
+const es = esLocale.messages as Record<string, string>;
 
 describe("translate", () => {
   it("returns the text of the requested language", () => {
@@ -171,11 +174,19 @@ describe("I18nProvider", () => {
 });
 
 describe("detectBrowserLocale", () => {
-  it("maps es* to Spanish and anything else to English", () => {
+  it("matches the primary subtag against the discovered languages", () => {
     expect(detectBrowserLocale(["es-AR", "en"])).toBe("es");
     expect(detectBrowserLocale(["es"])).toBe("es");
     expect(detectBrowserLocale(["en-GB"])).toBe("en");
-    expect(detectBrowserLocale(["fr-FR", "es"])).toBe("en");
+    expect(detectBrowserLocale(["EN-us"])).toBe("en");
+  });
+
+  it("takes the first supported language, skipping unsupported ones", () => {
+    expect(detectBrowserLocale(["fr-FR", "es"])).toBe("es");
+  });
+
+  it("uses English when no browser language is supported", () => {
+    expect(detectBrowserLocale(["fr-FR", "de"])).toBe("en");
   });
 
   it("falls back to Spanish when the browser reports nothing", () => {

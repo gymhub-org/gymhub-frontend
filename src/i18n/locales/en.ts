@@ -1,7 +1,10 @@
+import { enUS as dateFns } from "date-fns/locale/en-US";
+import { defineLocale } from "../defineLocale";
+import { EMAIL, type LegalDocument, type LegalKind } from "../legalTypes";
 import type { MessageKey } from "./es";
 
 /** English bundle. A key that is missing here falls back to Spanish. */
-export const en: Partial<Record<MessageKey, string>> = {
+const messages: Partial<Record<MessageKey, string>> = {
   "common.retry": "Retry",
   "common.musclesLoadError": "Could not load muscles",
   "common.cancel": "Cancel",
@@ -907,3 +910,176 @@ export const en: Partial<Record<MessageKey, string>> = {
   "standardize.merged":
     "Merged {merged} exercises into “{name}”. Updated {workouts} workouts.",
 };
+
+const legal: Record<LegalKind, LegalDocument> = {
+  privacy: {
+    title: "Privacy Policy",
+    updated: "Last updated: May 22, 2026",
+    sections: [
+      {
+        heading: "1. Introduction",
+        blocks: [
+          {
+            p: 'GymHub ("we", "our", or "us") is a personal fitness platform that helps you track workouts, plan routines, and visualise training analytics. This Privacy Policy explains what data we collect, how we use it, and the choices you have.',
+          },
+        ],
+      },
+      {
+        heading: "2. Data We Collect",
+        blocks: [
+          {
+            ul: [
+              "**Google account information** — your name and email address, obtained via Google Sign-In.",
+              "**Google Calendar data** — events from the calendar you select during setup, used solely to import and display your workout history inside GymHub.",
+              "**Google Health data** (optional) — workouts, steps, heart rate, and sleep metrics if you connect your Google Health account (including data from your wearable device).",
+              "**Workout records** — exercises, sets, reps, and weights you log directly in the app.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "3. How We Use Your Data",
+        blocks: [
+          {
+            ul: [
+              "To provide core app features: workout tracking, analytics, and calendar sync.",
+              "To authenticate you securely using Google OAuth 2.0.",
+              "We do not sell, rent, or share your data with third parties for advertising.",
+              "We do not use your Google Calendar or Google Health data for any purpose beyond displaying it to you inside GymHub.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "4. Data Storage and Security",
+        blocks: [
+          {
+            p: "Your data is stored in a secured database hosted on Render (render.com). OAuth tokens are stored encrypted and are only used to fetch your data from Google (Calendar and Google Health) on your behalf. We apply industry-standard security practices to protect your information.",
+          },
+        ],
+      },
+      {
+        heading: "5. Google API Services User Data Policy",
+        blocks: [
+          {
+            p: "GymHub's use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. We only access the Google Calendar data that is strictly necessary to provide the workout-tracking features you requested.",
+          },
+        ],
+      },
+      {
+        heading: "6. Your Rights",
+        blocks: [
+          {
+            ul: [
+              "You can disconnect your Google Calendar or Google Health connection at any time from the Settings page.",
+              "You can request deletion of all your data by contacting us at the email below.",
+              "You can revoke GymHub's access to your Google account at any time via [Google Account Permissions](https://myaccount.google.com/permissions).",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "7. Data Retention",
+        blocks: [
+          {
+            p: "We retain your data for as long as your account is active. If you delete your account, all associated data is removed from our servers within 30 days.",
+          },
+        ],
+      },
+      {
+        heading: "8. Contact",
+        blocks: [
+          {
+            p: `For any privacy-related questions or data deletion requests, contact us at: ${EMAIL}`,
+          },
+        ],
+      },
+    ],
+  },
+  terms: {
+    title: "Terms of Service",
+    updated: "Last updated: May 22, 2026",
+    sections: [
+      {
+        heading: "1. Acceptance of Terms",
+        blocks: [
+          {
+            p: 'By accessing or using GymHub ("the Service"), you agree to be bound by these Terms of Service. If you do not agree, do not use the Service.',
+          },
+        ],
+      },
+      {
+        heading: "2. Description of Service",
+        blocks: [
+          {
+            p: "GymHub is a personal fitness tracking platform that lets you log workouts, view analytics, and optionally sync data with Google Calendar and Google Health. The Service is provided free of charge for personal, non-commercial use.",
+          },
+        ],
+      },
+      {
+        heading: "3. User Accounts",
+        blocks: [
+          {
+            ul: [
+              "You must sign in with a valid Google account. You are responsible for maintaining the security of your account.",
+              "You agree not to use the Service for any unlawful purpose or in a way that could harm others.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "4. Third-Party Integrations",
+        blocks: [
+          {
+            p: "The Service integrates with Google Calendar and Google Health. Your use of those integrations is also governed by Google's own Terms of Service and Privacy Policies. GymHub is not affiliated with Google LLC.",
+          },
+        ],
+      },
+      {
+        heading: "5. Data and Privacy",
+        blocks: [
+          {
+            p: "Your use of the Service is also governed by our [Privacy Policy](/privacy), which is incorporated into these Terms by reference.",
+          },
+        ],
+      },
+      {
+        heading: "6. Disclaimer of Warranties",
+        blocks: [
+          {
+            p: 'The Service is provided "as is" without warranties of any kind, express or implied. We do not guarantee that the Service will be uninterrupted, error-free, or secure. Fitness data provided by the app is for informational purposes only and is not medical advice.',
+          },
+        ],
+      },
+      {
+        heading: "7. Limitation of Liability",
+        blocks: [
+          {
+            p: "To the maximum extent permitted by law, GymHub and its developer shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service.",
+          },
+        ],
+      },
+      {
+        heading: "8. Changes to Terms",
+        blocks: [
+          {
+            p: "We may update these Terms from time to time. Continued use of the Service after changes are posted constitutes acceptance of the updated Terms.",
+          },
+        ],
+      },
+      {
+        heading: "9. Contact",
+        blocks: [{ p: `Questions about these Terms? Contact us at: ${EMAIL}` }],
+      },
+    ],
+  },
+};
+
+export default defineLocale({
+  code: "en",
+  nativeName: "English",
+  intlTag: "en-US",
+  dateFns,
+  messages,
+  legal,
+});

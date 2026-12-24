@@ -1,4 +1,5 @@
 import api from "./api";
+import { LOCALES, type Locale } from "../i18n/registry";
 
 export interface User {
   id: string;
@@ -16,8 +17,7 @@ export interface User {
   locale?: Locale | null;
 }
 
-export const LOCALES = ["es", "en"] as const;
-export type Locale = (typeof LOCALES)[number];
+export { LOCALES, type Locale };
 
 export interface AuthResponse {
   access_token: string;

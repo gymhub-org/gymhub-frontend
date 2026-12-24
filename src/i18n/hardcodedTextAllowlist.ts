@@ -8,8 +8,6 @@ export const ALLOWED_FILES = new Set<string>([]);
 
 /** Single literals exempt from the scan, as `path::text`. */
 export const ALLOWED_TEXTS = new Set<string>([
-  // Native language names are shown in their own language on purpose.
-  "components/settings/LanguageSection.tsx::Español",
   // Identifiers, not prose.
   "pages/Workouts.tsx::or",
   "pages/Workouts.tsx::and",
