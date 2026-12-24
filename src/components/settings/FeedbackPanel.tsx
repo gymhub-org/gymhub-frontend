@@ -70,16 +70,16 @@ const FeedbackPanel: React.FC = () => {
         <div key={item.id} className="py-4 flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-xs font-black text-white truncate">
+              <span className="text-xs font-bold text-white truncate">
                 {item.user_name || t("admin.feedback.noName")}
               </span>
-              <span className="text-[10px] text-slate-500 truncate hidden sm:block">
+              <span className="text-xs text-slate-500 truncate hidden sm:block">
                 {item.user_email}
               </span>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <Stars rating={item.rating} />
-              <span className="text-[9px] text-slate-600 whitespace-nowrap">
+              <span className="text-xs text-slate-600 whitespace-nowrap">
                 {shortDate(new Date(item.created_at), {
                   day: "2-digit",
                   month: "short",

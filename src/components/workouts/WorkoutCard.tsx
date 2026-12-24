@@ -29,7 +29,6 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({
   >
     <WorkoutCardHeader workout={workout} isUpcoming={isUpcoming} />
     <WorkoutCardBody workout={workout} isUpcoming={isUpcoming} />
-    <div className="absolute top-0 right-0 w-32 h-32 bg-primary/[0.04] blur-3xl -z-10 group-hover:bg-primary/[0.08] transition-all" />
   </motion.div>
 );
 

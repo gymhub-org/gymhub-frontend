@@ -76,13 +76,13 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
 
   return (
     <ChartCard delay={0.05} className="lg:col-span-2">
-      <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
+      <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.trend.title")}
       </h3>
-      <p className="text-[10px] text-slate-500 mb-5">
+      <p className="text-xs text-slate-500 mb-5">
         {t("analytics.average")}:{" "}
-        <span className="text-blue-400 font-bold">{decimal(avgHours, 1)}h</span>{" "}
-        ·{" "}
+        <span className="text-blue-400 font-bold">{decimal(avgHours, 1)}h</span>
+        {""}·{" "}
         <span className="text-purple-400 font-bold">
           {t("health.trend.efficiencyValue", { value: decimal(avgEff, 1) })}
         </span>

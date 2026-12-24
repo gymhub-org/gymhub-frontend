@@ -21,7 +21,7 @@ import { useExerciseModal } from "../../context/ExerciseModalContext";
 import { useT } from "../../i18n/I18nContext";
 
 export const MuscleLabel: React.FC<{ name: string }> = ({ name }) => (
-  <p className="text-[9px] font-black text-slate-500 tracking-wide px-1">
+  <p className="text-xs font-bold text-slate-500 tracking-wide px-1">
     {capitalizeFirst(name)}
   </p>
 );
@@ -31,27 +31,27 @@ export const HealthStats: React.FC<{
   small?: boolean;
 }> = ({ data, small }) => {
   const { t } = useT();
-  const p = small ? "p-2.5 rounded-xl" : "p-3 rounded-2xl";
+  const p = small ? "p-2.5 rounded-md" : "p-3 rounded-lg";
   const num = small ? "text-base" : "text-lg";
   const sz = small ? 12 : 14;
-  const lbl = "text-[8px] font-black uppercase tracking-widest";
+  const lbl = "text-xs font-bold tracking-wide";
   return (
     <div className="grid grid-cols-3 gap-2">
       <div className={`bg-accent/10 border border-accent/20 ${p} text-center`}>
         <Flame size={sz} className="text-accent mx-auto mb-1" />
-        <p className={`${num} font-black text-white`}>{data.calories}</p>
+        <p className={`${num} font-bold text-white`}>{data.calories}</p>
         <p className={`${lbl} text-accent`}>kcal</p>
       </div>
       <div
         className={`bg-red-500/10 border border-red-500/20 ${p} text-center`}
       >
         <Heart size={sz} className="text-red-400 mx-auto mb-1" />
-        <p className={`${num} font-black text-white`}>{data.heart_rate_avg}</p>
+        <p className={`${num} font-bold text-white`}>{data.heart_rate_avg}</p>
         <p className={`${lbl} text-red-400`}>bpm</p>
       </div>
       <div className={`bg-white/5 border border-white/10 ${p} text-center`}>
         <Timer size={sz} className="text-slate-400 mx-auto mb-1" />
-        <p className={`${num} font-black text-white`}>
+        <p className={`${num} font-bold text-white`}>
           {fmtDuration(data.duration_ms)}
         </p>
         <p className={`${lbl} text-slate-500`}>
@@ -72,7 +72,7 @@ export const AZMBar: React.FC<{
   if (total === 0) return null;
   return (
     <div className="space-y-2">
-      <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+      <p className="text-xs font-bold text-slate-500 tracking-wide">
         {t("calendar.workout.zones", { total })}
       </p>
       <div className="flex rounded-full overflow-hidden h-2 gap-px">
@@ -92,7 +92,7 @@ export const AZMBar: React.FC<{
           <ProgressBar percent={(peak / total) * 100} className="bg-red-500" />
         )}
       </div>
-      <div className="flex gap-4 text-[9px] font-bold">
+      <div className="flex gap-4 text-xs font-bold">
         {fatBurn > 0 && (
           <span className="text-yellow-400">
             {t("calendar.workout.fatBurn", { min: fatBurn })}
@@ -118,7 +118,7 @@ const SetChip: React.FC<{ text: string; completed: boolean }> = ({
   completed,
 }) => (
   <span
-    className={`text-[10px] font-black tabular-nums rounded-lg px-1.5 py-0.5 ${
+    className={`text-xs font-bold tabular-nums rounded-md px-1.5 py-0.5 ${
       completed
         ? "text-white bg-primary/20 border border-primary/30"
         : "text-slate-500 bg-white/5 border border-white/[0.06]"
@@ -156,11 +156,11 @@ const ExerciseRow: React.FC<{ group: ExerciseGroup; muscleName: string }> = ({
   muscleName,
 }) => {
   return (
-    <div className="flex items-start justify-between gap-3 px-3 py-2.5 rounded-xl border bg-white/[0.02] border-primary/15 transition-all">
+    <div className="flex items-start justify-between gap-3 px-3 py-2.5 rounded-md border bg-white/[0.02] border-primary/15 transition-all">
       <ExerciseLink
         group={group}
         muscleName={muscleName}
-        className="text-xs font-black text-white shrink-0"
+        className="text-xs font-bold text-white shrink-0"
       />
       <div className="flex flex-wrap gap-1 justify-end">
         {formatExerciseSets(group.sets).map((text, i) => (
@@ -177,7 +177,7 @@ const PlannedExerciseRow: React.FC<{
 }> = ({ group, muscleName }) => {
   const planned = formatExerciseSets(group.sets)[0];
   return (
-    <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border border-white/[0.04] bg-white/[0.01]">
+    <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-md border border-white/[0.04] bg-white/[0.01]">
       <div className="flex items-center gap-2">
         <div className="w-1.5 h-1.5 rounded-full border border-primary/40 shrink-0" />
         <ExerciseLink
@@ -187,7 +187,7 @@ const PlannedExerciseRow: React.FC<{
         />
       </div>
       {planned && (
-        <span className="text-[10px] font-bold text-slate-500 tabular-nums">
+        <span className="text-xs font-bold text-slate-500 tabular-nums">
           {planned}
         </span>
       )}
@@ -203,12 +203,12 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
   return (
     <div className="space-y-5">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 bg-accent/10 border border-accent/20 rounded-2xl flex items-center justify-center">
+        <div className="w-10 h-10 bg-accent/10 border border-accent/20 rounded-lg flex items-center justify-center">
           <Zap size={18} className="text-accent" />
         </div>
         <div>
-          <p className="text-lg font-black text-white">{f.activity_name}</p>
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+          <p className="text-lg font-bold text-white">{f.activity_name}</p>
+          <p className="text-xs font-bold text-slate-500 tracking-wide">
             {format(parseWorkoutTime(workout.start_time), "HH:mm")} ·{" "}
             {fmtDuration(f.duration_ms)}
           </p>
@@ -218,23 +218,23 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
       {(hasDistance || hasElevation) && (
         <div className="grid grid-cols-2 gap-2">
           {hasDistance && (
-            <div className="bg-blue-500/10 border border-blue-500/20 p-3 rounded-2xl text-center">
+            <div className="bg-blue-500/10 border border-blue-500/20 p-3 rounded-lg text-center">
               <MapPin size={14} className="text-blue-400 mx-auto mb-1" />
-              <p className="text-lg font-black text-white">
+              <p className="text-lg font-bold text-white">
                 {decimal(f.distance_km, 2)}
               </p>
-              <p className="text-[8px] font-black uppercase tracking-widest text-blue-400">
+              <p className="text-xs font-bold tracking-wide text-blue-400">
                 km
               </p>
             </div>
           )}
           {hasElevation && (
-            <div className="bg-green-500/10 border border-green-500/20 p-3 rounded-2xl text-center">
+            <div className="bg-green-500/10 border border-green-500/20 p-3 rounded-lg text-center">
               <MoveUpRight size={14} className="text-green-400 mx-auto mb-1" />
-              <p className="text-lg font-black text-white">
+              <p className="text-lg font-bold text-white">
                 {Math.round(f.elevation_gain_m)}
               </p>
-              <p className="text-[8px] font-black uppercase tracking-widest text-green-400">
+              <p className="text-xs font-bold tracking-wide text-green-400">
                 {t("calendar.workout.elevation")}
               </p>
             </div>
@@ -271,7 +271,7 @@ export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
         </div>
       )}
       {muscleGroups.length === 0 ? (
-        <p className="text-center text-slate-600 text-xs py-4 font-bold uppercase tracking-widest">
+        <p className="text-center text-slate-600 text-xs py-4 font-bold tracking-wide">
           {t("calendar.workout.noneDone")}
         </p>
       ) : (
@@ -296,20 +296,20 @@ export const FutureBody: React.FC<{ workout: Workout }> = ({ workout }) => {
   );
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3 bg-primary/5 border border-primary/20 rounded-2xl px-4 py-3">
+      <div className="flex items-center gap-3 bg-primary/5 border border-primary/20 rounded-lg px-4 py-3">
         <Clock size={16} className="text-primary shrink-0" />
         <div>
-          <p className="text-xs font-black text-white uppercase tracking-widest">
+          <p className="text-xs font-bold text-white tracking-wide">
             {t("calendar.workout.planned")}
           </p>
-          <p className="text-[9px] text-slate-400 font-bold mt-0.5">
+          <p className="text-xs text-slate-400 font-bold mt-0.5">
             {format(parseWorkoutTime(workout.start_time), "HH:mm")} ·{" "}
             {format(parseWorkoutTime(workout.end_time), "HH:mm")}
           </p>
         </div>
       </div>
       {muscleGroups.length === 0 ? (
-        <p className="text-center text-slate-600 text-xs py-4 font-bold uppercase tracking-widest">
+        <p className="text-center text-slate-600 text-xs py-4 font-bold tracking-wide">
           {t("calendar.workout.nonePlanned")}
         </p>
       ) : (

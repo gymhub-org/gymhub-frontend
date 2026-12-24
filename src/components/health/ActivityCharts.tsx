@@ -25,7 +25,7 @@ const ActivityCharts: React.FC<Props> = ({ data }) => {
     <div className="space-y-6">
       <SectionHeader
         icon={
-          <div className="w-9 h-9 bg-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/20">
+          <div className="w-9 h-9 bg-primary/10 rounded-md flex items-center justify-center text-primary border border-primary/20">
             <Activity size={16} />
           </div>
         }

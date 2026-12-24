@@ -94,16 +94,16 @@ const WeightSection: React.FC = () => {
       <div className="flex flex-col gap-2">
         <div className="flex items-start justify-between">
           <div>
-            <h3 className="text-xl font-black text-white tracking-tight">
+            <h3 className="text-xl font-bold text-white tracking-tight">
               {t("health.weight.title")}
             </h3>
-            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-[0.2em] mt-0.5">
+            <p className="text-xs text-slate-500 font-bold tracking-wide mt-0.5">
               {t("health.weight.subtitle", { days })}
             </p>
           </div>
           <button
             onClick={() => setFormOpen((v) => !v)}
-            className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-wider hover:bg-primary hover:text-white transition-all"
+            className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-md bg-primary/10 text-primary border border-primary/20 text-xs font-bold tracking-wide hover:bg-primary hover:text-white transition-all"
           >
             <Plus size={12} />
             {t("health.weight.add")}
@@ -134,7 +134,7 @@ const WeightSection: React.FC = () => {
 
       {/* States */}
       {state === "loading" && (
-        <div className="glass-card h-48 animate-pulse rounded-2xl" />
+        <div className="glass-card h-48 animate-pulse rounded-lg" />
       )}
 
       {state === "error" && (
@@ -143,7 +143,7 @@ const WeightSection: React.FC = () => {
 
       {state === "empty" && (
         <div className="glass-card p-10 text-center">
-          <p className="text-white font-black text-lg mb-2">
+          <p className="text-white font-bold text-lg mb-2">
             {t("health.weight.emptyTitle")}
           </p>
           <p className="text-slate-500 text-sm">

@@ -15,7 +15,7 @@ const CatalogPanel: React.FC = () => {
   const { openExerciseModal } = useExerciseModal();
   return (
     <div className="space-y-3">
-      <p className="text-[10px] text-slate-500 leading-snug">
+      <p className="text-xs text-slate-500 leading-snug">
         {t("admin.catalog.hint")}
       </p>
       <ExerciseSearch

@@ -45,10 +45,10 @@ const StepsChart: React.FC<Props> = ({ data }) => {
 
   return (
     <ChartCard delay={0.05} className="lg:col-span-2">
-      <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
+      <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.steps.title")}
       </h3>
-      <p className="text-[10px] text-slate-500 mb-5">
+      <p className="text-xs text-slate-500 mb-5">
         {t("health.steps.periodAverage")}:{" "}
         <span className="text-primary font-bold">
           {t("health.steps.perDay", { value: number(Math.round(avgSteps)) })}

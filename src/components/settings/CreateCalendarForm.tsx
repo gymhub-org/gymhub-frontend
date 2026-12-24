@@ -41,7 +41,7 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1 text-[10px] font-black text-slate-500 hover:text-primary transition-colors uppercase tracking-widest"
+        className="flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-primary transition-colors tracking-wide"
       >
         <Plus size={11} />
         {t("settings.createCalendar.open")}
@@ -58,12 +58,12 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && submit()}
           disabled={busy}
-          className="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-primary/50"
+          className="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-md px-2 py-1.5 text-xs text-white focus:outline-none focus:border-primary/50"
         />
         <button
           onClick={submit}
           disabled={busy}
-          className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-wider disabled:opacity-40"
+          className="flex items-center gap-1 px-3 py-1.5 rounded-md bg-primary/10 text-primary border border-primary/20 text-xs font-bold tracking-wide disabled:opacity-40"
         >
           {busy && <RefreshCw size={11} className="animate-spin" />}
           {t("common.create")}
@@ -71,13 +71,13 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
         <button
           onClick={() => setOpen(false)}
           disabled={busy}
-          className="text-[10px] font-black text-slate-500 hover:text-white"
+          className="text-xs font-bold text-slate-500 hover:text-white"
         >
           {t("common.cancel")}
         </button>
       </div>
       {errorKey && (
-        <p className="text-[10px] font-bold text-red-400">{t(errorKey)}</p>
+        <p className="text-xs font-bold text-red-400">{t(errorKey)}</p>
       )}
     </div>
   );

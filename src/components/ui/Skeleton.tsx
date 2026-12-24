@@ -6,7 +6,7 @@ interface SkeletonBlockProps {
 
 export const SkeletonBlock: React.FC<SkeletonBlockProps> = ({
   className = "",
-}) => <div className={`animate-pulse bg-white/5 rounded-xl ${className}`} />;
+}) => <div className={`animate-pulse bg-white/5 rounded-md ${className}`} />;
 
 export const SkeletonCard: React.FC = () => (
   <div className="glass-card flex flex-col gap-3">
@@ -18,7 +18,7 @@ export const SkeletonCard: React.FC = () => (
 
 export const SkeletonWorkoutRow: React.FC = () => (
   <div className="glass-card flex items-center gap-4">
-    <SkeletonBlock className="h-10 w-10 rounded-xl shrink-0" />
+    <SkeletonBlock className="h-10 w-10 rounded-md shrink-0" />
     <div className="flex-1 flex flex-col gap-2">
       <SkeletonBlock className="h-4 w-1/3" />
       <SkeletonBlock className="h-3 w-1/4" />
@@ -29,4 +29,4 @@ export const SkeletonWorkoutRow: React.FC = () => (
 
 export const SkeletonChartArea: React.FC<{ height?: string }> = ({
   height = "h-64",
-}) => <SkeletonBlock className={`w-full ${height} rounded-2xl`} />;
+}) => <SkeletonBlock className={`w-full ${height} rounded-lg`} />;

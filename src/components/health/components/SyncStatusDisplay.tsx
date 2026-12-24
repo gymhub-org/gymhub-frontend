@@ -12,7 +12,7 @@ const SyncStatusDisplay: React.FC<Props> = ({ autoSyncing, syncStatus }) => {
   if (!syncStatus) return null;
 
   return (
-    <p className="text-[10px] text-slate-600 mt-1">
+    <p className="text-xs text-slate-600 mt-1">
       {autoSyncing ? (
         <span className="text-primary/60 animate-pulse">
           {t("health.sync.updating")}

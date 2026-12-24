@@ -38,7 +38,7 @@ const CardioReadyView: React.FC<Props> = ({
     <div className="space-y-2">
       <button
         onClick={onToggleAll}
-        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-slate-400 hover:text-white transition-colors"
+        className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-xs text-slate-400 hover:text-white transition-colors"
       >
         {selected.size === workouts.length ? (
           <CheckSquare size={14} className="text-primary" />
@@ -56,7 +56,7 @@ const CardioReadyView: React.FC<Props> = ({
               key={w.id}
               onClick={() => onToggle(w.id)}
               disabled={state === "syncing"}
-              className="w-full flex items-start gap-3 p-3 rounded-2xl text-left transition-all border disabled:opacity-50"
+              className="w-full flex items-start gap-3 p-3 rounded-lg text-left transition-all border disabled:opacity-50"
               style={{
                 background: isSelected
                   ? "rgba(249,115,22,0.06)"
@@ -78,31 +78,31 @@ const CardioReadyView: React.FC<Props> = ({
                   <span className="text-xs font-bold text-white">
                     {w.activity_name}
                   </span>
-                  <span className="text-[10px] text-slate-500">
+                  <span className="text-xs text-slate-500">
                     {date(parseWorkoutTime(w.start_time), "d MMM")}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2 mt-1.5">
                   {w.duration_ms > 0 && (
-                    <span className="flex items-center gap-1 text-[10px] text-slate-400">
+                    <span className="flex items-center gap-1 text-xs text-slate-400">
                       <Timer size={9} />
                       {fmtDuration(w.duration_ms)}
                     </span>
                   )}
                   {w.calories > 0 && (
-                    <span className="flex items-center gap-1 text-[10px] text-orange-400/80">
+                    <span className="flex items-center gap-1 text-xs text-orange-400/80">
                       <Flame size={9} />
                       {w.calories} kcal
                     </span>
                   )}
                   {w.heart_rate_avg > 0 && (
-                    <span className="flex items-center gap-1 text-[10px] text-red-400/80">
+                    <span className="flex items-center gap-1 text-xs text-red-400/80">
                       <Heart size={9} />
                       {w.heart_rate_avg} bpm
                     </span>
                   )}
                   {w.distance_km > 0 && (
-                    <span className="flex items-center gap-1 text-[10px] text-blue-400/80">
+                    <span className="flex items-center gap-1 text-xs text-blue-400/80">
                       <MapPin size={9} />
                       {decimal(w.distance_km, 1)} km
                     </span>
@@ -117,7 +117,7 @@ const CardioReadyView: React.FC<Props> = ({
       <button
         onClick={onSync}
         disabled={selected.size === 0 || state === "syncing"}
-        className="w-full mt-2 flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold text-white transition-all disabled:opacity-40"
+        className="w-full mt-2 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold text-white transition-all disabled:opacity-40"
         style={{ background: "rgba(249,115,22,0.9)" }}
       >
         {state === "syncing" ? (

@@ -36,12 +36,12 @@ const LanguageSection: React.FC = () => {
 
   return (
     <section className="glass-card p-5 flex items-center gap-3">
-      <div className="w-9 h-9 bg-primary/10 text-primary rounded-xl flex items-center justify-center border border-primary/20 shrink-0">
+      <div className="w-9 h-9 bg-primary/10 text-primary rounded-md flex items-center justify-center border border-primary/20 shrink-0">
         <Languages size={18} />
       </div>
       <label
         htmlFor="language-select"
-        className="text-sm font-black text-white uppercase tracking-tighter"
+        className="text-sm font-bold text-white tracking-tighter"
       >
         {t("language.label")}
       </label>
@@ -50,7 +50,7 @@ const LanguageSection: React.FC = () => {
         value={user?.locale ?? ""}
         disabled={saving}
         onChange={(e) => change(e.target.value)}
-        className="ml-auto bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs font-black text-white focus:outline-none focus:border-primary/50 disabled:opacity-50"
+        className="ml-auto bg-white/5 border border-white/10 rounded-md px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-primary/50 disabled:opacity-50"
       >
         {!user?.locale && (
           <option value="" disabled className="bg-surface">

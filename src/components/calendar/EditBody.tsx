@@ -25,7 +25,7 @@ const DraftSetRow: React.FC<{
 }> = ({ set, onUpdate, onRemove }) => {
   const { t } = useT();
   return (
-    <div className="flex items-center gap-1.5 bg-black/20 rounded-lg px-2 py-1.5">
+    <div className="flex items-center gap-1.5 bg-black/20 rounded-md px-2 py-1.5">
       <button
         onClick={() => onUpdate({ is_completed: !set.is_completed })}
         aria-label={t("calendar.edit.completed")}
@@ -52,9 +52,9 @@ const DraftSetRow: React.FC<{
             aria-label={t(FIELD_LABELS[field].labelKey)}
             aria-required={required}
             placeholder="0"
-            className="w-16 bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs font-black text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 text-center tabular-nums"
+            className="w-16 bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs font-bold text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 text-center tabular-nums"
           />
-          <span className="text-[10px] font-black text-slate-500">
+          <span className="text-xs font-bold text-slate-500">
             {FIELD_LABELS[field].unit}
           </span>
         </label>
@@ -136,9 +136,9 @@ const EditBody: React.FC<{
               return (
                 <div
                   key={exId}
-                  className="bg-white/[0.02] border border-white/5 rounded-xl overflow-hidden"
+                  className="bg-white/[0.02] border border-white/5 rounded-md overflow-hidden"
                 >
-                  <p className="text-xs font-black text-white first-letter:uppercase px-3 pt-2.5 pb-1">
+                  <p className="text-xs font-bold text-white first-letter:uppercase px-3 pt-2.5 pb-1">
                     {capitalizeFirst(exName)}
                   </p>
                   <div className="px-2 pb-2 space-y-1">
@@ -160,7 +160,7 @@ const EditBody: React.FC<{
                           sets[0].tracking_type,
                         )
                       }
-                      className="flex items-center gap-1 text-[10px] font-black text-slate-600 hover:text-primary transition-colors px-1 pt-0.5"
+                      className="flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-primary transition-colors px-1 pt-0.5"
                     >
                       <Plus size={11} />
                       {t("calendar.edit.addSet")}
@@ -173,9 +173,9 @@ const EditBody: React.FC<{
         );
       })}
       {searching ? (
-        <div className="bg-white/[0.02] border border-white/5 rounded-xl p-3 space-y-2">
+        <div className="bg-white/[0.02] border border-white/5 rounded-md p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+            <p className="text-xs font-bold text-slate-500 tracking-wide">
               {t("exercises.search.add")}
             </p>
             <button
@@ -193,7 +193,7 @@ const EditBody: React.FC<{
         <button
           type="button"
           onClick={() => setSearching(true)}
-          className="flex items-center gap-1.5 text-[10px] font-black text-slate-500 hover:text-primary transition-colors uppercase tracking-widest"
+          className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-primary transition-colors tracking-wide"
         >
           <Plus size={12} />
           {t("exercises.search.add")}

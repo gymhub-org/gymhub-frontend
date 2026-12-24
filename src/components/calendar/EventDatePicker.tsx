@@ -31,7 +31,7 @@ const EventDatePicker: React.FC<EventDatePickerProps> = ({
         type="button"
         onClick={open}
         aria-label={t("calendar.create.selectDate")}
-        className="flex items-center gap-2 w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white hover:border-primary/40 transition-colors cursor-pointer"
+        className="flex items-center gap-2 w-full bg-black/30 border border-white/10 rounded-lg px-4 py-3 text-sm text-white hover:border-primary/40 transition-colors cursor-pointer"
       >
         <CalendarDays size={14} className="text-slate-400 shrink-0" />
         <span className="capitalize">

@@ -34,7 +34,7 @@ const ToastContainer: React.FC = () => {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 60, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className={`pointer-events-auto flex items-center gap-3 bg-surface border border-white/10 border-l-4 ${borderMap[toast.type]} rounded-2xl px-4 py-3 shadow-2xl max-w-sm`}
+            className={`pointer-events-auto flex items-center gap-3 bg-surface border border-white/10 border-l-4 ${borderMap[toast.type]} rounded-lg px-4 py-3 shadow-lg max-w-sm`}
           >
             {iconMap[toast.type]}
             <p className="text-sm text-slate-200 font-medium flex-1">

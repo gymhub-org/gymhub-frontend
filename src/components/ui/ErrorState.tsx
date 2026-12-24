@@ -36,7 +36,7 @@ const ErrorState: React.FC<ErrorStateProps> = ({
     return (
       <div
         role="alert"
-        className="flex items-center justify-between px-3 py-2 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[10px] font-bold text-amber-400"
+        className="flex items-center justify-between px-3 py-2 bg-amber-500/10 rounded-md border border-amber-500/20 text-xs font-bold text-amber-400"
       >
         <span>{title ?? t("errorState.title")}</span>
         <button
@@ -51,11 +51,11 @@ const ErrorState: React.FC<ErrorStateProps> = ({
   }
   return (
     <div className="glass-card p-10 text-center flex flex-col items-center gap-4">
-      <div className="w-14 h-14 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center justify-center">
+      <div className="w-14 h-14 bg-red-500/10 border border-red-500/20 rounded-lg flex items-center justify-center">
         <AlertTriangle size={24} className="text-red-400" />
       </div>
       <div>
-        <p className="text-white font-black text-lg">
+        <p className="text-white font-bold text-lg">
           {title ?? t("errorState.title")}
         </p>
         <p className="text-slate-500 text-sm mt-1.5 max-w-[280px] mx-auto leading-relaxed">
@@ -65,7 +65,7 @@ const ErrorState: React.FC<ErrorStateProps> = ({
       <button
         onClick={onRetry}
         disabled={retrying}
-        className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg font-bold transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-md font-bold transition-colors"
       >
         <RefreshCw size={16} className={retrying ? "animate-spin" : ""} />
         {retrying ? t("common.retrying") : t("common.retry")}

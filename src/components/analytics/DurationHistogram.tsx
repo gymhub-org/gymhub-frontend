@@ -59,23 +59,23 @@ const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
       className="glass-card p-6 md:p-8"
     >
       <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-400 border border-emerald-500/20">
+        <div className="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400 border border-emerald-500/20">
           <Timer size={22} />
         </div>
         <div>
-          <h3 className="font-black text-white text-lg tracking-tight">
+          <h3 className="font-bold text-white text-lg tracking-tight">
             {t("analytics.duration.title")}
           </h3>
-          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
+          <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
             {t("analytics.duration.subtitle")}
           </p>
         </div>
         {total > 0 && (
           <div className="ml-auto text-right shrink-0">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+            <p className="text-xs font-bold text-slate-500 tracking-wide">
               {t("analytics.duration.sessions")}
             </p>
-            <p className="text-2xl font-black text-white tabular-nums">
+            <p className="text-2xl font-bold text-white tabular-nums">
               {total}
             </p>
           </div>

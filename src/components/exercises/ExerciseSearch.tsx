@@ -70,7 +70,7 @@ const ExerciseSearch: React.FC<ExerciseSearchProps> = ({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2 focus-within:border-primary/50 transition-colors">
+      <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-md px-3 py-2 focus-within:border-primary/50 transition-colors">
         <Search size={14} className="text-slate-500 shrink-0" />
         <input
           type="text"
@@ -152,7 +152,7 @@ const ExerciseSearch: React.FC<ExerciseSearchProps> = ({
               </li>
             ))}
           </ul>
-          <div className="flex items-center justify-between text-[10px] text-slate-600 font-bold uppercase tracking-widest">
+          <div className="flex items-center justify-between text-xs text-slate-600 font-bold tracking-wide">
             <span>
               {t("exercises.search.count", {
                 shown: search.items.length,
@@ -188,7 +188,7 @@ const MuscleChip: React.FC<{
     type="button"
     onClick={onClick}
     aria-pressed={active}
-    className={`px-2.5 py-1 rounded-lg border text-[10px] font-black tracking-wide transition-all ${
+    className={`px-2.5 py-1 rounded-md border text-xs font-bold tracking-wide transition-all ${
       active
         ? "bg-primary/15 border-primary/40 text-primary"
         : "bg-white/[0.02] border-white/5 text-slate-500 hover:text-white hover:border-white/15"
@@ -215,10 +215,10 @@ const ResultRow: React.FC<{
     <button
       type="button"
       onClick={() => onSelect(hit)}
-      className="w-full text-left px-3 py-2 rounded-xl bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-white/5 transition-all"
+      className="w-full text-left px-3 py-2 rounded-md bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-white/5 transition-all"
     >
       <span className="block text-sm font-bold text-white">{name}</span>
-      <span className="flex flex-wrap gap-x-2 text-[10px] text-slate-500">
+      <span className="flex flex-wrap gap-x-2 text-xs text-slate-500">
         {muscle && (
           <span className="inline-block">{capitalizeFirst(muscle)}</span>
         )}
