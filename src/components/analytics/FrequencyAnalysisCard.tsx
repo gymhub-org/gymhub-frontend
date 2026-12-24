@@ -25,8 +25,10 @@ import {
   aggregateByMuscle,
   aggregateByExercise,
 } from "../../utils/frequencyAnalytics";
+import { useT } from "../../i18n/I18nContext";
 
 const FrequencyAnalysisCard: React.FC = () => {
+  const { t } = useT();
   const [frequency, setFrequency] = useState<ExerciseFrequency[]>([]);
   const [frequencyDays, setFrequencyDays] = useState(30);
   const [viewType, setViewType] = useState<"muscle" | "exercise">("muscle");
@@ -71,10 +73,10 @@ const FrequencyAnalysisCard: React.FC = () => {
           </div>
           <div>
             <h3 className="font-black text-white text-lg tracking-tight">
-              Análisis de Frecuencia
+              {t("analytics.frequency.title")}
             </h3>
             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
-              Distribución de entrenamiento
+              {t("analytics.frequency.subtitle")}
             </p>
           </div>
         </div>
@@ -87,8 +89,8 @@ const FrequencyAnalysisCard: React.FC = () => {
           />
           <PeriodSelector
             options={[
-              { value: "muscle", label: "Músculo" },
-              { value: "exercise", label: "Ejercicio" },
+              { value: "muscle", labelKey: "analytics.frequency.byMuscle" },
+              { value: "exercise", labelKey: "analytics.frequency.byExercise" },
             ]}
             value={viewType}
             onChange={(v) => setViewType(v as "muscle" | "exercise")}
@@ -103,20 +105,20 @@ const FrequencyAnalysisCard: React.FC = () => {
         <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-2xl">
           <AlertCircle size={28} className="text-red-500/50" />
           <p className="text-slate-500 text-sm">
-            Error al cargar la frecuencia de ejercicios.
+            {t("analytics.frequency.error")}
           </p>
           <button
             onClick={() => load(frequencyDays)}
             className="text-xs text-primary hover:underline font-semibold"
           >
-            Reintentar
+            {t("common.retry")}
           </button>
         </div>
       ) : chartData.length === 0 ? (
         <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-white/[0.06] rounded-2xl">
           <BarChart2 size={28} className="text-slate-700" />
           <p className="text-slate-500 text-sm">
-            Sin ejercicios registrados en este período.
+            {t("analytics.frequency.empty")}
           </p>
         </div>
       ) : (
@@ -175,10 +177,12 @@ const FrequencyAnalysisCard: React.FC = () => {
           <div className="bg-black/20 rounded-[2rem] border border-white/5 overflow-hidden">
             <div className="flex items-center justify-between p-6 border-b border-white/5 bg-white/[0.02]">
               <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-widest">
-                {viewType === "muscle" ? "Por Grupo Muscular" : "Por Ejercicio"}
+                {viewType === "muscle"
+                  ? t("analytics.frequency.byMuscleGroup")
+                  : t("analytics.frequency.byExerciseTable")}
               </h4>
               <span className="text-[10px] font-black text-primary uppercase">
-                Métricas de Volumen
+                {t("analytics.frequency.volumeMetrics")}
               </span>
             </div>
             <div className="max-h-[300px] overflow-y-auto no-scrollbar">
@@ -186,10 +190,10 @@ const FrequencyAnalysisCard: React.FC = () => {
                 <thead className="sticky top-0 bg-[#090e1c] z-10">
                   <tr>
                     <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest border-b border-white/5">
-                      Ejercicio
+                      {t("analytics.frequency.colExercise")}
                     </th>
                     <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest text-right border-b border-white/5">
-                      Sets Totales
+                      {t("analytics.frequency.colSets")}
                     </th>
                   </tr>
                 </thead>

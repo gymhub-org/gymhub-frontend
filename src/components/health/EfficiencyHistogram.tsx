@@ -12,6 +12,7 @@ import {
 import type { SleepLog } from "../../services/health";
 import { CHART_TOOLTIP } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: SleepLog[];
@@ -20,6 +21,7 @@ interface Props {
 const HISTOGRAM_COLORS = ["#ef4444", "#f59e0b", "#f97316", "#10b981"];
 
 const EfficiencyHistogram: React.FC<Props> = ({ data }) => {
+  const { t } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -44,10 +46,10 @@ const EfficiencyHistogram: React.FC<Props> = ({ data }) => {
   return (
     <ChartCard delay={0.1}>
       <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
-        Distribución de eficiencia
+        {t("health.efficiency.title")}
       </h3>
       <p className="text-[10px] text-slate-500 mb-5">
-        ¿Qué tan consistente es tu sueño?
+        {t("health.efficiency.subtitle")}
       </p>
       <div className="h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -78,7 +80,11 @@ const EfficiencyHistogram: React.FC<Props> = ({ data }) => {
                 return [`${n} noche${n !== 1 ? "s" : ""}`, "Frecuencia"];
               }}
             />
-            <Bar dataKey="count" name="Noches" radius={[6, 6, 0, 0]}>
+            <Bar
+              dataKey="count"
+              name={t("health.efficiency.nights")}
+              radius={[6, 6, 0, 0]}
+            >
               {histogram.map((entry, i) => (
                 <Cell key={`cell-${i}`} fill={entry.fill} fillOpacity={0.85} />
               ))}

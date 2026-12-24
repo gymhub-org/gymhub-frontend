@@ -2,11 +2,13 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Loader2, CalendarDays, LayoutGrid, Check } from "lucide-react";
 import { addHours, format } from "date-fns";
-import { es } from "date-fns/locale";
+import type { MessageKey, Translate } from "../../i18n";
+import type { Formatters } from "../../i18n/format";
 import { exerciseService } from "../../services/exercise";
 import type { Muscle } from "../../services/exercise";
 import type { WeeklyAssignment } from "./types";
 import { makeDefaultSplit } from "./helpers";
+import { useT } from "../../i18n/I18nContext";
 
 export interface EventPayload {
   title: string;
@@ -23,17 +25,17 @@ interface Props {
 type Mode = "single" | "weekly";
 type SplitType = 3 | 4;
 
-const SPLITS: Record<SplitType, { label: string }[]> = {
+const SPLITS: Record<SplitType, { labelKey: MessageKey }[]> = {
   3: [
-    { label: "Espalda - Bíceps" },
-    { label: "Pecho - Hombros - Tríceps" },
-    { label: "Pierna - Abdominales" },
+    { labelKey: "calendar.split.backBiceps" },
+    { labelKey: "calendar.split.chestShouldersTriceps" },
+    { labelKey: "calendar.split.legsAbs" },
   ],
   4: [
-    { label: "Espalda - Bíceps" },
-    { label: "Hombros - Tríceps" },
-    { label: "Pecho - Abdominales" },
-    { label: "Pierna" },
+    { labelKey: "calendar.split.backBiceps" },
+    { labelKey: "calendar.split.shouldersTriceps" },
+    { labelKey: "calendar.split.chestAbs" },
+    { labelKey: "calendar.split.legs" },
   ],
 };
 
@@ -63,20 +65,19 @@ function buildEventTimes(
   };
 }
 
-function fmtDate(dateStr: string): string {
+function fmtDate(dateStr: string, formatDate: Formatters["date"]): string {
   const [y, mo, d] = dateStr.split("-").map(Number);
-  return format(new Date(y, mo - 1, d), "eee d MMM", { locale: es });
+  return formatDate(new Date(y, mo - 1, d), "eee d MMM");
 }
 
 function validateSingleForm(
   selectedMuscles: string[],
   singleStart: string,
   singleEnd: string,
+  t: Translate,
 ): string | null {
-  if (selectedMuscles.length === 0)
-    return "Selecciona al menos un grupo muscular";
-  if (singleEnd <= singleStart)
-    return "La hora de fin debe ser posterior al inicio";
+  if (selectedMuscles.length === 0) return t("calendar.create.pickMuscle");
+  if (singleEnd <= singleStart) return t("calendar.create.endAfterStart");
   return null;
 }
 
@@ -107,9 +108,10 @@ function buildSingleEvent(
 function buildWeeklyEvents(
   splitType: SplitType,
   assignments: Record<number, WeeklyAssignment>,
+  t: Translate,
 ): EventPayload[] {
   return SPLITS[splitType].map((day, i) => ({
-    title: day.label,
+    title: t(day.labelKey),
     ...buildEventTimes(
       assignments[i]?.date ?? daysFromNow(i + 1),
       assignments[i]?.time ?? DEFAULT_TIME,
@@ -130,6 +132,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
   onChange,
   className = "",
 }) => {
+  const { t, date } = useT();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const open = () => {
@@ -145,12 +148,12 @@ const DatePicker: React.FC<DatePickerProps> = ({
       <button
         type="button"
         onClick={open}
-        aria-label="Seleccionar fecha"
+        aria-label={t("calendar.create.selectDate")}
         className="flex items-center gap-2 w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white hover:border-primary/40 transition-colors cursor-pointer"
       >
         <CalendarDays size={14} className="text-slate-400 shrink-0" />
         <span className="capitalize">
-          {value ? fmtDate(value) : "Seleccionar fecha"}
+          {value ? fmtDate(value, date) : t("calendar.create.selectDate")}
         </span>
       </button>
       <input
@@ -197,72 +200,74 @@ const SinglePanel: React.FC<SinglePanelProps> = ({
   onStartChange,
   endTime,
   onEndChange,
-}) => (
-  <div className="space-y-5">
-    <div>
-      <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">
-        Grupos musculares
-      </p>
-      {muscles.length === 0 ? (
-        <p className="text-[10px] text-slate-600 font-semibold">
-          Cargando grupos musculares…
+}) => {
+  const { t } = useT();
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">
+          {t("calendar.day.muscleGroups")}
         </p>
-      ) : (
-        <div className="flex flex-wrap gap-2">
-          {muscles.map((m) => {
-            const on = selectedMuscles.includes(m.id);
-            return (
-              <button
-                key={m.id}
-                onClick={() => onToggle(m.id)}
-                className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all capitalize ${
-                  on
-                    ? "bg-primary/15 border-primary/40 text-primary"
-                    : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-300"
-                }`}
-              >
-                {m.name}
-              </button>
-            );
-          })}
+        {muscles.length === 0 ? (
+          <p className="text-[10px] text-slate-600 font-semibold">
+            {t("calendar.create.loadingMuscles")}
+          </p>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {muscles.map((m) => {
+              const on = selectedMuscles.includes(m.id);
+              return (
+                <button
+                  key={m.id}
+                  onClick={() => onToggle(m.id)}
+                  className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all capitalize ${
+                    on
+                      ? "bg-primary/15 border-primary/40 text-primary"
+                      : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-300"
+                  }`}
+                >
+                  {m.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
+          {t("calendar.create.date")}
+        </p>
+        <DatePicker value={date} onChange={onDateChange} />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
+            {t("calendar.day.start")}
+          </p>
+          <input
+            type="time"
+            value={startTime}
+            onChange={(e) => onStartChange(e.target.value)}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
+          />
         </div>
-      )}
-    </div>
-
-    <div>
-      <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
-        Fecha
-      </p>
-      <DatePicker value={date} onChange={onDateChange} />
-    </div>
-
-    <div className="grid grid-cols-2 gap-3">
-      <div>
-        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
-          Inicio
-        </p>
-        <input
-          type="time"
-          value={startTime}
-          onChange={(e) => onStartChange(e.target.value)}
-          className="w-full bg-black/30 border border-white/10 rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
-        />
-      </div>
-      <div>
-        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
-          Fin
-        </p>
-        <input
-          type="time"
-          value={endTime}
-          onChange={(e) => onEndChange(e.target.value)}
-          className="w-full bg-black/30 border border-white/10 rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
-        />
+        <div>
+          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
+            {t("calendar.day.end")}
+          </p>
+          <input
+            type="time"
+            value={endTime}
+            onChange={(e) => onEndChange(e.target.value)}
+            className="w-full bg-black/30 border border-white/10 rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
+          />
+        </div>
       </div>
     </div>
-  </div>
-);
-
+  );
+};
 // ── Weekly-planning panel ───────────────────────────────────────────────────
 
 interface WeeklyPanelProps {
@@ -278,25 +283,26 @@ const WeeklyPanel: React.FC<WeeklyPanelProps> = ({
   assignments,
   onAssignmentChange,
 }) => {
+  const { t } = useT();
   const split = SPLITS[splitType];
   return (
     <div className="space-y-4">
       <div>
         <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">
-          Tipo de split
+          {t("calendar.create.splitType")}
         </p>
         <div className="grid grid-cols-2 gap-2">
-          {([3, 4] as SplitType[]).map((t) => (
+          {([3, 4] as SplitType[]).map((n) => (
             <button
-              key={t}
-              onClick={() => onSplitChange(t)}
+              key={n}
+              onClick={() => onSplitChange(n)}
               className={`py-2.5 rounded-2xl text-xs font-black uppercase tracking-widest border transition-all ${
-                splitType === t
+                splitType === n
                   ? "bg-primary/15 border-primary/40 text-primary"
                   : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20"
               }`}
             >
-              Split {t} días
+              {t("calendar.create.splitDays", { n })}
             </button>
           ))}
         </div>
@@ -318,13 +324,13 @@ const WeeklyPanel: React.FC<WeeklyPanelProps> = ({
                   </span>
                 </div>
                 <p className="text-[11px] font-black text-white leading-tight">
-                  {day.label}
+                  {t(day.labelKey)}
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <p className="text-[8px] font-black text-slate-600 uppercase tracking-widest mb-1.5">
-                    Fecha
+                    {t("calendar.create.date")}
                   </p>
                   <DatePicker
                     value={asgn.date}
@@ -336,7 +342,7 @@ const WeeklyPanel: React.FC<WeeklyPanelProps> = ({
                 </div>
                 <div>
                   <p className="text-[8px] font-black text-slate-600 uppercase tracking-widest mb-1.5">
-                    Hora inicio
+                    {t("calendar.create.startTime")}
                   </p>
                   <input
                     type="time"
@@ -355,9 +361,17 @@ const WeeklyPanel: React.FC<WeeklyPanelProps> = ({
 
       <div className="px-3 py-2.5 rounded-xl bg-primary/5 border border-primary/15">
         <p className="text-[9px] text-slate-400 leading-relaxed">
-          Cada sesión durará{" "}
-          <span className="text-white font-bold">1 hora</span> por defecto.
-          Puedes ajustar el horario desde el calendario.
+          {t("calendar.create.sessionLength")
+            .split(/<\/?b>/)
+            .map((part, i) =>
+              i === 1 ? (
+                <span key={i} className="text-white font-bold">
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
         </p>
       </div>
     </div>
@@ -367,6 +381,7 @@ const WeeklyPanel: React.FC<WeeklyPanelProps> = ({
 // ── Main modal ──────────────────────────────────────────────────────────────
 
 const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
+  const { t } = useT();
   const [mode, setMode] = useState<Mode>("single");
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -417,7 +432,12 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
     let events: EventPayload[];
 
     if (mode === "single") {
-      const err = validateSingleForm(selectedMuscles, singleStart, singleEnd);
+      const err = validateSingleForm(
+        selectedMuscles,
+        singleStart,
+        singleEnd,
+        t,
+      );
       if (err) {
         setError(err);
         return;
@@ -425,7 +445,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
       const title = buildSingleEventTitle(muscles, selectedMuscles);
       events = [buildSingleEvent(title, singleDate, singleStart, singleEnd)];
     } else {
-      events = buildWeeklyEvents(splitType, assignments);
+      events = buildWeeklyEvents(splitType, assignments, t);
     }
 
     setIsSubmitting(true);
@@ -433,7 +453,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
       await onSubmit(events);
       reset();
     } catch {
-      setError("Error al crear los eventos");
+      setError(t("calendar.create.error"));
     } finally {
       setIsSubmitting(false);
     }
@@ -470,15 +490,15 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
             <div className="px-6 py-5 border-b border-white/5 flex justify-between items-center sticky top-0 bg-surface z-10">
               <div>
                 <h3 className="text-lg font-black text-white tracking-tight">
-                  Nuevo Evento
+                  {t("calendar.create.title")}
                 </h3>
                 <p className="text-[10px] text-primary font-semibold uppercase tracking-widest mt-0.5">
-                  Planificación futura
+                  {t("calendar.create.subtitle")}
                 </p>
               </div>
               <button
                 onClick={handleClose}
-                aria-label="Cerrar"
+                aria-label={t("common.close")}
                 className="p-2 hover:bg-white/5 rounded-xl text-slate-500 hover:text-white transition-colors"
               >
                 <X size={18} />
@@ -497,7 +517,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
                   }`}
                 >
                   <CalendarDays size={11} />
-                  Evento único
+                  {t("calendar.create.single")}
                 </button>
                 <button
                   onClick={() => setModeAndClear("weekly")}
@@ -508,7 +528,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
                   }`}
                 >
                   <LayoutGrid size={11} />
-                  Planificación semanal
+                  {t("calendar.create.weekly")}
                 </button>
               </div>
             </div>
@@ -549,7 +569,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
                 onClick={handleClose}
                 className="flex-1 py-3 rounded-2xl bg-white/5 border border-white/10 text-slate-400 font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all"
               >
-                Cancelar
+                {t("common.cancel")}
               </button>
               <button
                 onClick={handleSubmit}
@@ -561,7 +581,9 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
                 ) : (
                   <Check size={13} />
                 )}
-                {mode === "weekly" ? "Planificar semana" : "Crear evento"}
+                {mode === "weekly"
+                  ? t("calendar.create.planWeek")
+                  : t("calendar.create.create")}
               </button>
             </div>
           </motion.div>

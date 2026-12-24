@@ -117,4 +117,740 @@ export const en: Partial<Record<MessageKey, string>> = {
   "muscle.quadriceps": "quadriceps",
   "muscle.calves": "calves",
   "muscle.cardio": "cardio",
+
+  // Shared
+  "common.loading": "Loading…",
+  "common.close": "Close",
+  "common.delete": "Delete",
+  "common.edit": "Edit",
+  "common.back": "Back",
+  "common.retrying": "Retrying…",
+  "errorState.title": "Could not load the data",
+  "errorState.message":
+    "There was a problem reaching the server. Check your connection and try again.",
+  "period.week": "Week",
+  "period.month": "Month",
+  "period.quarter": "Quarter",
+  "period.halfYear": "Half year",
+  "period.semester": "Semester",
+  "period.year": "Year",
+  "period.all": "All",
+  "wakeup.title": "Starting server…",
+  "wakeup.message":
+    "The server is asleep. Starting up can take up to 60 seconds on Render (free plan).",
+
+  // Analytics: frequency
+  "analytics.frequency.title": "Frequency Analysis",
+  "analytics.frequency.subtitle": "Training distribution",
+  "analytics.frequency.byMuscle": "Muscle",
+  "analytics.frequency.byExercise": "Exercise",
+  "analytics.frequency.error": "Could not load the exercise frequency.",
+  "analytics.frequency.empty": "No exercises logged in this period.",
+  "analytics.frequency.byMuscleGroup": "By Muscle Group",
+  "analytics.frequency.byExerciseTable": "By Exercise",
+  "analytics.frequency.volumeMetrics": "Volume Metrics",
+  "analytics.frequency.colExercise": "Exercise",
+  "analytics.frequency.colSets": "Total Sets",
+
+  // Analytics: weight progress and KPIs
+  "analytics.weight.title": "Load Performance",
+  "analytics.weight.subtitle": "Progress over time per exercise",
+  "analytics.weight.select": "Select exercise",
+  "analytics.weight.pick": "Select an exercise to see its progress.",
+  "analytics.weight.error": "Could not load the data.",
+  "analytics.weight.empty": "No data for this exercise in the selected period.",
+  "analytics.kpi.workouts": "Workouts",
+  "analytics.kpi.volume": "Total Volume",
+  "analytics.kpi.duration": "Average Duration",
+  "analytics.kpi.records": "Records",
+  "analytics.kpi.prevPeriod": "{count} previous period",
+  "analytics.kpi.totalInPeriod": "total in the period",
+  "analytics.kpi.kgMoved": "total kg moved",
+  "analytics.kpi.perSession": "per session",
+  "analytics.kpi.newMaxes": "new personal bests this period",
+
+  // Analytics: charts and page
+  "analytics.volume.title": "Volume per Session",
+  "analytics.volume.subtitle": "Total load accumulated per workout (kg)",
+  "analytics.volume.legacyNote":
+    "Dotted line: earlier estimate, not comparable",
+  "analytics.average": "Average",
+  "analytics.volume.empty": "No volume data in this period",
+  "analytics.weekly.title": "Weekly Frequency",
+  "analytics.weekly.subtitle": "Workouts per week",
+  "analytics.weekly.empty": "No workouts in this period",
+  "analytics.weekly.tooltip": "{count} workouts",
+  "analytics.duration.title": "Session Duration",
+  "analytics.duration.subtitle": "Distribution by time range",
+  "analytics.duration.sessions": "Sessions",
+  "analytics.duration.empty": "No duration data in this period",
+  "analytics.duration.tooltipOne": "{count} session ({pct}%)",
+  "analytics.duration.tooltipMany": "{count} sessions ({pct}%)",
+  "analytics.balance.title": "Muscle Balance",
+  "analytics.balance.subtitle": "Weekly volume per muscle group (kg)",
+  "analytics.balance.empty": "No data in this period",
+  "analytics.page.title": "Performance Analysis",
+  "analytics.page.subtitle": "Data-driven training intelligence",
+  "analytics.page.loadError":
+    "Could not load your analytics. Check your connection and try again.",
+  "analytics.page.trends": "Trends",
+  "analytics.page.composition": "Composition and consistency",
+
+  // Health
+  "health.activity.empty": "No activity data in the selected period.",
+  "health.activity.title": "Physical Activity",
+
+  // Health
+  "health.sleep.empty": "No sleep data in the selected period.",
+  "health.sleep.title": "Sleep",
+
+  // Health
+  "health.distribution.title": "Activity distribution",
+  "health.distribution.subtitle": "% of recorded time by intensity",
+  "health.distribution.sedentary": "Sedentary",
+  "health.distribution.light": "Light",
+  "health.distribution.moderate": "Moderate",
+  "health.distribution.intense": "Intense",
+
+  // Health
+  "health.calories.title": "Calories burned and resting HR",
+  "health.calories.subtitle":
+    "A lower resting HR over time indicates better cardiovascular fitness",
+  "health.calories.name": "Calories",
+  "health.calories.restingHr": "Resting HR",
+
+  // Health
+  "health.notConnected.reconnectTitle": "Reconnect Google Health",
+  "health.notConnected.title": "Google Health not connected",
+  "health.notConnected.reconnectBody":
+    "Your previous connection is no longer valid. Reconnect Google Health to see your health data.",
+  "health.notConnected.body": "Connect Google Health to see your health data.",
+  "health.notConnected.reconnectCta": "Reconnect in Settings →",
+  "health.notConnected.cta": "Go to Settings →",
+
+  // Health
+  "health.sync.updating": "Updating…",
+  "health.sync.noData": "No data — press Sync to import the full history",
+
+  // Health: sync
+  "health.sync.last": "Last sleep: {sleep} · Last activity: {activity}",
+
+  // Health
+  "health.efficiency.title": "Efficiency distribution",
+  "health.efficiency.subtitle": "How consistent is your sleep?",
+  "health.efficiency.nights": "Nights",
+
+  // Health
+  "health.kpi.vsPrev": "vs prev. period",
+  "health.kpi.steps": "Steps / day",
+  "health.kpi.calories": "Calories / day",
+  "health.kpi.efficiency": "Sleep eff.",
+  "health.kpi.excellent": "Excellent",
+  "health.kpi.acceptable": "Acceptable",
+  "health.kpi.improvable": "Needs work",
+  "health.kpi.hours": "Sleep hours",
+  "health.kpi.goalReached": "Goal reached",
+
+  // Health: KPI vars
+  "health.kpi.max": "Max: {value}",
+  "health.kpi.missing": "{hours}h to go",
+
+  // Health sleep
+  "health.sleep.deep": "Deep",
+  "health.sleep.rem": "REM",
+  "health.sleep.light": "Light",
+  "health.sleep.wake": "Awake",
+
+  // Health sleep
+  "health.sleep.lastNight": "Last recorded night",
+  "health.sleep.total": "Total",
+  "health.sleep.efficiency": "Efficiency",
+  "health.sleep.inBed": "In bed",
+
+  // Health sleep
+  "health.stages.title": "Sleep stage composition per night",
+  "health.stages.subtitle":
+    "REM and deep sleep are the most restorative — the more, the better",
+
+  // Health sleep
+  "health.trend.title": "Sleep duration and efficiency",
+  "health.trend.hours": "Hours",
+
+  // Health sleep
+  "health.trend.efficiencyValue": "{value}% efficiency",
+
+  // Health sleep
+  "health.steps.title": "Daily steps",
+  "health.steps.name": "Steps",
+
+  // Health sleep
+  "health.steps.periodAverage": "Period average",
+  "health.steps.perDay": "{value} steps/day",
+  "health.steps.dashedLine": "dashed line = average",
+  "health.steps.tooltip": "{value} steps",
+
+  // Health: weight
+  "health.weight.bmi.under": "Underweight",
+  "health.weight.bmi.normal": "Normal",
+  "health.weight.bmi.over": "Overweight",
+  "health.weight.bmi.obese": "Obese",
+  "health.weight.subtitle": "Manual log · last {days} days",
+  "health.weight.deltaPeriod": "{delta} {unit} in the period",
+
+  // Health: weight
+  "health.weight.addHeight": "Add your height in Settings",
+  "health.weight.fat": "% Fat",
+  "health.weight.weight": "Weight",
+  "health.weight.chartSubtitleFat": "Weight (kg) · body fat %",
+  "health.weight.chartSubtitle": "Weight in kilograms",
+
+  // Health: weight
+  "health.weight.invalid": "Invalid weight",
+  "health.weight.fatInvalid": "Invalid fat % (1–70)",
+  "health.weight.saveError": "Could not save the weight",
+  "health.weight.saved": "Weight saved",
+  "health.weight.title": "Body weight",
+  "health.weight.add": "Add",
+  "health.weight.date": "Date",
+  "health.weight.weightKg": "Weight (kg)",
+  "health.weight.fatOptional": "Fat % (optional)",
+  "health.weight.loadError": "Could not load the weight records",
+  "health.weight.emptyTitle": "No records yet",
+  "health.weight.emptyBody": "Add your first weight with the button above.",
+  "health.weight.current": "Current weight",
+  "health.weight.bodyFat": "Body fat",
+  "health.weight.bmi": "BMI",
+  "health.weight.leanMass": "Lean mass",
+  "health.weight.trend": "Weight trend",
+
+  // Health connection errors (reason codes)
+  "healthError.ACCESS_DENIED":
+    "You cancelled the authorization, so Google Health was not connected. You can try again whenever you like.",
+  "healthError.SCOPES_MISSING":
+    "Required permissions are missing. When connecting, leave all the health data access boxes checked.",
+  "healthError.GOOGLE_HEALTH_ACCOUNT_NOT_LINKED":
+    "That Google account has no linked Google Health profile. Try the account you use with your device.",
+  "healthError.GOOGLE_HEALTH_REAUTH_REQUIRED":
+    "The authorization expired or was revoked. Reconnect Google Health to continue.",
+  "healthError.GOOGLE_HEALTH_SCOPE_MISSING":
+    "A required permission is missing on your account. Reconnect and accept all requested permissions.",
+  "healthError.GOOGLE_HEALTH_API_DISABLED":
+    "The Google Health API is not enabled in the app's project. It is not an issue with your account: tell the administrator.",
+  "healthError.GOOGLE_HEALTH_RATE_LIMITED":
+    "Google Health received too many requests. Wait a few minutes and try again.",
+  "healthError.GOOGLE_HEALTH_UNAVAILABLE":
+    "Google Health is temporarily unavailable. Try again later.",
+  "healthError.GOOGLE_HEALTH_REJECTED":
+    "Google Health rejected the request. Try again; if it persists, reconnect the account.",
+  "healthError.GOOGLE_HEALTH_RESPONSE_INVALID":
+    "Google Health returned an unexpected response. Try again later.",
+  "healthError.fallback": "Could not connect Google Health. Try again.",
+  "sync.reference": "Reference: {id}",
+  "sync.databasePersistence":
+    "GymHub could not save the synced data. Pending changes were not applied.",
+  "sync.healthReconnect":
+    "Google Health needs to be reconnected from Settings.",
+  "sync.healthAuthUnavailable":
+    "Google Health authentication is temporarily unavailable. Try again later.",
+  "sync.calendarReconnect": "Google Calendar needs to be reconnected.",
+  "sync.calendarUnavailable":
+    "Google Calendar is temporarily unavailable. Try again later.",
+  "sync.healthNotLinked":
+    "That Google account has no linked Google Health profile.",
+  "sync.healthRateLimited":
+    "The Google Health request limit was reached. Some data is still pending. Wait a few minutes and sync again.",
+  "sync.healthUnavailable":
+    "Google Health is temporarily unavailable. Try again later.",
+  "sync.processing":
+    "GymHub could not process or match some health activities.",
+  "sync.httpRequest":
+    "Could not reach GymHub. Check your connection and try again.",
+  "sync.ui": "The interface could not complete the sync.",
+
+  // Health result pages
+  "healthResult.connected": "Google Health connected",
+  "healthResult.connectedBody":
+    "Your health data will start syncing when you open the health panel.",
+  "healthResult.goHealth": "Go to Health →",
+  "healthResult.failed": "Could not connect Google Health",
+  "healthResult.backSettings": "Back to Settings →",
+
+  // Health page
+  "health.page.title": "Health",
+  "health.page.subtitle": "Sleep · Activity · Heart rate",
+  "health.page.empty": "No data in this period",
+  "health.page.importHistory": "Import your full health history",
+  "health.page.widen": "Try widening the time period.",
+  "health.page.syncing": "Syncing…",
+  "health.page.syncNow": "Sync now",
+  "health.page.syncError": "Could not sync health data",
+  "health.page.loadError":
+    "Could not load your health data. Check your connection and try again.",
+
+  // Calendar
+  "calendar.weekday.mon": "Mon",
+  "calendar.weekday.tue": "Tue",
+  "calendar.weekday.wed": "Wed",
+  "calendar.weekday.thu": "Thu",
+  "calendar.weekday.fri": "Fri",
+  "calendar.weekday.sat": "Sat",
+  "calendar.weekday.sun": "Sun",
+
+  // Calendar
+  "calendar.title": "Calendar",
+  "calendar.header.uploadCardio":
+    "Upload Google Health cardio to Google Calendar",
+  "calendar.header.newEvent": "New future event",
+  "calendar.header.sync": "Sync with Google Calendar and Google Health",
+  "calendar.header.today": "Today",
+
+  // Calendar
+  "calendar.legend.withHealth": "With health data",
+  "calendar.legend.withoutHealth": "Without health data",
+  "calendar.legend.planned": "Planned",
+  "calendar.legend.cardio": "Cardio",
+
+  // Calendar
+  "calendar.cardio.title": "Upload cardio to Google Calendar",
+  "calendar.cardio.subtitle": "Health activities without a Calendar event",
+  "calendar.cardio.loadError": "Could not load the activities",
+  "calendar.cardio.emptyTitle": "No cardio activities pending upload",
+  "calendar.cardio.emptyBody":
+    "All your health activities already have a Google Calendar event, or you have no cardio activities logged.",
+  "calendar.syncDone": "Sync completed",
+  "calendar.cardio.uploaded": "Uploaded",
+  "calendar.cardio.failed": "Failed",
+  "calendar.cardio.alreadyUploaded": "Already uploaded",
+
+  // Calendar
+  "calendar.cardio.uploading": "Uploading…",
+
+  // Calendar
+  "calendar.cardio.selectAll": "Select all ({count})",
+  "calendar.cardio.uploadOne": "Upload {count} activity",
+  "calendar.cardio.uploadMany": "Upload {count} activities",
+  "calendar.cardio.uploadSelected": "Upload selected",
+
+  // Calendar day detail
+  "calendar.day.session": "Session",
+  "calendar.day.sourceDb": "DB",
+  "calendar.day.sourceCalendar": "Calendar",
+  "calendar.day.sourceHealth": "Health",
+  "calendar.day.editExercises": "Edit exercises",
+  "calendar.day.editTime": "Edit time",
+  "calendar.day.deleteTitle": "Delete this session?",
+  "calendar.day.deleteBody": "The Google Calendar event will also be deleted.",
+  "calendar.day.start": "Start",
+  "calendar.day.end": "End",
+  "calendar.day.muscleGroups": "Muscle groups",
+
+  // Calendar workouts
+  "calendar.workout.zones": "Active zones · {total} min",
+  "calendar.workout.fatBurn": "Fat burn · {min}m",
+  "calendar.workout.cardioZone": "Cardio · {min}m",
+  "calendar.workout.peak": "Peak · {min}m",
+  "calendar.workout.durShort": "dur.",
+  "calendar.workout.elevation": "m elevation",
+  "calendar.workout.noneDone": "No completed exercises",
+  "calendar.workout.planned": "Planned session",
+  "calendar.workout.nonePlanned": "No planned exercises",
+  "calendar.edit.completed": "Completed",
+  "calendar.edit.removeSet": "Remove set",
+  "calendar.edit.addSet": "set",
+  "calendar.edit.fillIn": "Fill in the details for {name}",
+  "calendar.edit.updated": "Session updated",
+  "calendar.edit.error": "Could not save the changes",
+  "calendar.route.none": "No GPS route for this activity",
+  "calendar.route.error": "Could not load the route",
+  "calendar.route.loading": "Loading route…",
+
+  // Set fields
+  "set.field.reps": "Reps",
+  "set.field.weight": "Weight (kg)",
+  "set.field.duration": "Duration (s)",
+  "set.field.distance": "Distance (m)",
+
+  // Calendar page
+  "calendar.deleted": "Event deleted",
+  "calendar.deleteError": "Could not delete the event",
+  "calendar.loadError":
+    "Could not load your workouts. Check your connection and try again.",
+
+  // Calendar page
+  "calendar.phase.calendar": "Calendar",
+  "calendar.phase.health": "Health",
+  "calendar.phase.newActivities": "New activities",
+  "calendar.created.many": "{count} sessions planned successfully",
+  "calendar.created.one": "Event created successfully",
+
+  // Calendar: create event
+  "calendar.split.backBiceps": "Back - Biceps",
+  "calendar.split.chestShouldersTriceps": "Chest - Shoulders - Triceps",
+  "calendar.split.legsAbs": "Legs - Abs",
+  "calendar.split.shouldersTriceps": "Shoulders - Triceps",
+  "calendar.split.chestAbs": "Chest - Abs",
+  "calendar.split.legs": "Legs",
+  "calendar.create.pickMuscle": "Select at least one muscle group",
+  "calendar.create.endAfterStart": "The end time must be after the start",
+  "calendar.create.splitDays": "{n}-day split",
+  "calendar.create.sessionLength":
+    "Each session lasts <b>1 hour</b> by default. You can adjust the time from the calendar.",
+
+  // Calendar: create event
+  "calendar.create.planWeek": "Plan week",
+  "calendar.create.create": "Create event",
+
+  // Calendar: create event
+  "calendar.create.selectDate": "Select date",
+  "calendar.create.loadingMuscles": "Loading muscle groups…",
+  "calendar.create.date": "Date",
+  "calendar.create.splitType": "Split type",
+  "calendar.create.startTime": "Start time",
+  "calendar.create.title": "New Event",
+  "calendar.create.subtitle": "Future planning",
+  "calendar.create.single": "Single event",
+  "calendar.create.weekly": "Weekly planning",
+  "calendar.create.error": "Could not create the events",
+
+  // Units
+  "unit.kg": "kg",
+  "unit.reps": "reps",
+  "unit.seconds": "sec",
+  "unit.minutes": "min",
+
+  // Exercise modal
+  "exercise.modal.videoTitle": "{name} video {n}",
+  "exercise.modal.watchOnYoutube": "Watch video {n} on YouTube",
+  "exercise.modal.configure":
+    "Set {youtube} and {google} on the backend to enable this feature.",
+  "exercise.modal.mediaError": "Could not load the media",
+  "exercise.modal.noMedia": "No media available for this exercise",
+
+  // Exercises page
+  "exercises.countOne": "{count} exercise",
+  "exercises.countMany": "{count} exercises",
+
+  // Exercises page
+  "exercises.subtitle": "Exercise library with personal records and media",
+  "exercises.all": "All",
+  "exercises.emptyTitle": "No exercises",
+  "exercises.emptyBody":
+    "Sync your workouts from Google Calendar to see your exercise library.",
+  "exercises.noRecord": "No record",
+
+  // Exercise request CTA
+  "exercises.cta.title": "Can't find your exercise?",
+  "exercises.cta.body":
+    "Request it and the administrator will add it to the catalog",
+  "exercises.cta.exercise": "Request exercise",
+  "exercises.cta.muscle": "Request muscle",
+
+  // Exercise data
+  "exercises.refreshError": "Could not refresh the exercises",
+
+  // Workouts
+  "workouts.page": "Page {current} of {total}",
+  "workouts.mode.or": "OR",
+  "workouts.mode.and": "AND",
+  "workouts.today": "Today",
+  "workouts.tomorrow": "Tomorrow",
+  "workouts.exerciseCount": "{count} exercises",
+  "workouts.zones": "Active zones ({total} min)",
+  "workouts.zoneFatBurnTitle": "Fat burn: {min} min",
+  "workouts.zoneCardioTitle": "Cardio: {min} min",
+  "workouts.zonePeakTitle": "Peak: {min} min",
+  "workouts.zoneFat": "Fat {min}m",
+  "workouts.zoneCardio": "Cardio {min}m",
+  "workouts.zonePeak": "Peak {min}m",
+
+  // Workouts page
+  "nav.workouts": "Workouts",
+  "workouts.subtitle": "Session history — synced from Google Calendar",
+  "workouts.filters": "Filters",
+  "workouts.clear": "Clear",
+  "workouts.byMuscle": "By muscle",
+  "workouts.emptyTitle": "No workouts",
+  "workouts.emptyBody": "Sync your sessions from Google Calendar in Settings.",
+  "workouts.goSettings": "Go to Settings",
+  "workouts.noResults": "No results",
+  "workouts.noMatch": "No workout matches the active filters.",
+  "workouts.clearFilters": "Clear filters",
+  "workouts.upcoming": "Upcoming",
+
+  // Workout health metrics
+  "workouts.metric.duration": "Duration",
+  "workouts.metric.calories": "Calories",
+  "workouts.metric.avgHr": "Avg HR",
+  "workouts.metric.distance": "Distance",
+
+  // Workout card
+  "workouts.defaultTitle": "Workout",
+  "workouts.exercisesWord": "exercises",
+
+  // Settings: create calendar
+  "settings.createCalendar.nameRequired": "Enter a name for the calendar",
+  "settings.createCalendar.error": "Could not create the calendar. Try again.",
+  "settings.createCalendar.open": "Create new calendar",
+  "settings.createCalendar.name": "Calendar name",
+  "common.create": "Create",
+
+  // Settings: feedback
+  "settings.feedback.tooShort":
+    "The message must be at least 5 characters long",
+  "settings.feedback.thanksToast": "Thanks for your feedback!",
+  "settings.feedback.error": "Could not send the feedback",
+  "settings.feedback.title": "Send feedback",
+  "settings.feedback.subtitle":
+    "Suggestions, bugs or improvements you want to share",
+  "settings.feedback.thanks": "Thanks for your message!",
+  "settings.feedback.thanksBody": "Your feedback helps improve GymHub.",
+  "settings.feedback.another": "Send another",
+  "settings.feedback.rating": "Rating (optional)",
+  "settings.feedback.message": "Message *",
+  "settings.feedback.placeholder": "Write your suggestion or comment…",
+
+  // Settings: feedback
+  "settings.feedback.stars": "{count} stars",
+
+  // Settings: data reset
+  "settings.reset.reformatted":
+    "Calendar updated: {updated} events reformatted",
+  "settings.reset.reformattedFailed":
+    "Calendar updated: {updated} events reformatted, {failed} failed",
+  "settings.reset.body":
+    "Deletes <b>all</b> workouts, sets, exercises, muscle groups and health data. Your account and the Google Calendar connection are kept.",
+
+  // Settings: data reset
+  "settings.reset.done": "Database cleared. Sync the calendar to re-import.",
+  "settings.reset.reformatTitle": "Reformat Google Calendar",
+  "settings.reset.reformatBody":
+    "Applies DB migrations and rewrites the description of every calendar event in the current format.",
+  "settings.reset.reformatting": "Reformatting...",
+  "settings.reset.reformat": "Reformat calendar",
+  "settings.reset.cleaning": "Clearing...",
+  "settings.reset.clearTitle": "Clear database",
+  "settings.reset.confirm": "Confirm? This action cannot be undone.",
+  "settings.reset.clearError": "Could not clear the database",
+  "settings.reset.reformatError": "Could not reformat the calendar",
+
+  // Common
+  "common.confirm": "Confirm",
+
+  // Login
+  "login.authError":
+    "Could not authenticate with Google. Check your connection.",
+  "login.googleError": "Google sign-in failed. Try again.",
+  "login.feature.sync": "Google Calendar sync",
+  "login.feature.analytics": "Real-time analytics",
+  "login.feature.health": "Google Health integration",
+  "login.tagline": "Advanced training intelligence",
+  "login.signingIn": "Signing in...",
+  "login.signIn": "Sign in with Google",
+  "login.protocol": "Protocol v2.0 • 2026",
+  "login.privacy": "Privacy Policy",
+  "login.terms": "Terms of Service",
+
+  // Exercise requests
+  "exercises.request.sent": "Request sent successfully",
+
+  // Exercise requests
+  "exercises.request.sending": "Sending...",
+  "exercises.request.submit": "Send request",
+
+  // Exercise requests
+  "common.select": "Select",
+  "exercises.request.error": "Could not send the request",
+  "exercises.request.muscleGroup": "Muscle group",
+  "exercises.request.exerciseName": "Exercise name",
+  "exercises.request.exercisePlaceholder": "e.g. Bench press",
+  "exercises.request.muscleTitle": "Request a muscle with an exercise",
+  "exercises.request.muscleName": "Muscle group name",
+  "exercises.request.musclePlaceholder": "e.g. Forearms",
+  "exercises.request.firstExercise": "First exercise",
+  "exercises.request.firstPlaceholder": "e.g. Wrist curl",
+
+  // Admin: feedback
+  "admin.feedback.error": "Could not load the feedback.",
+  "admin.feedback.empty": "No user feedback yet.",
+  "admin.feedback.noName": "No name",
+
+  // Settings: health connection
+  "settings.healthConn.connectError": "Could not connect Google Health",
+  "settings.healthConn.disconnected": "Google Health disconnected successfully",
+  "settings.healthConn.disconnectError": "Could not disconnect Google Health",
+  "settings.healthConn.subtitle": "HR, calories, sleep and active minutes",
+  "settings.healthConn.active": "Active",
+  "settings.healthConn.checkError": "Could not check the connection",
+  "settings.healthConn.reconnectTitle": "You need to reconnect your account",
+  "settings.healthConn.none": "No connected devices",
+  "settings.healthConn.reconnectBody":
+    "The previous connection is no longer available. Connect Google Health to keep syncing; your earlier data is kept.",
+  "settings.healthConn.reconnect": "Reconnect Google Health",
+  "settings.healthConn.link": "Link Google Health",
+  "settings.healthConn.incomplete": "Incomplete permissions",
+  "settings.healthConn.connected": "Service connected",
+  "settings.healthConn.missingPerms": "Some permissions are still missing",
+  "settings.healthConn.syncActive": "Biometric sync active",
+  "settings.healthConn.grantPerms": "Grant permissions",
+  "settings.healthConn.grant": "Grant",
+  "settings.healthConn.confirmDisconnect":
+    "Disconnect? Data already synced is kept.",
+  "settings.healthConn.unlink": "Unlink device",
+
+  // Settings: health connection
+  "settings.healthConn.noLocation":
+    "Without location permission your workouts' GPS routes will not be shown.",
+
+  // Settings: exercise requests
+  "settings.requests.newMuscle": "New group: {name}",
+  "settings.requests.muscle": "Muscle: {name}",
+  "settings.requests.rejected": "Rejected ({count})",
+  "settings.requests.approved": "Approved ({count})",
+
+  // Settings: exercise requests
+  "settings.requests.updated": "Request updated",
+  "settings.requests.updateError": "Could not update the request",
+  "common.saving": "Saving...",
+  "settings.requests.confirmDelete": "Delete this pending request?",
+  "settings.requests.deleted": "Request deleted",
+  "settings.requests.deleteError": "Could not delete the request",
+  "settings.requests.title": "Exercise requests",
+  "settings.requests.subtitle":
+    "Suggest new exercises or muscle groups to the administrator",
+  "settings.requests.musclesError":
+    "Could not load muscles — the server is starting up",
+  "settings.requests.loadError": "Could not load requests",
+  "settings.requests.pendingHeader": "Pending",
+  "settings.requests.pending": "Pending",
+  "settings.requests.editName": "Edit name",
+  "settings.requests.rejectedOne": "Rejected",
+  "settings.requests.approvedOne": "Approved",
+
+  // Admin panel
+  "admin.requests.muscle": "Muscle: {name}",
+  "admin.requests.newMuscle": "New muscle: {name}",
+  "admin.requests.reason": "Reason: {reason}",
+  "admin.filter.pending": "Pending",
+  "admin.filter.approved": "Approved",
+  "admin.filter.rejected": "Rejected",
+
+  // Admin panel
+  "admin.tab.library": "Library",
+  "admin.tab.standardize": "Standardize",
+  "admin.tab.requests": "Requests",
+  "admin.tab.data": "Database",
+  "admin.tab.feedback": "Feedback",
+
+  // Admin panel
+  "admin.selectMuscle": "Select muscle",
+  "admin.editError": "Could not edit the request",
+  "admin.editBeforeApprove": "Edit before approving",
+  "admin.approved": "Request approved",
+  "admin.approveError": "Could not approve",
+  "admin.rejected": "Request rejected",
+  "admin.rejectError": "Could not reject",
+  "admin.requests.loadError": "Could not load the requests",
+  "admin.requests.empty": "No requests",
+  "admin.reasonPlaceholder": "Reason (optional)",
+  "admin.approve": "Approve",
+  "admin.reject": "Reject",
+  "admin.title": "Admin panel",
+  "admin.subtitle": "Library, standardization and data management",
+
+  // Onboarding
+  "onboarding.analytics.description":
+    "Period KPIs: workouts, volume, duration and records. The charts show weekly frequency, volume per session and load progress.",
+  "onboarding.analytics.label": "Analytics",
+  "onboarding.analytics.title": "Analytics dashboard",
+  "onboarding.calendar.description":
+    "Syncs with Google Calendar. Use ↺ to sync, + to create future events and ↑ to upload Google Health cardio to Calendar.",
+  "onboarding.calendar.label": "Calendar",
+  "onboarding.calendar.title": "Training calendar",
+  "onboarding.done.description":
+    "Start by connecting Google Calendar and Google Health from Settings. The tutorial is always available there if you need it.",
+  "onboarding.done.label": "Done",
+  "onboarding.done.title": "You now know GymHub!",
+  "onboarding.exercises.description":
+    "Exercises organized by muscle with your personal records. Tap any card to see YouTube videos and reference images.",
+  "onboarding.exercises.label": "Exercises",
+  "onboarding.exercises.title": "Exercise library",
+  "onboarding.health.description":
+    "Connect Google Health from Settings to see steps, heart rate, sleep, calories and active zones in a single dashboard.",
+  "onboarding.health.label": "Health",
+  "onboarding.health.title": "Health metrics",
+  "onboarding.history.description":
+    "All your workouts, past and upcoming. Filter by muscle or by health data. Tap any exercise to open its media sheet.",
+  "onboarding.history.label": "History",
+  "onboarding.history.title": "Workout history",
+  "onboarding.profile.description":
+    "Add your height in Settings so GymChat can give you more precise advice on loads and progress. It is optional — you can skip this step.",
+  "onboarding.profile.label": "Profile",
+  "onboarding.profile.title": "Complete your profile",
+  "onboarding.welcome.description":
+    "This tutorial walks you through the main sections. Press Next or the tabs to navigate.",
+  "onboarding.welcome.label": "Start",
+  "onboarding.welcome.title": "Welcome to GymHub!",
+
+  // Onboarding
+  "onboarding.start": "Get started!",
+  "common.next": "Next",
+
+  // Chat
+  "chat.error.noSession": "You are not signed in. Please sign in.",
+  "chat.error.noMessage": "There is no message to send.",
+  "chat.error.connect": "Could not connect to GymChat.",
+  "chat.error.connectionLost": "The connection to GymChat was lost. Try again.",
+  "chat.error.unknown": "Unknown error",
+  "chat.error.assistant": "Could not connect to the AI assistant.",
+  "chat.unlimited": "No limit",
+  "chat.subtitle": "Fitness assistant",
+  "chat.memory.aria": "Assistant memory",
+  "chat.memory.title": "Memory",
+  "chat.clear": "Clear history",
+  "chat.close": "Close assistant",
+  "chat.memory.add": "Add",
+  "chat.memory.keyPlaceholder": "Key (e.g. goal)",
+  "chat.memory.valuePlaceholder": "Value (e.g. gain muscle mass)",
+  "chat.memory.saveError": "Could not save the memory",
+  "chat.memory.empty": "No saved memories yet",
+  "chat.memory.edit": "Edit memory: {key}",
+  "chat.memory.delete": "Delete memory: {key}",
+  "chat.startFailed": "Could not start the assistant",
+  "chat.startFailedBody":
+    "GymChat has not responded after {seconds}s. The service may be down or restarting. Try again in a few seconds.",
+  "chat.starting": "Starting the assistant…",
+  "chat.startingBody":
+    "The server is idle. Starting up can take up to 60 seconds on Render (free plan).",
+  "chat.emptyHint": "Ask me about your workouts, records or health.",
+  "chat.limitReached": "Limit reached",
+  "chat.limitUsed": "You have used {used}/{limit} queries.",
+  "chat.limitAvailable": "Available in {time}.",
+  "chat.placeholder": "Type a message...",
+  "chat.send": "Send message",
+  "chat.example.month": "How many workouts did I do this month?",
+  "chat.example.record": "What is my bench press record?",
+  "chat.example.cardio": "Upload my pending Google Health cardio",
+  "chat.example.neglected": "Which muscles am I neglecting?",
+
+  // Layout
+  "layout.openAssistant": "Open the AI assistant",
+  "settings.calendarsError": "Could not load the calendars",
+
+  // Standardize exercises
+  "standardize.search": "Search in {muscle}…",
+  "standardize.selected": "Selected ({count})",
+  "standardize.merge": "Merge ({count})",
+  "standardize.pickTwo": "Select at least 2 exercises",
+  "standardize.needName": "Enter the canonical name",
+  "standardize.error": "Could not standardize",
+  "standardize.loadError": "Could not load the exercises",
+  "standardize.noMatches": "No matches",
+  "standardize.noExercises": "No exercises",
+  "standardize.hint": "Click two or more equivalent exercises to merge them",
+  "standardize.mixedMuscles": "Exercises from different muscle groups",
+  "standardize.canonicalName": "Canonical name",
+  "standardize.canonicalPlaceholder": "e.g. bench press",
+  "standardize.title": "Standardize exercises",
+  "standardize.subtitle":
+    "Select equivalent exercises and merge them under one canonical name",
 };

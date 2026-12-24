@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import api from "../services/api";
 import ErrorState from "../components/ui/ErrorState";
 import { Check, Loader2, Search, X, AlertTriangle, Link2 } from "lucide-react";
+import { useT } from "../i18n/I18nContext";
 
 interface Exercise {
   id: string;
@@ -25,6 +26,7 @@ const MUSCLE_ORDER = [
 ];
 
 export const StandardizeExercisesContent: React.FC = () => {
+  const { t } = useT();
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -127,11 +129,11 @@ export const StandardizeExercisesContent: React.FC = () => {
 
   const handleMerge = async () => {
     if (selectedIds.size < 2) {
-      setMessage({ text: "Selecciona al menos 2 ejercicios", type: "error" });
+      setMessage({ text: t("standardize.pickTwo"), type: "error" });
       return;
     }
     if (!standardName.trim()) {
-      setMessage({ text: "Escribe el nombre canónico", type: "error" });
+      setMessage({ text: t("standardize.needName"), type: "error" });
       return;
     }
 
@@ -155,7 +157,7 @@ export const StandardizeExercisesContent: React.FC = () => {
         err instanceof Error
           ? err.message
           : ((err as { response?: { data?: { detail?: string } } })?.response
-              ?.data?.detail ?? "Error al estandarizar");
+              ?.data?.detail ?? t("standardize.error"));
       setMessage({ text: msg, type: "error" });
     } finally {
       setIsSubmitting(false);
@@ -172,10 +174,7 @@ export const StandardizeExercisesContent: React.FC = () => {
 
   if (loadError) {
     return (
-      <ErrorState
-        title="No se pudieron cargar los ejercicios"
-        onRetry={fetchExercises}
-      />
+      <ErrorState title={t("standardize.loadError")} onRetry={fetchExercises} />
     );
   }
 
@@ -227,7 +226,9 @@ export const StandardizeExercisesContent: React.FC = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={`Buscar en ${activeMuscle ?? ""}…`}
+              placeholder={t("standardize.search", {
+                muscle: activeMuscle ?? "",
+              })}
               className="flex-1 bg-transparent text-white placeholder:text-slate-600 focus:outline-none text-sm"
             />
             {search && (
@@ -243,7 +244,9 @@ export const StandardizeExercisesContent: React.FC = () => {
           <div className="divide-y divide-white/[0.04] max-h-[65vh] overflow-y-auto">
             {visibleExercises.length === 0 ? (
               <div className="py-12 text-center text-slate-600 text-sm">
-                {search ? "Sin coincidencias" : "Sin ejercicios"}
+                {search
+                  ? t("standardize.noMatches")
+                  : t("standardize.noExercises")}
               </div>
             ) : (
               visibleExercises.map((ex) => {
@@ -294,7 +297,7 @@ export const StandardizeExercisesContent: React.FC = () => {
         <div className="glass-card p-4 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-              Seleccionados ({selectedIds.size})
+              {t("standardize.selected", { count: selectedIds.size })}
             </h3>
             {selectedIds.size > 0 && (
               <button
@@ -308,7 +311,7 @@ export const StandardizeExercisesContent: React.FC = () => {
 
           {selectedIds.size === 0 ? (
             <p className="text-slate-600 text-xs text-center py-4 leading-relaxed">
-              Haz click en dos o mas ejercicios equivalentes para unificarlos
+              {t("standardize.hint")}
             </p>
           ) : (
             <div className="space-y-1.5">
@@ -342,7 +345,7 @@ export const StandardizeExercisesContent: React.FC = () => {
                 className="text-yellow-400 shrink-0 mt-0.5"
               />
               <p className="text-[11px] text-yellow-400 leading-snug">
-                Ejercicios de grupos musculares distintos
+                {t("standardize.mixedMuscles")}
               </p>
             </div>
           )}
@@ -350,14 +353,14 @@ export const StandardizeExercisesContent: React.FC = () => {
           {selectedIds.size >= 1 && (
             <div className="space-y-3 pt-3 border-t border-white/5">
               <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">
-                Nombre Canonico
+                {t("standardize.canonicalName")}
               </label>
               <input
                 type="text"
                 value={standardName}
                 onChange={(e) => setStandardName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleMerge()}
-                placeholder="ej: press de banca"
+                placeholder={t("standardize.canonicalPlaceholder")}
                 className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary/50 transition-colors text-sm"
               />
               <button
@@ -372,7 +375,7 @@ export const StandardizeExercisesContent: React.FC = () => {
                 ) : (
                   <Link2 size={13} />
                 )}
-                Unificar ({selectedIds.size})
+                {t("standardize.merge", { count: selectedIds.size })}
               </button>
             </div>
           )}
@@ -395,15 +398,15 @@ export const StandardizeExercisesContent: React.FC = () => {
 };
 
 const StandardizeExercises: React.FC = () => {
+  const { t } = useT();
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       <div>
         <h1 className="text-4xl font-black text-white tracking-tight">
-          Estandarizar Ejercicios
+          {t("standardize.title")}
         </h1>
         <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">
-          Selecciona ejercicios equivalentes y unificalos bajo un nombre
-          canonico
+          {t("standardize.subtitle")}
         </p>
       </div>
       <StandardizeExercisesContent />

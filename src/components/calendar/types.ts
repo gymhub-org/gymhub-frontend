@@ -37,4 +37,12 @@ export interface MuscleGroup {
 
 export type HealthActivityData = NonNullable<Workout["health_data"]>;
 
-export const WEEKDAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+export const WEEKDAY_KEYS = [
+  "calendar.weekday.mon",
+  "calendar.weekday.tue",
+  "calendar.weekday.wed",
+  "calendar.weekday.thu",
+  "calendar.weekday.fri",
+  "calendar.weekday.sat",
+  "calendar.weekday.sun",
+] as const;

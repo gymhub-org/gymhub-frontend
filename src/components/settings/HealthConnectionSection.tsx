@@ -13,6 +13,7 @@ import {
   healthConnectionService,
   type HealthConnectionStatus,
 } from "../../services/healthConnection";
+import { useT } from "../../i18n/I18nContext";
 
 type Load =
   | { state: "loading" }
@@ -23,6 +24,7 @@ const primaryBtn =
   "w-full flex items-center justify-center gap-2 bg-accent text-white py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-accent/90 transition-all disabled:opacity-40";
 
 const HealthConnectionSection: React.FC = () => {
+  const { t } = useT();
   const { refreshUser } = useAuth();
   const { addToast } = useToast();
   const [load, setLoad] = useState<Load>({ state: "loading" });
@@ -52,7 +54,7 @@ const HealthConnectionSection: React.FC = () => {
       const { url } = await healthConnectionService.getAuthUrl();
       window.location.href = url;
     } catch {
-      addToast("Error al conectar Google Health", "error");
+      addToast(t("settings.healthConn.connectError"), "error");
       setBusy(false);
     }
   };
@@ -63,9 +65,9 @@ const HealthConnectionSection: React.FC = () => {
       await healthConnectionService.disconnect();
       await Promise.all([refreshUser(), fetchStatus()]);
       setConfirmDisconnect(false);
-      addToast("Google Health desconectado correctamente", "success");
+      addToast(t("settings.healthConn.disconnected"), "success");
     } catch {
-      addToast("Error al desconectar Google Health", "error");
+      addToast(t("settings.healthConn.disconnectError"), "error");
     } finally {
       setBusy(false);
     }
@@ -86,13 +88,13 @@ const HealthConnectionSection: React.FC = () => {
             Google Health
           </h3>
           <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
-            FC, calorías, sueño y minutos de actividad
+            {t("settings.healthConn.subtitle")}
           </p>
         </div>
         {connected && !needsScopes && (
           <span className="ml-auto flex items-center gap-1.5 text-[9px] font-black text-accent uppercase tracking-widest shrink-0">
             <CheckCircle2 size={11} />
-            Activo
+            {t("settings.healthConn.active")}
           </span>
         )}
       </div>
@@ -108,14 +110,14 @@ const HealthConnectionSection: React.FC = () => {
         <div role="alert" className="flex flex-col gap-3">
           <p className="text-[10px] font-bold text-danger uppercase tracking-wider flex items-center gap-2">
             <AlertCircle size={13} />
-            No se pudo comprobar la conexión
+            {t("settings.healthConn.checkError")}
           </p>
           <button
             onClick={fetchStatus}
             className="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] transition-all"
           >
             <RefreshCw size={13} />
-            Reintentar
+            {t("common.retry")}
           </button>
         </div>
       )}
@@ -125,14 +127,12 @@ const HealthConnectionSection: React.FC = () => {
           <div className="w-full py-4 px-3 text-center bg-white/[0.01] rounded-xl border border-dashed border-white/5">
             <p className="text-[10px] font-bold text-slate-600 uppercase tracking-[0.15em]">
               {status.reconnect_required
-                ? "Necesitas volver a conectar tu cuenta"
-                : "Sin dispositivos conectados"}
+                ? t("settings.healthConn.reconnectTitle")
+                : t("settings.healthConn.none")}
             </p>
             {status.reconnect_required && (
               <p className="text-[10px] text-slate-500 mt-2 normal-case tracking-normal">
-                La conexión anterior dejó de estar disponible. Conecta Google
-                Health para seguir sincronizando; tus datos anteriores se
-                conservan.
+                {t("settings.healthConn.reconnectBody")}
               </p>
             )}
           </div>
@@ -142,8 +142,8 @@ const HealthConnectionSection: React.FC = () => {
             className={primaryBtn}
           >
             {status.reconnect_required
-              ? "Reconectar con Google Health"
-              : "Vincular Google Health"}
+              ? t("settings.healthConn.reconnect")
+              : t("settings.healthConn.link")}
             <ExternalLink size={13} />
           </button>
         </>
@@ -161,12 +161,14 @@ const HealthConnectionSection: React.FC = () => {
             </div>
             <div>
               <p className="text-xs font-black text-white">
-                {needsScopes ? "Permisos incompletos" : "Servicio Conectado"}
+                {needsScopes
+                  ? t("settings.healthConn.incomplete")
+                  : t("settings.healthConn.connected")}
               </p>
               <p className="text-[9px] text-accent font-bold uppercase tracking-widest">
                 {needsScopes
-                  ? "Falta aceptar algunos permisos"
-                  : "Sincronización biométrica activa"}
+                  ? t("settings.healthConn.missingPerms")
+                  : t("settings.healthConn.syncActive")}
               </p>
             </div>
           </div>
@@ -177,21 +179,20 @@ const HealthConnectionSection: React.FC = () => {
               disabled={busy}
               className={primaryBtn}
             >
-              Conceder permisos
+              {t("settings.healthConn.grantPerms")}
               <ExternalLink size={13} />
             </button>
           )}
 
           {!needsScopes && !status.has_location_scope && (
             <p className="text-[10px] text-slate-500 leading-snug">
-              Sin permiso de ubicación no se mostrarán las rutas GPS de tus
-              entrenos.{" "}
+              {t("settings.healthConn.noLocation")}{" "}
               <button
                 onClick={handleConnect}
                 disabled={busy}
                 className="text-accent font-bold underline disabled:opacity-40"
               >
-                Conceder
+                {t("settings.healthConn.grant")}
               </button>
             </p>
           )}
@@ -199,7 +200,7 @@ const HealthConnectionSection: React.FC = () => {
           {confirmDisconnect ? (
             <div className="space-y-2">
               <p className="text-[10px] font-black text-danger text-center uppercase tracking-wider">
-                ¿Desconectar? Los datos ya sincronizados se conservan.
+                {t("settings.healthConn.confirmDisconnect")}
               </p>
               <div className="flex gap-2">
                 <button
@@ -207,14 +208,14 @@ const HealthConnectionSection: React.FC = () => {
                   disabled={busy}
                   className="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all"
                 >
-                  Cancelar
+                  {t("common.cancel")}
                 </button>
                 <button
                   onClick={handleDisconnect}
                   disabled={busy}
                   className="flex-1 py-2 rounded-xl bg-danger text-white font-black text-[10px] uppercase tracking-widest hover:bg-danger/90 transition-all disabled:opacity-40"
                 >
-                  Confirmar
+                  {t("common.confirm")}
                 </button>
               </div>
             </div>
@@ -224,7 +225,7 @@ const HealthConnectionSection: React.FC = () => {
               className="w-full flex items-center justify-center gap-2 bg-danger/10 text-danger border border-danger/20 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-danger hover:text-white transition-all"
             >
               <Trash2 size={13} />
-              Desvincular Dispositivo
+              {t("settings.healthConn.unlink")}
             </button>
           )}
         </>

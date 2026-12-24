@@ -13,9 +13,13 @@ import { Layers } from "lucide-react";
 import { motion } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { MuscleBalancePoint } from "../../services/analytics";
-import { CHART_TOOLTIP_CONFIG, AXIS_TICK_STYLE } from "../../constants/chartStyles";
+import {
+  CHART_TOOLTIP_CONFIG,
+  AXIS_TICK_STYLE,
+} from "../../constants/chartStyles";
 import { MUSCLE_COLORS } from "../../constants/colors";
 import { capitalize, formatWeek, fmtVolume } from "../../utils/chartFormatters";
+import { useT } from "../../i18n/I18nContext";
 
 const FALLBACK_COLORS = [
   "#f97316",
@@ -33,6 +37,7 @@ interface Props {
 }
 
 const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
+  const { t } = useT();
   const { pivotData, muscles } = useMemo(() => {
     const map: Record<string, Record<string, number>> = {};
     const muscleSet = new Set<string>();
@@ -69,10 +74,10 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
         </div>
         <div>
           <h3 className="font-black text-white text-lg tracking-tight">
-            Balance Muscular
+            {t("analytics.balance.title")}
           </h3>
           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
-            Volumen semanal por grupo muscular (kg)
+            {t("analytics.balance.subtitle")}
           </p>
         </div>
       </div>
@@ -81,7 +86,7 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
         <SkeletonChartArea height="h-[220px]" />
       ) : pivotData.length === 0 ? (
         <div className="h-[220px] flex items-center justify-center text-slate-600 text-sm">
-          Sin datos en este período
+          {t("analytics.balance.empty")}
         </div>
       ) : (
         <div className="h-[220px] w-full">

@@ -10,6 +10,7 @@ import WeightProgressCard from "../components/analytics/WeightProgressCard";
 import FrequencyAnalysisCard from "../components/analytics/FrequencyAnalysisCard";
 import ErrorState from "../components/ui/ErrorState";
 import { useAnalyticsData } from "../components/analytics/hooks/useAnalyticsData";
+import { useT } from "../i18n/I18nContext";
 
 const SectionLabel: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -20,6 +21,7 @@ const SectionLabel: React.FC<{ children: React.ReactNode }> = ({
 );
 
 const Analytics: React.FC = () => {
+  const { t } = useT();
   const [globalDays, setGlobalDays] = useState("30");
 
   const {
@@ -40,10 +42,10 @@ const Analytics: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h2 className="text-4xl font-black text-white tracking-tight">
-            Análisis de Rendimiento
+            {t("analytics.page.title")}
           </h2>
           <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">
-            Inteligencia de entrenamiento basada en datos
+            {t("analytics.page.subtitle")}
           </p>
         </div>
         <PeriodSelector
@@ -55,7 +57,7 @@ const Analytics: React.FC = () => {
 
       {error ? (
         <ErrorState
-          message="No se pudieron cargar tus analíticas. Comprueba tu conexión e inténtalo de nuevo."
+          message={t("analytics.page.loadError")}
           onRetry={reload}
           retrying={loading}
         />
@@ -70,7 +72,7 @@ const Analytics: React.FC = () => {
 
           {/* Tendencias temporales */}
           <div>
-            <SectionLabel>Tendencias</SectionLabel>
+            <SectionLabel>{t("analytics.page.trends")}</SectionLabel>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <WorkoutFrequencyChart data={freqData} loading={loading} />
               <VolumeTrendChart data={volumeData} loading={loading} />
@@ -79,7 +81,7 @@ const Analytics: React.FC = () => {
 
           {/* Composición muscular + Consistencia de sesiones */}
           <div>
-            <SectionLabel>Composición y consistencia</SectionLabel>
+            <SectionLabel>{t("analytics.page.composition")}</SectionLabel>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <MuscleBalanceChart data={muscleBalance} loading={loading} />
               <DurationHistogram data={sessionDurations} loading={loading} />

@@ -8,13 +8,15 @@ import {
   type MessageKey,
   type Vars,
 } from "./index";
+import { makeFormatters, type Formatters } from "./format";
 
-interface I18n {
+interface I18n extends Formatters {
   locale: Locale;
   t: (key: MessageKey, vars?: Vars) => string;
 }
 
 const make = (locale: Locale): I18n => ({
+  ...makeFormatters(locale),
   locale,
   t: (key, vars) => translate(locale, key, vars),
 });
@@ -35,7 +37,10 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({
     (key, vars) => translate(active, key, vars),
     [active],
   );
-  const value = useMemo(() => ({ locale: active, t }), [active, t]);
+  const value = useMemo(
+    () => ({ ...makeFormatters(active), locale: active, t }),
+    [active, t],
+  );
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 };
 

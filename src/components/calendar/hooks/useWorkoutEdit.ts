@@ -15,9 +15,11 @@ import {
   isBlank,
   resolveTrackingType,
 } from "../../../utils/setModel";
+import { useT } from "../../../i18n/I18nContext";
 
 export function useWorkoutEdit(refresh: () => Promise<void>) {
   const { addToast } = useToast();
+  const { t } = useT();
   const [editingWorkoutId, setEditingWorkoutId] = useState<string | null>(null);
   const [draftSets, setDraftSets] = useState<DraftSet[]>([]);
   const [muscleExercises, setMuscleExercises] = useState<
@@ -114,7 +116,10 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
         if (!s.is_completed && isBlank(s.inputs)) continue;
         const built = buildSetFields(s.tracking_type, s.inputs);
         if (!built.ok) {
-          addToast(`Completa los datos de ${s.exercise_name}`, "error");
+          addToast(
+            t("calendar.edit.fillIn", { name: s.exercise_name }),
+            "error",
+          );
           return;
         }
         payload.push({
@@ -134,14 +139,14 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
         await refresh();
         setEditingWorkoutId(null);
         setDraftSets([]);
-        addToast("Sesión actualizada", "success");
+        addToast(t("calendar.edit.updated"), "success");
       } catch {
-        addToast("Error al guardar los cambios", "error");
+        addToast(t("calendar.edit.error"), "error");
       } finally {
         setIsSaving(false);
       }
     },
-    [draftSets, refresh, addToast],
+    [draftSets, refresh, addToast, t],
   );
 
   return {

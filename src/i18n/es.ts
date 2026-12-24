@@ -122,6 +122,755 @@ export const es = {
   "muscle.quadriceps": "cuádriceps",
   "muscle.calves": "gemelos",
   "muscle.cardio": "cardio",
+
+  // Shared
+  "common.loading": "Cargando…",
+  "common.close": "Cerrar",
+  "common.delete": "Eliminar",
+  "common.edit": "Editar",
+  "common.back": "Volver",
+  "common.retrying": "Reintentando…",
+  "errorState.title": "No se pudieron cargar los datos",
+  "errorState.message":
+    "Ha ocurrido un problema al conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
+  "period.week": "Semana",
+  "period.month": "Mes",
+  "period.quarter": "Trimestre",
+  "period.halfYear": "Medio año",
+  "period.semester": "Semestre",
+  "period.year": "Año",
+  "period.all": "Todo",
+  "wakeup.title": "Iniciando servidor…",
+  "wakeup.message":
+    "El servidor está en reposo. El arranque puede tardar hasta 60 segundos en Render (plan gratuito).",
+
+  // Analytics: frequency
+  "analytics.frequency.title": "Análisis de Frecuencia",
+  "analytics.frequency.subtitle": "Distribución de entrenamiento",
+  "analytics.frequency.byMuscle": "Músculo",
+  "analytics.frequency.byExercise": "Ejercicio",
+  "analytics.frequency.error": "Error al cargar la frecuencia de ejercicios.",
+  "analytics.frequency.empty": "Sin ejercicios registrados en este período.",
+  "analytics.frequency.byMuscleGroup": "Por Grupo Muscular",
+  "analytics.frequency.byExerciseTable": "Por Ejercicio",
+  "analytics.frequency.volumeMetrics": "Métricas de Volumen",
+  "analytics.frequency.colExercise": "Ejercicio",
+  "analytics.frequency.colSets": "Sets Totales",
+
+  // Analytics: weight progress and KPIs
+  "analytics.weight.title": "Rendimiento de Cargas",
+  "analytics.weight.subtitle": "Progreso temporal por ejercicio",
+  "analytics.weight.select": "Seleccionar ejercicio",
+  "analytics.weight.pick": "Selecciona un ejercicio para ver su progreso.",
+  "analytics.weight.error": "Error al cargar los datos.",
+  "analytics.weight.empty":
+    "No hay datos para este ejercicio en el período seleccionado.",
+  "analytics.kpi.workouts": "Entrenamientos",
+  "analytics.kpi.volume": "Volumen Total",
+  "analytics.kpi.duration": "Duración Media",
+  "analytics.kpi.records": "Récords",
+  "analytics.kpi.prevPeriod": "{count} período anterior",
+  "analytics.kpi.totalInPeriod": "total en el período",
+  "analytics.kpi.kgMoved": "kg totales movidos",
+  "analytics.kpi.perSession": "por sesión",
+  "analytics.kpi.newMaxes": "nuevos máximos este período",
+
+  // Analytics: charts and page
+  "analytics.volume.title": "Volumen por Sesión",
+  "analytics.volume.subtitle": "Carga total acumulada por entrenamiento (kg)",
+  "analytics.volume.legacyNote":
+    "Línea punteada: estimación anterior, no comparable",
+  "analytics.average": "Media",
+  "analytics.volume.empty": "Sin datos de volumen en este período",
+  "analytics.weekly.title": "Frecuencia Semanal",
+  "analytics.weekly.subtitle": "Entrenamientos por semana",
+  "analytics.weekly.empty": "Sin entrenamientos en este período",
+  "analytics.weekly.tooltip": "{count} entrenos",
+  "analytics.duration.title": "Duración de Sesiones",
+  "analytics.duration.subtitle": "Distribución por rango de tiempo",
+  "analytics.duration.sessions": "Sesiones",
+  "analytics.duration.empty": "Sin datos de duración en este período",
+  "analytics.duration.tooltipOne": "{count} sesión ({pct}%)",
+  "analytics.duration.tooltipMany": "{count} sesiones ({pct}%)",
+  "analytics.balance.title": "Balance Muscular",
+  "analytics.balance.subtitle": "Volumen semanal por grupo muscular (kg)",
+  "analytics.balance.empty": "Sin datos en este período",
+  "analytics.page.title": "Análisis de Rendimiento",
+  "analytics.page.subtitle": "Inteligencia de entrenamiento basada en datos",
+  "analytics.page.loadError":
+    "No se pudieron cargar tus analíticas. Comprueba tu conexión e inténtalo de nuevo.",
+  "analytics.page.trends": "Tendencias",
+  "analytics.page.composition": "Composición y consistencia",
+
+  // Health
+  "health.activity.empty": "Sin datos de actividad en el período seleccionado.",
+  "health.activity.title": "Actividad Física",
+
+  // Health
+  "health.sleep.empty": "Sin datos de sueño en el período seleccionado.",
+  "health.sleep.title": "Sueño",
+
+  // Health
+  "health.distribution.title": "Distribución de actividad",
+  "health.distribution.subtitle": "% del tiempo registrado por intensidad",
+  "health.distribution.sedentary": "Sedentario",
+  "health.distribution.light": "Ligero",
+  "health.distribution.moderate": "Moderado",
+  "health.distribution.intense": "Intenso",
+
+  // Health
+  "health.calories.title": "Calorías quemadas y FC en reposo",
+  "health.calories.subtitle":
+    "Una FC en reposo más baja a lo largo del tiempo indica mejor forma cardiovascular",
+  "health.calories.name": "Calorías",
+  "health.calories.restingHr": "FC reposo",
+
+  // Health
+  "health.notConnected.reconnectTitle": "Reconecta Google Health",
+  "health.notConnected.title": "Google Health no conectado",
+  "health.notConnected.reconnectBody":
+    "Tu conexión anterior ya no es válida. Vuelve a conectar Google Health para ver tus datos de salud.",
+  "health.notConnected.body":
+    "Conecta Google Health para ver tus datos de salud.",
+  "health.notConnected.reconnectCta": "Reconectar en Ajustes →",
+  "health.notConnected.cta": "Ir a Ajustes →",
+
+  // Health
+  "health.sync.updating": "Actualizando…",
+  "health.sync.noData":
+    "Sin datos — pulsa Sincronizar para importar el historial completo",
+
+  // Health: sync
+  "health.sync.last": "Último sueño: {sleep} · Última actividad: {activity}",
+
+  // Health
+  "health.efficiency.title": "Distribución de eficiencia",
+  "health.efficiency.subtitle": "¿Qué tan consistente es tu sueño?",
+  "health.efficiency.nights": "Noches",
+
+  // Health
+  "health.kpi.vsPrev": "vs período ant.",
+  "health.kpi.steps": "Pasos / día",
+  "health.kpi.calories": "Calorías / día",
+  "health.kpi.efficiency": "Efic. sueño",
+  "health.kpi.excellent": "Excelente",
+  "health.kpi.acceptable": "Aceptable",
+  "health.kpi.improvable": "Mejorable",
+  "health.kpi.hours": "Horas de sueño",
+  "health.kpi.goalReached": "Objetivo cumplido",
+
+  // Health: KPI vars
+  "health.kpi.max": "Máx: {value}",
+  "health.kpi.missing": "Falta {hours}h",
+
+  // Health sleep
+  "health.sleep.deep": "Profundo",
+  "health.sleep.rem": "REM",
+  "health.sleep.light": "Ligero",
+  "health.sleep.wake": "Despierto",
+
+  // Health sleep
+  "health.sleep.lastNight": "Última noche registrada",
+  "health.sleep.total": "Total",
+  "health.sleep.efficiency": "Eficiencia",
+  "health.sleep.inBed": "En cama",
+
+  // Health sleep
+  "health.stages.title": "Composición de fases de sueño por noche",
+  "health.stages.subtitle":
+    "REM y sueño profundo son los más restauradores — cuánto más, mejor",
+
+  // Health sleep
+  "health.trend.title": "Duración y eficiencia del sueño",
+  "health.trend.hours": "Horas",
+
+  // Health sleep
+  "health.trend.efficiencyValue": "{value}% eficiencia",
+
+  // Health sleep
+  "health.steps.title": "Pasos diarios",
+  "health.steps.name": "Pasos",
+
+  // Health sleep
+  "health.steps.periodAverage": "Media del período",
+  "health.steps.perDay": "{value} pasos/día",
+  "health.steps.dashedLine": "línea punteada = media",
+  "health.steps.tooltip": "{value} pasos",
+
+  // Health: weight
+  "health.weight.bmi.under": "Bajo peso",
+  "health.weight.bmi.normal": "Normal",
+  "health.weight.bmi.over": "Sobrepeso",
+  "health.weight.bmi.obese": "Obesidad",
+  "health.weight.subtitle": "Registro manual · últimos {days} días",
+  "health.weight.deltaPeriod": "{delta} {unit} en el período",
+
+  // Health: weight
+  "health.weight.addHeight": "Añade tu altura en Ajustes",
+  "health.weight.fat": "% Grasa",
+  "health.weight.weight": "Peso",
+  "health.weight.chartSubtitleFat": "Peso (kg) · % grasa corporal",
+  "health.weight.chartSubtitle": "Peso en kilogramos",
+
+  // Health: weight
+  "health.weight.invalid": "Peso inválido",
+  "health.weight.fatInvalid": "% grasa inválido (1–70)",
+  "health.weight.saveError": "Error al guardar el peso",
+  "health.weight.saved": "Peso guardado",
+  "health.weight.title": "Peso corporal",
+  "health.weight.add": "Añadir",
+  "health.weight.date": "Fecha",
+  "health.weight.weightKg": "Peso (kg)",
+  "health.weight.fatOptional": "% Grasa (opcional)",
+  "health.weight.loadError": "No se pudieron cargar los registros de peso",
+  "health.weight.emptyTitle": "Sin registros aún",
+  "health.weight.emptyBody": "Añade tu primer peso con el botón de arriba.",
+  "health.weight.current": "Peso actual",
+  "health.weight.bodyFat": "Grasa corporal",
+  "health.weight.bmi": "IMC",
+  "health.weight.leanMass": "Masa magra",
+  "health.weight.trend": "Evolución del peso",
+
+  // Health connection errors (reason codes)
+  "healthError.ACCESS_DENIED":
+    "Cancelaste la autorización, así que no se conectó Google Health. Puedes volver a intentarlo cuando quieras.",
+  "healthError.SCOPES_MISSING":
+    "Faltan permisos obligatorios. Al conectar, deja marcadas todas las casillas de acceso a tus datos de salud.",
+  "healthError.GOOGLE_HEALTH_ACCOUNT_NOT_LINKED":
+    "Esa cuenta de Google no tiene un perfil de Google Health vinculado. Prueba con la cuenta donde usas tu dispositivo.",
+  "healthError.GOOGLE_HEALTH_REAUTH_REQUIRED":
+    "La autorización caducó o fue revocada. Vuelve a conectar Google Health para continuar.",
+  "healthError.GOOGLE_HEALTH_SCOPE_MISSING":
+    "Falta un permiso necesario en tu cuenta. Vuelve a conectar y acepta todos los permisos solicitados.",
+  "healthError.GOOGLE_HEALTH_API_DISABLED":
+    "La API de Google Health no está activada en el proyecto de la app. No es un problema de tu cuenta: avisa al administrador.",
+  "healthError.GOOGLE_HEALTH_RATE_LIMITED":
+    "Google Health recibió demasiadas peticiones. Espera unos minutos e inténtalo de nuevo.",
+  "healthError.GOOGLE_HEALTH_UNAVAILABLE":
+    "Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "healthError.GOOGLE_HEALTH_REJECTED":
+    "Google Health rechazó la solicitud. Inténtalo de nuevo; si persiste, vuelve a conectar la cuenta.",
+  "healthError.GOOGLE_HEALTH_RESPONSE_INVALID":
+    "Google Health devolvió una respuesta inesperada. Inténtalo de nuevo más tarde.",
+  "healthError.fallback":
+    "No se pudo conectar Google Health. Inténtalo de nuevo.",
+  "sync.reference": "Referencia: {id}",
+  "sync.databasePersistence":
+    "GymHub no pudo guardar los datos sincronizados. No se aplicaron los cambios pendientes.",
+  "sync.healthReconnect":
+    "Google Health necesita volver a conectarse desde Ajustes.",
+  "sync.healthAuthUnavailable":
+    "La autenticación de Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "sync.calendarReconnect": "Google Calendar necesita volver a conectarse.",
+  "sync.calendarUnavailable":
+    "Google Calendar no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "sync.healthNotLinked":
+    "Esa cuenta de Google no tiene un perfil de Google Health vinculado.",
+  "sync.healthRateLimited":
+    "Se alcanzó el límite de peticiones de Google Health. Algunos datos quedaron pendientes. Espera unos minutos y sincroniza de nuevo.",
+  "sync.healthUnavailable":
+    "Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "sync.processing":
+    "GymHub no pudo procesar o asociar algunas actividades de salud.",
+  "sync.httpRequest":
+    "No se pudo comunicar con GymHub. Comprueba tu conexión e inténtalo de nuevo.",
+  "sync.ui": "La interfaz no pudo completar la sincronización.",
+
+  // Health result pages
+  "healthResult.connected": "Google Health conectado",
+  "healthResult.connectedBody":
+    "Tus datos de salud empezarán a sincronizarse al abrir el panel de salud.",
+  "healthResult.goHealth": "Ir a Salud →",
+  "healthResult.failed": "No se pudo conectar Google Health",
+  "healthResult.backSettings": "Volver a Ajustes →",
+
+  // Health page
+  "health.page.title": "Salud",
+  "health.page.subtitle": "Sueño · Actividad · Frecuencia cardíaca",
+  "health.page.empty": "Sin datos en este período",
+  "health.page.importHistory": "Importa tu historial completo de salud",
+  "health.page.widen": "Prueba a ampliar el período de tiempo.",
+  "health.page.syncing": "Sincronizando…",
+  "health.page.syncNow": "Sincronizar ahora",
+  "health.page.syncError": "Error al sincronizar datos de salud",
+  "health.page.loadError":
+    "No se pudieron cargar tus datos de salud. Comprueba tu conexión e inténtalo de nuevo.",
+
+  // Calendar
+  "calendar.weekday.mon": "Lun",
+  "calendar.weekday.tue": "Mar",
+  "calendar.weekday.wed": "Mié",
+  "calendar.weekday.thu": "Jue",
+  "calendar.weekday.fri": "Vie",
+  "calendar.weekday.sat": "Sáb",
+  "calendar.weekday.sun": "Dom",
+
+  // Calendar
+  "calendar.title": "Calendario",
+  "calendar.header.uploadCardio":
+    "Subir cardio de Google Health a Google Calendar",
+  "calendar.header.newEvent": "Nuevo evento futuro",
+  "calendar.header.sync": "Sincronizar con Google Calendar y Google Health",
+  "calendar.header.today": "Hoy",
+
+  // Calendar
+  "calendar.legend.withHealth": "Con datos de salud",
+  "calendar.legend.withoutHealth": "Sin datos de salud",
+  "calendar.legend.planned": "Planeado",
+  "calendar.legend.cardio": "Cardio",
+
+  // Calendar
+  "calendar.cardio.title": "Subir cardio a Google Calendar",
+  "calendar.cardio.subtitle": "Actividades de salud sin evento en Calendar",
+  "calendar.cardio.loadError": "Error al cargar las actividades",
+  "calendar.cardio.emptyTitle":
+    "No hay actividades de cardio pendientes de subir",
+  "calendar.cardio.emptyBody":
+    "Todas tus actividades de salud ya tienen evento en Google Calendar, o no tienes actividades de cardio registradas.",
+  "calendar.syncDone": "Sincronización completada",
+  "calendar.cardio.uploaded": "Subidas",
+  "calendar.cardio.failed": "Fallidas",
+  "calendar.cardio.alreadyUploaded": "Ya subidas",
+
+  // Calendar
+  "calendar.cardio.uploading": "Subiendo…",
+
+  // Calendar
+  "calendar.cardio.selectAll": "Seleccionar todo ({count})",
+  "calendar.cardio.uploadOne": "Subir {count} actividad",
+  "calendar.cardio.uploadMany": "Subir {count} actividades",
+  "calendar.cardio.uploadSelected": "Subir seleccionadas",
+
+  // Calendar day detail
+  "calendar.day.session": "Sesión",
+  "calendar.day.sourceDb": "BD",
+  "calendar.day.sourceCalendar": "Calendar",
+  "calendar.day.sourceHealth": "Health",
+  "calendar.day.editExercises": "Editar ejercicios",
+  "calendar.day.editTime": "Editar horario",
+  "calendar.day.deleteTitle": "¿Eliminar esta sesión?",
+  "calendar.day.deleteBody": "También se borrará el evento de Google Calendar.",
+  "calendar.day.start": "Inicio",
+  "calendar.day.end": "Fin",
+  "calendar.day.muscleGroups": "Grupos musculares",
+
+  // Calendar workouts
+  "calendar.workout.zones": "Zonas activas · {total} min",
+  "calendar.workout.fatBurn": "Quema fat · {min}m",
+  "calendar.workout.cardioZone": "Cardio · {min}m",
+  "calendar.workout.peak": "Pico · {min}m",
+  "calendar.workout.durShort": "dur.",
+  "calendar.workout.elevation": "m desnivel",
+  "calendar.workout.noneDone": "Sin ejercicios completados",
+  "calendar.workout.planned": "Sesión planeada",
+  "calendar.workout.nonePlanned": "Sin ejercicios planeados",
+  "calendar.edit.completed": "Completado",
+  "calendar.edit.removeSet": "Quitar serie",
+  "calendar.edit.addSet": "serie",
+  "calendar.edit.fillIn": "Completa los datos de {name}",
+  "calendar.edit.updated": "Sesión actualizada",
+  "calendar.edit.error": "Error al guardar los cambios",
+  "calendar.route.none": "Sin ruta GPS para esta actividad",
+  "calendar.route.error": "No se pudo cargar la ruta",
+  "calendar.route.loading": "Cargando ruta…",
+
+  // Set fields
+  "set.field.reps": "Reps",
+  "set.field.weight": "Peso (kg)",
+  "set.field.duration": "Duración (s)",
+  "set.field.distance": "Distancia (m)",
+
+  // Calendar page
+  "calendar.deleted": "Evento eliminado",
+  "calendar.deleteError": "No se pudo eliminar el evento",
+  "calendar.loadError":
+    "No se pudieron cargar tus entrenamientos. Comprueba tu conexión e inténtalo de nuevo.",
+
+  // Calendar page
+  "calendar.phase.calendar": "Calendar",
+  "calendar.phase.health": "Salud",
+  "calendar.phase.newActivities": "Act. nuevas",
+  "calendar.created.many": "{count} sesiones planificadas correctamente",
+  "calendar.created.one": "Evento creado correctamente",
+
+  // Calendar: create event
+  "calendar.split.backBiceps": "Espalda - Bíceps",
+  "calendar.split.chestShouldersTriceps": "Pecho - Hombros - Tríceps",
+  "calendar.split.legsAbs": "Pierna - Abdominales",
+  "calendar.split.shouldersTriceps": "Hombros - Tríceps",
+  "calendar.split.chestAbs": "Pecho - Abdominales",
+  "calendar.split.legs": "Pierna",
+  "calendar.create.pickMuscle": "Selecciona al menos un grupo muscular",
+  "calendar.create.endAfterStart":
+    "La hora de fin debe ser posterior al inicio",
+  "calendar.create.splitDays": "Split {n} días",
+  "calendar.create.sessionLength":
+    "Cada sesión durará <b>1 hora</b> por defecto. Puedes ajustar el horario desde el calendario.",
+
+  // Calendar: create event
+  "calendar.create.planWeek": "Planificar semana",
+  "calendar.create.create": "Crear evento",
+
+  // Calendar: create event
+  "calendar.create.selectDate": "Seleccionar fecha",
+  "calendar.create.loadingMuscles": "Cargando grupos musculares…",
+  "calendar.create.date": "Fecha",
+  "calendar.create.splitType": "Tipo de split",
+  "calendar.create.startTime": "Hora inicio",
+  "calendar.create.title": "Nuevo Evento",
+  "calendar.create.subtitle": "Planificación futura",
+  "calendar.create.single": "Evento único",
+  "calendar.create.weekly": "Planificación semanal",
+  "calendar.create.error": "Error al crear los eventos",
+
+  // Units
+  "unit.kg": "kg",
+  "unit.reps": "reps",
+  "unit.seconds": "seg",
+  "unit.minutes": "min",
+
+  // Exercise modal
+  "exercise.modal.videoTitle": "{name} video {n}",
+  "exercise.modal.watchOnYoutube": "Ver video {n} en YouTube",
+  "exercise.modal.configure":
+    "Configura {youtube} y {google} en el backend para activar esta función.",
+  "exercise.modal.mediaError": "Error al cargar los recursos multimedia",
+  "exercise.modal.noMedia": "No hay media disponible para este ejercicio",
+
+  // Exercises page
+  "exercises.countOne": "{count} ejercicio",
+  "exercises.countMany": "{count} ejercicios",
+
+  // Exercises page
+  "exercises.subtitle":
+    "Biblioteca de ejercicios con récords personales y recursos multimedia",
+  "exercises.all": "Todos",
+  "exercises.emptyTitle": "Sin ejercicios",
+  "exercises.emptyBody":
+    "Sincroniza tus entrenamientos desde Google Calendar para ver tu biblioteca de ejercicios.",
+  "exercises.noRecord": "Sin récord",
+
+  // Exercise request CTA
+  "exercises.cta.title": "¿No encuentras tu ejercicio?",
+  "exercises.cta.body": "Solicítalo y el administrador lo añadirá al catálogo",
+  "exercises.cta.exercise": "Solicitar ejercicio",
+  "exercises.cta.muscle": "Solicitar músculo",
+
+  // Exercise data
+  "exercises.refreshError": "Error al actualizar los ejercicios",
+
+  // Workouts
+  "workouts.page": "Página {current} de {total}",
+  "workouts.mode.or": "O",
+  "workouts.mode.and": "Y",
+  "workouts.today": "Hoy",
+  "workouts.tomorrow": "Mañana",
+  "workouts.exerciseCount": "{count} ejercicios",
+  "workouts.zones": "Zonas activas ({total} min)",
+  "workouts.zoneFatBurnTitle": "Quema de grasa: {min} min",
+  "workouts.zoneCardioTitle": "Cardio: {min} min",
+  "workouts.zonePeakTitle": "Pico: {min} min",
+  "workouts.zoneFat": "Grasa {min}m",
+  "workouts.zoneCardio": "Cardio {min}m",
+  "workouts.zonePeak": "Pico {min}m",
+
+  // Workouts page
+  "nav.workouts": "Entrenamientos",
+  "workouts.subtitle":
+    "Historial de sesiones — sincronizado desde Google Calendar",
+  "workouts.filters": "Filtros",
+  "workouts.clear": "Limpiar",
+  "workouts.byMuscle": "Por músculo",
+  "workouts.emptyTitle": "Sin entrenamientos",
+  "workouts.emptyBody":
+    "Sincroniza tus sesiones desde Google Calendar en Ajustes.",
+  "workouts.goSettings": "Ir a Ajustes",
+  "workouts.noResults": "Sin resultados",
+  "workouts.noMatch": "Ningún entrenamiento coincide con los filtros activos.",
+  "workouts.clearFilters": "Limpiar filtros",
+  "workouts.upcoming": "Próximos",
+
+  // Workout health metrics
+  "workouts.metric.duration": "Duración",
+  "workouts.metric.calories": "Calorías",
+  "workouts.metric.avgHr": "FC Media",
+  "workouts.metric.distance": "Distancia",
+
+  // Workout card
+  "workouts.defaultTitle": "Entrenamiento",
+  "workouts.exercisesWord": "ejercicios",
+
+  // Settings: create calendar
+  "settings.createCalendar.nameRequired":
+    "Escribe un nombre para el calendario",
+  "settings.createCalendar.error":
+    "No se pudo crear el calendario. Inténtalo de nuevo.",
+  "settings.createCalendar.open": "Crear calendario nuevo",
+  "settings.createCalendar.name": "Nombre del calendario",
+  "common.create": "Crear",
+
+  // Settings: feedback
+  "settings.feedback.tooShort": "El mensaje debe tener al menos 5 caracteres",
+  "settings.feedback.thanksToast": "¡Gracias por tu feedback!",
+  "settings.feedback.error": "Error al enviar el feedback",
+  "settings.feedback.title": "Enviar feedback",
+  "settings.feedback.subtitle":
+    "Sugerencias, errores o mejoras que quieras comunicar",
+  "settings.feedback.thanks": "¡Gracias por tu mensaje!",
+  "settings.feedback.thanksBody": "Tu feedback ayuda a mejorar GymHub.",
+  "settings.feedback.another": "Enviar otro",
+  "settings.feedback.rating": "Valoración (opcional)",
+  "settings.feedback.message": "Mensaje *",
+  "settings.feedback.placeholder": "Escribe tu sugerencia o comentario…",
+
+  // Settings: feedback
+  "settings.feedback.stars": "{count} estrellas",
+
+  // Settings: data reset
+  "settings.reset.reformatted":
+    "Calendario actualizado: {updated} eventos reformateados",
+  "settings.reset.reformattedFailed":
+    "Calendario actualizado: {updated} eventos reformateados, {failed} fallidos",
+  "settings.reset.body":
+    "Borra <b>todos</b> los entrenamientos, series, ejercicios, grupos musculares y datos de salud. Tu cuenta y la conexión con Google Calendar se conservan.",
+
+  // Settings: data reset
+  "settings.reset.done":
+    "Base de datos limpiada. Sincroniza el calendario para reimportar.",
+  "settings.reset.reformatTitle": "Reformatear Google Calendar",
+  "settings.reset.reformatBody":
+    "Aplica migraciones de BD y reescribe la descripción de todos los eventos del calendario con el formato actual.",
+  "settings.reset.reformatting": "Reformateando...",
+  "settings.reset.reformat": "Reformatear calendario",
+  "settings.reset.cleaning": "Limpiando...",
+  "settings.reset.clearTitle": "Limpiar base de datos",
+  "settings.reset.confirm": "¿Confirmar? Esta acción no se puede deshacer.",
+  "settings.reset.clearError": "Error al limpiar la base de datos",
+  "settings.reset.reformatError": "Error al reformatear el calendario",
+
+  // Common
+  "common.confirm": "Confirmar",
+
+  // Login
+  "login.authError": "Error al autenticar con Google. Revisa tu conexión.",
+  "login.googleError":
+    "Error en el inicio de sesión de Google. Inténtalo de nuevo.",
+  "login.feature.sync": "Sync con Google Calendar",
+  "login.feature.analytics": "Analíticas en Tiempo Real",
+  "login.feature.health": "Integración con Google Health",
+  "login.tagline": "Inteligencia de entrenamiento avanzada",
+  "login.signingIn": "Iniciando Sesión...",
+  "login.signIn": "Entrar con Google",
+  "login.protocol": "Protocolo v2.0 • 2026",
+  "login.privacy": "Privacy Policy",
+  "login.terms": "Terms of Service",
+
+  // Exercise requests
+  "exercises.request.sent": "Solicitud enviada correctamente",
+
+  // Exercise requests
+  "exercises.request.sending": "Enviando...",
+  "exercises.request.submit": "Enviar solicitud",
+
+  // Exercise requests
+  "common.select": "Seleccionar",
+  "exercises.request.error": "Error al enviar la solicitud",
+  "exercises.request.muscleGroup": "Grupo muscular",
+  "exercises.request.exerciseName": "Nombre del ejercicio",
+  "exercises.request.exercisePlaceholder": "ej. Press de banca",
+  "exercises.request.muscleTitle": "Solicitar músculo con ejercicio",
+  "exercises.request.muscleName": "Nombre del grupo muscular",
+  "exercises.request.musclePlaceholder": "ej. Antebrazos",
+  "exercises.request.firstExercise": "Primer ejercicio",
+  "exercises.request.firstPlaceholder": "ej. Curl de muñeca",
+
+  // Admin: feedback
+  "admin.feedback.error": "Error al cargar el feedback.",
+  "admin.feedback.empty": "Aún no hay feedback de usuarios.",
+  "admin.feedback.noName": "Sin nombre",
+
+  // Settings: health connection
+  "settings.healthConn.connectError": "Error al conectar Google Health",
+  "settings.healthConn.disconnected":
+    "Google Health desconectado correctamente",
+  "settings.healthConn.disconnectError": "Error al desconectar Google Health",
+  "settings.healthConn.subtitle": "FC, calorías, sueño y minutos de actividad",
+  "settings.healthConn.active": "Activo",
+  "settings.healthConn.checkError": "No se pudo comprobar la conexión",
+  "settings.healthConn.reconnectTitle": "Necesitas volver a conectar tu cuenta",
+  "settings.healthConn.none": "Sin dispositivos conectados",
+  "settings.healthConn.reconnectBody":
+    "La conexión anterior dejó de estar disponible. Conecta Google Health para seguir sincronizando; tus datos anteriores se conservan.",
+  "settings.healthConn.reconnect": "Reconectar con Google Health",
+  "settings.healthConn.link": "Vincular Google Health",
+  "settings.healthConn.incomplete": "Permisos incompletos",
+  "settings.healthConn.connected": "Servicio Conectado",
+  "settings.healthConn.missingPerms": "Falta aceptar algunos permisos",
+  "settings.healthConn.syncActive": "Sincronización biométrica activa",
+  "settings.healthConn.grantPerms": "Conceder permisos",
+  "settings.healthConn.grant": "Conceder",
+  "settings.healthConn.confirmDisconnect":
+    "¿Desconectar? Los datos ya sincronizados se conservan.",
+  "settings.healthConn.unlink": "Desvincular Dispositivo",
+
+  // Settings: health connection
+  "settings.healthConn.noLocation":
+    "Sin permiso de ubicación no se mostrarán las rutas GPS de tus entrenos.",
+
+  // Settings: exercise requests
+  "settings.requests.newMuscle": "Nuevo grupo: {name}",
+  "settings.requests.muscle": "Músculo: {name}",
+  "settings.requests.rejected": "Denegadas ({count})",
+  "settings.requests.approved": "Aprobadas ({count})",
+
+  // Settings: exercise requests
+  "settings.requests.updated": "Solicitud actualizada",
+  "settings.requests.updateError": "Error al actualizar la solicitud",
+  "common.saving": "Guardando...",
+  "settings.requests.confirmDelete": "¿Eliminar esta solicitud pendiente?",
+  "settings.requests.deleted": "Solicitud eliminada",
+  "settings.requests.deleteError": "Error al eliminar la solicitud",
+  "settings.requests.title": "Solicitudes de ejercicio",
+  "settings.requests.subtitle":
+    "Propón nuevos ejercicios o grupos musculares al administrador",
+  "settings.requests.musclesError":
+    "Error cargando músculos — el servidor está arrancando",
+  "settings.requests.loadError": "Error cargando solicitudes",
+  "settings.requests.pendingHeader": "Pendientes",
+  "settings.requests.pending": "Pendiente",
+  "settings.requests.editName": "Editar nombre",
+  "settings.requests.rejectedOne": "Denegada",
+  "settings.requests.approvedOne": "Aprobada",
+
+  // Admin panel
+  "admin.requests.muscle": "Músculo: {name}",
+  "admin.requests.newMuscle": "Nuevo músculo: {name}",
+  "admin.requests.reason": "Razón: {reason}",
+  "admin.filter.pending": "Pendientes",
+  "admin.filter.approved": "Aprobadas",
+  "admin.filter.rejected": "Rechazadas",
+
+  // Admin panel
+  "admin.tab.library": "Biblioteca",
+  "admin.tab.standardize": "Estandarizar",
+  "admin.tab.requests": "Solicitudes",
+  "admin.tab.data": "Base de datos",
+  "admin.tab.feedback": "Feedback",
+
+  // Admin panel
+  "admin.selectMuscle": "Seleccionar músculo",
+  "admin.editError": "Error al editar la solicitud",
+  "admin.editBeforeApprove": "Editar antes de aprobar",
+  "admin.approved": "Solicitud aprobada",
+  "admin.approveError": "Error al aprobar",
+  "admin.rejected": "Solicitud rechazada",
+  "admin.rejectError": "Error al rechazar",
+  "admin.requests.loadError": "No se pudieron cargar las solicitudes",
+  "admin.requests.empty": "Sin solicitudes",
+  "admin.reasonPlaceholder": "Razón (opcional)",
+  "admin.approve": "Aprobar",
+  "admin.reject": "Rechazar",
+  "admin.title": "Panel de administración",
+  "admin.subtitle": "Gestión de biblioteca, estandarización y datos",
+
+  // Onboarding
+  "onboarding.analytics.description":
+    "KPIs del período: entrenamientos, volumen, duración y récords. Los gráficos muestran frecuencia semanal, volumen por sesión y progreso de cargas.",
+  "onboarding.analytics.label": "Análisis",
+  "onboarding.analytics.title": "Dashboard de Analíticas",
+  "onboarding.calendar.description":
+    "Sincroniza con Google Calendar. Usa ↺ para sincronizar, + para crear eventos futuros y ↑ para subir cardio de Google Health a Calendar.",
+  "onboarding.calendar.label": "Calendario",
+  "onboarding.calendar.title": "Calendario de Entrenamiento",
+  "onboarding.done.description":
+    "Empieza conectando Google Calendar y Google Health desde Ajustes. El tutorial está siempre disponible allí si lo necesitas.",
+  "onboarding.done.label": "¡Listo!",
+  "onboarding.done.title": "¡Ya conoces GymHub!",
+  "onboarding.exercises.description":
+    "Ejercicios organizados por músculo con tus récords personales. Pulsa cualquier card para ver vídeos de YouTube e imágenes de referencia.",
+  "onboarding.exercises.label": "Ejercicios",
+  "onboarding.exercises.title": "Biblioteca de Ejercicios",
+  "onboarding.health.description":
+    "Conecta Google Health desde Ajustes para ver pasos, frecuencia cardíaca, sueño, calorías y zonas activas en un único panel.",
+  "onboarding.health.label": "Salud",
+  "onboarding.health.title": "Métricas de Salud",
+  "onboarding.history.description":
+    "Todos tus entrenos, pasados y futuros. Filtra por músculo o por datos de salud. Pulsa cualquier ejercicio para abrir su ficha multimedia.",
+  "onboarding.history.label": "Historial",
+  "onboarding.history.title": "Historial de Entrenamientos",
+  "onboarding.profile.description":
+    "Añade tu altura en Ajustes para que GymChat pueda darte recomendaciones más precisas sobre cargas y progreso. Es opcional — puedes saltarte este paso.",
+  "onboarding.profile.label": "Perfil",
+  "onboarding.profile.title": "Completa tu perfil",
+  "onboarding.welcome.description":
+    "Este tutorial te guiará por las secciones principales. Pulsa Siguiente o los tabs para navegar.",
+  "onboarding.welcome.label": "Inicio",
+  "onboarding.welcome.title": "¡Bienvenido a GymHub!",
+
+  // Onboarding
+  "onboarding.start": "¡Empezar!",
+  "common.next": "Siguiente",
+
+  // Chat
+  "chat.error.noSession": "Sesión no iniciada. Por favor inicia sesión.",
+  "chat.error.noMessage": "No hay mensaje para enviar.",
+  "chat.error.connect": "No se pudo conectar con GymChat.",
+  "chat.error.connectionLost":
+    "Se perdió la conexión con GymChat. Inténtalo de nuevo.",
+  "chat.error.unknown": "Error desconocido",
+  "chat.error.assistant": "No se pudo conectar con el asistente IA.",
+  "chat.unlimited": "Sin límite",
+  "chat.subtitle": "Asistente de fitness",
+  "chat.memory.aria": "Memoria del asistente",
+  "chat.memory.title": "Memoria",
+  "chat.clear": "Borrar historial",
+  "chat.close": "Cerrar asistente",
+  "chat.memory.add": "Añadir",
+  "chat.memory.keyPlaceholder": "Clave (ej: objetivo)",
+  "chat.memory.valuePlaceholder": "Valor (ej: ganar masa muscular)",
+  "chat.memory.saveError": "No se pudo guardar el recuerdo",
+  "chat.memory.empty": "Sin recuerdos guardados aún",
+  "chat.memory.edit": "Editar recuerdo: {key}",
+  "chat.memory.delete": "Borrar recuerdo: {key}",
+  "chat.startFailed": "No se pudo iniciar el asistente",
+  "chat.startFailedBody":
+    "GymChat no responde tras {seconds}s. El servicio puede estar caído o reiniciándose. Inténtalo de nuevo en unos segundos.",
+  "chat.starting": "Iniciando asistente…",
+  "chat.startingBody":
+    "El servidor está en reposo. El arranque puede tardar hasta 60 segundos en Render (plan gratuito).",
+  "chat.emptyHint": "Pregúntame sobre tus entrenamientos, récords o salud.",
+  "chat.limitReached": "Límite alcanzado",
+  "chat.limitUsed": "Has usado {used}/{limit} consultas.",
+  "chat.limitAvailable": "Disponible en {time}.",
+  "chat.placeholder": "Escribe un mensaje...",
+  "chat.send": "Enviar mensaje",
+  "chat.example.month": "¿Cuántos entrenos hice este mes?",
+  "chat.example.record": "¿Cuál es mi récord en press banca?",
+  "chat.example.cardio": "Sube los cardios pendientes de Google Health",
+  "chat.example.neglected": "¿Qué músculos tengo descuidados?",
+
+  // Layout
+  "layout.openAssistant": "Abrir asistente IA",
+  "settings.calendarsError": "Error al cargar los calendarios",
+
+  // Standardize exercises
+  "standardize.search": "Buscar en {muscle}…",
+  "standardize.selected": "Seleccionados ({count})",
+  "standardize.merge": "Unificar ({count})",
+  "standardize.pickTwo": "Selecciona al menos 2 ejercicios",
+  "standardize.needName": "Escribe el nombre canónico",
+  "standardize.error": "Error al estandarizar",
+  "standardize.loadError": "No se pudieron cargar los ejercicios",
+  "standardize.noMatches": "Sin coincidencias",
+  "standardize.noExercises": "Sin ejercicios",
+  "standardize.hint":
+    "Haz clic en dos o más ejercicios equivalentes para unificarlos",
+  "standardize.mixedMuscles": "Ejercicios de grupos musculares distintos",
+  "standardize.canonicalName": "Nombre canónico",
+  "standardize.canonicalPlaceholder": "ej: press de banca",
+  "standardize.title": "Estandarizar ejercicios",
+  "standardize.subtitle":
+    "Selecciona ejercicios equivalentes y unifícalos bajo un nombre canónico",
 } as const;
 
 export type MessageKey = keyof typeof es;

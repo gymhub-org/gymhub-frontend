@@ -13,8 +13,12 @@ import { Activity } from "lucide-react";
 import { motion } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { WorkoutFrequencyPoint } from "../../services/analytics";
-import { CHART_TOOLTIP_CONFIG, AXIS_TICK_STYLE } from "../../constants/chartStyles";
+import {
+  CHART_TOOLTIP_CONFIG,
+  AXIS_TICK_STYLE,
+} from "../../constants/chartStyles";
 import { formatWeek } from "../../utils/chartFormatters";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: WorkoutFrequencyPoint[];
@@ -22,6 +26,7 @@ interface Props {
 }
 
 const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
+  const { t } = useT();
   const avg =
     data.length > 0 ? data.reduce((s, d) => s + d.count, 0) / data.length : 0;
   const xInterval = Math.max(0, Math.ceil(data.length / 8) - 1);
@@ -39,16 +44,16 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
         </div>
         <div>
           <h3 className="font-black text-white text-lg tracking-tight">
-            Frecuencia Semanal
+            {t("analytics.weekly.title")}
           </h3>
           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
-            Entrenamientos por semana
+            {t("analytics.weekly.subtitle")}
           </p>
         </div>
         {avg > 0 && (
           <div className="ml-auto text-right shrink-0">
             <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-              Media
+              {t("analytics.average")}
             </p>
             <p className="text-2xl font-black text-accent tabular-nums">
               {avg.toFixed(1)}
@@ -61,7 +66,7 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
         <SkeletonChartArea height="h-[200px]" />
       ) : data.every((d) => d.count === 0) ? (
         <div className="h-[200px] flex items-center justify-center text-slate-600 text-sm">
-          Sin entrenamientos en este período
+          {t("analytics.weekly.empty")}
         </div>
       ) : (
         <div className="h-[200px] w-full">
@@ -103,7 +108,10 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
                   ...CHART_TOOLTIP_CONFIG.itemStyle,
                   color: "#3b82f6",
                 }}
-                formatter={(v: unknown) => [`${v} entrenos`, ""]}
+                formatter={(v: unknown) => [
+                  t("analytics.weekly.tooltip", { count: String(v) }),
+                  "",
+                ]}
               />
               <ReferenceLine
                 y={avg}

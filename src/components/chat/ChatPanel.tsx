@@ -34,6 +34,7 @@ import {
   MEMORY_KEY_MAX_LENGTH,
   MEMORY_VALUE_MAX_LENGTH,
 } from "../../constants/chatLimits";
+import { useT } from "../../i18n/I18nContext";
 
 const AI_HEALTH_URL = `${config.aiUrl}/health`;
 
@@ -49,12 +50,12 @@ interface ChatPanelProps {
   onClose: () => void;
 }
 
-const EXAMPLE_PROMPTS = [
-  "¿Cuántos entrenos hice este mes?",
-  "¿Cuál es mi récord en press banca?",
-  "Sube los cardios pendientes de Google Health",
-  "¿Qué músculos tengo descuidados?",
-];
+const EXAMPLE_PROMPT_KEYS = [
+  "chat.example.month",
+  "chat.example.record",
+  "chat.example.cardio",
+  "chat.example.neglected",
+] as const;
 
 const ThinkingDots: React.FC = () => (
   <div className="mr-auto max-w-[80%] px-4 py-3 rounded-2xl rounded-tl-sm bg-white/5 border border-white/8 flex items-center gap-1.5">
@@ -127,6 +128,7 @@ const AssistantBubble: React.FC<{ content: string; cursor?: boolean }> = ({
 );
 
 const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
+  const { t } = useT();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -326,7 +328,11 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
             setMessages(messages);
             setInput(trimmed);
           }
-          setErrorMessage(event.message ?? "Error desconocido");
+          setErrorMessage(
+            event.messageKey
+              ? t(event.messageKey)
+              : (event.message ?? t("chat.error.unknown")),
+          );
           setStreamingContent("");
           setStreaming(false);
           setThinking(false);
@@ -335,7 +341,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
         }
       }
     } catch {
-      setErrorMessage("No se pudo conectar con el asistente IA.");
+      setErrorMessage(t("chat.error.assistant"));
       setStreamingContent("");
       setStreaming(false);
       setThinking(false);
@@ -443,7 +449,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   </p>
                   {usage?.is_root ? (
                     <span className="text-xs text-emerald-400 font-medium">
-                      Sin límite
+                      {t("chat.unlimited")}
                     </span>
                   ) : usage ? (
                     <p
@@ -461,7 +467,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                     </p>
                   ) : (
                     <p className="text-slate-500 text-xs mt-0.5">
-                      Asistente de fitness
+                      {t("chat.subtitle")}
                     </p>
                   )}
                 </div>
@@ -475,8 +481,8 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                         ? "text-primary bg-primary/15"
                         : "text-slate-500 hover:text-primary hover:bg-white/8"
                     }`}
-                    aria-label="Memoria del asistente"
-                    title="Memoria"
+                    aria-label={t("chat.memory.aria")}
+                    title={t("chat.memory.title")}
                   >
                     <Brain size={15} />
                   </button>
@@ -485,8 +491,8 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   <button
                     onClick={handleClearHistory}
                     className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-red-400 hover:bg-white/8 transition-colors"
-                    aria-label="Borrar historial"
-                    title="Borrar historial"
+                    aria-label={t("chat.clear")}
+                    title={t("chat.clear")}
                   >
                     <Trash2 size={15} />
                   </button>
@@ -494,7 +500,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                 <button
                   onClick={onClose}
                   className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/8 transition-colors"
-                  aria-label="Cerrar asistente"
+                  aria-label={t("chat.close")}
                 >
                   <X size={18} />
                 </button>
@@ -514,7 +520,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   <div className="p-3 space-y-2">
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                        Memoria
+                        {t("chat.memory.title")}
                       </p>
                       <button
                         onClick={() => {
@@ -525,7 +531,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                         className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
                       >
                         <Plus size={12} />
-                        Añadir
+                        {t("chat.memory.add")}
                       </button>
                     </div>
 
@@ -542,7 +548,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                           <div className="flex flex-col gap-1.5 p-2 rounded-lg bg-white/5 border border-white/10">
                             <input
                               type="text"
-                              placeholder="Clave (ej: objetivo)"
+                              placeholder={t("chat.memory.keyPlaceholder")}
                               value={memFormKey}
                               maxLength={MEMORY_KEY_MAX_LENGTH}
                               onChange={(e) =>
@@ -557,7 +563,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                             />
                             <input
                               type="text"
-                              placeholder="Valor (ej: ganar masa muscular)"
+                              placeholder={t("chat.memory.valuePlaceholder")}
                               value={memFormValue}
                               maxLength={MEMORY_VALUE_MAX_LENGTH}
                               onChange={(e) =>
@@ -580,7 +586,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                                 onClick={() => setMemFormOpen(false)}
                                 className="text-xs text-slate-500 hover:text-slate-300 px-2 py-1"
                               >
-                                Cancelar
+                                {t("common.cancel")}
                               </button>
                               <button
                                 disabled={
@@ -609,7 +615,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                                     setMemFormError(
                                       err instanceof Error
                                         ? err.message
-                                        : "No se pudo guardar el recuerdo",
+                                        : t("chat.memory.saveError"),
                                     );
                                   } finally {
                                     setMemFormSaving(false);
@@ -622,7 +628,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                                 ) : (
                                   <Check size={10} />
                                 )}
-                                Guardar
+                                {t("common.save")}
                               </button>
                             </div>
                           </div>
@@ -632,7 +638,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
 
                     {memories.length === 0 ? (
                       <p className="text-xs text-slate-600 italic">
-                        Sin recuerdos guardados aún
+                        {t("chat.memory.empty")}
                       </p>
                     ) : (
                       <div className="flex flex-wrap gap-1.5">
@@ -652,7 +658,9 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                                 setMemFormOpen(true);
                               }}
                               className="ml-0.5 text-slate-600 hover:text-primary transition-colors"
-                              aria-label={`Editar recuerdo: ${mem.key}`}
+                              aria-label={t("chat.memory.edit", {
+                                key: mem.key,
+                              })}
                             >
                               <Pencil size={10} />
                             </button>
@@ -669,7 +677,9 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                                 );
                               }}
                               className="text-slate-600 hover:text-red-400 transition-colors"
-                              aria-label={`Borrar recuerdo: ${mem.key}`}
+                              aria-label={t("chat.memory.delete", {
+                                key: mem.key,
+                              })}
                             >
                               <X size={10} />
                             </button>
@@ -719,19 +729,17 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   </div>
                   <div className="text-center">
                     <p className="text-white font-semibold text-sm">
-                      No se pudo iniciar el asistente
+                      {t("chat.startFailed")}
                     </p>
                     <p className="text-slate-400 text-xs mt-1.5 max-w-[240px] leading-relaxed">
-                      GymChat no responde tras {aiElapsed}s. El servicio puede
-                      estar caído o reiniciándose. Inténtalo de nuevo en unos
-                      segundos.
+                      {t("chat.startFailedBody", { seconds: aiElapsed })}
                     </p>
                   </div>
                   <button
                     onClick={handleRetryWakeup}
                     className="btn-primary px-4 py-2 rounded-xl text-sm font-semibold"
                   >
-                    Reintentar
+                    {t("common.retry")}
                   </button>
                 </div>
               ) : isEmpty && aiWaking && !aiReady ? (
@@ -740,11 +748,10 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   <Loader2 size={28} className="text-primary animate-spin" />
                   <div className="text-center">
                     <p className="text-white font-semibold text-sm">
-                      Iniciando asistente…
+                      {t("chat.starting")}
                     </p>
                     <p className="text-slate-500 text-xs mt-1.5 leading-relaxed max-w-[220px]">
-                      El servidor está en reposo. El arranque puede tardar hasta
-                      60 segundos en Render (plan gratuito).
+                      {t("chat.startingBody")}
                     </p>
                   </div>
                   <div className="flex flex-col items-center gap-1">
@@ -773,17 +780,17 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                       GymChat
                     </p>
                     <p className="text-slate-400 text-sm mt-1.5 max-w-[260px] leading-relaxed">
-                      Pregúntame sobre tus entrenamientos, récords o salud.
+                      {t("chat.emptyHint")}
                     </p>
                   </div>
                   <div className="w-full grid grid-cols-1 gap-2">
-                    {EXAMPLE_PROMPTS.map((prompt) => (
+                    {EXAMPLE_PROMPT_KEYS.map((key) => (
                       <button
-                        key={prompt}
-                        onClick={() => handleExampleClick(prompt)}
+                        key={key}
+                        onClick={() => handleExampleClick(t(key))}
                         className="cursor-pointer px-3 py-2 rounded-xl bg-white/5 border border-white/8 text-sm text-slate-300 hover:bg-white/10 hover:border-primary/30 transition-all text-left"
                       >
-                        {prompt}
+                        {t(key)}
                       </button>
                     ))}
                   </div>
@@ -831,12 +838,15 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                 </div>
                 <div className="min-w-0">
                   <p className="text-white font-semibold text-sm leading-tight">
-                    Límite alcanzado
+                    {t("chat.limitReached")}
                   </p>
                   <p className="text-slate-400 text-xs mt-0.5 leading-relaxed">
-                    Has usado {usage!.used}/{usage!.limit} consultas.
+                    {t("chat.limitUsed", {
+                      used: usage!.used,
+                      limit: usage!.limit,
+                    })}
                     {usage!.reset_at
-                      ? ` Disponible en ${formatCountdown(timeLeft)}.`
+                      ? ` ${t("chat.limitAvailable", { time: formatCountdown(timeLeft) })}`
                       : ""}
                   </p>
                 </div>
@@ -861,7 +871,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   onKeyDown={handleKeyDown}
                   disabled={isInputBlocked}
                   placeholder={
-                    aiReady ? "Escribe un mensaje..." : "Iniciando asistente…"
+                    aiReady ? t("chat.placeholder") : t("chat.starting")
                   }
                   maxLength={CHAT_MESSAGE_MAX_LENGTH}
                   className="input-field flex-1 resize-none min-h-[42px] max-h-[120px] py-2.5 px-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
@@ -871,7 +881,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   onClick={handleSend}
                   disabled={isInputBlocked || !input.trim()}
                   className="btn-primary w-10 h-10 rounded-xl flex items-center justify-center shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
-                  aria-label="Enviar mensaje"
+                  aria-label={t("chat.send")}
                 >
                   <Send size={16} />
                 </button>

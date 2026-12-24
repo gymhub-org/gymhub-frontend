@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Activity, Loader2 } from "lucide-react";
 import { config } from "../config";
+import { useT } from "../i18n/I18nContext";
 
 const HEALTH_URL = `${config.apiUrl}/health`;
 
 const BackendWakeup: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const { t } = useT();
   const [ready, setReady] = useState(false);
   const [showScreen, setShowScreen] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -75,11 +77,10 @@ const BackendWakeup: React.FC<{ children: React.ReactNode }> = ({
       <div className="flex flex-col items-center gap-3 text-center max-w-xs">
         <Loader2 size={28} className="text-primary animate-spin" />
         <p className="text-white font-bold text-sm tracking-wide">
-          Iniciando servidor…
+          {t("wakeup.title")}
         </p>
         <p className="text-slate-500 text-xs leading-relaxed">
-          El servidor está en reposo. El arranque puede tardar hasta 60 segundos
-          en Render (plan gratuito).
+          {t("wakeup.message")}
         </p>
       </div>
 

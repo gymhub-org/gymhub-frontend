@@ -9,60 +9,65 @@ import {
 } from "../../utils/setModel";
 import { groupDraftSets } from "./helpers";
 import { MuscleLabel } from "./WorkoutBodies";
+import { useT } from "../../i18n/I18nContext";
 
 const DraftSetRow: React.FC<{
   set: DraftSet;
   onUpdate: (patch: Partial<DraftSet>) => void;
   onRemove: () => void;
-}> = ({ set, onUpdate, onRemove }) => (
-  <div className="flex items-center gap-1.5 bg-black/20 rounded-lg px-2 py-1.5">
-    <button
-      onClick={() => onUpdate({ is_completed: !set.is_completed })}
-      aria-label="Completed"
-      aria-pressed={set.is_completed}
-      className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
-        set.is_completed
-          ? "bg-primary border-primary"
-          : "border-slate-700 hover:border-slate-500"
-      }`}
-    >
-      {set.is_completed && <Check size={10} className="text-white" />}
-    </button>
-    {FIELDS_BY_TYPE[set.tracking_type].map(({ field, required }) => (
-      <label key={field} className="flex items-center gap-1">
-        <input
-          type="number"
-          inputMode="decimal"
-          min={0}
-          step={field === "reps" ? 1 : "any"}
-          value={set.inputs[field]}
-          onChange={(e) =>
-            onUpdate({ inputs: { ...set.inputs, [field]: e.target.value } })
-          }
-          aria-label={FIELD_LABELS[field].label}
-          aria-required={required}
-          placeholder="0"
-          className="w-16 bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs font-black text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 text-center tabular-nums"
-        />
-        <span className="text-[10px] font-black text-slate-500">
-          {FIELD_LABELS[field].unit}
-        </span>
-      </label>
-    ))}
-    <button
-      onClick={onRemove}
-      aria-label="Remove set"
-      className="ml-auto text-slate-700 hover:text-red-400 transition-colors"
-    >
-      <X size={13} />
-    </button>
-  </div>
-);
+}> = ({ set, onUpdate, onRemove }) => {
+  const { t } = useT();
+  return (
+    <div className="flex items-center gap-1.5 bg-black/20 rounded-lg px-2 py-1.5">
+      <button
+        onClick={() => onUpdate({ is_completed: !set.is_completed })}
+        aria-label={t("calendar.edit.completed")}
+        aria-pressed={set.is_completed}
+        className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+          set.is_completed
+            ? "bg-primary border-primary"
+            : "border-slate-700 hover:border-slate-500"
+        }`}
+      >
+        {set.is_completed && <Check size={10} className="text-white" />}
+      </button>
+      {FIELDS_BY_TYPE[set.tracking_type].map(({ field, required }) => (
+        <label key={field} className="flex items-center gap-1">
+          <input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step={field === "reps" ? 1 : "any"}
+            value={set.inputs[field]}
+            onChange={(e) =>
+              onUpdate({ inputs: { ...set.inputs, [field]: e.target.value } })
+            }
+            aria-label={t(FIELD_LABELS[field].labelKey)}
+            aria-required={required}
+            placeholder="0"
+            className="w-16 bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs font-black text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 text-center tabular-nums"
+          />
+          <span className="text-[10px] font-black text-slate-500">
+            {FIELD_LABELS[field].unit}
+          </span>
+        </label>
+      ))}
+      <button
+        onClick={onRemove}
+        aria-label={t("calendar.edit.removeSet")}
+        className="ml-auto text-slate-700 hover:text-red-400 transition-colors"
+      >
+        <X size={13} />
+      </button>
+    </div>
+  );
+};
 
 const EditBody: React.FC<{
   draftSets: DraftSet[];
   onChange: (sets: DraftSet[]) => void;
 }> = ({ draftSets, onChange }) => {
+  const { t } = useT();
   const groups = useMemo(() => groupDraftSets(draftSets), [draftSets]);
   const sortedMuscles = useMemo(() => Object.keys(groups).sort(), [groups]);
 
@@ -138,7 +143,7 @@ const EditBody: React.FC<{
                       className="flex items-center gap-1 text-[10px] font-black text-slate-600 hover:text-primary transition-colors px-1 pt-0.5"
                     >
                       <Plus size={11} />
-                      set
+                      {t("calendar.edit.addSet")}
                     </button>
                   </div>
                 </div>

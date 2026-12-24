@@ -1,4 +1,5 @@
 import axios from "axios";
+import { translateEs, type MessageKey, type Translate } from "../i18n";
 
 export type ServerSyncStage =
   | "google_calendar"
@@ -172,36 +173,44 @@ export function prioritizeDiagnostics(
   );
 }
 
-export function syncDiagnosticMessage(diagnostic: SyncDiagnostic): string {
-  const reference = ` Referencia: ${diagnostic.correlationId}`;
+export function syncDiagnosticMessage(
+  diagnostic: SyncDiagnostic,
+  t: Translate = translateEs,
+): string {
+  const reference = ` ${t("sync.reference", { id: diagnostic.correlationId })}`;
+  const message = (key: MessageKey) => `${t(key)}${reference}`;
   switch (diagnostic.stage) {
     case "database_persistence":
-      return `GymHub no pudo guardar los datos sincronizados. No se aplicaron los cambios pendientes.${reference}`;
+      return message("sync.databasePersistence");
     case "health_auth":
-      return HEALTH_RECONNECT_CODES.has(diagnostic.code)
-        ? `Google Health necesita volver a conectarse desde Ajustes.${reference}`
-        : `La autenticación de Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
+      return message(
+        HEALTH_RECONNECT_CODES.has(diagnostic.code)
+          ? "sync.healthReconnect"
+          : "sync.healthAuthUnavailable",
+      );
     case "google_calendar":
-      return diagnostic.code === "GOOGLE_CALENDAR_REAUTH_REQUIRED" ||
-        diagnostic.code === "GOOGLE_CALENDAR_NOT_CONNECTED"
-        ? `Google Calendar necesita volver a conectarse.${reference}`
-        : `Google Calendar no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
+      return message(
+        diagnostic.code === "GOOGLE_CALENDAR_REAUTH_REQUIRED" ||
+          diagnostic.code === "GOOGLE_CALENDAR_NOT_CONNECTED"
+          ? "sync.calendarReconnect"
+          : "sync.calendarUnavailable",
+      );
     case "health_api":
       if (HEALTH_RECONNECT_CODES.has(diagnostic.code)) {
-        return `Google Health necesita volver a conectarse desde Ajustes.${reference}`;
+        return message("sync.healthReconnect");
       }
       if (diagnostic.code === "GOOGLE_HEALTH_ACCOUNT_NOT_LINKED") {
-        return `Esa cuenta de Google no tiene un perfil de Google Health vinculado.${reference}`;
+        return message("sync.healthNotLinked");
       }
       if (diagnostic.code === "GOOGLE_HEALTH_RATE_LIMITED") {
-        return `Se alcanzó el límite de peticiones de Google Health. Algunos datos quedaron pendientes. Espera unos minutos y sincroniza de nuevo.${reference}`;
+        return message("sync.healthRateLimited");
       }
-      return `Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.${reference}`;
+      return message("sync.healthUnavailable");
     case "processing":
-      return `GymHub no pudo procesar o asociar algunas actividades de salud.${reference}`;
+      return message("sync.processing");
     case "http_request":
-      return `No se pudo comunicar con GymHub. Comprueba tu conexión e inténtalo de nuevo.${reference}`;
+      return message("sync.httpRequest");
     case "ui":
-      return `La interfaz no pudo completar la sincronización.${reference}`;
+      return message("sync.ui");
   }
 }

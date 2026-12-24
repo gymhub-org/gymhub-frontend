@@ -1,20 +1,26 @@
+import type { MessageKey } from "../../i18n";
 import React from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { motion } from "framer-motion";
 import { Moon } from "lucide-react";
 import type { SleepLog } from "../../services/health";
 import ChartCard from "./components/ChartCard";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: SleepLog[];
 }
 
 const PHASES = [
-  { key: "minutes_deep", label: "Profundo", color: "#6366f1" },
-  { key: "minutes_rem", label: "REM", color: "#a78bfa" },
-  { key: "minutes_light", label: "Ligero", color: "#38bdf8" },
-  { key: "minutes_wake", label: "Despierto", color: "#334155" },
-] as const;
+  { key: "minutes_deep", labelKey: "health.sleep.deep", color: "#6366f1" },
+  { key: "minutes_rem", labelKey: "health.sleep.rem", color: "#a78bfa" },
+  { key: "minutes_light", labelKey: "health.sleep.light", color: "#38bdf8" },
+  { key: "minutes_wake", labelKey: "health.sleep.wake", color: "#334155" },
+] as const satisfies readonly {
+  key: string;
+  labelKey: MessageKey;
+  color: string;
+}[];
 
 const fmtMin = (m: number) => {
   const h = Math.floor(m / 60);
@@ -23,11 +29,12 @@ const fmtMin = (m: number) => {
 };
 
 const SleepLastEntry: React.FC<Props> = ({ data }) => {
+  const { t } = useT();
   const last = [...data].sort((a, b) => b.date.localeCompare(a.date))[0];
   if (!last) return null;
 
   const pieData = PHASES.map((p) => ({
-    name: p.label,
+    name: t(p.labelKey),
     value: last[p.key as keyof SleepLog] as number,
     color: p.color,
   })).filter((d) => d.value > 0);
@@ -48,7 +55,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
           </div>
           <div>
             <h3 className="font-black text-white text-sm tracking-tight">
-              Última noche registrada
+              {t("health.sleep.lastNight")}
             </h3>
             <p className="text-[10px] text-slate-500">{last.date}</p>
           </div>
@@ -105,7 +112,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
                     />
                     <div className="min-w-0">
                       <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                        {p.label}
+                        {t(p.labelKey)}
                       </p>
                       <p className="text-xs font-bold text-white">
                         {fmtMin(mins)}{" "}
@@ -123,7 +130,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
             <div className="border-t border-white/[0.06] pt-3 grid grid-cols-3 gap-2">
               <div>
                 <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                  Total
+                  {t("health.sleep.total")}
                 </p>
                 <p className="text-sm font-black text-white">
                   {fmtMin(last.minutes_asleep)}
@@ -131,7 +138,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
               </div>
               <div>
                 <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                  Eficiencia
+                  {t("health.sleep.efficiency")}
                 </p>
                 <p className="text-sm font-black text-white">
                   {last.efficiency}%
@@ -139,7 +146,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
               </div>
               <div>
                 <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                  En cama
+                  {t("health.sleep.inBed")}
                 </p>
                 <p className="text-sm font-black text-white">
                   {fmtMin(last.time_in_bed)}

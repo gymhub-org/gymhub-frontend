@@ -13,12 +13,14 @@ import {
 import type { DailyHealth } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: DailyHealth[];
 }
 
 const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
+  const { t, number } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -39,11 +41,10 @@ const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
   return (
     <ChartCard delay={0.15}>
       <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
-        Calorías quemadas y FC en reposo
+        {t("health.calories.title")}
       </h3>
       <p className="text-[10px] text-slate-500 mb-5">
-        Una FC en reposo más baja a lo largo del tiempo indica mejor forma
-        cardiovascular
+        {t("health.calories.subtitle")}
       </p>
       <div className="h-[230px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -83,8 +84,8 @@ const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
               cursor={{ fill: "rgba(255,255,255,0.02)" }}
               formatter={(v, name) => {
                 const n = v as number;
-                if (name === "Calorías")
-                  return [`${n.toLocaleString()} kcal`, name];
+                if (name === t("health.calories.name"))
+                  return [`${number(n)} kcal`, name];
                 return [`${n} bpm`, name];
               }}
             />
@@ -98,7 +99,7 @@ const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
             <Bar
               yAxisId="left"
               dataKey="calorias"
-              name="Calorías"
+              name={t("health.calories.name")}
               fill="#f59e0b"
               fillOpacity={0.7}
               maxBarSize={40}
@@ -108,7 +109,7 @@ const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
               yAxisId="right"
               type="monotone"
               dataKey="fc"
-              name="FC reposo"
+              name={t("health.calories.restingHr")}
               stroke="#ef4444"
               strokeWidth={2.5}
               dot={false}

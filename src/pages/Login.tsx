@@ -5,8 +5,10 @@ import { useAuth } from "../context/AuthContext";
 import { authService } from "../services/auth";
 import { Dumbbell, Loader2, ShieldCheck, Zap, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useT } from "../i18n/I18nContext";
 
 const Login: React.FC = () => {
+  const { t } = useT();
   const { login } = useAuth();
   const navigate = useNavigate();
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -24,17 +26,14 @@ const Login: React.FC = () => {
         navigate("/");
       } catch (err: any) {
         console.error("Login failed:", err);
-        setError(
-          err.response?.data?.detail ||
-            "Error al autenticar con Google. Revisa tu conexión.",
-        );
+        setError(err.response?.data?.detail || t("login.authError"));
       } finally {
         setIsLoggingIn(false);
       }
     },
     onError: (error) => {
       console.error("Google Login Error:", error);
-      setError("Error en el inicio de sesión de Google. Inténtalo de nuevo.");
+      setError(t("login.googleError"));
     },
     flow: "auth-code",
     scope: "openid email profile https://www.googleapis.com/auth/calendar",
@@ -42,9 +41,9 @@ const Login: React.FC = () => {
   });
 
   const features = [
-    { icon: <Zap size={14} />, text: "Sync con Google Calendar" },
-    { icon: <BarChart3 size={14} />, text: "Analíticas en Tiempo Real" },
-    { icon: <ShieldCheck size={14} />, text: "Integración con Google Health" },
+    { icon: <Zap size={14} />, text: t("login.feature.sync") },
+    { icon: <BarChart3 size={14} />, text: t("login.feature.analytics") },
+    { icon: <ShieldCheck size={14} />, text: t("login.feature.health") },
   ];
 
   return (
@@ -66,7 +65,7 @@ const Login: React.FC = () => {
             Gym<span className="text-primary">Hub</span>
           </h1>
           <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.4em] text-center">
-            Inteligencia de entrenamiento avanzada
+            {t("login.tagline")}
           </p>
         </div>
 
@@ -95,7 +94,7 @@ const Login: React.FC = () => {
                 className="w-5 h-5 group-hover:scale-110 transition-transform"
               />
             )}
-            {isLoggingIn ? "Iniciando Sesión..." : "Entrar con Google"}
+            {isLoggingIn ? t("login.signingIn") : t("login.signIn")}
           </button>
         </div>
 
@@ -115,21 +114,21 @@ const Login: React.FC = () => {
 
       <div className="absolute bottom-8 flex flex-col items-center gap-2 pointer-events-none">
         <span className="text-[10px] font-black text-slate-700 uppercase tracking-[0.5em]">
-          Protocolo v2.0 • 2026
+          {t("login.protocol")}
         </span>
         <div className="flex gap-4 pointer-events-auto">
           <a
             href="/privacy"
             className="text-[9px] font-bold text-slate-600 uppercase tracking-widest hover:text-slate-400 transition-colors"
           >
-            Privacy Policy
+            {t("login.privacy")}
           </a>
           <span className="text-slate-700 text-[9px]">•</span>
           <a
             href="/terms"
             className="text-[9px] font-bold text-slate-600 uppercase tracking-widest hover:text-slate-400 transition-colors"
           >
-            Terms of Service
+            {t("login.terms")}
           </a>
         </div>
       </div>

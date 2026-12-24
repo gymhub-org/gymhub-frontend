@@ -13,8 +13,10 @@ import SyncStatusDisplay from "../components/health/components/SyncStatusDisplay
 import ErrorState from "../components/ui/ErrorState";
 import { useToast } from "../context/ToastContext";
 import { getHealthConnectionState } from "../utils/healthConnection";
+import { useT } from "../i18n/I18nContext";
 
 const HealthPage: React.FC = () => {
+  const { t } = useT();
   const { user } = useAuth();
   const { addToast } = useToast();
   const connectionState = getHealthConnectionState(user);
@@ -40,7 +42,7 @@ const HealthPage: React.FC = () => {
       await syncData();
       addToast("Datos sincronizados correctamente", "success");
     } catch {
-      addToast("Error al sincronizar datos de salud", "error");
+      addToast(t("health.page.syncError"), "error");
     } finally {
       setManualSyncing(false);
     }
@@ -76,10 +78,10 @@ const HealthPage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-4xl font-black text-white tracking-tight">
-            Salud
+            {t("health.page.title")}
           </h2>
           <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">
-            Sueño · Actividad · Frecuencia cardíaca
+            {t("health.page.subtitle")}
           </p>
           <SyncStatusDisplay
             autoSyncing={autoSyncing}
@@ -106,19 +108,19 @@ const HealthPage: React.FC = () => {
         </div>
       ) : error ? (
         <ErrorState
-          message="No se pudieron cargar tus datos de salud. Comprueba tu conexión e inténtalo de nuevo."
+          message={t("health.page.loadError")}
           onRetry={reload}
           retrying={loading}
         />
       ) : !hasData ? (
         <div className="glass-card p-10 text-center">
           <p className="text-white font-black text-lg mb-2">
-            Sin datos en este período
+            {t("health.page.empty")}
           </p>
           <p className="text-slate-500 text-sm mb-6">
             {!syncStatus?.has_data
-              ? "Importa tu historial completo de salud"
-              : "Prueba a ampliar el período de tiempo."}
+              ? t("health.page.importHistory")
+              : t("health.page.widen")}
           </p>
           {!syncStatus?.has_data && (
             <button
@@ -130,7 +132,9 @@ const HealthPage: React.FC = () => {
                 size={16}
                 className={manualSyncing ? "animate-spin" : ""}
               />
-              {manualSyncing ? "Sincronizando…" : "Sincronizar ahora"}
+              {manualSyncing
+                ? t("health.page.syncing")
+                : t("health.page.syncNow")}
             </button>
           )}
         </div>

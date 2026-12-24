@@ -16,6 +16,7 @@ import { fmtDuration, groupWorkoutSets } from "./helpers";
 import type { ExerciseGroup, HealthActivityData } from "./types";
 import RouteMap, { NoRouteState } from "./RouteMap";
 import { useExerciseModal } from "../../context/ExerciseModalContext";
+import { useT } from "../../i18n/I18nContext";
 
 export const MuscleLabel: React.FC<{ name: string }> = ({ name }) => (
   <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1 capitalize">
@@ -27,6 +28,7 @@ export const HealthStats: React.FC<{
   data: HealthActivityData;
   small?: boolean;
 }> = ({ data, small }) => {
+  const { t } = useT();
   const p = small ? "p-2.5 rounded-xl" : "p-3 rounded-2xl";
   const num = small ? "text-base" : "text-lg";
   const sz = small ? 12 : 14;
@@ -50,7 +52,9 @@ export const HealthStats: React.FC<{
         <p className={`${num} font-black text-white`}>
           {fmtDuration(data.duration_ms)}
         </p>
-        <p className={`${lbl} text-slate-500`}>dur.</p>
+        <p className={`${lbl} text-slate-500`}>
+          {t("calendar.workout.durShort")}
+        </p>
       </div>
     </div>
   );
@@ -61,12 +65,13 @@ export const AZMBar: React.FC<{
   cardio: number;
   peak: number;
 }> = ({ fatBurn, cardio, peak }) => {
+  const { t } = useT();
   const total = fatBurn + cardio + peak;
   if (total === 0) return null;
   return (
     <div className="space-y-2">
       <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-        Zonas activas · {total} min
+        {t("calendar.workout.zones", { total })}
       </p>
       <div className="flex rounded-full overflow-hidden h-2 gap-px">
         {fatBurn > 0 && (
@@ -90,12 +95,20 @@ export const AZMBar: React.FC<{
       </div>
       <div className="flex gap-4 text-[9px] font-bold">
         {fatBurn > 0 && (
-          <span className="text-yellow-400">Quema fat · {fatBurn}m</span>
+          <span className="text-yellow-400">
+            {t("calendar.workout.fatBurn", { min: fatBurn })}
+          </span>
         )}
         {cardio > 0 && (
-          <span className="text-orange-400">Cardio · {cardio}m</span>
+          <span className="text-orange-400">
+            {t("calendar.workout.cardioZone", { min: cardio })}
+          </span>
         )}
-        {peak > 0 && <span className="text-red-400">Pico · {peak}m</span>}
+        {peak > 0 && (
+          <span className="text-red-400">
+            {t("calendar.workout.peak", { min: peak })}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -177,6 +190,7 @@ const PlannedExerciseRow: React.FC<{
 };
 
 export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
+  const { t } = useT();
   const f = workout.health_data!;
   const hasDistance = f.distance_km > 0;
   const hasElevation = f.elevation_gain_m > 0;
@@ -217,7 +231,7 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
                 {Math.round(f.elevation_gain_m)}
               </p>
               <p className="text-[8px] font-black uppercase tracking-widest text-green-400">
-                m desnivel
+                {t("calendar.workout.elevation")}
               </p>
             </div>
           )}
@@ -235,6 +249,7 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
 };
 
 export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
+  const { t } = useT();
   const f = workout.health_data;
   const muscleGroups = useMemo(
     () => groupWorkoutSets(workout.exercise_sets.filter((s) => s.is_completed)),
@@ -249,7 +264,7 @@ export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
       )}
       {muscleGroups.length === 0 ? (
         <p className="text-center text-slate-600 text-xs py-4 font-bold uppercase tracking-widest">
-          Sin ejercicios completados
+          {t("calendar.workout.noneDone")}
         </p>
       ) : (
         muscleGroups.map((mg) => (
@@ -266,6 +281,7 @@ export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
 };
 
 export const FutureBody: React.FC<{ workout: Workout }> = ({ workout }) => {
+  const { t } = useT();
   const muscleGroups = useMemo(
     () => groupWorkoutSets(workout.exercise_sets),
     [workout.exercise_sets],
@@ -276,7 +292,7 @@ export const FutureBody: React.FC<{ workout: Workout }> = ({ workout }) => {
         <Clock size={16} className="text-primary shrink-0" />
         <div>
           <p className="text-xs font-black text-white uppercase tracking-widest">
-            Sesión planeada
+            {t("calendar.workout.planned")}
           </p>
           <p className="text-[9px] text-slate-400 font-bold mt-0.5">
             {format(parseWorkoutTime(workout.start_time), "HH:mm")} ·{" "}
@@ -286,7 +302,7 @@ export const FutureBody: React.FC<{ workout: Workout }> = ({ workout }) => {
       </div>
       {muscleGroups.length === 0 ? (
         <p className="text-center text-slate-600 text-xs py-4 font-bold uppercase tracking-widest">
-          Sin ejercicios planeados
+          {t("calendar.workout.nonePlanned")}
         </p>
       ) : (
         muscleGroups.map((mg) => (

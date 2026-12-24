@@ -1,5 +1,6 @@
 import { getToken } from "./tokenStore";
 import { config } from "../config";
+import type { MessageKey } from "../i18n";
 
 const AI_URL = config.aiUrl;
 
@@ -16,6 +17,8 @@ export interface ChatEvent {
   type: ChatEventType;
   text?: string;
   message?: string;
+  /** Bundle key of an error raised by the client itself (the UI translates it). */
+  messageKey?: MessageKey;
   /** HTTP status when the error came from a rejected request. */
   status?: number;
 }
@@ -158,7 +161,7 @@ export async function* streamChat(
   if (!token) {
     yield {
       type: "error",
-      message: "Sesión no iniciada. Por favor inicia sesión.",
+      messageKey: "chat.error.noSession",
     };
     return;
   }
@@ -166,7 +169,7 @@ export async function* streamChat(
   const trimmed = messages.slice(-10);
   const lastUserMessage = [...trimmed].reverse().find((m) => m.role === "user");
   if (!lastUserMessage) {
-    yield { type: "error", message: "No hay mensaje para enviar." };
+    yield { type: "error", messageKey: "chat.error.noMessage" };
     return;
   }
 
@@ -180,7 +183,7 @@ export async function* streamChat(
   } catch {
     yield {
       type: "error",
-      message: "No se pudo conectar con GymChat.",
+      messageKey: "chat.error.connect",
     };
     return;
   }
@@ -229,7 +232,7 @@ export async function* streamChat(
   if (!receivedTerminal) {
     yield {
       type: "error",
-      message: "Se perdió la conexión con GymChat. Inténtalo de nuevo.",
+      messageKey: "chat.error.connectionLost",
     };
   }
 }

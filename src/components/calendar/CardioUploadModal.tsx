@@ -5,6 +5,7 @@ import { SkeletonBlock } from "../ui/Skeleton";
 import type { SyncCardioResult } from "../../services/workout";
 import { useCardioSync } from "./hooks/useCardioSync";
 import CardioReadyView from "./components/CardioReadyView";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   isOpen: boolean;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
+  const { t } = useT();
   const {
     state,
     workouts,
@@ -66,15 +68,15 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-black text-white tracking-tight">
-                    Subir cardio a Google Calendar
+                    {t("calendar.cardio.title")}
                   </p>
                   <p className="text-[10px] text-slate-500 mt-0.5">
-                    Actividades de salud sin evento en Calendar
+                    {t("calendar.cardio.subtitle")}
                   </p>
                 </div>
                 <button
                   onClick={onClose}
-                  aria-label="Cerrar"
+                  aria-label={t("common.close")}
                   className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all shrink-0"
                 >
                   <X size={14} />
@@ -95,13 +97,13 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
                   <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
                     <AlertCircle size={28} className="text-red-500/60" />
                     <p className="text-sm text-slate-500">
-                      Error al cargar las actividades
+                      {t("calendar.cardio.loadError")}
                     </p>
                     <button
                       onClick={retry}
                       className="text-xs text-primary hover:underline font-semibold"
                     >
-                      Reintentar
+                      {t("common.retry")}
                     </button>
                   </div>
                 )}
@@ -110,11 +112,10 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
                   <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
                     <Zap size={28} className="text-slate-700" />
                     <p className="text-sm text-slate-500">
-                      No hay actividades de cardio pendientes de subir
+                      {t("calendar.cardio.emptyTitle")}
                     </p>
                     <p className="text-[10px] text-slate-600 max-w-xs">
-                      Todas tus actividades de salud ya tienen evento en Google
-                      Calendar, o no tienes actividades de cardio registradas.
+                      {t("calendar.cardio.emptyBody")}
                     </p>
                   </div>
                 )}
@@ -147,51 +148,58 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
 const DoneView: React.FC<{ result: SyncCardioResult; onClose: () => void }> = ({
   result,
   onClose,
-}) => (
-  <div className="space-y-4 text-center py-4">
-    <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto border border-primary/20">
-      <Upload size={20} className="text-primary" />
-    </div>
-    <div>
-      <p className="text-white font-black text-base">
-        Sincronización completada
-      </p>
-      <div className="flex justify-center gap-6 mt-3">
-        {result.synced > 0 && (
-          <div className="text-center">
-            <p className="text-2xl font-black text-primary">{result.synced}</p>
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest">
-              Subidas
-            </p>
-          </div>
-        )}
-        {result.failed > 0 && (
-          <div className="text-center">
-            <p className="text-2xl font-black text-red-400">{result.failed}</p>
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest">
-              Fallidas
-            </p>
-          </div>
-        )}
-        {result.already_synced > 0 && (
-          <div className="text-center">
-            <p className="text-2xl font-black text-slate-400">
-              {result.already_synced}
-            </p>
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest">
-              Ya subidas
-            </p>
-          </div>
-        )}
+}) => {
+  const { t } = useT();
+  return (
+    <div className="space-y-4 text-center py-4">
+      <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto border border-primary/20">
+        <Upload size={20} className="text-primary" />
       </div>
+      <div>
+        <p className="text-white font-black text-base">
+          {t("calendar.syncDone")}
+        </p>
+        <div className="flex justify-center gap-6 mt-3">
+          {result.synced > 0 && (
+            <div className="text-center">
+              <p className="text-2xl font-black text-primary">
+                {result.synced}
+              </p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-widest">
+                {t("calendar.cardio.uploaded")}
+              </p>
+            </div>
+          )}
+          {result.failed > 0 && (
+            <div className="text-center">
+              <p className="text-2xl font-black text-red-400">
+                {result.failed}
+              </p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-widest">
+                {t("calendar.cardio.failed")}
+              </p>
+            </div>
+          )}
+          {result.already_synced > 0 && (
+            <div className="text-center">
+              <p className="text-2xl font-black text-slate-400">
+                {result.already_synced}
+              </p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-widest">
+                {t("calendar.cardio.alreadyUploaded")}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+      <button
+        onClick={onClose}
+        className="btn-secondary text-xs px-6 py-2.5 rounded-xl"
+      >
+        {t("common.close")}
+      </button>
     </div>
-    <button
-      onClick={onClose}
-      className="btn-secondary text-xs px-6 py-2.5 rounded-xl"
-    >
-      Cerrar
-    </button>
-  </div>
-);
+  );
+};
 
 export default CardioUploadModal;

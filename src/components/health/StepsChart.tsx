@@ -12,12 +12,14 @@ import {
 import type { DailyHealth } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: DailyHealth[];
 }
 
 const StepsChart: React.FC<Props> = ({ data }) => {
+  const { t, number } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -41,14 +43,15 @@ const StepsChart: React.FC<Props> = ({ data }) => {
   return (
     <ChartCard delay={0.05} className="lg:col-span-2">
       <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
-        Pasos diarios
+        {t("health.steps.title")}
       </h3>
       <p className="text-[10px] text-slate-500 mb-5">
-        Media del período:{" "}
+        {t("health.steps.periodAverage")}:{" "}
         <span className="text-primary font-bold">
-          {Math.round(avgSteps).toLocaleString()} pasos/día
+          {t("health.steps.perDay", { value: number(Math.round(avgSteps)) })}
         </span>
-        {" · "}línea punteada = media
+        {" · "}
+        {t("health.steps.dashedLine")}
       </p>
       <div className="h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -84,8 +87,8 @@ const StepsChart: React.FC<Props> = ({ data }) => {
               {...CHART_TOOLTIP}
               cursor={{ stroke: "rgba(255,255,255,0.06)", strokeWidth: 1 }}
               formatter={(v) => [
-                `${(v as number).toLocaleString()} pasos`,
-                "Pasos",
+                t("health.steps.tooltip", { value: number(v as number) }),
+                t("health.steps.name"),
               ]}
             />
             <ReferenceLine

@@ -21,6 +21,7 @@ import PendingMappingPanel from "./PendingMappingPanel";
 import { useT } from "../../i18n/I18nContext";
 import { StandardizeExercisesContent } from "../../pages/StandardizeExercises";
 import { useToast } from "../../context/ToastContext";
+import type { MessageKey } from "../../i18n";
 import { exerciseService, type Muscle } from "../../services/exercise";
 import {
   exerciseRequestService,
@@ -40,6 +41,7 @@ const MuscleDropdown: React.FC<MuscleDropdownProps> = ({
   value,
   onChange,
 }) => {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const selected = muscles.find((m) => m.id === value);
 
@@ -53,7 +55,7 @@ const MuscleDropdown: React.FC<MuscleDropdownProps> = ({
             : "bg-white/[0.02] border-white/10 hover:border-white/20 text-slate-400"
         }`}
       >
-        <span>{selected ? selected.name : "Seleccionar músculo"}</span>
+        <span>{selected ? selected.name : t("admin.selectMuscle")}</span>
         <ChevronDown size={11} className="text-slate-500" />
       </button>
       <AnimatePresence>
@@ -105,6 +107,7 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
   onCancel,
   onSaved,
 }) => {
+  const { t } = useT();
   const { addToast } = useToast();
   const [exerciseName, setExerciseName] = useState(req.exercise_name);
   const [muscleId, setMuscleId] = useState(req.muscle_id ?? "");
@@ -118,13 +121,10 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
         exercise_name: exerciseName.trim(),
         ...(req.type === "exercise" && muscleId ? { muscle_id: muscleId } : {}),
       });
-      addToast("Solicitud actualizada", "success");
+      addToast(t("settings.requests.updated"), "success");
       onSaved();
     } catch (err: any) {
-      addToast(
-        err.response?.data?.detail || "Error al editar la solicitud",
-        "error",
-      );
+      addToast(err.response?.data?.detail || t("admin.editError"), "error");
     } finally {
       setSaving(false);
     }
@@ -133,7 +133,7 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
   return (
     <div className="flex flex-col gap-2 pt-1 border-t border-white/[0.05]">
       <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.15em]">
-        Editar antes de aprobar
+        {t("admin.editBeforeApprove")}
       </p>
       <input
         type="text"
@@ -154,7 +154,7 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
           className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white/5 text-slate-400 font-black text-[9px] uppercase tracking-widest hover:bg-white/10 transition-all"
         >
           <X size={9} />
-          Cancelar
+          {t("common.cancel")}
         </button>
         <button
           disabled={saving || !exerciseName.trim()}
@@ -162,7 +162,7 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
           className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 font-black text-[9px] uppercase tracking-widest hover:bg-primary hover:text-white transition-all disabled:opacity-30"
         >
           <Save size={9} />
-          {saving ? "Guardando..." : "Guardar"}
+          {saving ? t("common.saving") : t("common.save")}
         </button>
       </div>
     </div>
@@ -173,13 +173,14 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
 
 type FilterStatus = "pending" | "approved" | "rejected";
 
-const FILTER_LABELS: { id: FilterStatus; label: string }[] = [
-  { id: "pending", label: "Pendientes" },
-  { id: "approved", label: "Aprobadas" },
-  { id: "rejected", label: "Rechazadas" },
+const FILTER_LABELS: { id: FilterStatus; labelKey: MessageKey }[] = [
+  { id: "pending", labelKey: "admin.filter.pending" },
+  { id: "approved", labelKey: "admin.filter.approved" },
+  { id: "rejected", labelKey: "admin.filter.rejected" },
 ];
 
 const RequestsPanel: React.FC = () => {
+  const { t, shortDate } = useT();
   const { addToast } = useToast();
   const [filter, setFilter] = useState<FilterStatus>("pending");
   const [requests, setRequests] = useState<ExerciseRequest[]>([]);
@@ -220,10 +221,10 @@ const RequestsPanel: React.FC = () => {
     setActioning(id);
     try {
       await exerciseRequestService.approveRequest(id);
-      addToast("Solicitud aprobada", "success");
+      addToast(t("admin.approved"), "success");
       loadRequests(filter);
     } catch (err: any) {
-      addToast(err.response?.data?.detail || "Error al aprobar", "error");
+      addToast(err.response?.data?.detail || t("admin.approveError"), "error");
     } finally {
       setActioning(null);
     }
@@ -233,12 +234,12 @@ const RequestsPanel: React.FC = () => {
     setActioning(id);
     try {
       await exerciseRequestService.rejectRequest(id, rejectReason || undefined);
-      addToast("Solicitud rechazada", "success");
+      addToast(t("admin.rejected"), "success");
       setRejectingId(null);
       setRejectReason("");
       loadRequests(filter);
     } catch (err: any) {
-      addToast(err.response?.data?.detail || "Error al rechazar", "error");
+      addToast(err.response?.data?.detail || t("admin.rejectError"), "error");
     } finally {
       setActioning(null);
     }
@@ -248,7 +249,7 @@ const RequestsPanel: React.FC = () => {
     <div className="flex flex-col gap-3">
       {/* Filter tabs */}
       <div className="flex gap-1 p-0.5 bg-black/20 rounded-xl border border-white/[0.04]">
-        {FILTER_LABELS.map(({ id, label }) => (
+        {FILTER_LABELS.map(({ id, labelKey }) => (
           <button
             key={id}
             onClick={() => setFilter(id)}
@@ -258,7 +259,7 @@ const RequestsPanel: React.FC = () => {
                 : "text-slate-600 hover:text-slate-400"
             }`}
           >
-            {label}
+            {t(labelKey)}
           </button>
         ))}
       </div>
@@ -272,18 +273,18 @@ const RequestsPanel: React.FC = () => {
       ) : loadError ? (
         <div role="alert" className="flex flex-col items-center gap-2 py-6">
           <p className="text-[10px] font-black text-danger uppercase tracking-widest">
-            No se pudieron cargar las solicitudes
+            {t("admin.requests.loadError")}
           </p>
           <button
             onClick={() => loadRequests(filter)}
             className="px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-black text-[9px] uppercase tracking-widest hover:bg-white/10 transition-all"
           >
-            Reintentar
+            {t("common.retry")}
           </button>
         </div>
       ) : requests.length === 0 ? (
         <p className="text-center text-[10px] font-black text-slate-600 uppercase tracking-widest py-6">
-          Sin solicitudes
+          {t("admin.requests.empty")}
         </p>
       ) : (
         <div className="flex flex-col gap-2">
@@ -299,20 +300,26 @@ const RequestsPanel: React.FC = () => {
                   </span>
                   <span className="text-[9px] text-slate-500 truncate">
                     {req.type === "exercise"
-                      ? `Músculo: ${req.muscle?.name ?? req.muscle_id ?? "—"}`
-                      : `Nuevo músculo: ${req.muscle_name}`}
+                      ? t("admin.requests.muscle", {
+                          name: req.muscle?.name ?? req.muscle_id ?? "—",
+                        })
+                      : t("admin.requests.newMuscle", {
+                          name: req.muscle_name ?? "—",
+                        })}
                   </span>
                   <span className="text-[9px] text-slate-600 truncate">
                     {req.requested_by.name} · {req.requested_by.email}
                   </span>
                   {req.status === "rejected" && req.rejection_reason && (
                     <span className="text-[9px] text-danger/70 truncate">
-                      Razón: {req.rejection_reason}
+                      {t("admin.requests.reason", {
+                        reason: req.rejection_reason,
+                      })}
                     </span>
                   )}
                 </div>
                 <span className="text-[9px] text-slate-600 shrink-0 mt-0.5">
-                  {new Date(req.created_at).toLocaleDateString()}
+                  {shortDate(new Date(req.created_at))}
                 </span>
               </div>
 
@@ -335,7 +342,7 @@ const RequestsPanel: React.FC = () => {
                         type="text"
                         value={rejectReason}
                         onChange={(e) => setRejectReason(e.target.value)}
-                        placeholder="Razón (opcional)"
+                        placeholder={t("admin.reasonPlaceholder")}
                         className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-lg text-white text-[10px] placeholder-slate-600 focus:outline-none focus:border-danger/40 transition-colors"
                       />
                       <div className="flex gap-1.5">
@@ -346,14 +353,14 @@ const RequestsPanel: React.FC = () => {
                           }}
                           className="flex-1 py-1.5 rounded-lg bg-white/5 text-slate-400 font-black text-[9px] uppercase tracking-widest hover:bg-white/10 transition-all"
                         >
-                          Cancelar
+                          {t("common.cancel")}
                         </button>
                         <button
                           disabled={!!actioning}
                           onClick={() => handleReject(req.id)}
                           className="flex-1 py-1.5 rounded-lg bg-danger/10 text-danger border border-danger/20 font-black text-[9px] uppercase tracking-widest hover:bg-danger hover:text-white transition-all disabled:opacity-30"
                         >
-                          Confirmar
+                          {t("common.confirm")}
                         </button>
                       </div>
                     </div>
@@ -365,7 +372,7 @@ const RequestsPanel: React.FC = () => {
                         className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-accent/10 text-accent border border-accent/20 font-black text-[9px] uppercase tracking-widest hover:bg-accent hover:text-white transition-all disabled:opacity-30"
                       >
                         <CheckCircle2 size={10} />
-                        Aprobar
+                        {t("admin.approve")}
                       </button>
                       <button
                         disabled={!!actioning}
@@ -373,13 +380,13 @@ const RequestsPanel: React.FC = () => {
                         className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-danger/10 text-danger border border-danger/20 font-black text-[9px] uppercase tracking-widest hover:bg-danger hover:text-white transition-all disabled:opacity-30"
                       >
                         <XCircle size={10} />
-                        Rechazar
+                        {t("admin.reject")}
                       </button>
                       <button
                         disabled={!!actioning}
                         onClick={() => setEditingId(req.id)}
                         className="flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-white/5 text-slate-400 border border-white/[0.06] font-black text-[9px] uppercase tracking-widest hover:bg-primary/10 hover:text-primary hover:border-primary/20 transition-all disabled:opacity-30"
-                        title="Editar antes de aprobar"
+                        title={t("admin.editBeforeApprove")}
                       >
                         <Pencil size={10} />
                       </button>
@@ -418,12 +425,20 @@ const AdminPanel: React.FC = () => {
   }, []);
 
   const TABS: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
-    { id: "biblioteca", label: "Biblioteca", icon: <Dumbbell size={11} /> },
-    { id: "estandarizar", label: "Estandarizar", icon: <GitMerge size={11} /> },
+    {
+      id: "biblioteca",
+      label: t("admin.tab.library"),
+      icon: <Dumbbell size={11} />,
+    },
+    {
+      id: "estandarizar",
+      label: t("admin.tab.standardize"),
+      icon: <GitMerge size={11} />,
+    },
     { id: "pendientes", label: t("pending.tab"), icon: <Inbox size={11} /> },
     {
       id: "solicitudes",
-      label: "Solicitudes",
+      label: t("admin.tab.requests"),
       icon: (
         <span className="relative flex items-center">
           <Inbox size={11} />
@@ -435,10 +450,14 @@ const AdminPanel: React.FC = () => {
         </span>
       ),
     },
-    { id: "datos", label: "Base de datos", icon: <DatabaseZap size={11} /> },
+    {
+      id: "datos",
+      label: t("admin.tab.data"),
+      icon: <DatabaseZap size={11} />,
+    },
     {
       id: "feedback",
-      label: "Feedback",
+      label: t("admin.tab.feedback"),
       icon: <MessageSquare size={11} />,
     },
   ];
@@ -452,10 +471,10 @@ const AdminPanel: React.FC = () => {
         </div>
         <div>
           <h3 className="text-sm font-black text-white uppercase tracking-tighter">
-            Panel de administración
+            {t("admin.title")}
           </h3>
           <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
-            Gestión de biblioteca, estandarización y datos
+            {t("admin.subtitle")}
           </p>
         </div>
       </div>

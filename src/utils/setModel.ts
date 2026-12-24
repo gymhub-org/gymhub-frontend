@@ -1,3 +1,4 @@
+import type { MessageKey } from "../i18n";
 /**
  * Set model helpers: tracking types, the inputs each one needs, the payload a
  * set is saved with and how a set is displayed. Mirrors the backend rules
@@ -53,11 +54,14 @@ export const FIELDS_BY_TYPE: Record<TrackingType, FieldSpec[]> = {
   ],
 };
 
-export const FIELD_LABELS: Record<SetField, { label: string; unit: string }> = {
-  reps: { label: "Reps", unit: "reps" },
-  weight_kg: { label: "Weight (kg)", unit: "kg" },
-  duration_s: { label: "Duration (s)", unit: "s" },
-  distance_m: { label: "Distance (m)", unit: "m" },
+export const FIELD_LABELS: Record<
+  SetField,
+  { labelKey: MessageKey; unit: string }
+> = {
+  reps: { labelKey: "set.field.reps", unit: "reps" },
+  weight_kg: { labelKey: "set.field.weight", unit: "kg" },
+  duration_s: { labelKey: "set.field.duration", unit: "s" },
+  distance_m: { labelKey: "set.field.distance", unit: "m" },
 };
 
 /** The set-model part of a stored set; every field may be absent. */

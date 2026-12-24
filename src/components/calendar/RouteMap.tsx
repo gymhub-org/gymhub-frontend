@@ -3,6 +3,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { MapPinOff, RotateCw } from "lucide-react";
 import { workoutService } from "../../services/workout";
+import { useT } from "../../i18n/I18nContext";
 
 interface RoutePoint {
   lat: number;
@@ -17,16 +18,19 @@ interface Props {
 type Status = "loading" | "ok" | "empty" | "error";
 
 /** Shown when the activity has no GPS route (distinct from a failed load). */
-export const NoRouteState: React.FC = () => (
-  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
-    <MapPinOff size={15} className="text-slate-600 shrink-0" />
-    <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
-      Sin ruta GPS para esta actividad
-    </p>
-  </div>
-);
-
+export const NoRouteState: React.FC = () => {
+  const { t } = useT();
+  return (
+    <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+      <MapPinOff size={15} className="text-slate-600 shrink-0" />
+      <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+        {t("calendar.route.none")}
+      </p>
+    </div>
+  );
+};
 const RouteMap: React.FC<Props> = ({ workoutId }) => {
+  const { t } = useT();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const [status, setStatus] = useState<Status>("loading");
@@ -113,14 +117,14 @@ const RouteMap: React.FC<Props> = ({ workoutId }) => {
       <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
         <MapPinOff size={15} className="text-slate-600 shrink-0" />
         <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
-          No se pudo cargar la ruta
+          {t("calendar.route.error")}
         </p>
         <button
           onClick={() => setAttempt((n) => n + 1)}
           className="ml-auto flex items-center gap-1 text-[10px] font-black text-slate-500 hover:text-primary transition-colors"
         >
           <RotateCw size={11} />
-          Reintentar
+          {t("common.retry")}
         </button>
       </div>
     );
@@ -131,7 +135,7 @@ const RouteMap: React.FC<Props> = ({ workoutId }) => {
       {status === "loading" && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/30 z-10">
           <p className="text-xs font-bold text-slate-500 uppercase tracking-widest animate-pulse">
-            Cargando ruta…
+            {t("calendar.route.loading")}
           </p>
         </div>
       )}

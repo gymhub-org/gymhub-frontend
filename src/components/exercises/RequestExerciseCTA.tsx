@@ -6,6 +6,7 @@ import {
   ExerciseRequestModal,
   MuscleRequestModal,
 } from "./ExerciseRequestModals";
+import { useT } from "../../i18n/I18nContext";
 
 /**
  * Entry point on the Exercises page: when a user can't find the exercise they
@@ -13,6 +14,7 @@ import {
  * Approval still happens in the admin panel; request tracking lives in Settings.
  */
 const RequestExerciseCTA: React.FC = () => {
+  const { t } = useT();
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [showExerciseModal, setShowExerciseModal] = useState(false);
   const [showMuscleModal, setShowMuscleModal] = useState(false);
@@ -33,10 +35,10 @@ const RequestExerciseCTA: React.FC = () => {
           </div>
           <div>
             <h3 className="text-sm font-black text-white uppercase tracking-tighter">
-              ¿No encuentras tu ejercicio?
+              {t("exercises.cta.title")}
             </h3>
             <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
-              Solicítalo y el administrador lo añadirá al catálogo
+              {t("exercises.cta.body")}
             </p>
           </div>
         </div>
@@ -47,14 +49,14 @@ const RequestExerciseCTA: React.FC = () => {
             className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-primary/10 hover:border-primary/30 text-slate-400 hover:text-primary font-black text-[9px] uppercase tracking-widest transition-all"
           >
             <Plus size={12} />
-            Solicitar ejercicio
+            {t("exercises.cta.exercise")}
           </button>
           <button
             onClick={() => setShowMuscleModal(true)}
             className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-primary/10 hover:border-primary/30 text-slate-400 hover:text-primary font-black text-[9px] uppercase tracking-widest transition-all"
           >
             <Layers size={12} />
-            Solicitar músculo
+            {t("exercises.cta.muscle")}
           </button>
         </div>
       </section>

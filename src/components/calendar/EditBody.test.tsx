@@ -30,11 +30,11 @@ const labelsOf = (row: HTMLElement) =>
     .map((i) => i.getAttribute("aria-label"));
 
 const INPUTS: Record<TrackingType, string[]> = {
-  weight_reps: ["Weight (kg)", "Reps"],
-  reps: ["Reps", "Weight (kg)"],
-  duration: ["Duration (s)"],
-  weight_duration: ["Weight (kg)", "Duration (s)"],
-  cardio: ["Duration (s)", "Distance (m)"],
+  weight_reps: ["Peso (kg)", "Reps"],
+  reps: ["Reps", "Peso (kg)"],
+  duration: ["Duración (s)"],
+  weight_duration: ["Peso (kg)", "Duración (s)"],
+  cardio: ["Duración (s)", "Distancia (m)"],
 };
 
 describe("EditBody set form", () => {
@@ -51,20 +51,20 @@ describe("EditBody set form", () => {
 
   it("adds and removes sets one row at a time, with no fixed count", () => {
     render(<Harness initial={draft("duration", 2)} />);
-    expect(screen.getAllByLabelText("Duration (s)")).toHaveLength(2);
+    expect(screen.getAllByLabelText("Duración (s)")).toHaveLength(2);
 
-    fireEvent.click(screen.getByText("set"));
-    fireEvent.click(screen.getByText("set"));
-    expect(screen.getAllByLabelText("Duration (s)")).toHaveLength(4);
+    fireEvent.click(screen.getByText("serie"));
+    fireEvent.click(screen.getByText("serie"));
+    expect(screen.getAllByLabelText("Duración (s)")).toHaveLength(4);
     expect(latest.every((s) => s.tracking_type === "duration")).toBe(true);
 
-    fireEvent.click(screen.getAllByLabelText("Remove set")[0]);
-    expect(screen.getAllByLabelText("Duration (s)")).toHaveLength(3);
+    fireEvent.click(screen.getAllByLabelText("Quitar serie")[0]);
+    expect(screen.getAllByLabelText("Duración (s)")).toHaveLength(3);
   });
 
   it("stores what the user types per field", () => {
     render(<Harness initial={draft("weight_reps")} />);
-    fireEvent.change(screen.getByLabelText("Weight (kg)"), {
+    fireEvent.change(screen.getByLabelText("Peso (kg)"), {
       target: { value: "42.5" },
     });
     fireEvent.change(screen.getByLabelText("Reps"), {

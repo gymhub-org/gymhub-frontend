@@ -12,12 +12,14 @@ import {
 import type { DailyHealth } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: DailyHealth[];
 }
 
 const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
+  const { t } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -54,10 +56,10 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
   return (
     <ChartCard delay={0.1}>
       <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
-        Distribución de actividad
+        {t("health.distribution.title")}
       </h3>
       <p className="text-[10px] text-slate-500 mb-5">
-        % del tiempo registrado por intensidad
+        {t("health.distribution.subtitle")}
       </p>
       <div className="h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -93,7 +95,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
             <Legend wrapperStyle={{ fontSize: "9px", color: "#94a3b8" }} />
             <Bar
               dataKey="sedentario"
-              name="Sedentario"
+              name={t("health.distribution.sedentary")}
               stackId="a"
               fill="#334155"
               fillOpacity={0.85}
@@ -101,7 +103,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
             />
             <Bar
               dataKey="ligero"
-              name="Ligero"
+              name={t("health.distribution.light")}
               stackId="a"
               fill="#f59e0b"
               fillOpacity={0.85}
@@ -109,7 +111,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
             />
             <Bar
               dataKey="moderado"
-              name="Moderado"
+              name={t("health.distribution.moderate")}
               stackId="a"
               fill="#f97316"
               fillOpacity={0.85}
@@ -117,7 +119,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
             />
             <Bar
               dataKey="intenso"
-              name="Intenso"
+              name={t("health.distribution.intense")}
               stackId="a"
               fill="#ef4444"
               fillOpacity={0.9}

@@ -12,12 +12,14 @@ import {
 import type { SleepLog } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: SleepLog[];
 }
 
 const SleepStagesChart: React.FC<Props> = ({ data }) => {
+  const { t } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -40,10 +42,10 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
   return (
     <ChartCard delay={0.15}>
       <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
-        Composición de fases de sueño por noche
+        {t("health.stages.title")}
       </h3>
       <p className="text-[10px] text-slate-500 mb-5">
-        REM y sueño profundo son los más restauradores — cuánto más, mejor
+        {t("health.stages.subtitle")}
       </p>
       <div className="h-[230px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -84,7 +86,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
             />
             <Bar
               dataKey="profundo"
-              name="Profundo"
+              name={t("health.sleep.deep")}
               stackId="s"
               fill="#1e3a5f"
               fillOpacity={0.9}
@@ -92,7 +94,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
             />
             <Bar
               dataKey="ligero"
-              name="Ligero"
+              name={t("health.sleep.light")}
               stackId="s"
               fill="#3b82f6"
               fillOpacity={0.8}
@@ -100,7 +102,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
             />
             <Bar
               dataKey="rem"
-              name="REM"
+              name={t("health.sleep.rem")}
               stackId="s"
               fill="#a855f7"
               fillOpacity={0.85}
@@ -108,7 +110,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
             />
             <Bar
               dataKey="despierto"
-              name="Despierto"
+              name={t("health.sleep.wake")}
               stackId="s"
               fill="#334155"
               fillOpacity={0.7}
