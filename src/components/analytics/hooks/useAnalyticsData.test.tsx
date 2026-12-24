@@ -40,3 +40,93 @@ describe("useAnalyticsData partial failures", () => {
     restore();
   }, 20000);
 });
+
+describe("useAnalyticsData per-section loading", () => {
+  const lift = {
+    exercise_id: "e1",
+    exercise_name: "press banca",
+    exercise_display_name: "bench press",
+    muscle_name: "pecho",
+    muscle_display_name: "chest",
+    max_value: 80,
+    measurement: "kg",
+    date: "2026-01-01",
+  };
+
+  it("shows each section as soon as its own request answers", async () => {
+    let releaseVolume!: () => void;
+    const volumeGate = new Promise<void>((r) => (releaseVolume = r));
+    const { restore } = installFakeHttp(async (req) => {
+      if (req.url === "/analytics/volume-trend") await volumeGate;
+      return { status: 200, data: req.url === "/analytics/summary" ? {} : [] };
+    });
+    const { result } = renderHook(() => useAnalyticsData("30"), { wrapper });
+
+    await waitFor(() =>
+      expect(result.current.loadingSections.has("summary")).toBe(false),
+    );
+    // The slow section keeps its skeleton; the others are already done.
+    expect(result.current.loadingSections.has("volume")).toBe(true);
+    expect(result.current.loadingSections.has("frequency")).toBe(false);
+    expect(result.current.loading).toBe(true);
+
+    releaseVolume();
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    restore();
+  });
+
+  it("feeds the weight dropdown from the user's records, not the catalog", async () => {
+    const http = installFakeHttp((req) => ({
+      status: 200,
+      data:
+        req.url === "/analytics/max-lifts"
+          ? [lift]
+          : req.url === "/analytics/summary"
+            ? {}
+            : [],
+    }));
+    const { result } = renderHook(() => useAnalyticsData("30"), { wrapper });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(http.requests.some((r) => r.url === "/exercises")).toBe(false);
+    expect(result.current.exercises).toHaveLength(1);
+    expect(result.current.exercises[0]).toMatchObject({
+      id: "e1",
+      display_name: "bench press",
+      muscle: { display_name: "chest" },
+    });
+    http.restore();
+  });
+
+  it("changing the period reloads the charts but not the dropdown", async () => {
+    const http = installFakeHttp((req) => ({
+      status: 200,
+      data: req.url === "/analytics/summary" ? {} : [],
+    }));
+    const { result, rerender } = renderHook(
+      ({ days }) => useAnalyticsData(days),
+      { wrapper, initialProps: { days: "30" } },
+    );
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    const liftCalls = () =>
+      http.requests.filter((r) => r.url === "/analytics/max-lifts").length;
+    expect(liftCalls()).toBe(1);
+
+    rerender({ days: "90" });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(liftCalls()).toBe(1);
+    expect(
+      http.requests.filter((r) => r.url === "/analytics/summary"),
+    ).toHaveLength(2);
+    http.restore();
+  });
+
+  it("is an error only when every section fails", async () => {
+    const { restore } = installFakeHttp(() => ({ status: 500 }));
+    const { result } = renderHook(() => useAnalyticsData("30"), { wrapper });
+    await waitFor(() => expect(result.current.error).toBe(true), {
+      timeout: 15000,
+    });
+    restore();
+  }, 20000);
+});

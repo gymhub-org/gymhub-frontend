@@ -27,14 +27,14 @@ const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
 
   return (
     <div className="mt-3 flex flex-wrap gap-1.5">
-      {exercises.map((ex) => (
+      {exercises.map((chip) => (
         <span
-          key={ex.name}
+          key={chip.name}
           className="px-2 py-1 rounded-lg bg-white/[0.04] border border-white/8 text-[10px] text-slate-500 inline-block"
         >
-          {capitalizeFirst(ex.name)}
-          {ex.sets > 1 && (
-            <span className="ml-1 text-slate-600">×{ex.sets}</span>
+          {capitalizeFirst(chip.name)}
+          {chip.sets > 1 && (
+            <span className="ml-1 text-slate-600">×{chip.sets}</span>
           )}
         </span>
       ))}

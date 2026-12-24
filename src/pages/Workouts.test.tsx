@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import Workouts from "./Workouts";
 import { ToastProvider } from "../context/ToastContext";
 import { installFakeHttp } from "../test/fakeHttp";
+import { StaticI18nProvider } from "../i18n/I18nContext";
 
 let restore = () => {};
 afterEach(() => restore());
@@ -101,5 +102,40 @@ describe("Workouts page states", () => {
       expect(screen.queryByText("Ver sesiones anteriores")).toBeNull(),
     );
     screen.getByText("Sesión reciente");
+  });
+});
+
+describe("Workouts muscle filter names", () => {
+  it("names the filter chips in the UI language, not the stored Spanish name", async () => {
+    const workout = {
+      id: "w1",
+      user_id: "u",
+      title: "Session",
+      start_time: new Date().toISOString().slice(0, 19),
+      end_time: new Date().toISOString().slice(0, 19),
+      exercise_sets: [],
+    };
+    const http = installFakeHttp((req) => ({
+      status: 200,
+      data:
+        req.url === "/muscles"
+          ? [{ id: "m1", name: "pecho", display_name: "chest" }]
+          : req.url === "/workouts"
+            ? [workout]
+            : [],
+    }));
+    restore = http.restore;
+    render(
+      <MemoryRouter>
+        <StaticI18nProvider locale="en">
+          <ToastProvider>
+            <Workouts />
+          </ToastProvider>
+        </StaticI18nProvider>
+      </MemoryRouter>,
+    );
+    fireEvent.click(await screen.findByText("Filters"));
+    await screen.findByText("Chest");
+    expect(screen.queryByText("Pecho")).toBeNull();
   });
 });
