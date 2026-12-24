@@ -8,10 +8,6 @@ export const ALLOWED_FILES = new Set<string>([
   // Manual catalog CRUD that the exercise library replaces; it is deleted
   // together with the admin catalog UI, so it is not worth translating.
   "components/settings/ExerciseLibrary.tsx",
-  // Legal texts: they need a real (reviewed) translation, not a machine one.
-  // Tracked as a follow-up; they stay in Spanish until then.
-  "pages/PrivacyPolicy.tsx",
-  "pages/TermsOfService.tsx",
 ]);
 
 /** Single literals exempt from the scan, as `path::text`. */
