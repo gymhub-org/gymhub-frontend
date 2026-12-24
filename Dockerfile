@@ -10,7 +10,9 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
-RUN npm run build
+# The release version shown in the UI (the workflow passes it as a build arg).
+ARG APP_VERSION
+RUN APP_VERSION="$APP_VERSION" npm run build
 
 # ---- runtime stage: non-root nginx on port 8080 ----
 FROM nginxinc/nginx-unprivileged:1.30-alpine AS runtime
