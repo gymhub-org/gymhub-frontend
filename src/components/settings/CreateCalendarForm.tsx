@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Plus, RefreshCw } from "lucide-react";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   /** Creates the calendar and makes it the active one; rejects on failure. */
@@ -8,6 +9,7 @@ interface Props {
 
 /** Inline "create a new calendar" option of the Settings Calendar section. */
 const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("GymHub");
   const [busy, setBusy] = useState(false);
@@ -16,7 +18,7 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
   const submit = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      setError("Escribe un nombre para el calendario");
+      setError(t("settings.createCalendar.nameRequired"));
       return;
     }
     setError("");
@@ -25,7 +27,7 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
       await onCreate(trimmed);
       setOpen(false);
     } catch {
-      setError("No se pudo crear el calendario. Inténtalo de nuevo.");
+      setError(t("settings.createCalendar.error"));
     } finally {
       setBusy(false);
     }
@@ -38,7 +40,7 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
         className="flex items-center gap-1 text-[10px] font-black text-slate-500 hover:text-primary transition-colors uppercase tracking-widest"
       >
         <Plus size={11} />
-        Crear calendario nuevo
+        {t("settings.createCalendar.open")}
       </button>
     );
   }
@@ -47,7 +49,7 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
     <div className="space-y-2">
       <div className="flex items-center gap-2">
         <input
-          aria-label="Nombre del calendario"
+          aria-label={t("settings.createCalendar.name")}
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && submit()}
@@ -60,14 +62,14 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
           className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-wider disabled:opacity-40"
         >
           {busy && <RefreshCw size={11} className="animate-spin" />}
-          Crear
+          {t("common.create")}
         </button>
         <button
           onClick={() => setOpen(false)}
           disabled={busy}
           className="text-[10px] font-black text-slate-500 hover:text-white"
         >
-          Cancelar
+          {t("common.cancel")}
         </button>
       </div>
       {error && <p className="text-[10px] font-bold text-red-400">{error}</p>}

@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronDown, Dumbbell, Layers, X } from "lucide-react";
 import { useToast } from "../../context/ToastContext";
 import { exerciseRequestService } from "../../services/exerciseRequests";
 import type { Muscle } from "../../services/exercise";
+import { useT } from "../../i18n/I18nContext";
 
 // ─── Modal shell ──────────────────────────────────────────────────────────────
 
@@ -64,6 +65,7 @@ const MuscleDropdown: React.FC<MuscleDropdownProps> = ({
   value,
   onChange,
 }) => {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const selected = muscles.find((m) => m.id === value);
 
@@ -77,7 +79,7 @@ const MuscleDropdown: React.FC<MuscleDropdownProps> = ({
             : "bg-white/[0.02] border-white/5 hover:border-white/10 text-slate-400"
         }`}
       >
-        <span>{selected ? selected.name : "Seleccionar"}</span>
+        <span>{selected ? selected.name : t("common.select")}</span>
         <ChevronDown size={13} className="text-slate-500" />
       </button>
       <AnimatePresence>
@@ -127,6 +129,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const { t } = useT();
   const { addToast } = useToast();
   const [muscleId, setMuscleId] = useState("");
   const [exerciseName, setExerciseName] = useState("");
@@ -141,12 +144,12 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
         exercise_name: exerciseName.trim(),
         muscle_id: muscleId,
       });
-      addToast("Solicitud enviada correctamente", "success");
+      addToast(t("exercises.request.sent"), "success");
       onSuccess();
       onClose();
     } catch (err: any) {
       addToast(
-        err.response?.data?.detail || "Error al enviar la solicitud",
+        err.response?.data?.detail || t("exercises.request.error"),
         "error",
       );
     } finally {
@@ -156,14 +159,14 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
 
   return (
     <Modal
-      title="Solicitar ejercicio"
+      title={t("exercises.cta.exercise")}
       icon={<Dumbbell size={15} />}
       onClose={onClose}
     >
       <div className="flex flex-col gap-3">
         <div>
           <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
-            Grupo muscular
+            {t("exercises.request.muscleGroup")}
           </p>
           <MuscleDropdown
             muscles={muscles}
@@ -174,13 +177,13 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
 
         <div>
           <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
-            Nombre del ejercicio
+            {t("exercises.request.exerciseName")}
           </p>
           <input
             type="text"
             value={exerciseName}
             onChange={(e) => setExerciseName(e.target.value)}
-            placeholder="ej. Press de banca"
+            placeholder={t("exercises.request.exercisePlaceholder")}
             className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-xl text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
@@ -190,7 +193,9 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
           disabled={!muscleId || !exerciseName.trim() || loading}
           className="w-full py-2.5 rounded-xl bg-primary text-white font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          {loading ? "Enviando..." : "Enviar solicitud"}
+          {loading
+            ? t("exercises.request.sending")
+            : t("exercises.request.submit")}
         </button>
       </div>
     </Modal>
@@ -208,6 +213,7 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const { t } = useT();
   const { addToast } = useToast();
   const [muscleName, setMuscleName] = useState("");
   const [exerciseName, setExerciseName] = useState("");
@@ -222,12 +228,12 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
         muscle_name: muscleName.trim(),
         exercise_name: exerciseName.trim(),
       });
-      addToast("Solicitud enviada correctamente", "success");
+      addToast(t("exercises.request.sent"), "success");
       onSuccess();
       onClose();
     } catch (err: any) {
       addToast(
-        err.response?.data?.detail || "Error al enviar la solicitud",
+        err.response?.data?.detail || t("exercises.request.error"),
         "error",
       );
     } finally {
@@ -237,33 +243,33 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
 
   return (
     <Modal
-      title="Solicitar músculo con ejercicio"
+      title={t("exercises.request.muscleTitle")}
       icon={<Layers size={15} />}
       onClose={onClose}
     >
       <div className="flex flex-col gap-3">
         <div>
           <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
-            Nombre del grupo muscular
+            {t("exercises.request.muscleName")}
           </p>
           <input
             type="text"
             value={muscleName}
             onChange={(e) => setMuscleName(e.target.value)}
-            placeholder="ej. Antebrazos"
+            placeholder={t("exercises.request.musclePlaceholder")}
             className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-xl text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
 
         <div>
           <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
-            Primer ejercicio
+            {t("exercises.request.firstExercise")}
           </p>
           <input
             type="text"
             value={exerciseName}
             onChange={(e) => setExerciseName(e.target.value)}
-            placeholder="ej. Curl de muñeca"
+            placeholder={t("exercises.request.firstPlaceholder")}
             className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-xl text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
@@ -273,7 +279,9 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
           disabled={!muscleName.trim() || !exerciseName.trim() || loading}
           className="w-full py-2.5 rounded-xl bg-primary text-white font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          {loading ? "Enviando..." : "Enviar solicitud"}
+          {loading
+            ? t("exercises.request.sending")
+            : t("exercises.request.submit")}
         </button>
       </div>
     </Modal>

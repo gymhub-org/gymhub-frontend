@@ -586,4 +586,86 @@ export const en: Partial<Record<MessageKey, string>> = {
   // Workout card
   "workouts.defaultTitle": "Workout",
   "workouts.exercisesWord": "exercises",
+
+  // Settings: create calendar
+  "settings.createCalendar.nameRequired": "Enter a name for the calendar",
+  "settings.createCalendar.error": "Could not create the calendar. Try again.",
+  "settings.createCalendar.open": "Create new calendar",
+  "settings.createCalendar.name": "Calendar name",
+  "common.create": "Create",
+
+  // Settings: feedback
+  "settings.feedback.tooShort":
+    "The message must be at least 5 characters long",
+  "settings.feedback.thanksToast": "Thanks for your feedback!",
+  "settings.feedback.error": "Could not send the feedback",
+  "settings.feedback.title": "Send feedback",
+  "settings.feedback.subtitle":
+    "Suggestions, bugs or improvements you want to share",
+  "settings.feedback.thanks": "Thanks for your message!",
+  "settings.feedback.thanksBody": "Your feedback helps improve GymHub.",
+  "settings.feedback.another": "Send another",
+  "settings.feedback.rating": "Rating (optional)",
+  "settings.feedback.message": "Message *",
+  "settings.feedback.placeholder": "Write your suggestion or comment…",
+
+  // Settings: feedback
+  "settings.feedback.stars": "{count} stars",
+
+  // Settings: data reset
+  "settings.reset.reformatted":
+    "Calendar updated: {updated} events reformatted",
+  "settings.reset.reformattedFailed":
+    "Calendar updated: {updated} events reformatted, {failed} failed",
+  "settings.reset.body":
+    "Deletes <b>all</b> workouts, sets, exercises, muscle groups and health data. Your account and the Google Calendar connection are kept.",
+
+  // Settings: data reset
+  "settings.reset.done": "Database cleared. Sync the calendar to re-import.",
+  "settings.reset.reformatTitle": "Reformat Google Calendar",
+  "settings.reset.reformatBody":
+    "Applies DB migrations and rewrites the description of every calendar event in the current format.",
+  "settings.reset.reformatting": "Reformatting...",
+  "settings.reset.reformat": "Reformat calendar",
+  "settings.reset.cleaning": "Clearing...",
+  "settings.reset.clearTitle": "Clear database",
+  "settings.reset.confirm": "Confirm? This action cannot be undone.",
+  "settings.reset.clearError": "Could not clear the database",
+  "settings.reset.reformatError": "Could not reformat the calendar",
+
+  // Common
+  "common.confirm": "Confirm",
+
+  // Login
+  "login.authError":
+    "Could not authenticate with Google. Check your connection.",
+  "login.googleError": "Google sign-in failed. Try again.",
+  "login.feature.sync": "Google Calendar sync",
+  "login.feature.analytics": "Real-time analytics",
+  "login.feature.health": "Google Health integration",
+  "login.tagline": "Advanced training intelligence",
+  "login.signingIn": "Signing in...",
+  "login.signIn": "Sign in with Google",
+  "login.protocol": "Protocol v2.0 • 2026",
+  "login.privacy": "Privacy Policy",
+  "login.terms": "Terms of Service",
+
+  // Exercise requests
+  "exercises.request.sent": "Request sent successfully",
+
+  // Exercise requests
+  "exercises.request.sending": "Sending...",
+  "exercises.request.submit": "Send request",
+
+  // Exercise requests
+  "common.select": "Select",
+  "exercises.request.error": "Could not send the request",
+  "exercises.request.muscleGroup": "Muscle group",
+  "exercises.request.exerciseName": "Exercise name",
+  "exercises.request.exercisePlaceholder": "e.g. Bench press",
+  "exercises.request.muscleTitle": "Request a muscle with an exercise",
+  "exercises.request.muscleName": "Muscle group name",
+  "exercises.request.musclePlaceholder": "e.g. Forearms",
+  "exercises.request.firstExercise": "First exercise",
+  "exercises.request.firstPlaceholder": "e.g. Wrist curl",
 };

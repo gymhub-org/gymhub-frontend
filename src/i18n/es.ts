@@ -599,6 +599,90 @@ export const es = {
   // Workout card
   "workouts.defaultTitle": "Entrenamiento",
   "workouts.exercisesWord": "ejercicios",
+
+  // Settings: create calendar
+  "settings.createCalendar.nameRequired":
+    "Escribe un nombre para el calendario",
+  "settings.createCalendar.error":
+    "No se pudo crear el calendario. Inténtalo de nuevo.",
+  "settings.createCalendar.open": "Crear calendario nuevo",
+  "settings.createCalendar.name": "Nombre del calendario",
+  "common.create": "Crear",
+
+  // Settings: feedback
+  "settings.feedback.tooShort": "El mensaje debe tener al menos 5 caracteres",
+  "settings.feedback.thanksToast": "¡Gracias por tu feedback!",
+  "settings.feedback.error": "Error al enviar el feedback",
+  "settings.feedback.title": "Enviar feedback",
+  "settings.feedback.subtitle":
+    "Sugerencias, errores o mejoras que quieras comunicar",
+  "settings.feedback.thanks": "¡Gracias por tu mensaje!",
+  "settings.feedback.thanksBody": "Tu feedback ayuda a mejorar GymHub.",
+  "settings.feedback.another": "Enviar otro",
+  "settings.feedback.rating": "Valoración (opcional)",
+  "settings.feedback.message": "Mensaje *",
+  "settings.feedback.placeholder": "Escribe tu sugerencia o comentario…",
+
+  // Settings: feedback
+  "settings.feedback.stars": "{count} estrellas",
+
+  // Settings: data reset
+  "settings.reset.reformatted":
+    "Calendario actualizado: {updated} eventos reformateados",
+  "settings.reset.reformattedFailed":
+    "Calendario actualizado: {updated} eventos reformateados, {failed} fallidos",
+  "settings.reset.body":
+    "Borra <b>todos</b> los entrenamientos, series, ejercicios, grupos musculares y datos de salud. Tu cuenta y la conexión con Google Calendar se conservan.",
+
+  // Settings: data reset
+  "settings.reset.done":
+    "Base de datos limpiada. Sincroniza el calendario para reimportar.",
+  "settings.reset.reformatTitle": "Reformatear Google Calendar",
+  "settings.reset.reformatBody":
+    "Aplica migraciones de BD y reescribe la descripción de todos los eventos del calendario con el formato actual.",
+  "settings.reset.reformatting": "Reformateando...",
+  "settings.reset.reformat": "Reformatear calendario",
+  "settings.reset.cleaning": "Limpiando...",
+  "settings.reset.clearTitle": "Limpiar base de datos",
+  "settings.reset.confirm": "¿Confirmar? Esta acción no se puede deshacer.",
+  "settings.reset.clearError": "Error al limpiar la base de datos",
+  "settings.reset.reformatError": "Error al reformatear el calendario",
+
+  // Common
+  "common.confirm": "Confirmar",
+
+  // Login
+  "login.authError": "Error al autenticar con Google. Revisa tu conexión.",
+  "login.googleError":
+    "Error en el inicio de sesión de Google. Inténtalo de nuevo.",
+  "login.feature.sync": "Sync con Google Calendar",
+  "login.feature.analytics": "Analíticas en Tiempo Real",
+  "login.feature.health": "Integración con Google Health",
+  "login.tagline": "Inteligencia de entrenamiento avanzada",
+  "login.signingIn": "Iniciando Sesión...",
+  "login.signIn": "Entrar con Google",
+  "login.protocol": "Protocolo v2.0 • 2026",
+  "login.privacy": "Privacy Policy",
+  "login.terms": "Terms of Service",
+
+  // Exercise requests
+  "exercises.request.sent": "Solicitud enviada correctamente",
+
+  // Exercise requests
+  "exercises.request.sending": "Enviando...",
+  "exercises.request.submit": "Enviar solicitud",
+
+  // Exercise requests
+  "common.select": "Seleccionar",
+  "exercises.request.error": "Error al enviar la solicitud",
+  "exercises.request.muscleGroup": "Grupo muscular",
+  "exercises.request.exerciseName": "Nombre del ejercicio",
+  "exercises.request.exercisePlaceholder": "ej. Press de banca",
+  "exercises.request.muscleTitle": "Solicitar músculo con ejercicio",
+  "exercises.request.muscleName": "Nombre del grupo muscular",
+  "exercises.request.musclePlaceholder": "ej. Antebrazos",
+  "exercises.request.firstExercise": "Primer ejercicio",
+  "exercises.request.firstPlaceholder": "ej. Curl de muñeca",
 } as const;
 
 export type MessageKey = keyof typeof es;
