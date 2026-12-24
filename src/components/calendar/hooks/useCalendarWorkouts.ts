@@ -1,43 +1,32 @@
-import { useState, useCallback, useRef } from "react";
-import { workoutService, Workout } from "../../../services/workout";
-import { useOnLocaleChange } from "../../../i18n/useOnLocaleChange";
+import { useCallback } from "react";
+import type { Workout } from "../../../services/workout";
+import { useWorkoutsQuery } from "../../../hooks/useCachedQueries";
 
+/**
+ * The calendar's workouts, served from the query cache. `fetchWorkouts`
+ * refetches on demand (after a sync or an edit) and resolves with the fresh
+ * list; concurrent calls share the latest request.
+ */
 export function useCalendarWorkouts() {
-  const [workouts, setWorkouts] = useState<Workout[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const requestSequence = useRef(0);
+  const { data, isFetching, isError, refetch } = useWorkoutsQuery();
 
   const fetchWorkouts = useCallback(
     async (options: { propagateError?: boolean } = {}): Promise<Workout[]> => {
-      const requestId = ++requestSequence.current;
-      setLoading(true);
-      setError(false);
-      try {
-        const fresh = await workoutService.getWorkouts();
-        if (requestId === requestSequence.current) {
-          setWorkouts(fresh);
-        }
-        return fresh;
-      } catch (requestError) {
-        if (requestId === requestSequence.current) {
-          setError(true);
-        }
-        if (options.propagateError) throw requestError;
+      const result = await refetch();
+      if (result.isError) {
+        if (options.propagateError) throw result.error;
         return [];
-      } finally {
-        if (requestId === requestSequence.current) {
-          setLoading(false);
-        }
       }
+      return result.data ?? [];
     },
-    [],
+    [refetch],
   );
 
-  // Exercise and muscle names come back in the request language.
-  useOnLocaleChange(() => {
-    fetchWorkouts();
-  });
-
-  return { workouts, loading, error, fetchWorkouts };
+  return {
+    workouts: data ?? [],
+    // Only the first load is "loading": a refresh keeps the list on screen.
+    loading: data === undefined && isFetching,
+    error: isError,
+    fetchWorkouts,
+  };
 }

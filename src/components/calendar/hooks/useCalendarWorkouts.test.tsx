@@ -30,13 +30,18 @@ const workout = (id: string): Workout => ({
 describe("useCalendarWorkouts", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("allows only the latest request to update workouts and loading state", async () => {
+  it("lets only the latest refetch decide the workouts", async () => {
+    const initial = deferred<Workout[]>();
     const older = deferred<Workout[]>();
     const newer = deferred<Workout[]>();
     vi.mocked(workoutService.getWorkouts)
+      .mockReturnValueOnce(initial.promise)
       .mockReturnValueOnce(older.promise)
       .mockReturnValueOnce(newer.promise);
     const { result } = renderHook(() => useCalendarWorkouts());
+    expect(result.current.loading).toBe(true);
+    await act(async () => initial.resolve([workout("first")]));
+    await waitFor(() => expect(result.current.loading).toBe(false));
 
     let olderRequest!: Promise<Workout[]>;
     let newerRequest!: Promise<Workout[]>;
@@ -44,15 +49,15 @@ describe("useCalendarWorkouts", () => {
       olderRequest = result.current.fetchWorkouts();
       newerRequest = result.current.fetchWorkouts();
     });
+    // A refresh keeps the list on screen instead of going back to loading.
+    expect(result.current.loading).toBe(false);
+    expect(result.current.workouts[0].id).toBe("first");
+
     await act(async () => newer.resolve([workout("new")]));
     await newerRequest;
-    expect(result.current.workouts[0].id).toBe("new");
-    expect(result.current.loading).toBe(false);
-
     await act(async () => older.resolve([workout("old")]));
     await olderRequest;
     expect(result.current.workouts[0].id).toBe("new");
-    expect(result.current.loading).toBe(false);
   });
 
   it("preserves workouts on refresh failure and propagates only when requested", async () => {
@@ -61,18 +66,16 @@ describe("useCalendarWorkouts", () => {
       .mockRejectedValueOnce(new Error("offline"))
       .mockRejectedValueOnce(new Error("offline"));
     const { result } = renderHook(() => useCalendarWorkouts());
+    await waitFor(() => expect(result.current.workouts).toHaveLength(1));
+
     await act(async () => {
-      await result.current.fetchWorkouts();
+      expect(await result.current.fetchWorkouts()).toEqual([]);
     });
-    await act(async () => {
-      await result.current.fetchWorkouts();
-    });
+    await waitFor(() => expect(result.current.error).toBe(true));
     expect(result.current.workouts[0].id).toBe("visible");
-    expect(result.current.error).toBe(true);
 
     await expect(
       act(async () => result.current.fetchWorkouts({ propagateError: true })),
     ).rejects.toThrow("offline");
-    await waitFor(() => expect(result.current.loading).toBe(false));
   });
 });

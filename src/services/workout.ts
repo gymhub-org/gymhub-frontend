@@ -1,4 +1,5 @@
 import api from "./api";
+import { invalidating, queryKeys } from "./queryClient";
 import type { TrackingType } from "../utils/setModel";
 import {
   invalidSyncResponse,
@@ -211,7 +212,7 @@ export interface GoogleCalendar {
   [key: string]: unknown;
 }
 
-export const workoutService = {
+const rawWorkoutService = {
   getWorkouts: async (
     startDate?: string,
     endDate?: string,
@@ -328,4 +329,42 @@ export const workoutService = {
     );
     return response.data;
   },
+};
+
+const writesWorkouts = [queryKeys.workouts, queryKeys.maxLifts] as const;
+
+/** Workout reads are cached: every write that can change them invalidates the cache. */
+export const workoutService = {
+  ...rawWorkoutService,
+  createWorkout: invalidating(
+    rawWorkoutService.createWorkout,
+    ...writesWorkouts,
+  ),
+  updateWorkout: invalidating(
+    rawWorkoutService.updateWorkout,
+    ...writesWorkouts,
+  ),
+  deleteWorkout: invalidating(
+    rawWorkoutService.deleteWorkout,
+    ...writesWorkouts,
+  ),
+  syncHealth: invalidating(rawWorkoutService.syncHealth, ...writesWorkouts),
+  syncAllFromCalendar: invalidating(
+    rawWorkoutService.syncAllFromCalendar,
+    ...writesWorkouts,
+  ),
+  syncHealthBulk: invalidating(
+    rawWorkoutService.syncHealthBulk,
+    ...writesWorkouts,
+  ),
+  syncHealthCreate: invalidating(
+    rawWorkoutService.syncHealthCreate,
+    ...writesWorkouts,
+  ),
+  setCalendar: invalidating(rawWorkoutService.setCalendar, ...writesWorkouts),
+  reformatAll: invalidating(rawWorkoutService.reformatAll, ...writesWorkouts),
+  syncCardioToCalendar: invalidating(
+    rawWorkoutService.syncCardioToCalendar,
+    ...writesWorkouts,
+  ),
 };
