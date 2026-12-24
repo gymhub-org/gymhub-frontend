@@ -23,6 +23,3 @@ export const fmtMin = (ms: number): string => {
   const m = Math.floor((ms % 3_600_000) / 60_000);
   return h > 0 ? `${h}h ${m}m` : `${m}m`;
 };
-
-export const fmtTime = (iso: string | null): string =>
-  iso ? iso.slice(11, 16) : "—";

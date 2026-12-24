@@ -4,12 +4,12 @@ import {
   type ExerciseSearchHit,
 } from "../../../services/exercise";
 
-export const SEARCH_DEBOUNCE_MS = 250;
-export const SEARCH_PAGE_SIZE = 20;
+const SEARCH_DEBOUNCE_MS = 250;
+const SEARCH_PAGE_SIZE = 20;
 
-export type SearchState = "loading" | "success" | "empty" | "error";
+type SearchState = "loading" | "success" | "empty" | "error";
 
-export interface ExerciseSearchResult {
+interface ExerciseSearchResult {
   items: ExerciseSearchHit[];
   total: number;
   state: SearchState;
