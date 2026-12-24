@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { I18nProvider } from "./I18nContext";
 import { AuthProvider } from "../context/AuthContext";
@@ -17,7 +17,10 @@ import {
 import type { ExerciseSet } from "../services/workout";
 
 let restore = () => {};
-afterEach(() => restore());
+afterEach(() => {
+  restore();
+  vi.unstubAllGlobals();
+});
 
 const user = (locale: string | null): User =>
   ({
@@ -132,9 +135,11 @@ describe("language and the API", () => {
   };
 
   it("sends the current language in Accept-Language, also before sign-in", async () => {
+    vi.stubGlobal("navigator", { languages: ["es-ES"], language: "es-ES" });
     const { http } = setup("en");
     await waitFor(() => expect(http.requests.length).toBeGreaterThan(1));
-    // The very first request (session refresh) has no profile yet: Spanish.
+    // The very first request (session refresh) has no profile yet: the
+    // browser's language (Spanish here).
     expect(http.requests[0].acceptLanguage).toBe("es");
     await waitFor(() =>
       expect(

@@ -7,6 +7,7 @@ import {
   MuscleRequestModal,
 } from "./ExerciseRequestModals";
 import { useT } from "../../i18n/I18nContext";
+import { useOnLocaleChange } from "../../i18n/useOnLocaleChange";
 import { useToast } from "../../context/ToastContext";
 
 /**
@@ -21,12 +22,17 @@ const RequestExerciseCTA: React.FC = () => {
   const [showExerciseModal, setShowExerciseModal] = useState(false);
   const [showMuscleModal, setShowMuscleModal] = useState(false);
 
-  useEffect(() => {
+  const loadMuscles = () =>
     exerciseService
       .getMuscles()
       .then(setMuscles)
       .catch(() => addToast(t("common.musclesLoadError"), "error"));
+
+  useEffect(() => {
+    loadMuscles();
   }, []);
+  // Muscle names come back in the request language.
+  useOnLocaleChange(loadMuscles);
 
   return (
     <>

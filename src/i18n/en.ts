@@ -180,6 +180,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "analytics.volume.subtitle": "Total load accumulated per workout (kg)",
   "analytics.volume.legacyNote":
     "Dotted line: earlier estimate, not comparable",
+  "analytics.weekShort": "W{n}",
   "analytics.average": "Average",
   "analytics.volume.empty": "No volume data in this period",
   "analytics.weekly.title": "Weekly Frequency",
@@ -802,6 +803,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "chat.error.noMessage": "There is no message to send.",
   "chat.error.connect": "Could not connect to GymChat.",
   "chat.error.connectionLost": "The connection to GymChat was lost. Try again.",
+  "chat.error.http": "Server error ({status})",
   "chat.error.unknown": "Unknown error",
   "chat.error.assistant": "Could not connect to the AI assistant.",
   "chat.unlimited": "No limit",

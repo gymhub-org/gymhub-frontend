@@ -103,7 +103,7 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
   higherIsBetter,
   delay,
 }) => {
-  const { t } = useT();
+  const { t, decimal } = useT();
   let changeEl: React.ReactNode = null;
   if (change !== null) {
     const good = higherIsBetter
@@ -125,7 +125,7 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
           : "→";
     changeEl = (
       <p className={`text-[10px] font-bold ${colorClass}`}>
-        {arrow} {Math.abs(change).toFixed(1)}%{" "}
+        {arrow} {decimal(Math.abs(change), 1)}%{" "}
         <span className="text-slate-600 font-normal">
           {t("health.kpi.vsPrev")}
         </span>
@@ -161,7 +161,7 @@ const HealthKpiCards: React.FC<Props> = ({
   currentSleep,
   prevSleep,
 }) => {
-  const { t, number } = useT();
+  const { t, number, decimal } = useT();
   const {
     curSteps,
     prevSteps,
@@ -210,7 +210,7 @@ const HealthKpiCards: React.FC<Props> = ({
       iconColor: "text-blue-400",
       borderColor: "border-blue-500/50",
       label: t("health.kpi.efficiency"),
-      value: curEff > 0 ? `${curEff.toFixed(1)}%` : "—",
+      value: curEff > 0 ? `${decimal(curEff, 1)}%` : "—",
       subValue:
         curEff >= SLEEP_QUALITY.EXCELLENT
           ? t("health.kpi.excellent")
@@ -230,13 +230,13 @@ const HealthKpiCards: React.FC<Props> = ({
       iconColor: "text-purple-400",
       borderColor: "border-purple-500/50",
       label: t("health.kpi.hours"),
-      value: curHours > 0 ? `${curHours.toFixed(1)}h` : "—",
+      value: curHours > 0 ? `${decimal(curHours, 1)}h` : "—",
       subValue:
         curHours >= TARGET_SLEEP_HOURS
           ? t("health.kpi.goalReached")
           : curHours > 0
             ? t("health.kpi.missing", {
-                hours: (TARGET_SLEEP_HOURS - curHours).toFixed(1),
+                hours: decimal(TARGET_SLEEP_HOURS - curHours, 1),
               })
             : undefined,
       change: pctChange(curHours, prevHours),

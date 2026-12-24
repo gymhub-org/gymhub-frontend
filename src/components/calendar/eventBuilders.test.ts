@@ -39,15 +39,13 @@ describe("eventBuilders", () => {
   });
 
   it("validates the single form: a muscle first, then an end after the start", () => {
-    expect(validateSingleForm([], "10:00", "11:00", translateEs)).toBe(
-      translateEs("calendar.create.pickMuscle"),
+    expect(validateSingleForm([], "10:00", "11:00")).toBe(
+      "calendar.create.pickMuscle",
     );
-    expect(validateSingleForm(["m1"], "11:00", "11:00", translateEs)).toBe(
-      translateEs("calendar.create.endAfterStart"),
+    expect(validateSingleForm(["m1"], "11:00", "11:00")).toBe(
+      "calendar.create.endAfterStart",
     );
-    expect(
-      validateSingleForm(["m1"], "10:00", "11:00", translateEs),
-    ).toBeNull();
+    expect(validateSingleForm(["m1"], "10:00", "11:00")).toBeNull();
   });
 
   it("plans one event per split day, using the assignment or tomorrow-onwards defaults", () => {

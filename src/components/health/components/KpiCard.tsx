@@ -18,7 +18,7 @@ const KpiCard: React.FC<KpiCardProps> = ({
   color,
   subtitle,
 }) => {
-  const { t } = useT();
+  const { t, decimal } = useT();
   const sign = delta != null ? (delta > 0 ? "+" : "") : "";
   const deltaColor =
     delta == null
@@ -46,7 +46,7 @@ const KpiCard: React.FC<KpiCardProps> = ({
       {delta != null && (
         <p className={`text-xs font-bold ${deltaColor}`}>
           {t("health.weight.deltaPeriod", {
-            delta: `${sign}${delta.toFixed(1)}`,
+            delta: `${sign}${decimal(delta, 1)}`,
             unit,
           })}
         </p>

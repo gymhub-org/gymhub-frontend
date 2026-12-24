@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { translate } from "./index";
+import { detectBrowserLocale, translate } from "./index";
 import { en } from "./en";
 import { es } from "./es";
 import { I18nProvider, useT } from "./I18nContext";
@@ -154,5 +154,52 @@ describe("I18nProvider", () => {
     );
     expect(screen.getByLabelText("Language")).toBeTruthy();
     expect(screen.queryByLabelText("Idioma")).toBeNull();
+  });
+
+  it("sets <html lang> to the active language and follows a switch", async () => {
+    backend("es");
+    renderApp();
+    const select = (await screen.findByLabelText(
+      "Idioma",
+    )) as HTMLSelectElement;
+    expect(document.documentElement.lang).toBe("es");
+
+    fireEvent.change(select, { target: { value: "en" } });
+
+    await waitFor(() => expect(document.documentElement.lang).toBe("en"));
+  });
+});
+
+describe("detectBrowserLocale", () => {
+  it("maps es* to Spanish and anything else to English", () => {
+    expect(detectBrowserLocale(["es-AR", "en"])).toBe("es");
+    expect(detectBrowserLocale(["es"])).toBe("es");
+    expect(detectBrowserLocale(["en-GB"])).toBe("en");
+    expect(detectBrowserLocale(["fr-FR", "es"])).toBe("en");
+  });
+
+  it("falls back to Spanish when the browser reports nothing", () => {
+    expect(detectBrowserLocale([])).toBe("es");
+  });
+});
+
+describe("I18nProvider without a session", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("follows the browser language on logged-out screens", async () => {
+    vi.stubGlobal("navigator", { languages: ["en-US"], language: "en-US" });
+    const http = installFakeHttp(() => ({ status: 401, data: {} }));
+    restore = http.restore;
+    render(
+      <AuthProvider>
+        <I18nProvider>
+          <Probe />
+        </I18nProvider>
+      </AuthProvider>,
+    );
+    await waitFor(() =>
+      expect(screen.getByTestId("probe").textContent).toBe("en:History"),
+    );
+    expect(document.documentElement.lang).toBe("en");
   });
 });

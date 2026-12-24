@@ -14,6 +14,8 @@ export interface Formatters {
   relative: (date: Date | number) => string;
   /** Number with the active language's separators. */
   number: (value: number, options?: Intl.NumberFormatOptions) => string;
+  /** Fixed number of decimals with the active language's separators. */
+  decimal: (value: number, digits?: number) => string;
   /** `Date#toLocaleDateString` in the active language. */
   shortDate: (
     date: Date | number,
@@ -29,6 +31,11 @@ export function makeFormatters(locale: Locale): Formatters {
     relative: (date) =>
       formatDistanceToNow(date, { locale: dfLocale, addSuffix: true }),
     number: (value, options) => value.toLocaleString(tag, options),
+    decimal: (value, digits = 1) =>
+      value.toLocaleString(tag, {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      }),
     shortDate: (date, options) =>
       new Date(date).toLocaleDateString(tag, options),
   };

@@ -20,7 +20,7 @@ interface Props {
 }
 
 const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
-  const { t, number } = useT();
+  const { t, number, shortDate, locale } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -29,11 +29,11 @@ const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
   const composedData = useMemo(
     () =>
       sorted.map((d) => ({
-        date: fmtDate(d.date),
+        date: fmtDate(d.date, shortDate),
         calorias: d.calories_out > 0 ? d.calories_out : null,
         fc: d.resting_heart_rate > 0 ? d.resting_heart_rate : null,
       })),
-    [sorted],
+    [sorted, locale],
   );
 
   const xInterval = xTickInterval(sorted.length);

@@ -9,7 +9,7 @@ type HealthActivityData = NonNullable<Workout["health_data"]>;
 const HealthMetricsGrid: React.FC<{ data: HealthActivityData }> = ({
   data: f,
 }) => {
-  const { t } = useT();
+  const { t, decimal } = useT();
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
       {f.duration_ms > 0 && (
@@ -59,7 +59,7 @@ const HealthMetricsGrid: React.FC<{ data: HealthActivityData }> = ({
               {t("workouts.metric.distance")}
             </p>
             <p className="text-sm font-black text-blue-400 tabular-nums">
-              {f.distance_km.toFixed(1)} km
+              {decimal(f.distance_km, 1)} km
             </p>
           </div>
         </div>

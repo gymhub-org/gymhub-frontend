@@ -22,7 +22,7 @@ const pctChange = (curr: number, prev: number): number | null =>
   prev === 0 ? null : ((curr - prev) / prev) * 100;
 
 const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
-  const { t } = useT();
+  const { t, decimal } = useT();
   if (loading || !summary) {
     return (
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
@@ -55,7 +55,7 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
       prevValue: summary.prev_total_volume_kg,
       display:
         summary.total_volume_kg >= 1000
-          ? `${(summary.total_volume_kg / 1000).toFixed(1)}t`
+          ? `${decimal(summary.total_volume_kg / 1000, 1)}t`
           : `${Math.round(summary.total_volume_kg)}kg`,
       sub: t("analytics.kpi.kgMoved"),
       icon: Dumbbell,
@@ -128,7 +128,7 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
                     ) : (
                       <TrendingDown size={12} />
                     )}
-                    {Math.abs(pct).toFixed(0)}%
+                    {decimal(Math.abs(pct), 0)}%
                   </span>
                 )}
               </div>

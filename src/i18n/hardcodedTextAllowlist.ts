@@ -21,6 +21,11 @@ export const ALLOWED_TEXTS = new Set<string>([
   "components/settings/FeedbackPanel.tsx::2-digit",
   "components/settings/FeedbackPanel.tsx::short",
   "components/settings/FeedbackPanel.tsx::numeric",
+  // Developer-facing errors (misconfiguration, hook used outside its provider):
+  // they are never shown to a user, so they stay in English.
+  "App.tsx::Missing Google client ID — set GOOGLE_CLIENT_ID in the container environment (or VITE_GOOGLE_CLIENT_ID in .env for local dev)",
+  "context/AuthContext.tsx::useAuth must be used within an AuthProvider",
+  "context/ToastContext.tsx::useToast must be used within ToastProvider",
   // Matching keys for backend muscle names, not displayed.
   "constants/colors.ts::glúteo",
   "constants/colors.ts::glúte",

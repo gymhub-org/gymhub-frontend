@@ -20,7 +20,7 @@ import { useT } from "../../i18n/I18nContext";
 type State = "loading" | "success" | "empty" | "error";
 
 const WeightSection: React.FC = () => {
-  const { t } = useT();
+  const { t, decimal } = useT();
   const { addToast } = useToast();
   const { user } = useAuth();
   const heightM = user?.height_cm ? user.height_cm / 100 : null;
@@ -174,7 +174,7 @@ const WeightSection: React.FC = () => {
             />
             <KpiCard
               label={t("health.weight.bmi")}
-              value={bmi != null ? bmi.toFixed(1) : "—"}
+              value={bmi != null ? decimal(bmi, 1) : "—"}
               delta={bmiDelta}
               unit=""
               color="#f97316"
@@ -187,7 +187,7 @@ const WeightSection: React.FC = () => {
             {leanMass != null && (
               <KpiCard
                 label={t("health.weight.leanMass")}
-                value={`${leanMass.toFixed(1)} kg`}
+                value={`${decimal(leanMass, 1)} kg`}
                 delta={leanDelta}
                 unit="kg"
                 color="#4ade80"

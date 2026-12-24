@@ -38,7 +38,7 @@ interface Props {
 }
 
 const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
-  const { t } = useT();
+  const { t, decimal } = useT();
   const { pivotData, muscles, storedByLabel } = useMemo(() => {
     // Bars are named in the user's language; colours are keyed by the stored name.
     const stored: Record<string, string> = {};
@@ -110,7 +110,7 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
                 axisLine={false}
                 tickLine={false}
                 interval={xInterval}
-                tickFormatter={formatWeek}
+                tickFormatter={(w: string) => formatWeek(w, t)}
               />
               <YAxis
                 stroke={AXIS_TICK_STYLE.fill}
@@ -118,13 +118,13 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
                 fontWeight={AXIS_TICK_STYLE.fontWeight}
                 axisLine={false}
                 tickLine={false}
-                tickFormatter={fmtVolume}
+                tickFormatter={(v: number) => fmtVolume(v, decimal)}
                 width={42}
               />
               <Tooltip
                 {...CHART_TOOLTIP_CONFIG}
                 formatter={(v: unknown, name: unknown) => [
-                  typeof v === "number" ? fmtVolume(v) : String(v),
+                  typeof v === "number" ? fmtVolume(v, decimal) : String(v),
                   String(name),
                 ]}
               />

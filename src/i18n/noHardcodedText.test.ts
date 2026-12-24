@@ -94,6 +94,11 @@ const NEUTRAL_WORDS = new Set([
   "json",
 ]);
 
+/** Identifiers that usually hold a translated, displayed name. */
+const DISPLAY_NAMES = new Set(["name", "label", "title", "text"]);
+/** One-letter suffixes that read the same in every language (`7h`, `30m`). */
+const UNIT_LETTERS = new Set(["h", "m", "s", "t", "k", "g", "x"]);
+
 /** True when `text` holds a real word (not just units, digits or symbols). */
 function hasWords(text: string): boolean {
   // A message key (`nav.history`) or an ALL_CAPS identifier is not prose.
@@ -180,13 +185,39 @@ export function scan(rel: string, text: string): Finding[] {
       );
     return ts.isReturnStatement(p);
   };
+  /**
+   * A template literal returned or used as a value whose static text has a
+   * letter that is not a unit: `S${n}` (a week label) or `Semana ${n}`.
+   */
+  const isTemplateProse = (n: ts.TemplateExpression): boolean => {
+    const p = n.parent;
+    if (
+      !p ||
+      !(
+        ts.isReturnStatement(p) ||
+        ts.isArrowFunction(p) ||
+        ts.isConditionalExpression(p)
+      )
+    )
+      return false;
+    const fixed = [n.head.text, ...n.templateSpans.map((sp) => sp.literal.text)]
+      .join(" ")
+      .replace(BRANDS, " ");
+    // Class-name templates are long; a label is a few characters.
+    if (fixed.trim().length > 12 || /[-/:[]/.test(fixed)) return false;
+    const letters = fixed.match(/\p{L}+/gu) ?? [];
+    return letters.some(
+      (w) => !NEUTRAL_WORDS.has(w.toLowerCase()) && !UNIT_LETTERS.has(w),
+    );
+  };
   const seen = new Set<number>();
   const literalsIn = (
     node: ts.Node,
     visit: (n: ts.Node, t: string) => void,
+    ignoreContext = false,
   ) => {
     const emit = (n: ts.Node, t: string) => {
-      if (seen.has(n.pos) || !isDisplayContext(n)) return;
+      if (seen.has(n.pos) || (!ignoreContext && !isDisplayContext(n))) return;
       seen.add(n.pos);
       visit(n, t);
     };
@@ -245,6 +276,41 @@ export function scan(rel: string, text: string): Finding[] {
       if (ts.isStringLiteralLike(arg)) {
         if (/^[A-ZÁÉÍÓÚÑ¿¡]|\s/.test(arg.text.trim())) report(arg, arg.text);
       } else literalsIn(arg, (n, t) => report(n, t));
+    } else if (
+      (ts.isNewExpression(node) ||
+        (ts.isCallExpression(node) && node.expression.getText() === "Error")) &&
+      node.expression.getText() === "Error" &&
+      node.arguments?.[0]
+    ) {
+      // `new Error("…")`: the message reaches the UI when it is displayed
+      // with `err.message`; throw a key instead and translate it there.
+      literalsIn(node.arguments[0], (n, t) => report(n, t), true);
+    } else if (
+      ts.isBinaryExpression(node) &&
+      COMPARISONS.has(node.operatorToken.kind)
+    ) {
+      // `name === "Horas"` tells a series apart by its translated name, which
+      // breaks in the other language: compare against `t("…")` instead.
+      const [l, r] = [node.left, node.right];
+      const lit = ts.isStringLiteralLike(r)
+        ? r
+        : ts.isStringLiteralLike(l)
+          ? l
+          : null;
+      const other = lit === r ? l : r;
+      if (
+        lit &&
+        ts.isIdentifier(other) &&
+        DISPLAY_NAMES.has(other.text) &&
+        /^[A-ZÁÉÍÓÚÑ]/.test(lit.text.trim())
+      )
+        report(lit, lit.text);
+    } else if (ts.isTemplateExpression(node) && isTemplateProse(node)) {
+      // Not through `report`: a one-letter label (`S${n}`) has no "word".
+      const { line } = source.getLineAndCharacterOfPosition(node.getStart());
+      const text = node.getText();
+      if (!ALLOWED_TEXTS.has(`${rel}::${text}`))
+        found.push({ file: rel, line: line + 1, text });
     } else if (ts.isStringLiteralLike(node) && isProseValue(node)) {
       report(node, node.text);
     }
@@ -327,6 +393,25 @@ describe("no hard-coded user-visible text", () => {
       expect(texts('const g = () => { return "Sin datos"; };')).toEqual([
         "Sin datos",
       ]);
+    });
+
+    it("catches the English/Spanish text of a thrown Error", () => {
+      expect(texts('throw new Error("Error al borrar historial");')).toEqual([
+        "Error al borrar historial",
+      ]);
+      expect(texts("throw new Error(`Fallo ${status}`);")).toEqual(["Fallo"]);
+    });
+
+    it("catches a series compared with a hard-coded display name", () => {
+      expect(texts('if (name === "Horas") return 1;')).toEqual(["Horas"]);
+      expect(texts('if (name === t("a.b")) return 1;')).toEqual([]);
+      expect(texts('if (name === "horas") return 1;')).toEqual([]);
+    });
+
+    it("catches a returned template whose fixed text is a label", () => {
+      expect(texts("const w = (n) => `S${n}`;")).toEqual(["`S${n}`"]);
+      expect(texts("const w = (n) => `${n}kg`;")).toEqual([]);
+      expect(texts("const w = (n) => `${n}h`;")).toEqual([]);
     });
 
     it("ignores lower-case codes and comparisons", () => {

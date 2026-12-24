@@ -33,7 +33,7 @@ const CardioReadyView: React.FC<Props> = ({
   onToggle,
   onSync,
 }) => {
-  const { t, date } = useT();
+  const { t, date, decimal } = useT();
   return (
     <div className="space-y-2">
       <button
@@ -104,7 +104,7 @@ const CardioReadyView: React.FC<Props> = ({
                   {w.distance_km > 0 && (
                     <span className="flex items-center gap-1 text-[10px] text-blue-400/80">
                       <MapPin size={9} />
-                      {w.distance_km.toFixed(1)} km
+                      {decimal(w.distance_km, 1)} km
                     </span>
                   )}
                 </div>

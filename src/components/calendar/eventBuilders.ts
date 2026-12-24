@@ -65,10 +65,9 @@ export function validateSingleForm(
   selectedMuscles: string[],
   singleStart: string,
   singleEnd: string,
-  t: Translate,
-): string | null {
-  if (selectedMuscles.length === 0) return t("calendar.create.pickMuscle");
-  if (singleEnd <= singleStart) return t("calendar.create.endAfterStart");
+): MessageKey | null {
+  if (selectedMuscles.length === 0) return "calendar.create.pickMuscle";
+  if (singleEnd <= singleStart) return "calendar.create.endAfterStart";
   return null;
 }
 

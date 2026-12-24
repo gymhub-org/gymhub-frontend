@@ -3,6 +3,7 @@ import { CheckCircle2, Pencil, XCircle } from "lucide-react";
 import AdminEditForm from "./AdminEditForm";
 import { SkeletonBlock } from "../ui/Skeleton";
 import { useT } from "../../i18n/I18nContext";
+import { useOnLocaleChange } from "../../i18n/useOnLocaleChange";
 import { useToast } from "../../context/ToastContext";
 import type { MessageKey } from "../../i18n";
 import { exerciseService, type Muscle } from "../../services/exercise";
@@ -48,16 +49,25 @@ const AdminRequestsPanel: React.FC = () => {
     }
   };
 
-  useEffect(() => {
+  const loadMuscles = () =>
     exerciseService
       .getMuscles()
       .then(setMuscles)
       .catch(() => addToast(t("common.musclesLoadError"), "error"));
+
+  useEffect(() => {
+    loadMuscles();
   }, []);
 
   useEffect(() => {
     loadRequests(filter);
   }, [filter]);
+
+  // Muscle and exercise names come back in the request language.
+  useOnLocaleChange(() => {
+    loadMuscles();
+    loadRequests(filter);
+  });
 
   const handleApprove = async (id: string) => {
     setActioning(id);

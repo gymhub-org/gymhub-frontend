@@ -51,7 +51,7 @@ describe("DayDetailModal", () => {
   it("shows the day's workout and its source badges", () => {
     show();
     screen.getByText("Pecho");
-    screen.getByText("Calendar");
+    screen.getByText("Calendario");
   });
 
   it("hands the workout to the edit controls when the pencil is pressed", () => {

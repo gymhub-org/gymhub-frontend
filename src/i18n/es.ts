@@ -186,6 +186,7 @@ export const es = {
   "analytics.volume.subtitle": "Carga total acumulada por entrenamiento (kg)",
   "analytics.volume.legacyNote":
     "Línea punteada: estimación anterior, no comparable",
+  "analytics.weekShort": "S{n}",
   "analytics.average": "Media",
   "analytics.volume.empty": "Sin datos de volumen en este período",
   "analytics.weekly.title": "Frecuencia Semanal",
@@ -452,8 +453,8 @@ export const es = {
   "calendar.grid.openDay": "Abrir el {date}: {count} sesiones",
   "calendar.day.session": "Sesión",
   "calendar.day.sourceDb": "BD",
-  "calendar.day.sourceCalendar": "Calendar",
-  "calendar.day.sourceHealth": "Health",
+  "calendar.day.sourceCalendar": "Calendario",
+  "calendar.day.sourceHealth": "Salud",
   "calendar.day.editExercises": "Editar ejercicios",
   "calendar.day.saveTime": "Guardar hora",
   "calendar.day.editTime": "Editar horario",
@@ -465,7 +466,7 @@ export const es = {
 
   // Calendar workouts
   "calendar.workout.zones": "Zonas activas · {total} min",
-  "calendar.workout.fatBurn": "Quema fat · {min}m",
+  "calendar.workout.fatBurn": "Quema grasa · {min}m",
   "calendar.workout.cardioZone": "Cardio · {min}m",
   "calendar.workout.peak": "Pico · {min}m",
   "calendar.workout.durShort": "dur.",
@@ -496,7 +497,7 @@ export const es = {
     "No se pudieron cargar tus entrenamientos. Comprueba tu conexión e inténtalo de nuevo.",
 
   // Calendar page
-  "calendar.phase.calendar": "Calendar",
+  "calendar.phase.calendar": "Calendario",
   "calendar.phase.health": "Salud",
   "calendar.phase.newActivities": "Act. nuevas",
   "calendar.created.many": "{count} sesiones planificadas correctamente",
@@ -539,7 +540,7 @@ export const es = {
   "unit.minutes": "min",
 
   // Exercise modal
-  "exercise.modal.videoTitle": "{name} video {n}",
+  "exercise.modal.videoTitle": "{name} vídeo {n}",
   "exercise.modal.watchOnYoutube": "Ver video {n} en YouTube",
   "exercise.modal.configure":
     "Configura {youtube} y {google} en el backend para activar esta función.",
@@ -663,8 +664,8 @@ export const es = {
   "login.signingIn": "Iniciando Sesión...",
   "login.signIn": "Entrar con Google",
   "login.protocol": "Protocolo v2.0 • 2026",
-  "login.privacy": "Privacy Policy",
-  "login.terms": "Terms of Service",
+  "login.privacy": "Política de privacidad",
+  "login.terms": "Términos del servicio",
 
   // Exercise requests
   "exercises.request.sent": "Solicitud enviada correctamente",
@@ -818,6 +819,7 @@ export const es = {
   "chat.error.connect": "No se pudo conectar con GymChat.",
   "chat.error.connectionLost":
     "Se perdió la conexión con GymChat. Inténtalo de nuevo.",
+  "chat.error.http": "Error del servidor ({status})",
   "chat.error.unknown": "Error desconocido",
   "chat.error.assistant": "No se pudo conectar con el asistente IA.",
   "chat.unlimited": "Sin límite",
