@@ -48,6 +48,7 @@ const Analytics: React.FC = () => {
     muscleBalance,
     sessionDurations,
     loading,
+    loadingSections,
     error,
     failed,
     reload,
@@ -86,7 +87,7 @@ const Analytics: React.FC = () => {
           ) : (
             <KPICards
               summary={summary}
-              loading={loading}
+              loading={loadingSections.has("summary")}
               days={Number(globalDays)}
             />
           )}
@@ -98,12 +99,18 @@ const Analytics: React.FC = () => {
               {failed.has("frequency") ? (
                 <SectionError onRetry={reload} busy={loading} />
               ) : (
-                <WorkoutFrequencyChart data={freqData} loading={loading} />
+                <WorkoutFrequencyChart
+                  data={freqData}
+                  loading={loadingSections.has("frequency")}
+                />
               )}
               {failed.has("volume") ? (
                 <SectionError onRetry={reload} busy={loading} />
               ) : (
-                <VolumeTrendChart data={volumeData} loading={loading} />
+                <VolumeTrendChart
+                  data={volumeData}
+                  loading={loadingSections.has("volume")}
+                />
               )}
             </div>
           </div>
@@ -115,12 +122,18 @@ const Analytics: React.FC = () => {
               {failed.has("muscles") ? (
                 <SectionError onRetry={reload} busy={loading} />
               ) : (
-                <MuscleBalanceChart data={muscleBalance} loading={loading} />
+                <MuscleBalanceChart
+                  data={muscleBalance}
+                  loading={loadingSections.has("muscles")}
+                />
               )}
               {failed.has("durations") ? (
                 <SectionError onRetry={reload} busy={loading} />
               ) : (
-                <DurationHistogram data={sessionDurations} loading={loading} />
+                <DurationHistogram
+                  data={sessionDurations}
+                  loading={loadingSections.has("durations")}
+                />
               )}
             </div>
           </div>
@@ -129,7 +142,10 @@ const Analytics: React.FC = () => {
           {failed.has("exercises") ? (
             <SectionError onRetry={reload} busy={loading} />
           ) : (
-            <WeightProgressCard exercises={exercises} loading={loading} />
+            <WeightProgressCard
+              exercises={exercises}
+              loading={loadingSections.has("exercises")}
+            />
           )}
 
           {/* Frequency distribution */}
