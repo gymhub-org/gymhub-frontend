@@ -12,7 +12,12 @@ export interface User {
   /** True for users with legacy tokens only, who must reconnect through Google Health. */
   health_reconnect_required: boolean;
   height_cm?: number | null;
+  /** Chosen language; null until the user picks one. */
+  locale?: Locale | null;
 }
+
+export const LOCALES = ["es", "en"] as const;
+export type Locale = (typeof LOCALES)[number];
 
 export interface AuthResponse {
   access_token: string;
@@ -34,6 +39,12 @@ export const authService = {
   },
   getCurrentUser: async (): Promise<User> => {
     const response = await api.get<User>("/auth/me");
+    return response.data;
+  },
+  setLocale: async (locale: Locale): Promise<{ locale: Locale }> => {
+    const response = await api.put<{ locale: Locale }>("/users/me/locale", {
+      locale,
+    });
     return response.data;
   },
   updateProfile: async (data: { height_cm?: number }): Promise<User> => {
