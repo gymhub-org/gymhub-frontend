@@ -559,6 +559,8 @@ export const en: Partial<Record<MessageKey, string>> = {
   "exercises.refreshError": "Could not refresh the exercises",
 
   // Workouts
+  "workouts.loadOlder": "Show older sessions",
+  "workouts.olderError": "Could not load older sessions",
   "workouts.page": "Page {current} of {total}",
   "workouts.mode.or": "OR",
   "workouts.mode.and": "AND",

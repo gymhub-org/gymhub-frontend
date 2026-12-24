@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
   startOfMonth,
   endOfMonth,
@@ -33,7 +33,8 @@ const Calendar: React.FC = () => {
   const { t } = useT();
   const { addToast } = useToast();
   const [currentDate, setCurrentDate] = useState(new Date());
-  const { workouts, loading, error, fetchWorkouts } = useCalendarWorkouts();
+  const { workouts, loading, error, fetchWorkouts } =
+    useCalendarWorkouts(currentDate);
   const { isSyncing, syncPhase, handleSync } = useCalendarSync(fetchWorkouts);
   const {
     selectedDayDate,
@@ -77,10 +78,6 @@ const Calendar: React.FC = () => {
     }
     return result;
   }, [currentDate]);
-
-  useEffect(() => {
-    fetchWorkouts();
-  }, [currentDate]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleDeleteWorkout = async (workoutId: string) => {
     try {
