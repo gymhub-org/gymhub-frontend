@@ -511,6 +511,7 @@ export const en: Partial<Record<MessageKey, string>> = {
 
   // Calendar: create event
   "calendar.create.selectDate": "Select date",
+  "calendar.create.noMuscles": "There are no muscle groups yet",
   "calendar.create.loadingMuscles": "Loading muscle groups…",
   "calendar.create.date": "Date",
   "calendar.create.splitType": "Split type",

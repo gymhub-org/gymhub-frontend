@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useId } from "react";
+import React, { useState, useEffect, useId, useCallback } from "react";
 import { AnimatePresence } from "framer-motion";
 import { X, Loader2, CalendarDays, LayoutGrid, Check } from "lucide-react";
 import { format } from "date-fns";
@@ -7,7 +7,6 @@ import type { Muscle } from "../../services/exercise";
 import type { WeeklyAssignment } from "./types";
 import { makeDefaultSplit } from "./helpers";
 import { useT } from "../../i18n/I18nContext";
-import { useToast } from "../../context/ToastContext";
 import {
   DEFAULT_TIME,
   SPLIT_OFFSETS,
@@ -20,7 +19,7 @@ import {
   type SplitType,
 } from "./eventBuilders";
 import Modal from "../ui/Modal";
-import SingleEventPanel from "./SingleEventPanel";
+import SingleEventPanel, { type MusclesState } from "./SingleEventPanel";
 import WeeklySplitPanel from "./WeeklySplitPanel";
 
 export type { EventPayload } from "./eventBuilders";
@@ -34,9 +33,9 @@ interface Props {
 const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
   const { t } = useT();
   const titleId = useId();
-  const { addToast } = useToast();
   const [mode, setMode] = useState<Mode>("single");
   const [muscles, setMuscles] = useState<Muscle[]>([]);
+  const [musclesState, setMusclesState] = useState<MusclesState>("loading");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -52,13 +51,20 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
     Record<number, WeeklyAssignment>
   >(() => makeDefaultSplit(SPLIT_OFFSETS[3]));
 
-  useEffect(() => {
-    if (!isOpen) return;
+  const loadMuscles = useCallback(() => {
+    setMusclesState("loading");
     exerciseService
       .getMuscles()
-      .then(setMuscles)
-      .catch(() => addToast(t("common.musclesLoadError"), "error"));
-  }, [isOpen]);
+      .then((list) => {
+        setMuscles(list);
+        setMusclesState(list.length === 0 ? "empty" : "success");
+      })
+      .catch(() => setMusclesState("error"));
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) loadMuscles();
+  }, [isOpen, loadMuscles]);
 
   useEffect(() => {
     setAssignments(makeDefaultSplit(SPLIT_OFFSETS[splitType]));
@@ -185,6 +191,8 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
             {mode === "single" ? (
               <SingleEventPanel
                 muscles={muscles}
+                musclesState={musclesState}
+                onRetryMuscles={loadMuscles}
                 selectedMuscles={selectedMuscles}
                 onToggle={toggleMuscle}
                 date={singleDate}
