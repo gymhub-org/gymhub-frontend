@@ -40,7 +40,7 @@ const HealthPage: React.FC = () => {
     setManualSyncing(true);
     try {
       await syncData();
-      addToast("Datos sincronizados correctamente", "success");
+      addToast(t("health.page.synced"), "success");
     } catch {
       addToast(t("health.page.syncError"), "error");
     } finally {
