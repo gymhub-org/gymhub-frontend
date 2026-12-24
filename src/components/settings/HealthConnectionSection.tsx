@@ -13,6 +13,7 @@ import {
   healthConnectionService,
   type HealthConnectionStatus,
 } from "../../services/healthConnection";
+import ConfirmButton from "../ui/ConfirmButton";
 import { useT } from "../../i18n/I18nContext";
 
 type Load =
@@ -29,7 +30,6 @@ const HealthConnectionSection: React.FC = () => {
   const { addToast } = useToast();
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [busy, setBusy] = useState(false);
-  const [confirmDisconnect, setConfirmDisconnect] = useState(false);
 
   const fetchStatus = useCallback(async () => {
     setLoad({ state: "loading" });
@@ -64,10 +64,11 @@ const HealthConnectionSection: React.FC = () => {
     try {
       await healthConnectionService.disconnect();
       await Promise.all([refreshUser(), fetchStatus()]);
-      setConfirmDisconnect(false);
       addToast(t("settings.healthConn.disconnected"), "success");
+      return true;
     } catch {
       addToast(t("settings.healthConn.disconnectError"), "error");
+      return false;
     } finally {
       setBusy(false);
     }
@@ -197,37 +198,15 @@ const HealthConnectionSection: React.FC = () => {
             </p>
           )}
 
-          {confirmDisconnect ? (
-            <div className="space-y-2">
-              <p className="text-[10px] font-black text-danger text-center uppercase tracking-wider">
-                {t("settings.healthConn.confirmDisconnect")}
-              </p>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setConfirmDisconnect(false)}
-                  disabled={busy}
-                  className="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all"
-                >
-                  {t("common.cancel")}
-                </button>
-                <button
-                  onClick={handleDisconnect}
-                  disabled={busy}
-                  className="flex-1 py-2 rounded-xl bg-danger text-white font-black text-[10px] uppercase tracking-widest hover:bg-danger/90 transition-all disabled:opacity-40"
-                >
-                  {t("common.confirm")}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              onClick={() => setConfirmDisconnect(true)}
-              className="w-full flex items-center justify-center gap-2 bg-danger/10 text-danger border border-danger/20 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-danger hover:text-white transition-all"
-            >
-              <Trash2 size={13} />
-              {t("settings.healthConn.unlink")}
-            </button>
-          )}
+          <ConfirmButton
+            message={t("settings.healthConn.confirmDisconnect")}
+            onConfirm={handleDisconnect}
+            busy={busy}
+            triggerClassName="w-full flex items-center justify-center gap-2 bg-danger/10 text-danger border border-danger/20 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-danger hover:text-white transition-all"
+          >
+            <Trash2 size={13} />
+            {t("settings.healthConn.unlink")}
+          </ConfirmButton>
         </>
       )}
     </section>
