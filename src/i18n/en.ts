@@ -197,6 +197,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "analytics.balance.empty": "No data in this period",
   "analytics.page.title": "Performance Analysis",
   "analytics.page.subtitle": "Data-driven training intelligence",
+  "analytics.page.sectionError": "Could not load this section",
   "analytics.page.loadError":
     "Could not load your analytics. Check your connection and try again.",
   "analytics.page.trends": "Trends",
