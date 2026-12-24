@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Check, GitMerge, Loader2 } from "lucide-react";
 import ErrorState from "../ui/ErrorState";
 import { useToast } from "../../context/ToastContext";
+import { useT } from "../../i18n/I18nContext";
 import {
   exerciseService,
   type Exercise,
@@ -17,6 +18,7 @@ const MergeForm: React.FC<{
   onCancel: () => void;
 }> = ({ pending, onDone, onCancel }) => {
   const { addToast } = useToast();
+  const { t } = useT();
   const [state, setState] = useState<LoadState>("loading");
   const [targets, setTargets] = useState<Exercise[]>([]);
   const [targetName, setTargetName] = useState("");
@@ -45,37 +47,40 @@ const MergeForm: React.FC<{
         exercise_ids_to_merge: [pending.id],
         muscle_id: pending.muscle_id,
       });
-      addToast(`"${pending.name}" fusionado en "${targetName}"`, "success");
+      addToast(
+        t("pending.merged", { name: pending.name, target: targetName }),
+        "success",
+      );
       onDone();
     } catch {
-      addToast("No se pudo fusionar el ejercicio", "error");
+      addToast(t("pending.mergeError"), "error");
       setBusy(false);
     }
   };
 
   if (state === "loading")
-    return <p className="text-[10px] text-slate-500">Cargando ejercicios…</p>;
-  if (state === "error")
-    return (
-      <ErrorState title="No se pudieron cargar los ejercicios" onRetry={load} />
-    );
-  if (targets.length === 0)
     return (
       <p className="text-[10px] text-slate-500">
-        No hay ejercicios en este grupo con los que fusionar.
+        {t("pending.targetsLoading")}
       </p>
+    );
+  if (state === "error")
+    return <ErrorState title={t("pending.targetsError")} onRetry={load} />;
+  if (targets.length === 0)
+    return (
+      <p className="text-[10px] text-slate-500">{t("pending.targetsEmpty")}</p>
     );
 
   return (
     <div className="flex flex-wrap items-center gap-2">
       <select
-        aria-label={`Fusionar ${pending.name} en`}
+        aria-label={t("pending.mergeInto", { name: pending.name })}
         value={targetName}
         onChange={(e) => setTargetName(e.target.value)}
         className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-xs text-white"
       >
         <option value="" className="bg-surface">
-          Elegir ejercicio…
+          {t("pending.mergePick")}
         </option>
         {targets.map((t) => (
           <option key={t.id} value={t.name} className="bg-surface">
@@ -88,13 +93,13 @@ const MergeForm: React.FC<{
         disabled={!targetName || busy}
         className="px-3 py-1 rounded-lg bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-wider disabled:opacity-40"
       >
-        Confirmar fusión
+        {t("pending.mergeConfirm")}
       </button>
       <button
         onClick={onCancel}
         className="text-[10px] font-black text-slate-500 hover:text-white"
       >
-        Cancelar
+        {t("common.cancel")}
       </button>
     </div>
   );
@@ -103,6 +108,7 @@ const MergeForm: React.FC<{
 /** Exercise names Calendar syncs could not map, waiting for root. */
 const PendingMappingPanel: React.FC = () => {
   const { addToast } = useToast();
+  const { t } = useT();
   const [state, setState] = useState<LoadState>("loading");
   const [items, setItems] = useState<PendingExercise[]>([]);
   const [merging, setMerging] = useState<string | null>(null);
@@ -130,9 +136,9 @@ const PendingMappingPanel: React.FC = () => {
     try {
       await exerciseService.approvePending(item.id);
       remove(item.id);
-      addToast(`"${item.name}" aprobado`, "success");
+      addToast(t("pending.approved", { name: item.name }), "success");
     } catch {
-      addToast("No se pudo aprobar el ejercicio", "error");
+      addToast(t("pending.approveError"), "error");
     } finally {
       setApproving(null);
     }
@@ -142,19 +148,13 @@ const PendingMappingPanel: React.FC = () => {
     return (
       <div className="flex items-center gap-2 text-slate-500 text-xs">
         <Loader2 size={14} className="animate-spin" />
-        Cargando pendientes…
+        {t("pending.loading")}
       </div>
     );
   if (state === "error")
-    return (
-      <ErrorState title="No se pudieron cargar los pendientes" onRetry={load} />
-    );
+    return <ErrorState title={t("pending.errorTitle")} onRetry={load} />;
   if (items.length === 0)
-    return (
-      <p className="text-xs text-slate-500">
-        No hay ejercicios pendientes de mapear.
-      </p>
-    );
+    return <p className="text-xs text-slate-500">{t("pending.empty")}</p>;
 
   return (
     <ul className="space-y-2">
@@ -169,8 +169,11 @@ const PendingMappingPanel: React.FC = () => {
                 {item.name}
               </p>
               <p className="text-[10px] text-slate-500">
-                {item.muscle_name ?? "Sin grupo"} · {item.sets} sets ·{" "}
-                {item.users} usuarios
+                {t("pending.summary", {
+                  muscle: item.muscle_name ?? t("pending.noMuscle"),
+                  sets: item.sets,
+                  users: item.users,
+                })}
               </p>
             </div>
             <button
@@ -179,14 +182,14 @@ const PendingMappingPanel: React.FC = () => {
               className="flex items-center gap-1 px-3 py-1 rounded-lg bg-accent/10 text-accent border border-accent/20 text-[10px] font-black uppercase tracking-wider disabled:opacity-40"
             >
               <Check size={11} />
-              Aprobar
+              {t("pending.approve")}
             </button>
             <button
               onClick={() => setMerging(merging === item.id ? null : item.id)}
               className="flex items-center gap-1 px-3 py-1 rounded-lg bg-white/5 text-slate-300 border border-white/10 text-[10px] font-black uppercase tracking-wider"
             >
               <GitMerge size={11} />
-              Fusionar
+              {t("pending.merge")}
             </button>
           </div>
           {merging === item.id && (

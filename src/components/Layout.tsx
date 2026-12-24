@@ -10,6 +10,7 @@ import ChatPanel from "./chat/ChatPanel";
 import { ExerciseModalProvider } from "../context/ExerciseModalContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
+import { useT } from "../i18n/I18nContext";
 import { safeImageUrl } from "../utils/url";
 import { config } from "../config";
 
@@ -21,6 +22,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [aiHealthy, setAiHealthy] = useState(false);
   const location = useLocation();
   const { user } = useAuth();
+  const { t } = useT();
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -57,7 +59,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <button
               onClick={() => setSidebarOpen(true)}
               className="text-slate-400 hover:text-white transition-colors p-1"
-              aria-label="Abrir menú"
+              aria-label={t("nav.openMenu")}
             >
               <Menu size={22} />
             </button>

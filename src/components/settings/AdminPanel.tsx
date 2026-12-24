@@ -18,6 +18,7 @@ import ExerciseLibrary from "./ExerciseLibrary";
 import DataResetPanel from "./DataResetPanel";
 import FeedbackPanel from "./FeedbackPanel";
 import PendingMappingPanel from "./PendingMappingPanel";
+import { useT } from "../../i18n/I18nContext";
 import { StandardizeExercisesContent } from "../../pages/StandardizeExercises";
 import { useToast } from "../../context/ToastContext";
 import { exerciseService, type Muscle } from "../../services/exercise";
@@ -407,6 +408,7 @@ type AdminTab =
 const AdminPanel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AdminTab>("biblioteca");
   const [pendingCount, setPendingCount] = useState(0);
+  const { t } = useT();
 
   useEffect(() => {
     exerciseRequestService
@@ -418,7 +420,7 @@ const AdminPanel: React.FC = () => {
   const TABS: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
     { id: "biblioteca", label: "Biblioteca", icon: <Dumbbell size={11} /> },
     { id: "estandarizar", label: "Estandarizar", icon: <GitMerge size={11} /> },
-    { id: "pendientes", label: "Pendientes", icon: <Inbox size={11} /> },
+    { id: "pendientes", label: t("pending.tab"), icon: <Inbox size={11} /> },
     {
       id: "solicitudes",
       label: "Solicitudes",

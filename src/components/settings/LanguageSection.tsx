@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Languages } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
+import { useT } from "../../i18n/I18nContext";
 import { LOCALES, authService, type Locale } from "../../services/auth";
 
 const LOCALE_NAMES: Record<Locale, string> = {
@@ -16,6 +17,7 @@ const LOCALE_NAMES: Record<Locale, string> = {
 const LanguageSection: React.FC = () => {
   const { user, refreshUser } = useAuth();
   const { addToast } = useToast();
+  const { t } = useT();
   const [saving, setSaving] = useState(false);
 
   const change = async (value: string) => {
@@ -24,9 +26,9 @@ const LanguageSection: React.FC = () => {
     try {
       await authService.setLocale(value as Locale);
       await refreshUser();
-      addToast("Idioma actualizado", "success");
+      addToast(t("language.saved"), "success");
     } catch {
-      addToast("Error al guardar el idioma", "error");
+      addToast(t("language.error"), "error");
     } finally {
       setSaving(false);
     }
@@ -41,7 +43,7 @@ const LanguageSection: React.FC = () => {
         htmlFor="language-select"
         className="text-sm font-black text-white uppercase tracking-tighter"
       >
-        Idioma
+        {t("language.label")}
       </label>
       <select
         id="language-select"
@@ -52,7 +54,7 @@ const LanguageSection: React.FC = () => {
       >
         {!user?.locale && (
           <option value="" disabled className="bg-surface">
-            Elegir idioma
+            {t("language.choose")}
           </option>
         )}
         {LOCALES.map((l) => (

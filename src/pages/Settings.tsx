@@ -18,6 +18,7 @@ import {
   Save,
 } from "lucide-react";
 import { useToast } from "../context/ToastContext";
+import { useT } from "../i18n/I18nContext";
 import HealthConnectionSection from "../components/settings/HealthConnectionSection";
 import AdminPanel from "../components/settings/AdminPanel";
 import ExerciseRequestSection from "../components/settings/ExerciseRequestSection";
@@ -28,6 +29,7 @@ import { CALENDAR_CACHE_KEY } from "../App";
 const Settings: React.FC = () => {
   const { user, logout, refreshUser } = useAuth();
   const { addToast } = useToast();
+  const { t } = useT();
 
   const [calendars, setCalendars] = useState<any[]>([]);
   const [loadingCalendars, setLoadingCalendars] = useState(false);
@@ -73,16 +75,16 @@ const Settings: React.FC = () => {
   const handleSaveHeight = async () => {
     const val = parseFloat(heightInput);
     if (isNaN(val) || val < 50 || val > 300) {
-      addToast("Altura inválida (50–300 cm)", "error");
+      addToast(t("settings.height.invalid"), "error");
       return;
     }
     setHeightSaving(true);
     try {
       await authService.updateProfile({ height_cm: val });
       await refreshUser();
-      addToast("Altura actualizada", "success");
+      addToast(t("settings.height.saved"), "success");
     } catch {
-      addToast("Error al guardar la altura", "error");
+      addToast(t("settings.height.error"), "error");
     } finally {
       setHeightSaving(false);
     }
@@ -94,9 +96,9 @@ const Settings: React.FC = () => {
       localStorage.setItem(CALENDAR_CACHE_KEY, id);
       await fetchCalendars();
       setIsCalendarListOpen(false);
-      addToast("Calendario configurado correctamente", "success");
+      addToast(t("settings.calendar.configured"), "success");
     } catch {
-      addToast("Error al configurar el calendario", "error");
+      addToast(t("settings.calendar.configureError"), "error");
     }
   };
 
@@ -104,11 +106,11 @@ const Settings: React.FC = () => {
     setIsSyncing(true);
     try {
       const { message } = await workoutService.syncAllFromCalendar();
-      addToast(message || "Sincronización completada", "success");
+      addToast(message || t("settings.calendar.syncDone"), "success");
       await refreshUser();
     } catch (error: any) {
       addToast(
-        error.response?.data?.detail || "Error en la sincronización.",
+        error.response?.data?.detail || t("settings.calendar.syncError"),
         "error",
       );
     } finally {
@@ -122,10 +124,10 @@ const Settings: React.FC = () => {
     <div className="max-w-5xl mx-auto space-y-8">
       <div>
         <h1 className="text-4xl font-black text-white tracking-tight">
-          Ajustes
+          {t("settings.title")}
         </h1>
         <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">
-          Configuración de cuenta e integraciones
+          {t("settings.subtitle")}
         </p>
       </div>
 
@@ -161,7 +163,7 @@ const Settings: React.FC = () => {
               {user?.is_root === 1 && (
                 <span className="px-3 py-1 bg-danger/10 text-[9px] font-black text-danger rounded-lg border border-danger/20 uppercase tracking-widest flex items-center gap-2">
                   <Shield size={11} />
-                  Administrador
+                  {t("settings.admin")}
                 </span>
               )}
             </div>
@@ -174,7 +176,7 @@ const Settings: React.FC = () => {
                   type="number"
                   min={50}
                   max={300}
-                  placeholder="Altura"
+                  placeholder={t("settings.height.placeholder")}
                   value={heightInput}
                   onChange={(e) => setHeightInput(e.target.value)}
                   className="w-16 bg-transparent text-xs text-white font-black outline-none placeholder:text-slate-600"
@@ -191,7 +193,7 @@ const Settings: React.FC = () => {
                 ) : (
                   <Save size={11} />
                 )}
-                Guardar
+                {t("common.save")}
               </button>
             </div>
           </div>
@@ -201,7 +203,7 @@ const Settings: React.FC = () => {
             className="flex items-center gap-2 px-5 py-3 rounded-xl bg-danger/10 text-danger border border-danger/20 hover:bg-danger hover:text-white transition-all font-black text-[10px] uppercase tracking-[0.2em] shrink-0"
           >
             <LogOut size={14} />
-            Cerrar Sesión
+            {t("settings.logout")}
           </button>
         </div>
         <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 blur-[60px] -z-10 group-hover:bg-primary/10 transition-all duration-700" />
@@ -222,11 +224,11 @@ const Settings: React.FC = () => {
                 Google Calendar
               </h3>
               <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
-                Opcional: sincroniza entrenamientos con tu calendario
+                {t("settings.calendar.description")}
               </p>
               {!user?.has_calendar && (
                 <p className="text-[10px] text-slate-600 leading-snug mt-0.5">
-                  Puedes registrar entrenamientos sin conectarlo.
+                  {t("settings.calendar.withoutIt")}
                 </p>
               )}
             </div>
@@ -241,7 +243,7 @@ const Settings: React.FC = () => {
                 </p>
                 <button
                   onClick={fetchCalendars}
-                  aria-label="Reintentar"
+                  aria-label={t("common.retry")}
                   className="ml-auto text-amber-400 hover:text-amber-300 transition-colors shrink-0"
                 >
                   <RefreshCw size={13} />
@@ -250,7 +252,7 @@ const Settings: React.FC = () => {
             ) : (
               <div className="relative">
                 <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
-                  Calendario activo
+                  {t("settings.calendar.active")}
                 </p>
                 {loadingCalendars ? (
                   <div className="h-10 bg-white/5 rounded-xl animate-pulse" />
@@ -267,7 +269,7 @@ const Settings: React.FC = () => {
                       <span>
                         {selectedCalendar
                           ? selectedCalendar.summary
-                          : "Seleccionar Calendario"}
+                          : t("settings.calendar.select")}
                       </span>
                       {isCalendarListOpen ? (
                         <ChevronUp size={14} className="text-slate-500" />
@@ -317,7 +319,7 @@ const Settings: React.FC = () => {
             className="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] transition-all disabled:opacity-20"
           >
             <RefreshCw size={13} className={isSyncing ? "animate-spin" : ""} />
-            Sincronizar Histórico
+            {t("settings.calendar.syncHistory")}
           </button>
         </section>
 
