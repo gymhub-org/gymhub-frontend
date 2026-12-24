@@ -1,9 +1,15 @@
 import React from "react";
 import { displayName, type Muscle } from "../../services/exercise";
 import { useT } from "../../i18n/I18nContext";
+import ErrorState from "../ui/ErrorState";
 import EventDatePicker from "./EventDatePicker";
+
+export type MusclesState = "loading" | "success" | "empty" | "error";
+
 interface SingleEventPanelProps {
   muscles: Muscle[];
+  musclesState: MusclesState;
+  onRetryMuscles: () => void;
   selectedMuscles: string[];
   onToggle: (id: string) => void;
   date: string;
@@ -16,6 +22,8 @@ interface SingleEventPanelProps {
 
 const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
   muscles,
+  musclesState,
+  onRetryMuscles,
   selectedMuscles,
   onToggle,
   date,
@@ -32,9 +40,19 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
         <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">
           {t("calendar.day.muscleGroups")}
         </p>
-        {muscles.length === 0 ? (
+        {musclesState === "loading" ? (
           <p className="text-[10px] text-slate-600 font-semibold">
             {t("calendar.create.loadingMuscles")}
+          </p>
+        ) : musclesState === "error" ? (
+          <ErrorState
+            variant="inline"
+            title={t("common.musclesLoadError")}
+            onRetry={onRetryMuscles}
+          />
+        ) : musclesState === "empty" ? (
+          <p className="text-[10px] text-slate-600 font-semibold">
+            {t("calendar.create.noMuscles")}
           </p>
         ) : (
           <div className="flex flex-wrap gap-2">

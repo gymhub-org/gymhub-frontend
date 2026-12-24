@@ -63,6 +63,7 @@ const ExerciseModal: React.FC = () => {
               )}
               <button
                 onClick={closeModal}
+                aria-label={t("common.close")}
                 className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all shrink-0 ml-1"
               >
                 <X size={14} />
@@ -99,12 +100,6 @@ const ExerciseModal: React.FC = () => {
                   <Video size={28} className="text-slate-700" />
                   <p className="text-sm text-slate-500">
                     {t("exercise.modal.noMedia")}
-                  </p>
-                  <p className="text-[10px] text-slate-600 max-w-xs">
-                    {t("exercise.modal.configure", {
-                      youtube: "YOUTUBE_API_KEY",
-                      google: "GOOGLE_SEARCH_API_KEY",
-                    })}
                   </p>
                 </div>
               ) : (

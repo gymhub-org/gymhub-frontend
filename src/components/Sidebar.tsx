@@ -62,6 +62,7 @@ const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         </div>
         <button
           onClick={onClose}
+          aria-label={t("common.close")}
           className="md:hidden text-slate-600 hover:text-slate-300 transition-colors"
         >
           <X size={18} />

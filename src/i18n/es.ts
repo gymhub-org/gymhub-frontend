@@ -134,6 +134,7 @@ export const es = {
   "common.close": "Cerrar",
   "common.delete": "Eliminar",
   "common.edit": "Editar",
+  "common.previous": "Anterior",
   "common.back": "Volver",
   "common.retrying": "Reintentando…",
   "errorState.title": "No se pudieron cargar los datos",
@@ -522,6 +523,7 @@ export const es = {
 
   // Calendar: create event
   "calendar.create.selectDate": "Seleccionar fecha",
+  "calendar.create.noMuscles": "Todavía no hay grupos musculares",
   "calendar.create.loadingMuscles": "Cargando grupos musculares…",
   "calendar.create.date": "Fecha",
   "calendar.create.splitType": "Tipo de split",
@@ -541,8 +543,6 @@ export const es = {
   // Exercise modal
   "exercise.modal.videoTitle": "{name} video {n}",
   "exercise.modal.watchOnYoutube": "Ver video {n} en YouTube",
-  "exercise.modal.configure":
-    "Configura {youtube} y {google} en el backend para activar esta función.",
   "exercise.modal.mediaError": "Error al cargar los recursos multimedia",
   "exercise.modal.noMedia": "No hay media disponible para este ejercicio",
 

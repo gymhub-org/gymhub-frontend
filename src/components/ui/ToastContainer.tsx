@@ -1,6 +1,7 @@
 import { Z } from "../../constants/zIndex";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
+import { useT } from "../../i18n/I18nContext";
 import { useToast, type ToastType } from "../../context/ToastContext";
 
 const iconMap: Record<ToastType, React.ReactNode> = {
@@ -17,10 +18,13 @@ const borderMap: Record<ToastType, string> = {
 
 const ToastContainer: React.FC = () => {
   const { toasts, removeToast } = useToast();
+  const { t } = useT();
 
   return (
     <div
-      className={`fixed bottom-6 right-6 ${Z.toast} flex flex-col gap-2 pointer-events-none`}
+      role="status"
+      aria-live="polite"
+      className={`fixed bottom-24 right-6 ${Z.toast} flex flex-col gap-2 pointer-events-none`}
     >
       <AnimatePresence>
         {toasts.map((toast) => (
@@ -38,6 +42,7 @@ const ToastContainer: React.FC = () => {
             </p>
             <button
               onClick={() => removeToast(toast.id)}
+              aria-label={t("common.close")}
               className="text-slate-500 hover:text-slate-300 transition-colors ml-1"
             >
               <X size={14} />
