@@ -47,11 +47,6 @@ const DetailSkeleton: React.FC = () => (
         <SkeletonBlock className="h-6 w-24 rounded-full" />
       </div>
     </div>
-    <div className="space-y-2.5">
-      {Array.from({ length: 3 }, (_, i) => (
-        <SkeletonBlock key={i} className="h-16 rounded-2xl" />
-      ))}
-    </div>
     <div className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-5">
       <SkeletonBlock className="h-80 rounded-2xl" />
       <div className="grid grid-cols-2 gap-3 content-start">
@@ -59,6 +54,11 @@ const DetailSkeleton: React.FC = () => (
           <SkeletonBlock key={i} className="h-14 rounded-2xl" />
         ))}
       </div>
+    </div>
+    <div className="space-y-2.5">
+      {Array.from({ length: 3 }, (_, i) => (
+        <SkeletonBlock key={i} className="h-16 rounded-2xl" />
+      ))}
     </div>
   </div>
 );
@@ -126,7 +126,6 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
   const rows = infoRows(detail.info);
   const title = detail.display_name || detail.name;
   const hasSide = rows.length > 0;
-  const isEmpty = rows.length === 0 && detail.instructions.length === 0;
 
   return (
     <div className="space-y-5">
@@ -161,29 +160,6 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
           )}
         </div>
       </header>
-
-      {detail.instructions.length > 0 && (
-        <section>
-          <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
-            Instructions
-          </h4>
-          <ol className="space-y-2.5">
-            {detail.instructions.map((step, i) => (
-              <li key={i} className={`${CARD} flex items-start gap-3 p-4`}>
-                <span
-                  aria-hidden="true"
-                  className="w-8 h-8 rounded-full bg-primary/15 border border-primary/25 text-primary text-sm font-black flex items-center justify-center shrink-0"
-                >
-                  {i + 1}
-                </span>
-                <span className="text-base text-slate-200 leading-relaxed pt-0.5">
-                  {step}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
 
       {(detail.muscles.length > 0 || rows.length > 0) && (
         <div
@@ -229,9 +205,32 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
         </div>
       )}
 
-      {isEmpty && (
+      {detail.instructions.length > 0 && (
+        <section>
+          <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
+            Instructions
+          </h4>
+          <ol className="space-y-2.5">
+            {detail.instructions.map((step, i) => (
+              <li key={i} className={`${CARD} flex items-start gap-3 p-4`}>
+                <span
+                  aria-hidden="true"
+                  className="w-8 h-8 rounded-full bg-primary/15 border border-primary/25 text-primary text-sm font-black flex items-center justify-center shrink-0"
+                >
+                  {i + 1}
+                </span>
+                <span className="text-base text-slate-200 leading-relaxed pt-0.5">
+                  {step}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {detail.instructions.length === 0 && (
         <p className="text-xs text-slate-500 text-center">
-          No extra information for this exercise yet.
+          No instructions available yet.
         </p>
       )}
     </div>

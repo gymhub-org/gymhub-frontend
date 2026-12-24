@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import ExerciseDetailView from "./ExerciseDetail";
+import { PRIMARY_STYLE, SECONDARY_STYLE } from "../muscle/muscleFigureMap";
 import { installFakeHttp, type RecordedRequest } from "../../test/fakeHttp";
 
 let restore = () => {};
@@ -94,9 +95,42 @@ describe("ExerciseDetail", () => {
     expect(screen.getByText("Weight × reps")).toBeTruthy();
   });
 
+  it("draws primary and secondary muscles of the API payload with different fills", async () => {
+    const payload = {
+      ...full,
+      muscles: [
+        { slug: "chest", role: "primary" },
+        { slug: "shoulders", role: "secondary" },
+        { slug: "triceps", role: "secondary" },
+      ],
+    };
+    setup(() => ({ status: 200, data: payload }));
+    await screen.findByText("Instructions");
+    const fillOf = (id: string) =>
+      document.querySelector(`path#${id}`)?.getAttribute("fill");
+
+    // Front view: chest (primary) and deltoids (shoulders, secondary).
+    expect(fillOf("chest")).toBe(PRIMARY_STYLE.fill);
+    expect(fillOf("deltoids")).toBe(SECONDARY_STYLE.fill);
+    // Back view: triceps (secondary).
+    fireEvent.click(screen.getByText("Back"));
+    expect(fillOf("triceps")).toBe(SECONDARY_STYLE.fill);
+    expect(SECONDARY_STYLE.fill).not.toBe(PRIMARY_STYLE.fill);
+  });
+
+  it("puts the figure and info badges above the instruction steps", async () => {
+    setup(() => ({ status: 200, data: full }));
+    await screen.findByText("Instructions");
+    const figure = screen.getByTestId("muscle-figure");
+    const steps = screen.getByRole("list");
+    expect(
+      figure.compareDocumentPosition(steps) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it("shows the muscles and a short message for a legacy exercise, not an error", async () => {
     setup(() => ({ status: 200, data: legacy }), "e2");
-    await screen.findByText("No extra information for this exercise yet.");
+    await screen.findByText("No instructions available yet.");
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe(
       "Primary: Pecho.",
     );

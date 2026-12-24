@@ -44,16 +44,20 @@ export const FIGURE_PARTS: Record<FigureMuscle, readonly Slug[]> = {
 export const isFigureMuscle = (slug: string): slug is FigureMuscle =>
   Object.prototype.hasOwnProperty.call(FIGURE_PARTS, slug);
 
-/** Primary: solid strong fill. Secondary: light fill with an outline. */
+/**
+ * Primary: solid strong orange. Secondary: an opaque, clearly lighter orange.
+ * (A translucent fill is not an option: over the library's dark body it reads
+ * as plain grey, so secondary groups looked undrawn.)
+ */
 export const PRIMARY_STYLE = {
   fill: "#f97316",
   stroke: "#ffedd5",
   strokeWidth: 1,
 };
 export const SECONDARY_STYLE = {
-  fill: "rgba(249, 115, 22, 0.28)",
-  stroke: "#f97316",
-  strokeWidth: 2,
+  fill: "#fdba74",
+  stroke: "#fed7aa",
+  strokeWidth: 1,
 };
 
 /**
