@@ -1,5 +1,6 @@
 import axios from "axios";
 import { getToken, setToken } from "./tokenStore";
+import { getApiLocale } from "./localeStore";
 import { config } from "../config";
 
 const API_URL = config.apiUrl;
@@ -13,6 +14,8 @@ const api = axios.create({
 api.interceptors.request.use((config) => {
   const token = getToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
+  // The backend localizes names and error details by the user locale, else by this.
+  config.headers["Accept-Language"] = getApiLocale();
   return config;
 });
 

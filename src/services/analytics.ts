@@ -12,12 +12,17 @@ export interface ExerciseFrequency {
   exercise_name: string;
   count: number;
   muscle_name: string;
+  /** In the user's language; fall back to the stored names when absent. */
+  exercise_display_name?: string | null;
+  muscle_display_name?: string | null;
 }
 
 export interface MaxLift {
   exercise_id: string;
   exercise_name: string;
   muscle_name: string;
+  exercise_display_name?: string | null;
+  muscle_display_name?: string | null;
   max_value: number;
   measurement: string;
   metric?: string;
@@ -61,6 +66,8 @@ export interface VolumeTrendPoint {
 export interface MuscleBalancePoint {
   week: string;
   muscle: string;
+  /** In the user's language; `muscle` stays the stored name (colour key). */
+  muscle_display_name?: string | null;
   volume: number;
   sets?: number;
 }

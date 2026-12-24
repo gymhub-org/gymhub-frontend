@@ -34,7 +34,7 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [freqData, setFreqData] = useState<WorkoutFrequencyPoint[]>([]);
-  const { date: formatDate } = useT();
+  const { date: formatDate, locale } = useT();
   const [rawVolume, setRawVolume] = useState<
     Omit<VolumeTrendDataPoint, "formattedDate">[]
   >([]);
@@ -97,7 +97,7 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
     return () => {
       cancelled = true;
     };
-  }, [globalDays, reloadKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [globalDays, reloadKey, locale]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const reload = () => setReloadKey((k) => k + 1);
 

@@ -12,7 +12,7 @@ import {
 import { TrendingUp, ChevronDown, AlertCircle } from "lucide-react";
 import PeriodSelector from "../ui/PeriodSelector";
 import { PERIOD_OPTIONS } from "../../constants/periods";
-import { Exercise } from "../../services/exercise";
+import { Exercise, displayName } from "../../services/exercise";
 import { motion, AnimatePresence } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import {
@@ -20,7 +20,6 @@ import {
   AXIS_TICK_STYLE,
 } from "../../constants/chartStyles";
 import { CHART_HEIGHTS } from "../../constants/dimensions";
-import { capitalize } from "../../utils/chartFormatters";
 import { useWeightProgress } from "./hooks/useWeightProgress";
 import { useDropdown } from "./hooks/useDropdown";
 import { useT } from "../../i18n/I18nContext";
@@ -29,6 +28,12 @@ interface Props {
   exercises: Exercise[];
   loading: boolean;
 }
+
+/** "Muscle — Exercise" in the user's language, or just the exercise. */
+const exerciseLabel = (ex: Exercise): string =>
+  ex.muscle
+    ? `${displayName(ex.muscle)} — ${displayName(ex)}`
+    : displayName(ex);
 
 const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
   const { t } = useT();
@@ -46,9 +51,9 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
   const { isOpen, setIsOpen, dropdownRef } = useDropdown();
 
   const sortedExercises = exercises.slice().sort((a, b) => {
-    const ma = a.muscle?.name ?? "";
-    const mb = b.muscle?.name ?? "";
-    return ma.localeCompare(mb) || a.name.localeCompare(b.name);
+    const ma = a.muscle ? displayName(a.muscle) : "";
+    const mb = b.muscle ? displayName(b.muscle) : "";
+    return ma.localeCompare(mb) || displayName(a).localeCompare(displayName(b));
   });
 
   const selectedEx = sortedExercises.find((ex) => ex.id === selectedExercise);
@@ -89,9 +94,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
           >
             <span className="truncate">
               {selectedEx
-                ? selectedEx.muscle?.name
-                  ? `${capitalize(selectedEx.muscle.name)} — ${capitalize(selectedEx.name)}`
-                  : capitalize(selectedEx.name)
+                ? exerciseLabel(selectedEx)
                 : t("analytics.weight.select")}
             </span>
             <ChevronDown
@@ -112,9 +115,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
               >
                 <div className="max-h-64 overflow-y-auto no-scrollbar py-1">
                   {sortedExercises.map((ex) => {
-                    const label = ex.muscle?.name
-                      ? `${capitalize(ex.muscle.name)} — ${capitalize(ex.name)}`
-                      : capitalize(ex.name);
+                    const label = exerciseLabel(ex);
                     const isSelected = ex.id === selectedExercise;
                     return (
                       <button

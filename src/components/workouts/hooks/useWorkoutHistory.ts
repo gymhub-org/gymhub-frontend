@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { workoutService, type Workout } from "../../../services/workout";
 import { exerciseService, type Muscle } from "../../../services/exercise";
+import { useT } from "../../../i18n/I18nContext";
 import { paginate, splitWorkouts } from "../../../utils/workoutFilters";
 
 export const WORKOUTS_PER_PAGE = 10;
@@ -10,6 +11,7 @@ export const WORKOUTS_PER_PAGE = 10;
  * reload), the filter state, and the filtered, paginated history.
  */
 export function useWorkoutHistory() {
+  const { locale } = useT();
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -38,7 +40,8 @@ export function useWorkoutHistory() {
       .getMuscles()
       .then(setMuscles)
       .catch(() => {});
-  }, [fetchWorkouts]);
+    // Names come back in the request language: refetch when it changes.
+  }, [fetchWorkouts, locale]);
 
   useEffect(() => {
     setCurrentPage(1);

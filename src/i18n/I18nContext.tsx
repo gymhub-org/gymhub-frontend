@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useMemo } from "react";
 import { useAuth } from "../context/AuthContext";
 import type { Locale } from "../services/auth";
+import { setApiLocale } from "../services/localeStore";
 import {
   FALLBACK_LOCALE,
   resolveLocale,
@@ -33,6 +34,9 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const { user } = useAuth();
   const active = resolveLocale(user?.locale);
+  // Set while rendering (not in an effect): children fetch in their own effects,
+  // which run before this component's, and must already send the right language.
+  setApiLocale(active);
   const t = useCallback<I18n["t"]>(
     (key, vars) => translate(active, key, vars),
     [active],

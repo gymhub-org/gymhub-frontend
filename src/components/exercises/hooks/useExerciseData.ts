@@ -1,3 +1,4 @@
+import { useOnLocaleChange } from "../../../i18n/useOnLocaleChange";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { exerciseService } from "../../../services/exercise";
 import type { Exercise } from "../../../services/exercise";
@@ -67,6 +68,8 @@ export function useExerciseData(): UseExerciseDataResult {
       document.removeEventListener("visibilitychange", handleVisibility);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useOnLocaleChange(() => fetchData(false));
 
   const reload = useCallback(() => fetchData(false), [fetchData]);
 

@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef } from "react";
 import { workoutService, Workout } from "../../../services/workout";
+import { useOnLocaleChange } from "../../../i18n/useOnLocaleChange";
 
 export function useCalendarWorkouts() {
   const [workouts, setWorkouts] = useState<Workout[]>([]);
@@ -32,6 +33,11 @@ export function useCalendarWorkouts() {
     },
     [],
   );
+
+  // Exercise and muscle names come back in the request language.
+  useOnLocaleChange(() => {
+    fetchWorkouts();
+  });
 
   return { workouts, loading, error, fetchWorkouts };
 }

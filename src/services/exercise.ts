@@ -55,10 +55,15 @@ export const capitalizeFirst = (text: string): string =>
  * The name to show for an exercise or muscle: the localized one, else the
  * stored one, with the first letter capitalized everywhere the same way.
  */
+export const localizedName = (
+  stored: string,
+  localized?: string | null,
+): string => capitalizeFirst(localized?.trim() || stored);
+
 export const displayName = (item: {
   name: string;
   display_name?: string | null;
-}): string => capitalizeFirst(item.display_name?.trim() || item.name);
+}): string => localizedName(item.name, item.display_name);
 
 /** An unknown Calendar exercise name waiting for root to approve or merge it. */
 export interface PendingExercise {

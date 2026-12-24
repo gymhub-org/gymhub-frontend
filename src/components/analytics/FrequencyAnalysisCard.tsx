@@ -28,7 +28,7 @@ import {
 import { useT } from "../../i18n/I18nContext";
 
 const FrequencyAnalysisCard: React.FC = () => {
-  const { t } = useT();
+  const { t, locale } = useT();
   const [frequency, setFrequency] = useState<ExerciseFrequency[]>([]);
   const [frequencyDays, setFrequencyDays] = useState(30);
   const [viewType, setViewType] = useState<"muscle" | "exercise">("muscle");
@@ -47,7 +47,7 @@ const FrequencyAnalysisCard: React.FC = () => {
 
   useEffect(() => {
     load(frequencyDays);
-  }, [frequencyDays]);
+  }, [frequencyDays, locale]);
 
   const chartData =
     viewType === "muscle"

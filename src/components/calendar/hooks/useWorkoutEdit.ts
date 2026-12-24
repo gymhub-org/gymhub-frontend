@@ -5,7 +5,11 @@ import {
   ExerciseSet,
   ExerciseSetPayload,
 } from "../../../services/workout";
-import { exerciseService, Exercise } from "../../../services/exercise";
+import {
+  exerciseService,
+  Exercise,
+  displayName,
+} from "../../../services/exercise";
 import { useToast } from "../../../context/ToastContext";
 import type { DraftSet } from "../types";
 import {
@@ -37,8 +41,8 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
       const draft: DraftSet[] = workout.exercise_sets.map((s) => {
         const d: DraftSet = {
           exercise_id: s.exercise_id,
-          exercise_name: s.exercise?.name ?? "",
-          muscle_name: s.exercise?.muscle?.name ?? "",
+          exercise_name: s.exercise ? displayName(s.exercise) : "",
+          muscle_name: s.exercise?.muscle ? displayName(s.exercise.muscle) : "",
           muscle_id: s.exercise?.muscle?.id ?? "",
           tracking_type: resolveTrackingType(
             s.exercise?.tracking_type,
@@ -85,7 +89,7 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
           if (!existingByExId[ex.id]) {
             draft.push({
               exercise_id: ex.id,
-              exercise_name: ex.name,
+              exercise_name: displayName(ex),
               muscle_name: muscleName,
               muscle_id: mid,
               tracking_type: resolveTrackingType(ex.tracking_type),

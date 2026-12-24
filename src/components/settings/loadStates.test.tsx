@@ -36,7 +36,54 @@ describe("StandardizeExercises load states", () => {
     restore = http.restore;
     wrap(<StandardizeExercisesContent />);
     await screen.findByText("Press Banca");
-    expect(screen.getByText("press banca")).toBeTruthy();
+    expect(screen.getByText("Press banca")).toBeTruthy();
+  });
+
+  it("shows the localized names of the exercises and the muscle", async () => {
+    const http = installFakeHttp((req) =>
+      req.url === "/exercises/unique"
+        ? {
+            status: 200,
+            data: [
+              {
+                id: "e1",
+                name: "press banca",
+                display_name: "bench press",
+                muscle_name: "pecho",
+                muscle_display_name: "chest",
+              },
+            ],
+          }
+        : { status: 200, data: {} },
+    );
+    restore = http.restore;
+    wrap(<StandardizeExercisesContent />);
+    await screen.findByText("Bench press");
+    expect(screen.getAllByText("Chest").length).toBeGreaterThan(0);
+  });
+
+  it("shows the server's merge message, already in the user's language", async () => {
+    const http = installFakeHttp((req) => {
+      if (req.url === "/exercises/unique") return { status: 200, data: unique };
+      if (req.url === "/exercises/standardize")
+        return {
+          status: 200,
+          data: {
+            message: "2 exercises merged into 'Bench press'",
+            code: "EXERCISES_MERGED",
+            params: { count: 2 },
+          },
+        };
+      return { status: 200, data: {} };
+    });
+    restore = http.restore;
+    wrap(<StandardizeExercisesContent />);
+    fireEvent.click(await screen.findByText("Press Banca"));
+    fireEvent.click(screen.getByText("Press banca"));
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Unificar \(2\)/ }),
+    );
+    await screen.findByText("2 exercises merged into 'Bench press'");
   });
 
   it("still loads the list when the best-effort cleanup request fails", async () => {
