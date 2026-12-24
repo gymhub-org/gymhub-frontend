@@ -905,6 +905,27 @@ export const es = {
   // Exercises page
   "exercises.other": "Otros",
   "exercises.search.toggle": "Buscar en la biblioteca",
+
+  // Sync summaries (built from the counts the backend returns)
+  "calendar.sync.matched": "{n} emparejado(s)",
+  "calendar.sync.calendarUpdated": "{n} actualizado(s) en Calendar",
+  "calendar.sync.rematched": "{n} re-emparejado(s) (datos nuevos)",
+  "calendar.sync.notFound": "{n} sin coincidencia",
+  "calendar.sync.failed": "{n} con error",
+  "calendar.sync.pending": "{n} pendientes (límite de peticiones)",
+  "calendar.sync.added": "{n} actividad(es) añadida(s) al calendario",
+  "calendar.sync.healthSummary": "Sincronización de salud: {parts}.",
+  "calendar.sync.activitiesSummary":
+    "Sincronización de actividades de salud: {parts}.",
+  "calendar.import.full":
+    "Se sincronizaron {n} entrenamientos desde Google Calendar (completa).",
+  "calendar.import.incremental":
+    "Se sincronizaron {n} entrenamientos desde Google Calendar (incremental).",
+  "calendar.import.deleted": "({n} entrenamientos huérfanos eliminados)",
+  "calendar.import.kept":
+    "({n} se dejaron sin cambios: líneas de ejercicio no reconocidas en el evento)",
+  "standardize.merged":
+    "Se unificaron {merged} ejercicios en «{name}». Se actualizaron {workouts} entrenamientos.",
 } as const;
 
 export type MessageKey = keyof typeof es;

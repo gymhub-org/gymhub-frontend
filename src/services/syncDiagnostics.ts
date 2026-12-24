@@ -1,5 +1,5 @@
 import axios from "axios";
-import { translateEs, type MessageKey, type Translate } from "../i18n";
+import { type MessageKey, type Translate } from "../i18n";
 
 export type ServerSyncStage =
   | "google_calendar"
@@ -175,7 +175,7 @@ export function prioritizeDiagnostics(
 
 export function syncDiagnosticMessage(
   diagnostic: SyncDiagnostic,
-  t: Translate = translateEs,
+  t: Translate,
 ): string {
   const reference = ` ${t("sync.reference", { id: diagnostic.correlationId })}`;
   const message = (key: MessageKey) => `${t(key)}${reference}`;

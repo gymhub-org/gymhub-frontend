@@ -887,4 +887,23 @@ export const en: Partial<Record<MessageKey, string>> = {
   // Exercises page
   "exercises.other": "Other",
   "exercises.search.toggle": "Search the library",
+
+  // Sync summaries (built from the counts the backend returns)
+  "calendar.sync.matched": "{n} matched",
+  "calendar.sync.calendarUpdated": "{n} updated in Calendar",
+  "calendar.sync.rematched": "{n} re-matched (new data)",
+  "calendar.sync.notFound": "{n} without a match",
+  "calendar.sync.failed": "{n} failed",
+  "calendar.sync.pending": "{n} pending (rate limit)",
+  "calendar.sync.added": "{n} activity(ies) added to the calendar",
+  "calendar.sync.healthSummary": "Health sync: {parts}.",
+  "calendar.sync.activitiesSummary": "Health activity sync: {parts}.",
+  "calendar.import.full": "Synced {n} workouts from Google Calendar (full).",
+  "calendar.import.incremental":
+    "Synced {n} workouts from Google Calendar (incremental).",
+  "calendar.import.deleted": "({n} orphaned workouts deleted)",
+  "calendar.import.kept":
+    "({n} kept unchanged: unrecognised exercise lines in the event)",
+  "standardize.merged":
+    "Merged {merged} exercises into “{name}”. Updated {workouts} workouts.",
 };

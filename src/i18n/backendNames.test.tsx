@@ -1,3 +1,4 @@
+import { translateEs } from "./index";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { I18nProvider } from "./I18nContext";
@@ -61,12 +62,15 @@ describe("names from the backend", () => {
   });
 
   it("groups a workout's sets under the localized muscle and exercise names", () => {
-    const [group] = groupWorkoutSets([benchSet(true)]);
+    const [group] = groupWorkoutSets([benchSet(true)], translateEs);
     expect(group.name).toBe("Chest");
     expect(group.exercises[0].name).toBe("Bench press");
-    const [fallback] = groupWorkoutSets([
-      { ...benchSet(true), exercise: { id: "e1", name: "dominadas" } },
-    ] as ExerciseSet[]);
+    const [fallback] = groupWorkoutSets(
+      [
+        { ...benchSet(true), exercise: { id: "e1", name: "dominadas" } },
+      ] as ExerciseSet[],
+      translateEs,
+    );
     expect(fallback.name).toBe("Sin grupo");
     expect(fallback.exercises[0].name).toBe("Dominadas");
   });
@@ -82,7 +86,7 @@ describe("names from the backend", () => {
       },
       { exercise_name: "remo", muscle_name: "espalda", count: 2 },
     ];
-    expect(aggregateByMuscle(rows)).toEqual([
+    expect(aggregateByMuscle(rows, translateEs)).toEqual([
       { name: "Chest", count: 3 },
       { name: "Espalda", count: 2 },
     ]);

@@ -1,10 +1,10 @@
 import type { ExerciseFrequency } from "../services/analytics";
 import { localizedName } from "../services/exercise";
-import { translateEs, type Translate } from "../i18n";
+import { type Translate } from "../i18n";
 
 export function aggregateByMuscle(
   data: ExerciseFrequency[],
-  t: Translate = translateEs,
+  t: Translate,
 ): { name: string; count: number }[] {
   const acc = data.reduce((map: Record<string, number>, curr) => {
     const m = curr.muscle_name

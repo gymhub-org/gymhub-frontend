@@ -1,4 +1,4 @@
-import { translateEs, type MessageKey, type Translate } from "../i18n";
+import { type MessageKey, type Translate } from "../i18n";
 
 /**
  * Maps the reason codes the backend sends to `/health-error?reason=<CODE>`
@@ -23,7 +23,7 @@ export const HEALTH_ERROR_FALLBACK_KEY: MessageKey = "healthError.fallback";
 
 export function healthErrorMessage(
   reason: string | null,
-  t: Translate = translateEs,
+  t: Translate,
 ): string {
   if (reason && Object.hasOwn(HEALTH_ERROR_KEYS, reason)) {
     return t(HEALTH_ERROR_KEYS[reason]);

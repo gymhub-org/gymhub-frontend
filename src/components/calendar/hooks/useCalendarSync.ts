@@ -1,3 +1,4 @@
+import { healthSyncSummary } from "../../../utils/syncSummary";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "../../../context/ToastContext";
 import { useT } from "../../../i18n/I18nContext";
@@ -118,19 +119,10 @@ export function useCalendarSync(
         });
         addToast(errMsg, "error", 10000);
       } else {
-        // Prefer the backend's human-readable message when available
-        const bulkMsg = bulkResult?.message;
-        const createMsg = createResult?.message;
-        let displayMsg = "";
-        if (bulkMsg && createMsg) {
-          displayMsg = `${bulkMsg} ${createMsg}`;
-        } else if (bulkMsg) {
-          displayMsg = bulkMsg;
-        } else if (createMsg) {
-          displayMsg = createMsg;
-        } else {
-          displayMsg = t("calendar.syncDone");
-        }
+        // Built from the counts, in the UI language (not the backend's text).
+        const displayMsg =
+          healthSyncSummary(bulkResult, createResult, t) ||
+          t("calendar.syncDone");
         console.log("[Sync OK]", {
           message: displayMsg,
           bulk: bulkResult

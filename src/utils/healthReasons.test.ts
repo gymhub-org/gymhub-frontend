@@ -20,7 +20,7 @@ describe("healthErrorMessage", () => {
       "GOOGLE_HEALTH_REJECTED",
       "GOOGLE_HEALTH_RESPONSE_INVALID",
     ]) {
-      expect(healthErrorMessage(code)).toBe(
+      expect(healthErrorMessage(code, translateEs)).toBe(
         translateEs(HEALTH_ERROR_KEYS[code]),
       );
     }
@@ -34,7 +34,7 @@ describe("healthErrorMessage", () => {
       "<img src=x onerror=alert(1)>",
       "toString",
     ]) {
-      expect(healthErrorMessage(reason)).toBe(
+      expect(healthErrorMessage(reason, translateEs)).toBe(
         translateEs(HEALTH_ERROR_FALLBACK_KEY),
       );
     }

@@ -1,5 +1,6 @@
 import { AxiosError, type AxiosResponse } from "axios";
 import { describe, expect, it } from "vitest";
+import { translateEs } from "../i18n";
 
 import {
   SyncDiagnosticError,
@@ -67,7 +68,9 @@ describe("sync diagnostics", () => {
       retryable: false,
       correlationId: serverId,
     });
-    expect(syncDiagnosticMessage(normalized)).not.toContain("secret");
+    expect(syncDiagnosticMessage(normalized, translateEs)).not.toContain(
+      "secret",
+    );
   });
 
   it("normalizes Google Calendar failures with the backend correlation ID", () => {
@@ -90,8 +93,10 @@ describe("sync diagnostics", () => {
       retryable: true,
       correlationId: serverId,
     });
-    expect(syncDiagnosticMessage(normalized)).toContain("Google Calendar");
-    expect(syncDiagnosticMessage(normalized)).toContain(serverId);
+    expect(syncDiagnosticMessage(normalized, translateEs)).toContain(
+      "Google Calendar",
+    );
+    expect(syncDiagnosticMessage(normalized, translateEs)).toContain(serverId);
   });
 
   it("rejects malformed, HTML, and untrusted backend details", () => {
@@ -140,7 +145,7 @@ describe("sync diagnostics", () => {
       },
     ];
     const primary = prioritizeDiagnostics(diagnostics)!;
-    const message = syncDiagnosticMessage(primary);
+    const message = syncDiagnosticMessage(primary, translateEs);
     expect(primary.stage).toBe("database_persistence");
     expect(message).toContain(localId);
     expect(message).not.toContain("SQL");
@@ -160,18 +165,21 @@ describe("sync diagnostics", () => {
       localId,
     );
     expect(normalized.code).toBe("GOOGLE_HEALTH_REAUTH_REQUIRED");
-    const message = syncDiagnosticMessage(normalized);
+    const message = syncDiagnosticMessage(normalized, translateEs);
     expect(message).toContain("Google Health necesita volver a conectarse");
     expect(message).not.toMatch(/fitbit/i);
   });
 
   it("maps Google Health rate limiting to a neutral message", () => {
-    const message = syncDiagnosticMessage({
-      stage: "health_api",
-      code: "GOOGLE_HEALTH_RATE_LIMITED",
-      retryable: true,
-      correlationId: serverId,
-    });
+    const message = syncDiagnosticMessage(
+      {
+        stage: "health_api",
+        code: "GOOGLE_HEALTH_RATE_LIMITED",
+        retryable: true,
+        correlationId: serverId,
+      },
+      translateEs,
+    );
     expect(message).toContain("límite de peticiones de Google Health");
   });
 
@@ -194,7 +202,7 @@ describe("sync diagnostics", () => {
         localId,
       );
       expect(normalized.code).toBe(code);
-      expect(syncDiagnosticMessage(normalized)).toContain(
+      expect(syncDiagnosticMessage(normalized, translateEs)).toContain(
         "GymHub no pudo procesar",
       );
     }
