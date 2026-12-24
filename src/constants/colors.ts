@@ -18,9 +18,3 @@ export const CHART_COLORS: string[] = [
   "#10b981",
   "#06b6d4",
 ];
-
-export const AZM_ZONES = [
-  { key: "Quema grasa" as const, fill: "#f59e0b" },
-  { key: "Cardio" as const, fill: "#f97316" },
-  { key: "Pico" as const, fill: "#ef4444" },
-] as const;

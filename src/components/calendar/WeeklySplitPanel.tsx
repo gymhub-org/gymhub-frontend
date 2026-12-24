@@ -1,0 +1,114 @@
+import React from "react";
+import { useT } from "../../i18n/I18nContext";
+import type { WeeklyAssignment } from "./types";
+import EventDatePicker from "./EventDatePicker";
+import { SPLITS, type SplitType } from "./eventBuilders";
+interface WeeklySplitPanelProps {
+  splitType: SplitType;
+  onSplitChange: (t: SplitType) => void;
+  assignments: Record<number, WeeklyAssignment>;
+  onAssignmentChange: (i: number, val: WeeklyAssignment) => void;
+}
+
+const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
+  splitType,
+  onSplitChange,
+  assignments,
+  onAssignmentChange,
+}) => {
+  const { t } = useT();
+  const split = SPLITS[splitType];
+  return (
+    <div className="space-y-4">
+      <div>
+        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">
+          {t("calendar.create.splitType")}
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {([3, 4] as SplitType[]).map((n) => (
+            <button
+              key={n}
+              onClick={() => onSplitChange(n)}
+              className={`py-2.5 rounded-2xl text-xs font-black uppercase tracking-widest border transition-all ${
+                splitType === n
+                  ? "bg-primary/15 border-primary/40 text-primary"
+                  : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20"
+              }`}
+            >
+              {t("calendar.create.splitDays", { n })}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-2.5">
+        {split.map((day, i) => {
+          const asgn = assignments[i];
+          if (!asgn) return null;
+          return (
+            <div
+              key={i}
+              className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-4"
+            >
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-5 h-5 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center shrink-0">
+                  <span className="text-[9px] font-black text-primary">
+                    {String.fromCharCode(65 + i)}
+                  </span>
+                </div>
+                <p className="text-[11px] font-black text-white leading-tight">
+                  {t(day.labelKey)}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <p className="text-[8px] font-black text-slate-600 uppercase tracking-widest mb-1.5">
+                    {t("calendar.create.date")}
+                  </p>
+                  <EventDatePicker
+                    value={asgn.date}
+                    onChange={(v) =>
+                      onAssignmentChange(i, { ...asgn, date: v })
+                    }
+                    className="text-xs"
+                  />
+                </div>
+                <div>
+                  <p className="text-[8px] font-black text-slate-600 uppercase tracking-widest mb-1.5">
+                    {t("calendar.create.startTime")}
+                  </p>
+                  <input
+                    type="time"
+                    value={asgn.time}
+                    onChange={(e) =>
+                      onAssignmentChange(i, { ...asgn, time: e.target.value })
+                    }
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-2 py-2 text-xs text-white outline-none focus:border-primary/50"
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="px-3 py-2.5 rounded-xl bg-primary/5 border border-primary/15">
+        <p className="text-[9px] text-slate-400 leading-relaxed">
+          {t("calendar.create.sessionLength")
+            .split(/<\/?b>/)
+            .map((part, i) =>
+              i === 1 ? (
+                <span key={i} className="text-white font-bold">
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default WeeklySplitPanel;
