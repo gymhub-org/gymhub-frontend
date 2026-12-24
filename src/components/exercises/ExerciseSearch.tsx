@@ -204,11 +204,11 @@ const ResultRow: React.FC<{
   muscleName?: string;
   onSelect: (exercise: ExerciseSearchHit) => void;
 }> = ({ hit, muscleName, onSelect }) => {
-  const { t, lower } = useT();
+  const { t } = useT();
   const name = displayName(hit);
   const muscle = muscleName ?? (hit.muscle ? displayName(hit.muscle) : null);
   const alias =
-    hit.matched_name && lower(hit.matched_name) !== lower(name)
+    hit.matched_name && hit.matched_name.toLowerCase() !== name.toLowerCase()
       ? hit.matched_name
       : null;
   return (

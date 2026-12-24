@@ -33,7 +33,7 @@ const MUSCLE_ORDER = [
  * muscle, the selection, the canonical name and the merge call.
  */
 export function useStandardizeExercises() {
-  const { t, lower } = useT();
+  const { t } = useT();
   const [exercises, setExercises] = useState<UniqueExercise[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -107,11 +107,13 @@ export function useStandardizeExercises() {
     if (!activeMuscle) return [];
     const list = grouped[activeMuscle] || [];
     if (!search.trim()) return list;
-    const s = lower(search);
+    const s = search.toLowerCase();
     return list.filter(
-      (ex) => lower(ex.name).includes(s) || lower(displayName(ex)).includes(s),
+      (ex) =>
+        ex.name.toLowerCase().includes(s) ||
+        displayName(ex).toLowerCase().includes(s),
     );
-  }, [grouped, activeMuscle, search, lower]);
+  }, [grouped, activeMuscle, search]);
 
   const selectedExercises = useMemo(
     () => exercises.filter((e) => selectedIds.has(e.id)),
