@@ -170,6 +170,7 @@ const DayDetailModal: React.FC<Props> = ({
                         onClick={() => onEnterEdit(w)}
                         className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
                         title={t("calendar.day.editExercises")}
+                        aria-label={t("calendar.day.editExercises")}
                       >
                         <Pencil size={15} />
                       </button>
@@ -179,6 +180,7 @@ const DayDetailModal: React.FC<Props> = ({
                         onClick={() => startTimeEdit(w)}
                         className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
                         title={t("calendar.day.editTime")}
+                        aria-label={t("calendar.day.editTime")}
                       >
                         <Clock size={15} />
                       </button>
@@ -192,6 +194,7 @@ const DayDetailModal: React.FC<Props> = ({
                             : "hover:bg-white/5 text-slate-500 hover:text-danger"
                         }`}
                         title={t("common.delete")}
+                        aria-label={t("common.delete")}
                       >
                         <Trash2 size={15} />
                       </button>
@@ -203,6 +206,7 @@ const DayDetailModal: React.FC<Props> = ({
                 onClick={handleClose}
                 className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-white ml-1"
                 title={t("common.close")}
+                aria-label={t("common.close")}
               >
                 <X size={18} />
               </button>

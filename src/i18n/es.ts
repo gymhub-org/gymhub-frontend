@@ -134,6 +134,7 @@ export const es = {
   "common.close": "Cerrar",
   "common.delete": "Eliminar",
   "common.edit": "Editar",
+  "common.previous": "Anterior",
   "common.back": "Volver",
   "common.retrying": "Reintentando…",
   "errorState.title": "No se pudieron cargar los datos",

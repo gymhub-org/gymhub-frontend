@@ -129,6 +129,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "common.close": "Close",
   "common.delete": "Delete",
   "common.edit": "Edit",
+  "common.previous": "Previous",
   "common.back": "Back",
   "common.retrying": "Retrying…",
   "errorState.title": "Could not load the data",
