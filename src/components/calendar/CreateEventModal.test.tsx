@@ -75,6 +75,6 @@ describe("CreateEventModal", () => {
     expect(screen.queryByText("Cargando grupos musculares…")).toBeNull();
     failing = false;
     fireEvent.click(screen.getByRole("button", { name: "Reintentar" }));
-    await screen.findByText("pecho");
+    await screen.findByText("Pecho");
   });
 });
