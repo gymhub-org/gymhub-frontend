@@ -25,51 +25,26 @@ import ExerciseRequestSection from "../components/settings/ExerciseRequestSectio
 import FeedbackSection from "../components/settings/FeedbackSection";
 import CreateCalendarForm from "../components/settings/CreateCalendarForm";
 import LanguageSection from "../components/settings/LanguageSection";
-import { CALENDAR_CACHE_KEY } from "../App";
+import { useGoogleCalendars } from "../components/settings/hooks/useGoogleCalendars";
 
 const Settings: React.FC = () => {
   const { user, logout, refreshUser } = useAuth();
   const { addToast } = useToast();
   const { t } = useT();
 
-  const [calendars, setCalendars] = useState<any[]>([]);
-  const [loadingCalendars, setLoadingCalendars] = useState(false);
-  const [calendarError, setCalendarError] = useState<string | null>(null);
+  const {
+    calendars,
+    selectedCalendar,
+    loading: loadingCalendars,
+    error: calendarError,
+    reload: fetchCalendars,
+    select: selectCalendar,
+    create: handleCreateCalendar,
+  } = useGoogleCalendars();
   const [isCalendarListOpen, setIsCalendarListOpen] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [heightInput, setHeightInput] = useState("");
   const [heightSaving, setHeightSaving] = useState(false);
-
-  const fetchCalendars = async () => {
-    setLoadingCalendars(true);
-    setCalendarError(null);
-    try {
-      const data = await workoutService.getCalendars();
-      setCalendars(data);
-
-      const alreadySelected = data.some((c: any) => c.selected);
-      if (!alreadySelected) {
-        const cached = localStorage.getItem(CALENDAR_CACHE_KEY);
-        const cachedExists = cached && data.some((c: any) => c.id === cached);
-        if (cachedExists) {
-          await workoutService.setCalendar(cached!);
-          const updated = await workoutService.getCalendars();
-          setCalendars(updated);
-          await refreshUser();
-        }
-      }
-    } catch (err: any) {
-      setCalendarError(
-        err.response?.data?.detail || t("settings.calendarsError"),
-      );
-    } finally {
-      setLoadingCalendars(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchCalendars();
-  }, []);
 
   useEffect(() => {
     if (user?.height_cm != null) setHeightInput(String(user.height_cm));
@@ -94,24 +69,7 @@ const Settings: React.FC = () => {
   };
 
   const handleSetCalendar = async (id: string) => {
-    try {
-      await workoutService.setCalendar(id);
-      localStorage.setItem(CALENDAR_CACHE_KEY, id);
-      await fetchCalendars();
-      setIsCalendarListOpen(false);
-      addToast(t("settings.calendar.configured"), "success");
-    } catch {
-      addToast(t("settings.calendar.configureError"), "error");
-    }
-  };
-
-  const handleCreateCalendar = async (name: string) => {
-    const created = await workoutService.createCalendar(name);
-    await workoutService.setCalendar(created.id);
-    localStorage.setItem(CALENDAR_CACHE_KEY, created.id);
-    await fetchCalendars();
-    await refreshUser();
-    addToast("Calendario creado y configurado", "success");
+    if (await selectCalendar(id)) setIsCalendarListOpen(false);
   };
 
   const handleSyncAll = async () => {
@@ -129,8 +87,6 @@ const Settings: React.FC = () => {
       setIsSyncing(false);
     }
   };
-
-  const selectedCalendar = calendars.find((c) => c.selected);
 
   return (
     <div className="max-w-5xl mx-auto space-y-8">

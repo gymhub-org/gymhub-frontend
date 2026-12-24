@@ -28,6 +28,7 @@ export const es = {
     "Puedes registrar entrenamientos sin conectarlo.",
   "settings.calendar.active": "Calendario activo",
   "settings.calendar.select": "Seleccionar Calendario",
+  "settings.calendar.created": "Calendario creado y configurado",
   "settings.calendar.configured": "Calendario configurado correctamente",
   "settings.calendar.configureError": "Error al configurar el calendario",
   "settings.calendar.syncHistory": "Sincronizar Histórico",

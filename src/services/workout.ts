@@ -200,6 +200,14 @@ export interface SyncCardioResult {
   already_synced: number;
 }
 
+/** A Google Calendar of the user; `selected` marks the one GymHub writes to. */
+export interface GoogleCalendar {
+  id: string;
+  summary: string;
+  selected: boolean;
+  [key: string]: unknown;
+}
+
 export const workoutService = {
   getWorkouts: async (
     startDate?: string,
@@ -278,8 +286,8 @@ export const workoutService = {
     );
     return response.data;
   },
-  getCalendars: async (): Promise<any[]> => {
-    const response = await api.get<any[]>("/workouts/calendars");
+  getCalendars: async (): Promise<GoogleCalendar[]> => {
+    const response = await api.get<GoogleCalendar[]>("/workouts/calendars");
     return response.data;
   },
   setCalendar: async (calendarId: string): Promise<{ message: string }> => {
