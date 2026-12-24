@@ -48,11 +48,9 @@ export function useStandardizeExercises() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    // Cleanup is best effort: a failure must not stop the list from loading.
-    api
-      .post("/exercises/cleanup-unused")
-      .catch(() => {})
-      .then(() => fetchExercises());
+    // Opening the screen only reads. It must never write: an automatic
+    // cleanup call here once deleted catalog exercises when an admin opened it.
+    fetchExercises();
   }, []);
 
   const fetchExercises = async () => {

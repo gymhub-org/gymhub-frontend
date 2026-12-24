@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -11,22 +11,43 @@ import { ToastProvider } from "./context/ToastContext";
 import { I18nProvider } from "./i18n/I18nContext";
 import Layout from "./components/Layout";
 import BackendWakeup from "./components/BackendWakeup";
-import Analytics from "./pages/Analytics";
 import Login from "./pages/Login";
-import Workouts from "./pages/Workouts";
-import Calendar from "./pages/Calendar";
-import Settings from "./pages/Settings";
-import Exercises from "./pages/Exercises";
-import { HealthSuccess, HealthError } from "./pages/HealthResult";
-import HealthPage from "./pages/HealthPage";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsOfService from "./pages/TermsOfService";
 import { config } from "./config";
+
+// Every page except the sign-in is split out: the first paint only pays for
+// the shell, and each route downloads its own chunk on first visit.
+const Analytics = lazy(() => import("./pages/Analytics"));
+const Workouts = lazy(() => import("./pages/Workouts"));
+const Calendar = lazy(() => import("./pages/Calendar"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Exercises = lazy(() => import("./pages/Exercises"));
+const HealthPage = lazy(() => import("./pages/HealthPage"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const HealthSuccess = lazy(() =>
+  import("./pages/HealthResult").then((m) => ({ default: m.HealthSuccess })),
+);
+const HealthError = lazy(() =>
+  import("./pages/HealthResult").then((m) => ({ default: m.HealthError })),
+);
 
 import "./App.css";
 import { useT } from "./i18n/I18nContext";
 
 export const CALENDAR_CACHE_KEY = "gymhub_selected_calendar_id";
+
+/** Shown while a route chunk downloads; keeps the shell (Layout) mounted. */
+const RouteFallback: React.FC = () => {
+  const { t } = useT();
+  return (
+    <div
+      role="status"
+      className="flex items-center justify-center py-24 text-slate-500 text-sm"
+    >
+      {t("common.loading")}
+    </div>
+  );
+};
 
 export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -47,81 +68,87 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
   }
 
   // A Calendar is optional: it is connected from Settings, never required here.
-  return <Layout>{children}</Layout>;
+  return (
+    <Layout>
+      <Suspense fallback={<RouteFallback />}>{children}</Suspense>
+    </Layout>
+  );
 };
 
 export const AppRoutes: React.FC = () => {
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/privacy" element={<PrivacyPolicy />} />
-      <Route path="/terms" element={<TermsOfService />} />
-      <Route
-        path="/"
-        element={
-          <ProtectedRoute>
-            <Analytics />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/workouts"
-        element={
-          <ProtectedRoute>
-            <Workouts />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/calendar"
-        element={
-          <ProtectedRoute>
-            <Calendar />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/settings"
-        element={
-          <ProtectedRoute>
-            <Settings />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/ejercicios"
-        element={
-          <ProtectedRoute>
-            <Exercises />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/salud"
-        element={
-          <ProtectedRoute>
-            <HealthPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/health-success"
-        element={
-          <ProtectedRoute>
-            <HealthSuccess />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/health-error"
-        element={
-          <ProtectedRoute>
-            <HealthError />
-          </ProtectedRoute>
-        }
-      />
-      <Route path="*" element={<Navigate to="/" />} />
-    </Routes>
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsOfService />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <Analytics />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/workouts"
+          element={
+            <ProtectedRoute>
+              <Workouts />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/calendar"
+          element={
+            <ProtectedRoute>
+              <Calendar />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <Settings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ejercicios"
+          element={
+            <ProtectedRoute>
+              <Exercises />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/salud"
+          element={
+            <ProtectedRoute>
+              <HealthPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/health-success"
+          element={
+            <ProtectedRoute>
+              <HealthSuccess />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/health-error"
+          element={
+            <ProtectedRoute>
+              <HealthError />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </Suspense>
   );
 };
 
