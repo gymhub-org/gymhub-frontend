@@ -4,6 +4,7 @@ import {
   PRIMARY_STYLE,
   SECONDARY_STYLE,
   buildFigureData,
+  type FigureSize,
   type FigureView,
 } from "./muscleFigureMap";
 
@@ -21,7 +22,27 @@ const DEFAULT_LABELS: Record<string, string> = {
   cardio: "cardio",
 };
 
+export interface FigureText {
+  primary: string;
+  secondary: string;
+  front: string;
+  back: string;
+  viewGroup: string;
+  none: string;
+}
+
+const ENGLISH_TEXT: FigureText = {
+  primary: "Primary",
+  secondary: "Secondary",
+  front: "Front",
+  back: "Back",
+  viewGroup: "Figure view",
+  none: "No muscles",
+};
+
 interface Props {
+  /** Static texts; English by default. */
+  text?: FigureText;
   /** Muscle slugs worked as the main target. */
   primary: string[];
   /** Muscle slugs worked as support; a slug that is also primary is ignored. */
@@ -29,6 +50,7 @@ interface Props {
   /** Names to show per slug (translated); falls back to the slug. */
   labels?: Record<string, string>;
   initialView?: FigureView;
+  size?: FigureSize;
 }
 
 const unique = (items: string[]) => [...new Set(items)];
@@ -43,6 +65,8 @@ const MuscleFigure: React.FC<Props> = ({
   secondary = [],
   labels = {},
   initialView = "front",
+  size = "md",
+  text = ENGLISH_TEXT,
 }) => {
   const [view, setView] = useState<FigureView>(initialView);
 
@@ -59,8 +83,10 @@ const MuscleFigure: React.FC<Props> = ({
   const name = (slug: string) => labels[slug] ?? DEFAULT_LABELS[slug] ?? slug;
   const names = (slugs: string[]) => slugs.map(name).join(", ");
   const sentence = [
-    primaryList.length > 0 ? `Primary: ${names(primaryList)}.` : null,
-    secondaryList.length > 0 ? `Secondary: ${names(secondaryList)}.` : null,
+    primaryList.length > 0 ? `${text.primary}: ${names(primaryList)}.` : null,
+    secondaryList.length > 0
+      ? `${text.secondary}: ${names(secondaryList)}.`
+      : null,
   ]
     .filter(Boolean)
     .join(" ");
@@ -69,15 +95,15 @@ const MuscleFigure: React.FC<Props> = ({
     <div className="flex flex-col items-center gap-3">
       <div
         role="img"
-        aria-label={sentence || "No muscles"}
+        aria-label={sentence || text.none}
         data-testid="muscle-figure"
       >
         <div aria-hidden="true">
-          <FigureBody data={data} view={view} />
+          <FigureBody data={data} view={view} size={size} />
         </div>
       </div>
 
-      <div role="group" aria-label="Figure view" className="flex gap-1.5">
+      <div role="group" aria-label={text.viewGroup} className="flex gap-1.5">
         {(["front", "back"] as const).map((v) => (
           <button
             key={v}
@@ -90,7 +116,7 @@ const MuscleFigure: React.FC<Props> = ({
                 : "bg-white/5 border-white/10 text-slate-500 hover:text-white"
             }`}
           >
-            {v === "front" ? "Front" : "Back"}
+            {v === "front" ? text.front : text.back}
           </button>
         ))}
       </div>
@@ -106,7 +132,9 @@ const MuscleFigure: React.FC<Props> = ({
                 border: `${PRIMARY_STYLE.strokeWidth}px solid ${PRIMARY_STYLE.stroke}`,
               }}
             />
-            <span>Primary: {names(primaryList)}</span>
+            <span>
+              {text.primary}: {names(primaryList)}
+            </span>
           </p>
         )}
         {secondaryList.length > 0 && (
@@ -119,7 +147,9 @@ const MuscleFigure: React.FC<Props> = ({
                 border: `${SECONDARY_STYLE.strokeWidth}px solid ${SECONDARY_STYLE.stroke}`,
               }}
             />
-            <span>Secondary: {names(secondaryList)}</span>
+            <span>
+              {text.secondary}: {names(secondaryList)}
+            </span>
           </p>
         )}
       </div>

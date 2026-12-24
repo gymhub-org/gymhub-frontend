@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AlertCircle, Dumbbell, Play, Trophy, Video, X } from "lucide-react";
 import { useExerciseModal } from "../context/ExerciseModalContext";
+import ExerciseDetail from "./exercises/ExerciseDetail";
 import { SkeletonBlock } from "./ui/Skeleton";
 import { safeHttpsUrl, safeImageUrl, youtubeEmbedId } from "../utils/url";
 
@@ -56,7 +57,7 @@ const ExerciseModal: React.FC = () => {
             className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 pointer-events-none"
           >
             <div
-              className="glass-card w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-b-none sm:rounded-2xl pointer-events-auto"
+              className="glass-card w-full sm:max-w-4xl max-h-[90vh] overflow-y-auto rounded-b-none sm:rounded-2xl pointer-events-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Title bar */}
@@ -94,8 +95,13 @@ const ExerciseModal: React.FC = () => {
                 </button>
               </div>
 
-              {/* Media */}
-              <div className="p-5">
+              {/* Detail: muscles, info, instructions */}
+              <div className="p-5 pb-0">
+                <ExerciseDetail key={modalInfo.id} exerciseId={modalInfo.id} />
+              </div>
+
+              {/* Media: same card style as the detail above */}
+              <div className="m-5 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
                 {mediaState === "loading" ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <SkeletonBlock className="h-48 rounded-2xl" />
