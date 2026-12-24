@@ -1,4 +1,5 @@
 import React from "react";
+import { staggerDelay } from "../../constants/motion";
 import { motion } from "framer-motion";
 import { Workout } from "../../services/workout";
 import WorkoutCardHeader from "./WorkoutCardHeader";
@@ -19,7 +20,7 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({
     key={workout.id}
     initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: index * 0.04 }}
+    transition={{ delay: staggerDelay(index) }}
     className={`p-5 transition-all group relative overflow-hidden ${
       isUpcoming
         ? "upcoming-card hover:border-primary/40"

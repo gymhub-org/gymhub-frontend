@@ -5,8 +5,8 @@ export const MUSCLE_COLORS: Record<string, string> = {
   hombro: "#10b981",
   brazo: "#f59e0b",
   abdomen: "#ec4899",
-  "glúteo": "#06b6d4",
-  "glúte": "#06b6d4",
+  glúteo: "#06b6d4",
+  glúte: "#06b6d4",
 };
 
 export const CHART_COLORS: string[] = [

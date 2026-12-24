@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import Reveal from "../components/ui/Reveal";
 import { RefreshCw } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import PeriodSelector from "../components/ui/PeriodSelector";
@@ -97,63 +98,65 @@ const HealthPage: React.FC = () => {
         </div>
       </div>
 
-      {loading ? (
-        <div className="space-y-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="glass-card h-16 animate-pulse rounded-2xl"
-            />
-          ))}
-        </div>
-      ) : error ? (
-        <ErrorState
-          message={t("health.page.loadError")}
-          onRetry={reload}
-          retrying={loading}
-        />
-      ) : !hasData ? (
-        <div className="glass-card p-10 text-center">
-          <p className="text-white font-black text-lg mb-2">
-            {t("health.page.empty")}
-          </p>
-          <p className="text-slate-500 text-sm mb-6">
-            {!syncStatus?.has_data
-              ? t("health.page.importHistory")
-              : t("health.page.widen")}
-          </p>
-          {!syncStatus?.has_data && (
-            <button
-              onClick={handleManualSync}
-              disabled={manualSyncing || autoSyncing}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg font-bold transition-colors"
-            >
-              <RefreshCw
-                size={16}
-                className={manualSyncing ? "animate-spin" : ""}
+      <Reveal loading={loading}>
+        {loading ? (
+          <div className="space-y-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="glass-card h-16 animate-pulse rounded-2xl"
               />
-              {manualSyncing
-                ? t("health.page.syncing")
-                : t("health.page.syncNow")}
-            </button>
-          )}
-        </div>
-      ) : (
-        <>
-          <HealthKpiCards
-            currentDaily={currentDaily}
-            prevDaily={prevDaily}
-            currentSleep={currentSleep}
-            prevSleep={prevSleep}
+            ))}
+          </div>
+        ) : error ? (
+          <ErrorState
+            message={t("health.page.loadError")}
+            onRetry={reload}
+            retrying={loading}
           />
+        ) : !hasData ? (
+          <div className="glass-card p-10 text-center">
+            <p className="text-white font-black text-lg mb-2">
+              {t("health.page.empty")}
+            </p>
+            <p className="text-slate-500 text-sm mb-6">
+              {!syncStatus?.has_data
+                ? t("health.page.importHistory")
+                : t("health.page.widen")}
+            </p>
+            {!syncStatus?.has_data && (
+              <button
+                onClick={handleManualSync}
+                disabled={manualSyncing || autoSyncing}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg font-bold transition-colors"
+              >
+                <RefreshCw
+                  size={16}
+                  className={manualSyncing ? "animate-spin" : ""}
+                />
+                {manualSyncing
+                  ? t("health.page.syncing")
+                  : t("health.page.syncNow")}
+              </button>
+            )}
+          </div>
+        ) : (
+          <>
+            <HealthKpiCards
+              currentDaily={currentDaily}
+              prevDaily={prevDaily}
+              currentSleep={currentSleep}
+              prevSleep={prevSleep}
+            />
 
-          <ActivityCharts data={currentDaily} />
+            <ActivityCharts data={currentDaily} />
 
-          <SleepCharts data={currentSleep} />
+            <SleepCharts data={currentSleep} />
 
-          <WeightSection />
-        </>
-      )}
+            <WeightSection />
+          </>
+        )}
+      </Reveal>
     </div>
   );
 };

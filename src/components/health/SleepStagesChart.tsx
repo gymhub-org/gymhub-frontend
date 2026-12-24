@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   BarChart,
   Bar,
@@ -20,6 +21,7 @@ interface Props {
 
 const SleepStagesChart: React.FC<Props> = ({ data }) => {
   const { t, shortDate, locale } = useT();
+  const chartAnimation = useChartAnimation();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -85,6 +87,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
               }}
             />
             <Bar
+              {...chartAnimation}
               dataKey="profundo"
               name={t("health.sleep.deep")}
               stackId="s"
@@ -93,6 +96,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
               maxBarSize={36}
             />
             <Bar
+              {...chartAnimation}
               dataKey="ligero"
               name={t("health.sleep.light")}
               stackId="s"
@@ -101,6 +105,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
               maxBarSize={36}
             />
             <Bar
+              {...chartAnimation}
               dataKey="rem"
               name={t("health.sleep.rem")}
               stackId="s"
@@ -109,6 +114,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
               maxBarSize={36}
             />
             <Bar
+              {...chartAnimation}
               dataKey="despierto"
               name={t("health.sleep.wake")}
               stackId="s"

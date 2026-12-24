@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useMemo } from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   Area,
   AreaChart,
@@ -16,11 +17,16 @@ import { useT } from "../../i18n/I18nContext";
 /** Weight (and body fat, when logged) over the selected period. */
 const WeightChart: React.FC<{ logs: WeightLogEntry[] }> = ({ logs }) => {
   const { t, shortDate } = useT();
-  const chartData = logs.map((l) => ({
-    date: fmtDate(l.date, shortDate),
-    weight: l.weight_kg,
-    fat: l.body_fat_pct ?? undefined,
-  }));
+  const chartAnimation = useChartAnimation();
+  const chartData = useMemo(
+    () =>
+      logs.map((l) => ({
+        date: fmtDate(l.date, shortDate),
+        weight: l.weight_kg,
+        fat: l.body_fat_pct ?? undefined,
+      })),
+    [logs, shortDate],
+  );
   const xInterval = xTickInterval(chartData.length);
   const hasFat = logs.some((l) => l.body_fat_pct != null);
 
@@ -95,6 +101,7 @@ const WeightChart: React.FC<{ logs: WeightLogEntry[] }> = ({ logs }) => {
               }
             />
             <Area
+              {...chartAnimation}
               yAxisId="weight"
               type="monotone"
               dataKey="weight"
@@ -106,6 +113,7 @@ const WeightChart: React.FC<{ logs: WeightLogEntry[] }> = ({ logs }) => {
             />
             {hasFat && (
               <Area
+                {...chartAnimation}
                 yAxisId="fat"
                 type="monotone"
                 dataKey="fat"

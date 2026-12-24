@@ -1,4 +1,6 @@
 import React, { useMemo } from "react";
+import Reveal from "../ui/Reveal";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   BarChart,
   Bar,
@@ -39,6 +41,7 @@ interface Props {
 
 const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
   const { t, decimal } = useT();
+  const chartAnimation = useChartAnimation();
   const { pivotData, muscles, storedByLabel } = useMemo(() => {
     // Bars are named in the user's language; colours are keyed by the stored name.
     const stored: Record<string, string> = {};
@@ -87,76 +90,79 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
         </div>
       </div>
 
-      {loading ? (
-        <SkeletonChartArea height="h-[220px]" />
-      ) : pivotData.length === 0 ? (
-        <div className="h-[220px] flex items-center justify-center text-slate-600 text-sm">
-          {t("analytics.balance.empty")}
-        </div>
-      ) : (
-        <div className="h-[220px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={pivotData}>
-              <CartesianGrid
-                strokeDasharray="5 5"
-                stroke="rgba(255,255,255,0.04)"
-                vertical={false}
-              />
-              <XAxis
-                dataKey="week"
-                stroke={AXIS_TICK_STYLE.fill}
-                fontSize={AXIS_TICK_STYLE.fontSize}
-                fontWeight={AXIS_TICK_STYLE.fontWeight}
-                axisLine={false}
-                tickLine={false}
-                interval={xInterval}
-                tickFormatter={(w: string) => formatWeek(w, t)}
-              />
-              <YAxis
-                stroke={AXIS_TICK_STYLE.fill}
-                fontSize={AXIS_TICK_STYLE.fontSize}
-                fontWeight={AXIS_TICK_STYLE.fontWeight}
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={(v: number) => fmtVolume(v, decimal)}
-                width={42}
-              />
-              <Tooltip
-                {...CHART_TOOLTIP_CONFIG}
-                formatter={(v: unknown, name: unknown) => [
-                  typeof v === "number" ? fmtVolume(v, decimal) : String(v),
-                  String(name),
-                ]}
-              />
-              <Legend
-                wrapperStyle={{ paddingTop: 16 }}
-                formatter={(value) => (
-                  <span
-                    style={{
-                      color: "#64748b",
-                      fontWeight: "bold",
-                      fontSize: 10,
-                    }}
-                  >
-                    {value}
-                  </span>
-                )}
-              />
-              {muscles.map((m, i) => (
-                <Bar
-                  key={m}
-                  dataKey={m}
-                  stackId="a"
-                  fill={getColor(m, i)}
-                  radius={
-                    i === muscles.length - 1 ? [4, 4, 0, 0] : [0, 0, 0, 0]
-                  }
+      <Reveal loading={loading}>
+        {loading ? (
+          <SkeletonChartArea height="h-[220px]" />
+        ) : pivotData.length === 0 ? (
+          <div className="h-[220px] flex items-center justify-center text-slate-600 text-sm">
+            {t("analytics.balance.empty")}
+          </div>
+        ) : (
+          <div className="h-[220px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={pivotData}>
+                <CartesianGrid
+                  strokeDasharray="5 5"
+                  stroke="rgba(255,255,255,0.04)"
+                  vertical={false}
                 />
-              ))}
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      )}
+                <XAxis
+                  dataKey="week"
+                  stroke={AXIS_TICK_STYLE.fill}
+                  fontSize={AXIS_TICK_STYLE.fontSize}
+                  fontWeight={AXIS_TICK_STYLE.fontWeight}
+                  axisLine={false}
+                  tickLine={false}
+                  interval={xInterval}
+                  tickFormatter={(w: string) => formatWeek(w, t)}
+                />
+                <YAxis
+                  stroke={AXIS_TICK_STYLE.fill}
+                  fontSize={AXIS_TICK_STYLE.fontSize}
+                  fontWeight={AXIS_TICK_STYLE.fontWeight}
+                  axisLine={false}
+                  tickLine={false}
+                  tickFormatter={(v: number) => fmtVolume(v, decimal)}
+                  width={42}
+                />
+                <Tooltip
+                  {...CHART_TOOLTIP_CONFIG}
+                  formatter={(v: unknown, name: unknown) => [
+                    typeof v === "number" ? fmtVolume(v, decimal) : String(v),
+                    String(name),
+                  ]}
+                />
+                <Legend
+                  wrapperStyle={{ paddingTop: 16 }}
+                  formatter={(value) => (
+                    <span
+                      style={{
+                        color: "#64748b",
+                        fontWeight: "bold",
+                        fontSize: 10,
+                      }}
+                    >
+                      {value}
+                    </span>
+                  )}
+                />
+                {muscles.map((m, i) => (
+                  <Bar
+                    {...chartAnimation}
+                    key={m}
+                    dataKey={m}
+                    stackId="a"
+                    fill={getColor(m, i)}
+                    radius={
+                      i === muscles.length - 1 ? [4, 4, 0, 0] : [0, 0, 0, 0]
+                    }
+                  />
+                ))}
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+      </Reveal>
     </motion.div>
   );
 };

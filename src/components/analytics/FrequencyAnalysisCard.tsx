@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import Reveal from "../ui/Reveal";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   BarChart,
   Bar,
@@ -29,6 +31,7 @@ import { useT } from "../../i18n/I18nContext";
 
 const FrequencyAnalysisCard: React.FC = () => {
   const { t, locale } = useT();
+  const chartAnimation = useChartAnimation();
   const [frequency, setFrequency] = useState<ExerciseFrequency[]>([]);
   const [frequencyDays, setFrequencyDays] = useState(30);
   const [viewType, setViewType] = useState<"muscle" | "exercise">("muscle");
@@ -99,131 +102,141 @@ const FrequencyAnalysisCard: React.FC = () => {
         </div>
       </div>
 
-      {loading ? (
-        <SkeletonChartArea height="h-[400px]" />
-      ) : error ? (
-        <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-2xl">
-          <AlertCircle size={28} className="text-red-500/50" />
-          <p className="text-slate-500 text-sm">
-            {t("analytics.frequency.error")}
-          </p>
-          <button
-            onClick={() => load(frequencyDays)}
-            className="text-xs text-primary hover:underline font-semibold"
-          >
-            {t("common.retry")}
-          </button>
-        </div>
-      ) : chartData.length === 0 ? (
-        <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-white/[0.06] rounded-2xl">
-          <BarChart2 size={28} className="text-slate-700" />
-          <p className="text-slate-500 text-sm">
-            {t("analytics.frequency.empty")}
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div className="h-[400px] w-full mt-4">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} layout="vertical">
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="#ffffff05"
-                  horizontal={false}
-                />
-                <XAxis type="number" hide />
-                <YAxis
-                  dataKey="name"
-                  type="category"
-                  stroke={AXIS_TICK_STYLE.fill}
-                  fontSize={AXIS_TICK_STYLE.fontSize}
-                  fontWeight={AXIS_TICK_STYLE.fontWeight}
-                  axisLine={false}
-                  tickLine={false}
-                  width={140}
-                />
-                <Tooltip
-                  cursor={{ fill: "rgba(255,255,255,0.02)" }}
-                  {...CHART_TOOLTIP_CONFIG}
-                />
-                <Bar dataKey="count" radius={[0, 8, 8, 0]} barSize={25}>
-                  {chartData.map((_, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={CHART_COLORS[index % CHART_COLORS.length]}
-                    />
-                  ))}
-                  <LabelList
-                    dataKey="count"
-                    position="right"
-                    formatter={(v: unknown) => {
-                      const num = typeof v === "number" ? v : 0;
-                      const total = chartData.reduce((s, d) => s + d.count, 0);
-                      return total > 0
-                        ? `${Math.round((num / total) * 100)}%`
-                        : "";
-                    }}
-                    style={{
-                      fill: "#64748b",
-                      fontSize: 10,
-                      fontWeight: "bold",
-                    }}
+      <Reveal loading={loading}>
+        {loading ? (
+          <SkeletonChartArea height="h-[400px]" />
+        ) : error ? (
+          <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-2xl">
+            <AlertCircle size={28} className="text-red-500/50" />
+            <p className="text-slate-500 text-sm">
+              {t("analytics.frequency.error")}
+            </p>
+            <button
+              onClick={() => load(frequencyDays)}
+              className="text-xs text-primary hover:underline font-semibold"
+            >
+              {t("common.retry")}
+            </button>
+          </div>
+        ) : chartData.length === 0 ? (
+          <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-white/[0.06] rounded-2xl">
+            <BarChart2 size={28} className="text-slate-700" />
+            <p className="text-slate-500 text-sm">
+              {t("analytics.frequency.empty")}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div className="h-[400px] w-full mt-4">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={chartData} layout="vertical">
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    stroke="#ffffff05"
+                    horizontal={false}
                   />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="bg-black/20 rounded-[2rem] border border-white/5 overflow-hidden">
-            <div className="flex items-center justify-between p-6 border-b border-white/5 bg-white/[0.02]">
-              <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-widest">
-                {viewType === "muscle"
-                  ? t("analytics.frequency.byMuscleGroup")
-                  : t("analytics.frequency.byExerciseTable")}
-              </h4>
-              <span className="text-[10px] font-black text-primary uppercase">
-                {t("analytics.frequency.volumeMetrics")}
-              </span>
-            </div>
-            <div className="max-h-[300px] overflow-y-auto no-scrollbar">
-              <table className="w-full text-left">
-                <thead className="sticky top-0 bg-[#090e1c] z-10">
-                  <tr>
-                    <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest border-b border-white/5">
-                      {t("analytics.frequency.colExercise")}
-                    </th>
-                    <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest text-right border-b border-white/5">
-                      {t("analytics.frequency.colSets")}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5">
-                  {tableRows
-                    .filter(([name]) => name)
-                    .map(([name, count], i) => (
-                      <tr
-                        key={i}
-                        className="hover:bg-white/[0.02] transition-colors group"
-                      >
-                        <td className="px-6 py-4 flex items-center gap-3">
-                          <div
-                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${i < 3 ? "bg-primary" : "bg-slate-700"}`}
-                          />
-                          <span className="text-sm font-bold text-slate-300 group-hover:text-white">
-                            {name}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4 text-right text-sm font-black text-white">
-                          {count}
-                        </td>
-                      </tr>
+                  <XAxis type="number" hide />
+                  <YAxis
+                    dataKey="name"
+                    type="category"
+                    stroke={AXIS_TICK_STYLE.fill}
+                    fontSize={AXIS_TICK_STYLE.fontSize}
+                    fontWeight={AXIS_TICK_STYLE.fontWeight}
+                    axisLine={false}
+                    tickLine={false}
+                    width={140}
+                  />
+                  <Tooltip
+                    cursor={{ fill: "rgba(255,255,255,0.02)" }}
+                    {...CHART_TOOLTIP_CONFIG}
+                  />
+                  <Bar
+                    {...chartAnimation}
+                    dataKey="count"
+                    radius={[0, 8, 8, 0]}
+                    barSize={25}
+                  >
+                    {chartData.map((_, index) => (
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={CHART_COLORS[index % CHART_COLORS.length]}
+                      />
                     ))}
-                </tbody>
-              </table>
+                    <LabelList
+                      dataKey="count"
+                      position="right"
+                      formatter={(v: unknown) => {
+                        const num = typeof v === "number" ? v : 0;
+                        const total = chartData.reduce(
+                          (s, d) => s + d.count,
+                          0,
+                        );
+                        return total > 0
+                          ? `${Math.round((num / total) * 100)}%`
+                          : "";
+                      }}
+                      style={{
+                        fill: "#64748b",
+                        fontSize: 10,
+                        fontWeight: "bold",
+                      }}
+                    />
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="bg-black/20 rounded-[2rem] border border-white/5 overflow-hidden">
+              <div className="flex items-center justify-between p-6 border-b border-white/5 bg-white/[0.02]">
+                <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-widest">
+                  {viewType === "muscle"
+                    ? t("analytics.frequency.byMuscleGroup")
+                    : t("analytics.frequency.byExerciseTable")}
+                </h4>
+                <span className="text-[10px] font-black text-primary uppercase">
+                  {t("analytics.frequency.volumeMetrics")}
+                </span>
+              </div>
+              <div className="max-h-[300px] overflow-y-auto no-scrollbar">
+                <table className="w-full text-left">
+                  <thead className="sticky top-0 bg-[#090e1c] z-10">
+                    <tr>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest border-b border-white/5">
+                        {t("analytics.frequency.colExercise")}
+                      </th>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest text-right border-b border-white/5">
+                        {t("analytics.frequency.colSets")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5">
+                    {tableRows
+                      .filter(([name]) => name)
+                      .map(([name, count], i) => (
+                        <tr
+                          key={i}
+                          className="hover:bg-white/[0.02] transition-colors group"
+                        >
+                          <td className="px-6 py-4 flex items-center gap-3">
+                            <div
+                              className={`w-1.5 h-1.5 rounded-full shrink-0 ${i < 3 ? "bg-primary" : "bg-slate-700"}`}
+                            />
+                            <span className="text-sm font-bold text-slate-300 group-hover:text-white">
+                              {name}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4 text-right text-sm font-black text-white">
+                            {count}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </Reveal>
     </motion.div>
   );
 };

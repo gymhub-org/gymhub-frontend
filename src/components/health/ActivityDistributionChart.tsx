@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   BarChart,
   Bar,
@@ -20,6 +21,7 @@ interface Props {
 
 const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
   const { t, shortDate, locale, decimal } = useT();
+  const chartAnimation = useChartAnimation();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -94,6 +96,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
             />
             <Legend wrapperStyle={{ fontSize: "9px", color: "#94a3b8" }} />
             <Bar
+              {...chartAnimation}
               dataKey="sedentario"
               name={t("health.distribution.sedentary")}
               stackId="a"
@@ -102,6 +105,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
               maxBarSize={36}
             />
             <Bar
+              {...chartAnimation}
               dataKey="ligero"
               name={t("health.distribution.light")}
               stackId="a"
@@ -110,6 +114,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
               maxBarSize={36}
             />
             <Bar
+              {...chartAnimation}
               dataKey="moderado"
               name={t("health.distribution.moderate")}
               stackId="a"
@@ -118,6 +123,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
               maxBarSize={36}
             />
             <Bar
+              {...chartAnimation}
               dataKey="intenso"
               name={t("health.distribution.intense")}
               stackId="a"
