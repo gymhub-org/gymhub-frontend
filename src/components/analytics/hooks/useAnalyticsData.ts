@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { parseISO } from "date-fns";
-import { exerciseService, Exercise } from "../../../services/exercise";
+import type { Exercise } from "../../../services/exercise";
 import {
   analyticsService,
   AnalyticsSummary,
@@ -8,6 +8,7 @@ import {
   MuscleBalancePoint,
   SessionDuration,
   VolumeKind,
+  MaxLift,
 } from "../../../services/analytics";
 import { useT } from "../../../i18n/I18nContext";
 
@@ -21,6 +22,68 @@ interface VolumeTrendDataPoint {
 export type AnalyticsSection =
   "exercises" | "summary" | "frequency" | "volume" | "muscles" | "durations";
 
+/** One card's data: each section loads, fails and retries on its own. */
+interface SectionState<T> {
+  data: T;
+  loading: boolean;
+  failed: boolean;
+}
+
+/**
+ * Loads one section independently of the others. A failed request resets the
+ * data (never stale); a newer load supersedes an older one.
+ */
+function useSection<T>(
+  fetcher: () => Promise<T>,
+  empty: T,
+  deps: readonly unknown[],
+): SectionState<T> {
+  const [state, setState] = useState<SectionState<T>>({
+    data: empty,
+    loading: true,
+    failed: false,
+  });
+  const latest = useRef(fetcher);
+  latest.current = fetcher;
+
+  useEffect(() => {
+    let cancelled = false;
+    setState((prev) => ({ ...prev, loading: true, failed: false }));
+    latest
+      .current()
+      .then((data) => {
+        if (!cancelled) setState({ data, loading: false, failed: false });
+      })
+      .catch(() => {
+        if (!cancelled) setState({ data: empty, loading: false, failed: true });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, deps); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return state;
+}
+
+/**
+ * The weight-progress dropdown lists the exercises the user has actually
+ * logged (from their records), not the whole catalog: it needs a few rows, not
+ * ~700. Records carry no muscle id, so the muscle name stands in for it.
+ */
+export function maxLiftsToExercises(lifts: MaxLift[]): Exercise[] {
+  return lifts.map((l) => ({
+    id: l.exercise_id,
+    name: l.exercise_name,
+    display_name: l.exercise_display_name,
+    muscle_id: l.muscle_name,
+    muscle: {
+      id: l.muscle_name,
+      name: l.muscle_name,
+      display_name: l.muscle_display_name,
+    },
+  }));
+}
+
 interface AnalyticsData {
   exercises: Exercise[];
   summary: AnalyticsSummary | null;
@@ -28,7 +91,10 @@ interface AnalyticsData {
   volumeData: VolumeTrendDataPoint[];
   muscleBalance: MuscleBalancePoint[];
   sessionDurations: SessionDuration[];
+  /** Any section is still loading (the retry button's busy state). */
   loading: boolean;
+  /** Per section: a card shows its skeleton only while its own request runs. */
+  loadingSections: ReadonlySet<AnalyticsSection>;
   /** Every request failed: the whole page is an error. */
   error: boolean;
   /** Sections whose own request failed (their data is reset, never stale). */
@@ -37,101 +103,84 @@ interface AnalyticsData {
 }
 
 export function useAnalyticsData(globalDays: string): AnalyticsData {
-  const [exercises, setExercises] = useState<Exercise[]>([]);
-  const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
-  const [freqData, setFreqData] = useState<WorkoutFrequencyPoint[]>([]);
   const { date: formatDate, locale } = useT();
-  const [rawVolume, setRawVolume] = useState<
-    Omit<VolumeTrendDataPoint, "formattedDate">[]
-  >([]);
+  const [reloadKey, setReloadKey] = useState(0);
+  const days = Number(globalDays);
+  const byPeriod = [days, reloadKey, locale] as const;
+
+  const lifts = useSection(
+    () => analyticsService.getMaxLifts(),
+    [] as MaxLift[],
+    [reloadKey, locale],
+  );
+  const summary = useSection(
+    () => analyticsService.getSummary(days),
+    null as AnalyticsSummary | null,
+    byPeriod,
+  );
+  const freq = useSection(
+    () => analyticsService.getWorkoutFrequency(days),
+    [] as WorkoutFrequencyPoint[],
+    byPeriod,
+  );
+  const volume = useSection(
+    () => analyticsService.getVolumeTrend(days),
+    [] as Omit<VolumeTrendDataPoint, "formattedDate">[],
+    byPeriod,
+  );
+  const muscles = useSection(
+    () => analyticsService.getMuscleBalance(days),
+    [] as MuscleBalancePoint[],
+    byPeriod,
+  );
+  const durations = useSection(
+    () => analyticsService.getSessionDurations(days),
+    [] as SessionDuration[],
+    byPeriod,
+  );
+
+  const exercises = useMemo(
+    () => maxLiftsToExercises(lifts.data),
+    [lifts.data],
+  );
   const volumeData = useMemo<VolumeTrendDataPoint[]>(
     () =>
-      rawVolume.map((d) => ({
+      volume.data.map((d) => ({
         ...d,
         formattedDate: formatDate(parseISO(d.date), "dd MMM"),
       })),
-    [rawVolume, formatDate],
+    [volume.data, formatDate],
   );
-  const [muscleBalance, setMuscleBalance] = useState<MuscleBalancePoint[]>([]);
-  const [sessionDurations, setSessionDurations] = useState<SessionDuration[]>(
-    [],
+
+  const sections: [AnalyticsSection, SectionState<unknown>][] = [
+    ["exercises", lifts],
+    ["summary", summary],
+    ["frequency", freq],
+    ["volume", volume],
+    ["muscles", muscles],
+    ["durations", durations],
+  ];
+  const loadingSections = new Set(
+    sections.filter(([, s]) => s.loading).map(([name]) => name),
   );
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [failed, setFailed] = useState<ReadonlySet<AnalyticsSection>>(
-    new Set(),
+  const failed = new Set(
+    sections.filter(([, s]) => s.failed).map(([name]) => name),
   );
-  const [reloadKey, setReloadKey] = useState(0);
+  // A genuine backend failure rejects every request: that is an error state,
+  // not an empty dashboard.
+  const error = loadingSections.size === 0 && failed.size === sections.length;
 
-  useEffect(() => {
-    let cancelled = false;
-
-    const load = async () => {
-      setLoading(true);
-      setError(false);
-      const days = Number(globalDays);
-      const results = await Promise.allSettled([
-        exerciseService.getExercises(),
-        analyticsService.getSummary(days),
-        analyticsService.getWorkoutFrequency(days),
-        analyticsService.getVolumeTrend(days),
-        analyticsService.getMuscleBalance(days),
-        analyticsService.getSessionDurations(days),
-      ]);
-
-      if (cancelled) return;
-
-      // A genuine backend failure rejects every request: that is an error
-      // state, not an empty dashboard.
-      if (results.every((r) => r.status === "rejected")) {
-        setError(true);
-        setLoading(false);
-        return;
-      }
-
-      // Partial failure: each slice is replaced on every load, so a failed
-      // request clears its data (never stale) and flags only its own card.
-      const [exRes, summaryRes, freqRes, volRes, muscleRes, durRes] = results;
-      const failedNow = new Set<AnalyticsSection>();
-      const apply = <T>(
-        section: AnalyticsSection,
-        res: PromiseSettledResult<T>,
-        set: (v: T) => void,
-        empty: T,
-      ) => {
-        if (res.status === "fulfilled") set(res.value);
-        else {
-          set(empty);
-          failedNow.add(section);
-        }
-      };
-      apply("exercises", exRes, setExercises, []);
-      apply("summary", summaryRes, setSummary, null);
-      apply("frequency", freqRes, setFreqData, []);
-      apply("volume", volRes, setRawVolume, []);
-      apply("muscles", muscleRes, setMuscleBalance, []);
-      apply("durations", durRes, setSessionDurations, []);
-      setFailed(failedNow);
-
-      setLoading(false);
-    };
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [globalDays, reloadKey, locale]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const reload = () => setReloadKey((k) => k + 1);
+  const reload = useCallback(() => setReloadKey((k) => k + 1), []);
 
   return {
     exercises,
-    summary,
-    freqData,
+    summary: summary.data,
+    freqData: freq.data,
     volumeData,
-    muscleBalance,
-    sessionDurations,
-    loading,
+    muscleBalance: muscles.data,
+    sessionDurations: durations.data,
+    loading: loadingSections.size > 0,
+    loadingSections,
     error,
     failed,
     reload,
