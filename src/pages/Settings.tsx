@@ -22,6 +22,7 @@ import HealthConnectionSection from "../components/settings/HealthConnectionSect
 import AdminPanel from "../components/settings/AdminPanel";
 import ExerciseRequestSection from "../components/settings/ExerciseRequestSection";
 import FeedbackSection from "../components/settings/FeedbackSection";
+import CreateCalendarForm from "../components/settings/CreateCalendarForm";
 import LanguageSection from "../components/settings/LanguageSection";
 import { CALENDAR_CACHE_KEY } from "../App";
 
@@ -98,6 +99,15 @@ const Settings: React.FC = () => {
     } catch {
       addToast("Error al configurar el calendario", "error");
     }
+  };
+
+  const handleCreateCalendar = async (name: string) => {
+    const created = await workoutService.createCalendar(name);
+    await workoutService.setCalendar(created.id);
+    localStorage.setItem(CALENDAR_CACHE_KEY, created.id);
+    await fetchCalendars();
+    await refreshUser();
+    addToast("Calendario creado y configurado", "success");
   };
 
   const handleSyncAll = async () => {
@@ -310,6 +320,10 @@ const Settings: React.FC = () => {
               </div>
             )}
           </div>
+
+          {!calendarError && !loadingCalendars && (
+            <CreateCalendarForm onCreate={handleCreateCalendar} />
+          )}
 
           <button
             onClick={handleSyncAll}
