@@ -189,7 +189,8 @@ const Exercises: React.FC = () => {
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: groupIdx * 0.05 + exIdx * 0.02 }}
                     >
-                      <div
+                      <button
+                        type="button"
                         onClick={() =>
                           openExerciseModal({
                             id: ex.id,
@@ -200,33 +201,33 @@ const Exercises: React.FC = () => {
                             pr,
                           })
                         }
-                        className="glass-card p-4 flex items-center gap-4 cursor-pointer hover:border-white/15 transition-all group"
+                        className="glass-card p-4 flex items-center gap-4 cursor-pointer hover:border-white/15 transition-all group w-full text-left"
                       >
                         <div className="w-9 h-9 bg-white/[0.04] rounded-xl flex items-center justify-center text-slate-500 border border-white/8 shrink-0 group-hover:border-white/15 transition-all">
                           <Dumbbell size={14} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-bold text-white first-letter:uppercase leading-tight truncate">
+                          <span className="block text-sm font-bold text-white first-letter:uppercase leading-tight truncate">
                             {displayName(ex)}
-                          </p>
+                          </span>
                           {pr ? (
                             <div className="flex items-center gap-1 mt-0.5">
                               <Trophy
                                 size={9}
                                 className="text-primary shrink-0"
                               />
-                              <p className="text-[10px] text-slate-500">
+                              <span className="block text-[10px] text-slate-500">
                                 {pr.max_value}{" "}
                                 {measurementLabel(pr.measurement, t)}
-                              </p>
+                              </span>
                             </div>
                           ) : (
-                            <p className="text-[10px] text-slate-600 mt-0.5">
+                            <span className="block text-[10px] text-slate-600 mt-0.5">
                               {t("exercises.noRecord")}
-                            </p>
+                            </span>
                           )}
                         </div>
-                      </div>
+                      </button>
                     </motion.div>
                   );
                 })}

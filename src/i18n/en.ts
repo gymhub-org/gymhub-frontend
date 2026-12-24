@@ -197,6 +197,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "analytics.balance.empty": "No data in this period",
   "analytics.page.title": "Performance Analysis",
   "analytics.page.subtitle": "Data-driven training intelligence",
+  "analytics.page.sectionError": "Could not load this section",
   "analytics.page.loadError":
     "Could not load your analytics. Check your connection and try again.",
   "analytics.page.trends": "Trends",
@@ -438,6 +439,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Upload selected",
 
   // Calendar day detail
+  "calendar.grid.openDay": "Open {date}: {count} sessions",
   "calendar.day.session": "Session",
   "calendar.day.sourceDb": "DB",
   "calendar.day.sourceCalendar": "Calendar",
