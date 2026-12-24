@@ -646,6 +646,8 @@ export const es = {
   "settings.reset.reformatTitle": "Reformatear Google Calendar",
   "settings.reset.reformatBody":
     "Aplica migraciones de BD y reescribe la descripción de todos los eventos del calendario con el formato actual.",
+  "settings.reset.reformatConfirm":
+    "Esto reescribe en Google Calendar la descripción de todos tus eventos. ¿Reformatear el calendario?",
   "settings.reset.reformatting": "Reformateando...",
   "settings.reset.reformat": "Reformatear calendario",
   "settings.reset.reformatError": "Error al reformatear el calendario",

@@ -632,6 +632,8 @@ export const en: Partial<Record<MessageKey, string>> = {
   "settings.reset.reformatTitle": "Reformat Google Calendar",
   "settings.reset.reformatBody":
     "Applies DB migrations and rewrites the description of every calendar event in the current format.",
+  "settings.reset.reformatConfirm":
+    "This rewrites the description of all your events in Google Calendar. Reformat the calendar?",
   "settings.reset.reformatting": "Reformatting...",
   "settings.reset.reformat": "Reformat calendar",
   "settings.reset.reformatError": "Could not reformat the calendar",

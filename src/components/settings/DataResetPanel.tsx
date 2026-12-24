@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { RefreshCw, CalendarSync } from "lucide-react";
+import { CalendarSync } from "lucide-react";
 import { workoutService } from "../../services/workout";
 import { useToast } from "../../context/ToastContext";
 import { useT } from "../../i18n/I18nContext";
+import ConfirmButton from "../ui/ConfirmButton";
 
 const DataResetPanel: React.FC = () => {
   const { addToast } = useToast();
@@ -40,20 +41,19 @@ const DataResetPanel: React.FC = () => {
             {t("settings.reset.reformatBody")}
           </p>
         </div>
-        <button
-          onClick={handleReformatAll}
-          disabled={isReformatting}
-          className="w-full flex items-center justify-center gap-2 bg-primary/10 text-primary border border-primary/20 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary hover:text-white transition-all disabled:opacity-40"
+        <ConfirmButton
+          message={
+            isReformatting
+              ? t("settings.reset.reformatting")
+              : t("settings.reset.reformatConfirm")
+          }
+          onConfirm={handleReformatAll}
+          busy={isReformatting}
+          triggerClassName="w-full flex items-center justify-center gap-2 bg-primary/10 text-primary border border-primary/20 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary hover:text-white transition-all"
         >
-          {isReformatting ? (
-            <RefreshCw size={13} className="animate-spin" />
-          ) : (
-            <CalendarSync size={13} />
-          )}
-          {isReformatting
-            ? t("settings.reset.reformatting")
-            : t("settings.reset.reformat")}
-        </button>
+          <CalendarSync size={13} />
+          {t("settings.reset.reformat")}
+        </ConfirmButton>
       </div>
     </div>
   );
