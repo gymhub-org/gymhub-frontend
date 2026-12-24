@@ -520,6 +520,7 @@ export const es = {
 
   // Calendar: create event
   "calendar.create.selectDate": "Seleccionar fecha",
+  "calendar.create.noMuscles": "Todavía no hay grupos musculares",
   "calendar.create.loadingMuscles": "Cargando grupos musculares…",
   "calendar.create.date": "Fecha",
   "calendar.create.splitType": "Tipo de split",
