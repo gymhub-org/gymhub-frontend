@@ -11,6 +11,11 @@ interface ErrorStateProps {
   onRetry: () => void;
   /** When true, the retry button shows a spinner and is disabled. */
   retrying?: boolean;
+  /**
+   * "card" (default) replaces the whole view; "inline" is a one-line amber
+   * banner for a secondary load that fails while the rest of the view works.
+   */
+  variant?: "card" | "inline";
 }
 
 /**
@@ -24,8 +29,26 @@ const ErrorState: React.FC<ErrorStateProps> = ({
   message,
   onRetry,
   retrying = false,
+  variant = "card",
 }) => {
   const { t } = useT();
+  if (variant === "inline") {
+    return (
+      <div
+        role="alert"
+        className="flex items-center justify-between px-3 py-2 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[10px] font-bold text-amber-400"
+      >
+        <span>{title ?? t("errorState.title")}</span>
+        <button
+          onClick={onRetry}
+          disabled={retrying}
+          className="ml-2 underline hover:text-amber-300 transition-colors shrink-0 disabled:opacity-50"
+        >
+          {t("common.retry")}
+        </button>
+      </div>
+    );
+  }
   return (
     <div className="glass-card p-10 text-center flex flex-col items-center gap-4">
       <div className="w-14 h-14 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center justify-center">

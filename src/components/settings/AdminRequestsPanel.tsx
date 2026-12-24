@@ -51,7 +51,7 @@ const AdminRequestsPanel: React.FC = () => {
     exerciseService
       .getMuscles()
       .then(setMuscles)
-      .catch(() => {});
+      .catch(() => addToast(t("common.musclesLoadError"), "error"));
   }, []);
 
   useEffect(() => {

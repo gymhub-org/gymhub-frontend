@@ -7,6 +7,7 @@ import type { Muscle } from "../../services/exercise";
 import type { WeeklyAssignment } from "./types";
 import { makeDefaultSplit } from "./helpers";
 import { useT } from "../../i18n/I18nContext";
+import { useToast } from "../../context/ToastContext";
 import {
   DEFAULT_TIME,
   SPLIT_OFFSETS,
@@ -31,6 +32,7 @@ interface Props {
 
 const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
   const { t } = useT();
+  const { addToast } = useToast();
   const [mode, setMode] = useState<Mode>("single");
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -53,7 +55,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
     exerciseService
       .getMuscles()
       .then(setMuscles)
-      .catch(() => {});
+      .catch(() => addToast(t("common.musclesLoadError"), "error"));
   }, [isOpen]);
 
   useEffect(() => {

@@ -86,7 +86,6 @@ export function useHealthData(hasHealthData: boolean): HealthData {
     };
 
     run();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [days, hasHealthData, reloadKey]);
 
   const reload = (): void => setReloadKey((k) => k + 1);
