@@ -5,16 +5,18 @@ import SectionHeader from "./components/SectionHeader";
 import StepsChart from "./StepsChart";
 import ActivityDistributionChart from "./ActivityDistributionChart";
 import CaloriesHeartRateChart from "./CaloriesHeartRateChart";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: DailyHealth[];
 }
 
 const ActivityCharts: React.FC<Props> = ({ data }) => {
+  const { t } = useT();
   if (!data.length) {
     return (
       <p className="text-slate-500 text-sm py-6 text-center">
-        Sin datos de actividad en el período seleccionado.
+        {t("health.activity.empty")}
       </p>
     );
   }
@@ -27,7 +29,7 @@ const ActivityCharts: React.FC<Props> = ({ data }) => {
             <Activity size={16} />
           </div>
         }
-        title="Actividad Física"
+        title={t("health.activity.title")}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

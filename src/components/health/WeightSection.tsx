@@ -1,3 +1,4 @@
+import type { MessageKey } from "../../i18n";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   Area,
@@ -18,21 +19,23 @@ import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import PeriodSelector from "../ui/PeriodSelector";
 import ErrorState from "../ui/ErrorState";
 import { GLOBAL_PERIODS } from "../../constants/periods";
+import { useT } from "../../i18n/I18nContext";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
 type State = "loading" | "success" | "empty" | "error";
 
-const bmiCategory = (b: number) =>
+const bmiCategoryKey = (b: number): MessageKey =>
   b < 18.5
-    ? "Bajo peso"
+    ? "health.weight.bmi.under"
     : b < 25
-      ? "Normal"
+      ? "health.weight.bmi.normal"
       : b < 30
-        ? "Sobrepeso"
-        : "Obesidad";
+        ? "health.weight.bmi.over"
+        : "health.weight.bmi.obese";
 
 const WeightSection: React.FC = () => {
+  const { t } = useT();
   const { addToast } = useToast();
   const { user } = useAuth();
   const heightM = user?.height_cm ? user.height_cm / 100 : null;
@@ -65,12 +68,12 @@ const WeightSection: React.FC = () => {
   const handleSave = async () => {
     const kg = parseFloat(weightInput);
     if (isNaN(kg) || kg <= 0 || kg > 500) {
-      addToast("Peso inválido", "error");
+      addToast(t("health.weight.invalid"), "error");
       return;
     }
     const fat = fatInput ? parseFloat(fatInput) : undefined;
     if (fat !== undefined && (fat < 1 || fat > 70)) {
-      addToast("% grasa inválido (1–70)", "error");
+      addToast(t("health.weight.fatInvalid"), "error");
       return;
     }
     setSaving(true);
@@ -84,9 +87,9 @@ const WeightSection: React.FC = () => {
       setFormOpen(false);
       setWeightInput("");
       setFatInput("");
-      addToast("Peso guardado", "success");
+      addToast(t("health.weight.saved"), "success");
     } catch {
-      addToast("Error al guardar el peso", "error");
+      addToast(t("health.weight.saveError"), "error");
     } finally {
       setSaving(false);
     }
@@ -138,10 +141,10 @@ const WeightSection: React.FC = () => {
         <div className="flex items-start justify-between">
           <div>
             <h3 className="text-xl font-black text-white tracking-tight">
-              Peso corporal
+              {t("health.weight.title")}
             </h3>
             <p className="text-[10px] text-slate-500 font-bold uppercase tracking-[0.2em] mt-0.5">
-              Registro manual · últimos {days} días
+              {t("health.weight.subtitle", { days })}
             </p>
           </div>
           <button
@@ -149,7 +152,7 @@ const WeightSection: React.FC = () => {
             className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary/10 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-wider hover:bg-primary hover:text-white transition-all"
           >
             <Plus size={12} />
-            Añadir
+            {t("health.weight.add")}
           </button>
         </div>
         <div className="overflow-x-auto scrollbar-none">
@@ -172,7 +175,7 @@ const WeightSection: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="flex flex-col gap-1">
               <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                Fecha
+                {t("health.weight.date")}
               </label>
               <input
                 type="date"
@@ -184,7 +187,7 @@ const WeightSection: React.FC = () => {
             </div>
             <div className="flex flex-col gap-1">
               <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                Peso (kg)
+                {t("health.weight.weightKg")}
               </label>
               <input
                 type="number"
@@ -199,7 +202,7 @@ const WeightSection: React.FC = () => {
             </div>
             <div className="flex flex-col gap-1">
               <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                % Grasa (opcional)
+                {t("health.weight.fatOptional")}
               </label>
               <input
                 type="number"
@@ -218,7 +221,7 @@ const WeightSection: React.FC = () => {
               onClick={() => setFormOpen(false)}
               className="text-xs text-slate-500 hover:text-slate-300 px-3 py-2"
             >
-              Cancelar
+              {t("common.cancel")}
             </button>
             <button
               onClick={handleSave}
@@ -226,7 +229,7 @@ const WeightSection: React.FC = () => {
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-all disabled:opacity-40"
             >
               {saving && <Loader2 size={12} className="animate-spin" />}
-              Guardar
+              {t("common.save")}
             </button>
           </div>
         </motion.div>
@@ -238,19 +241,16 @@ const WeightSection: React.FC = () => {
       )}
 
       {state === "error" && (
-        <ErrorState
-          title="No se pudieron cargar los registros de peso"
-          onRetry={fetchLogs}
-        />
+        <ErrorState title={t("health.weight.loadError")} onRetry={fetchLogs} />
       )}
 
       {state === "empty" && (
         <div className="glass-card p-10 text-center">
           <p className="text-white font-black text-lg mb-2">
-            Sin registros aún
+            {t("health.weight.emptyTitle")}
           </p>
           <p className="text-slate-500 text-sm">
-            Añade tu primer peso con el botón de arriba.
+            {t("health.weight.emptyBody")}
           </p>
         </div>
       )}
@@ -260,14 +260,14 @@ const WeightSection: React.FC = () => {
           {/* KPI cards */}
           <div className="grid grid-cols-2 gap-4">
             <KpiCard
-              label="Peso actual"
+              label={t("health.weight.current")}
               value={latest?.weight_kg != null ? `${latest.weight_kg} kg` : "—"}
               delta={weightDelta}
               unit="kg"
               color="#2dd4bf"
             />
             <KpiCard
-              label="Grasa corporal"
+              label={t("health.weight.bodyFat")}
               value={
                 latest?.body_fat_pct != null ? `${latest.body_fat_pct}%` : "—"
               }
@@ -276,18 +276,20 @@ const WeightSection: React.FC = () => {
               color="#a78bfa"
             />
             <KpiCard
-              label="IMC"
+              label={t("health.weight.bmi")}
               value={bmi != null ? bmi.toFixed(1) : "—"}
               delta={bmiDelta}
               unit=""
               color="#f97316"
               subtitle={
-                bmi != null ? bmiCategory(bmi) : "Añade tu altura en Ajustes"
+                bmi != null
+                  ? t(bmiCategoryKey(bmi))
+                  : t("health.weight.addHeight")
               }
             />
             {leanMass != null && (
               <KpiCard
-                label="Masa magra"
+                label={t("health.weight.leanMass")}
                 value={`${leanMass.toFixed(1)} kg`}
                 delta={leanDelta}
                 unit="kg"
@@ -299,10 +301,12 @@ const WeightSection: React.FC = () => {
           {/* Chart */}
           <ChartCard delay={0.05}>
             <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
-              Evolución del peso
+              {t("health.weight.trend")}
             </h3>
             <p className="text-[10px] text-slate-500 mb-5">
-              {hasFat ? "Peso (kg) · % grasa corporal" : "Peso en kilogramos"}
+              {hasFat
+                ? t("health.weight.chartSubtitleFat")
+                : t("health.weight.chartSubtitle")}
             </p>
             <div className="h-[220px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -372,8 +376,8 @@ const WeightSection: React.FC = () => {
                     }}
                     formatter={(v, name) =>
                       name === "fat"
-                        ? [`${v}%`, "% Grasa"]
-                        : [`${v} kg`, "Peso"]
+                        ? [`${v}%`, t("health.weight.fat")]
+                        : [`${v} kg`, t("health.weight.weight")]
                     }
                   />
                   <Area
@@ -428,6 +432,7 @@ const KpiCard: React.FC<KpiCardProps> = ({
   color,
   subtitle,
 }) => {
+  const { t } = useT();
   const sign = delta != null ? (delta > 0 ? "+" : "") : "";
   const deltaColor =
     delta == null
@@ -454,8 +459,10 @@ const KpiCard: React.FC<KpiCardProps> = ({
       )}
       {delta != null && (
         <p className={`text-xs font-bold ${deltaColor}`}>
-          {sign}
-          {delta.toFixed(1)} {unit} en el período
+          {t("health.weight.deltaPeriod", {
+            delta: `${sign}${delta.toFixed(1)}`,
+            unit,
+          })}
         </p>
       )}
     </div>

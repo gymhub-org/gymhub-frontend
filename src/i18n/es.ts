@@ -201,6 +201,200 @@ export const es = {
     "No se pudieron cargar tus analíticas. Comprueba tu conexión e inténtalo de nuevo.",
   "analytics.page.trends": "Tendencias",
   "analytics.page.composition": "Composición y consistencia",
+
+  // Health
+  "health.activity.empty": "Sin datos de actividad en el período seleccionado.",
+  "health.activity.title": "Actividad Física",
+
+  // Health
+  "health.sleep.empty": "Sin datos de sueño en el período seleccionado.",
+  "health.sleep.title": "Sueño",
+
+  // Health
+  "health.distribution.title": "Distribución de actividad",
+  "health.distribution.subtitle": "% del tiempo registrado por intensidad",
+  "health.distribution.sedentary": "Sedentario",
+  "health.distribution.light": "Ligero",
+  "health.distribution.moderate": "Moderado",
+  "health.distribution.intense": "Intenso",
+
+  // Health
+  "health.calories.title": "Calorías quemadas y FC en reposo",
+  "health.calories.subtitle":
+    "Una FC en reposo más baja a lo largo del tiempo indica mejor forma cardiovascular",
+  "health.calories.name": "Calorías",
+  "health.calories.restingHr": "FC reposo",
+
+  // Health
+  "health.notConnected.reconnectTitle": "Reconecta Google Health",
+  "health.notConnected.title": "Google Health no conectado",
+  "health.notConnected.reconnectBody":
+    "Tu conexión anterior ya no es válida. Vuelve a conectar Google Health para ver tus datos de salud.",
+  "health.notConnected.body":
+    "Conecta Google Health para ver tus datos de salud.",
+  "health.notConnected.reconnectCta": "Reconectar en Ajustes →",
+  "health.notConnected.cta": "Ir a Ajustes →",
+
+  // Health
+  "health.sync.updating": "Actualizando…",
+  "health.sync.noData":
+    "Sin datos — pulsa Sincronizar para importar el historial completo",
+
+  // Health: sync
+  "health.sync.last": "Último sueño: {sleep} · Última actividad: {activity}",
+
+  // Health
+  "health.efficiency.title": "Distribución de eficiencia",
+  "health.efficiency.subtitle": "¿Qué tan consistente es tu sueño?",
+  "health.efficiency.nights": "Noches",
+
+  // Health
+  "health.kpi.vsPrev": "vs período ant.",
+  "health.kpi.steps": "Pasos / día",
+  "health.kpi.calories": "Calorías / día",
+  "health.kpi.efficiency": "Efic. sueño",
+  "health.kpi.excellent": "Excelente",
+  "health.kpi.acceptable": "Aceptable",
+  "health.kpi.improvable": "Mejorable",
+  "health.kpi.hours": "Horas de sueño",
+  "health.kpi.goalReached": "Objetivo cumplido",
+
+  // Health: KPI vars
+  "health.kpi.max": "Máx: {value}",
+  "health.kpi.missing": "Falta {hours}h",
+
+  // Health sleep
+  "health.sleep.deep": "Profundo",
+  "health.sleep.rem": "REM",
+  "health.sleep.light": "Ligero",
+  "health.sleep.wake": "Despierto",
+
+  // Health sleep
+  "health.sleep.lastNight": "Última noche registrada",
+  "health.sleep.total": "Total",
+  "health.sleep.efficiency": "Eficiencia",
+  "health.sleep.inBed": "En cama",
+
+  // Health sleep
+  "health.stages.title": "Composición de fases de sueño por noche",
+  "health.stages.subtitle":
+    "REM y sueño profundo son los más restauradores — cuánto más, mejor",
+
+  // Health sleep
+  "health.trend.title": "Duración y eficiencia del sueño",
+  "health.trend.hours": "Horas",
+
+  // Health sleep
+  "health.trend.efficiencyValue": "{value}% eficiencia",
+
+  // Health sleep
+  "health.steps.title": "Pasos diarios",
+  "health.steps.name": "Pasos",
+
+  // Health sleep
+  "health.steps.periodAverage": "Media del período",
+  "health.steps.perDay": "{value} pasos/día",
+  "health.steps.dashedLine": "línea punteada = media",
+  "health.steps.tooltip": "{value} pasos",
+
+  // Health: weight
+  "health.weight.bmi.under": "Bajo peso",
+  "health.weight.bmi.normal": "Normal",
+  "health.weight.bmi.over": "Sobrepeso",
+  "health.weight.bmi.obese": "Obesidad",
+  "health.weight.subtitle": "Registro manual · últimos {days} días",
+  "health.weight.deltaPeriod": "{delta} {unit} en el período",
+
+  // Health: weight
+  "health.weight.addHeight": "Añade tu altura en Ajustes",
+  "health.weight.fat": "% Grasa",
+  "health.weight.weight": "Peso",
+  "health.weight.chartSubtitleFat": "Peso (kg) · % grasa corporal",
+  "health.weight.chartSubtitle": "Peso en kilogramos",
+
+  // Health: weight
+  "health.weight.invalid": "Peso inválido",
+  "health.weight.fatInvalid": "% grasa inválido (1–70)",
+  "health.weight.saveError": "Error al guardar el peso",
+  "health.weight.saved": "Peso guardado",
+  "health.weight.title": "Peso corporal",
+  "health.weight.add": "Añadir",
+  "health.weight.date": "Fecha",
+  "health.weight.weightKg": "Peso (kg)",
+  "health.weight.fatOptional": "% Grasa (opcional)",
+  "health.weight.loadError": "No se pudieron cargar los registros de peso",
+  "health.weight.emptyTitle": "Sin registros aún",
+  "health.weight.emptyBody": "Añade tu primer peso con el botón de arriba.",
+  "health.weight.current": "Peso actual",
+  "health.weight.bodyFat": "Grasa corporal",
+  "health.weight.bmi": "IMC",
+  "health.weight.leanMass": "Masa magra",
+  "health.weight.trend": "Evolución del peso",
+
+  // Health connection errors (reason codes)
+  "healthError.ACCESS_DENIED":
+    "Cancelaste la autorización, así que no se conectó Google Health. Puedes volver a intentarlo cuando quieras.",
+  "healthError.SCOPES_MISSING":
+    "Faltan permisos obligatorios. Al conectar, deja marcadas todas las casillas de acceso a tus datos de salud.",
+  "healthError.GOOGLE_HEALTH_ACCOUNT_NOT_LINKED":
+    "Esa cuenta de Google no tiene un perfil de Google Health vinculado. Prueba con la cuenta donde usas tu dispositivo.",
+  "healthError.GOOGLE_HEALTH_REAUTH_REQUIRED":
+    "La autorización caducó o fue revocada. Vuelve a conectar Google Health para continuar.",
+  "healthError.GOOGLE_HEALTH_SCOPE_MISSING":
+    "Falta un permiso necesario en tu cuenta. Vuelve a conectar y acepta todos los permisos solicitados.",
+  "healthError.GOOGLE_HEALTH_API_DISABLED":
+    "La API de Google Health no está activada en el proyecto de la app. No es un problema de tu cuenta: avisa al administrador.",
+  "healthError.GOOGLE_HEALTH_RATE_LIMITED":
+    "Google Health recibió demasiadas peticiones. Espera unos minutos e inténtalo de nuevo.",
+  "healthError.GOOGLE_HEALTH_UNAVAILABLE":
+    "Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "healthError.GOOGLE_HEALTH_REJECTED":
+    "Google Health rechazó la solicitud. Inténtalo de nuevo; si persiste, vuelve a conectar la cuenta.",
+  "healthError.GOOGLE_HEALTH_RESPONSE_INVALID":
+    "Google Health devolvió una respuesta inesperada. Inténtalo de nuevo más tarde.",
+  "healthError.fallback":
+    "No se pudo conectar Google Health. Inténtalo de nuevo.",
+  "sync.reference": "Referencia: {id}",
+  "sync.databasePersistence":
+    "GymHub no pudo guardar los datos sincronizados. No se aplicaron los cambios pendientes.",
+  "sync.healthReconnect":
+    "Google Health necesita volver a conectarse desde Ajustes.",
+  "sync.healthAuthUnavailable":
+    "La autenticación de Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "sync.calendarReconnect": "Google Calendar necesita volver a conectarse.",
+  "sync.calendarUnavailable":
+    "Google Calendar no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "sync.healthNotLinked":
+    "Esa cuenta de Google no tiene un perfil de Google Health vinculado.",
+  "sync.healthRateLimited":
+    "Se alcanzó el límite de peticiones de Google Health. Algunos datos quedaron pendientes. Espera unos minutos y sincroniza de nuevo.",
+  "sync.healthUnavailable":
+    "Google Health no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "sync.processing":
+    "GymHub no pudo procesar o asociar algunas actividades de salud.",
+  "sync.httpRequest":
+    "No se pudo comunicar con GymHub. Comprueba tu conexión e inténtalo de nuevo.",
+  "sync.ui": "La interfaz no pudo completar la sincronización.",
+
+  // Health result pages
+  "healthResult.connected": "Google Health conectado",
+  "healthResult.connectedBody":
+    "Tus datos de salud empezarán a sincronizarse al abrir el panel de salud.",
+  "healthResult.goHealth": "Ir a Salud →",
+  "healthResult.failed": "No se pudo conectar Google Health",
+  "healthResult.backSettings": "Volver a Ajustes →",
+
+  // Health page
+  "health.page.title": "Salud",
+  "health.page.subtitle": "Sueño · Actividad · Frecuencia cardíaca",
+  "health.page.empty": "Sin datos en este período",
+  "health.page.importHistory": "Importa tu historial completo de salud",
+  "health.page.widen": "Prueba a ampliar el período de tiempo.",
+  "health.page.syncing": "Sincronizando…",
+  "health.page.syncNow": "Sincronizar ahora",
+  "health.page.syncError": "Error al sincronizar datos de salud",
+  "health.page.loadError":
+    "No se pudieron cargar tus datos de salud. Comprueba tu conexión e inténtalo de nuevo.",
 } as const;
 
 export type MessageKey = keyof typeof es;

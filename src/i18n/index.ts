@@ -20,6 +20,9 @@ export const resolveLocale = (value: unknown): Locale =>
 
 export type Vars = Record<string, string | number>;
 
+/** Signature of `useT().t`, for plain functions that need to translate. */
+export type Translate = (key: MessageKey, vars?: Vars) => string;
+
 /**
  * Looks `key` up in the locale's bundle, then in the Spanish one, then returns
  * the key itself so a missing translation is visible instead of blank.
@@ -32,3 +35,6 @@ export function translate(locale: Locale, key: MessageKey, vars?: Vars) {
     name in vars ? String(vars[name]) : whole,
   );
 }
+
+/** Spanish translator: the default for plain functions called without a `t`. */
+export const translateEs: Translate = (key, vars) => translate("es", key, vars);

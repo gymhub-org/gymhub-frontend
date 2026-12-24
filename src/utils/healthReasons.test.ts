@@ -1,7 +1,8 @@
+import { translateEs } from "../i18n";
 import { describe, expect, it } from "vitest";
 import {
-  HEALTH_ERROR_FALLBACK,
-  HEALTH_ERROR_MESSAGES,
+  HEALTH_ERROR_FALLBACK_KEY,
+  HEALTH_ERROR_KEYS,
   healthErrorMessage,
 } from "./healthReasons";
 
@@ -19,7 +20,9 @@ describe("healthErrorMessage", () => {
       "GOOGLE_HEALTH_REJECTED",
       "GOOGLE_HEALTH_RESPONSE_INVALID",
     ]) {
-      expect(healthErrorMessage(code)).toBe(HEALTH_ERROR_MESSAGES[code]);
+      expect(healthErrorMessage(code)).toBe(
+        translateEs(HEALTH_ERROR_KEYS[code]),
+      );
     }
   });
 
@@ -31,7 +34,9 @@ describe("healthErrorMessage", () => {
       "<img src=x onerror=alert(1)>",
       "toString",
     ]) {
-      expect(healthErrorMessage(reason)).toBe(HEALTH_ERROR_FALLBACK);
+      expect(healthErrorMessage(reason)).toBe(
+        translateEs(HEALTH_ERROR_FALLBACK_KEY),
+      );
     }
   });
 });

@@ -7,6 +7,7 @@ import {
   TARGET_SLEEP_HOURS,
   SIGNIFICANT_CHANGE_THRESHOLD,
 } from "./chartUtils";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   currentDaily: DailyHealth[];
@@ -102,6 +103,7 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
   higherIsBetter,
   delay,
 }) => {
+  const { t } = useT();
   let changeEl: React.ReactNode = null;
   if (change !== null) {
     const good = higherIsBetter
@@ -124,7 +126,9 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
     changeEl = (
       <p className={`text-[10px] font-bold ${colorClass}`}>
         {arrow} {Math.abs(change).toFixed(1)}%{" "}
-        <span className="text-slate-600 font-normal">vs período ant.</span>
+        <span className="text-slate-600 font-normal">
+          {t("health.kpi.vsPrev")}
+        </span>
       </p>
     );
   }
@@ -157,6 +161,7 @@ const HealthKpiCards: React.FC<Props> = ({
   currentSleep,
   prevSleep,
 }) => {
+  const { t, number } = useT();
   const {
     curSteps,
     prevSteps,
@@ -176,9 +181,12 @@ const HealthKpiCards: React.FC<Props> = ({
       iconBorder: "border-primary/20",
       iconColor: "text-primary",
       borderColor: "border-primary/50",
-      label: "Pasos / día",
-      value: curSteps > 0 ? Math.round(curSteps).toLocaleString() : "—",
-      subValue: maxSteps > 0 ? `Máx: ${maxSteps.toLocaleString()}` : undefined,
+      label: t("health.kpi.steps"),
+      value: curSteps > 0 ? number(Math.round(curSteps)) : "—",
+      subValue:
+        maxSteps > 0
+          ? t("health.kpi.max", { value: number(maxSteps) })
+          : undefined,
       change: pctChange(curSteps, prevSteps),
       higherIsBetter: true,
       delay: 0,
@@ -189,11 +197,8 @@ const HealthKpiCards: React.FC<Props> = ({
       iconBorder: "border-amber-500/20",
       iconColor: "text-amber-400",
       borderColor: "border-amber-500/50",
-      label: "Calorías / día",
-      value:
-        curCalories > 0
-          ? `${Math.round(curCalories).toLocaleString()} kcal`
-          : "—",
+      label: t("health.kpi.calories"),
+      value: curCalories > 0 ? `${number(Math.round(curCalories))} kcal` : "—",
       change: pctChange(curCalories, prevCalories),
       higherIsBetter: true,
       delay: 0.07,
@@ -204,15 +209,15 @@ const HealthKpiCards: React.FC<Props> = ({
       iconBorder: "border-blue-500/20",
       iconColor: "text-blue-400",
       borderColor: "border-blue-500/50",
-      label: "Efic. sueño",
+      label: t("health.kpi.efficiency"),
       value: curEff > 0 ? `${curEff.toFixed(1)}%` : "—",
       subValue:
         curEff >= SLEEP_QUALITY.EXCELLENT
-          ? "Excelente"
+          ? t("health.kpi.excellent")
           : curEff >= SLEEP_QUALITY.ACCEPTABLE
-            ? "Aceptable"
+            ? t("health.kpi.acceptable")
             : curEff > 0
-              ? "Mejorable"
+              ? t("health.kpi.improvable")
               : undefined,
       change: pctChange(curEff, prevEff),
       higherIsBetter: true,
@@ -224,13 +229,15 @@ const HealthKpiCards: React.FC<Props> = ({
       iconBorder: "border-purple-500/20",
       iconColor: "text-purple-400",
       borderColor: "border-purple-500/50",
-      label: "Horas de sueño",
+      label: t("health.kpi.hours"),
       value: curHours > 0 ? `${curHours.toFixed(1)}h` : "—",
       subValue:
         curHours >= TARGET_SLEEP_HOURS
-          ? "Objetivo cumplido"
+          ? t("health.kpi.goalReached")
           : curHours > 0
-            ? `Falta ${(TARGET_SLEEP_HOURS - curHours).toFixed(1)}h`
+            ? t("health.kpi.missing", {
+                hours: (TARGET_SLEEP_HOURS - curHours).toFixed(1),
+              })
             : undefined,
       change: pctChange(curHours, prevHours),
       higherIsBetter: true,

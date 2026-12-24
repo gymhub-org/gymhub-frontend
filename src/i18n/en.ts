@@ -195,4 +195,195 @@ export const en: Partial<Record<MessageKey, string>> = {
     "Could not load your analytics. Check your connection and try again.",
   "analytics.page.trends": "Trends",
   "analytics.page.composition": "Composition and consistency",
+
+  // Health
+  "health.activity.empty": "No activity data in the selected period.",
+  "health.activity.title": "Physical Activity",
+
+  // Health
+  "health.sleep.empty": "No sleep data in the selected period.",
+  "health.sleep.title": "Sleep",
+
+  // Health
+  "health.distribution.title": "Activity distribution",
+  "health.distribution.subtitle": "% of recorded time by intensity",
+  "health.distribution.sedentary": "Sedentary",
+  "health.distribution.light": "Light",
+  "health.distribution.moderate": "Moderate",
+  "health.distribution.intense": "Intense",
+
+  // Health
+  "health.calories.title": "Calories burned and resting HR",
+  "health.calories.subtitle":
+    "A lower resting HR over time indicates better cardiovascular fitness",
+  "health.calories.name": "Calories",
+  "health.calories.restingHr": "Resting HR",
+
+  // Health
+  "health.notConnected.reconnectTitle": "Reconnect Google Health",
+  "health.notConnected.title": "Google Health not connected",
+  "health.notConnected.reconnectBody":
+    "Your previous connection is no longer valid. Reconnect Google Health to see your health data.",
+  "health.notConnected.body": "Connect Google Health to see your health data.",
+  "health.notConnected.reconnectCta": "Reconnect in Settings →",
+  "health.notConnected.cta": "Go to Settings →",
+
+  // Health
+  "health.sync.updating": "Updating…",
+  "health.sync.noData": "No data — press Sync to import the full history",
+
+  // Health: sync
+  "health.sync.last": "Last sleep: {sleep} · Last activity: {activity}",
+
+  // Health
+  "health.efficiency.title": "Efficiency distribution",
+  "health.efficiency.subtitle": "How consistent is your sleep?",
+  "health.efficiency.nights": "Nights",
+
+  // Health
+  "health.kpi.vsPrev": "vs prev. period",
+  "health.kpi.steps": "Steps / day",
+  "health.kpi.calories": "Calories / day",
+  "health.kpi.efficiency": "Sleep eff.",
+  "health.kpi.excellent": "Excellent",
+  "health.kpi.acceptable": "Acceptable",
+  "health.kpi.improvable": "Needs work",
+  "health.kpi.hours": "Sleep hours",
+  "health.kpi.goalReached": "Goal reached",
+
+  // Health: KPI vars
+  "health.kpi.max": "Max: {value}",
+  "health.kpi.missing": "{hours}h to go",
+
+  // Health sleep
+  "health.sleep.deep": "Deep",
+  "health.sleep.rem": "REM",
+  "health.sleep.light": "Light",
+  "health.sleep.wake": "Awake",
+
+  // Health sleep
+  "health.sleep.lastNight": "Last recorded night",
+  "health.sleep.total": "Total",
+  "health.sleep.efficiency": "Efficiency",
+  "health.sleep.inBed": "In bed",
+
+  // Health sleep
+  "health.stages.title": "Sleep stage composition per night",
+  "health.stages.subtitle":
+    "REM and deep sleep are the most restorative — the more, the better",
+
+  // Health sleep
+  "health.trend.title": "Sleep duration and efficiency",
+  "health.trend.hours": "Hours",
+
+  // Health sleep
+  "health.trend.efficiencyValue": "{value}% efficiency",
+
+  // Health sleep
+  "health.steps.title": "Daily steps",
+  "health.steps.name": "Steps",
+
+  // Health sleep
+  "health.steps.periodAverage": "Period average",
+  "health.steps.perDay": "{value} steps/day",
+  "health.steps.dashedLine": "dashed line = average",
+  "health.steps.tooltip": "{value} steps",
+
+  // Health: weight
+  "health.weight.bmi.under": "Underweight",
+  "health.weight.bmi.normal": "Normal",
+  "health.weight.bmi.over": "Overweight",
+  "health.weight.bmi.obese": "Obese",
+  "health.weight.subtitle": "Manual log · last {days} days",
+  "health.weight.deltaPeriod": "{delta} {unit} in the period",
+
+  // Health: weight
+  "health.weight.addHeight": "Add your height in Settings",
+  "health.weight.fat": "% Fat",
+  "health.weight.weight": "Weight",
+  "health.weight.chartSubtitleFat": "Weight (kg) · body fat %",
+  "health.weight.chartSubtitle": "Weight in kilograms",
+
+  // Health: weight
+  "health.weight.invalid": "Invalid weight",
+  "health.weight.fatInvalid": "Invalid fat % (1–70)",
+  "health.weight.saveError": "Could not save the weight",
+  "health.weight.saved": "Weight saved",
+  "health.weight.title": "Body weight",
+  "health.weight.add": "Add",
+  "health.weight.date": "Date",
+  "health.weight.weightKg": "Weight (kg)",
+  "health.weight.fatOptional": "Fat % (optional)",
+  "health.weight.loadError": "Could not load the weight records",
+  "health.weight.emptyTitle": "No records yet",
+  "health.weight.emptyBody": "Add your first weight with the button above.",
+  "health.weight.current": "Current weight",
+  "health.weight.bodyFat": "Body fat",
+  "health.weight.bmi": "BMI",
+  "health.weight.leanMass": "Lean mass",
+  "health.weight.trend": "Weight trend",
+
+  // Health connection errors (reason codes)
+  "healthError.ACCESS_DENIED":
+    "You cancelled the authorization, so Google Health was not connected. You can try again whenever you like.",
+  "healthError.SCOPES_MISSING":
+    "Required permissions are missing. When connecting, leave all the health data access boxes checked.",
+  "healthError.GOOGLE_HEALTH_ACCOUNT_NOT_LINKED":
+    "That Google account has no linked Google Health profile. Try the account you use with your device.",
+  "healthError.GOOGLE_HEALTH_REAUTH_REQUIRED":
+    "The authorization expired or was revoked. Reconnect Google Health to continue.",
+  "healthError.GOOGLE_HEALTH_SCOPE_MISSING":
+    "A required permission is missing on your account. Reconnect and accept all requested permissions.",
+  "healthError.GOOGLE_HEALTH_API_DISABLED":
+    "The Google Health API is not enabled in the app's project. It is not an issue with your account: tell the administrator.",
+  "healthError.GOOGLE_HEALTH_RATE_LIMITED":
+    "Google Health received too many requests. Wait a few minutes and try again.",
+  "healthError.GOOGLE_HEALTH_UNAVAILABLE":
+    "Google Health is temporarily unavailable. Try again later.",
+  "healthError.GOOGLE_HEALTH_REJECTED":
+    "Google Health rejected the request. Try again; if it persists, reconnect the account.",
+  "healthError.GOOGLE_HEALTH_RESPONSE_INVALID":
+    "Google Health returned an unexpected response. Try again later.",
+  "healthError.fallback": "Could not connect Google Health. Try again.",
+  "sync.reference": "Reference: {id}",
+  "sync.databasePersistence":
+    "GymHub could not save the synced data. Pending changes were not applied.",
+  "sync.healthReconnect":
+    "Google Health needs to be reconnected from Settings.",
+  "sync.healthAuthUnavailable":
+    "Google Health authentication is temporarily unavailable. Try again later.",
+  "sync.calendarReconnect": "Google Calendar needs to be reconnected.",
+  "sync.calendarUnavailable":
+    "Google Calendar is temporarily unavailable. Try again later.",
+  "sync.healthNotLinked":
+    "That Google account has no linked Google Health profile.",
+  "sync.healthRateLimited":
+    "The Google Health request limit was reached. Some data is still pending. Wait a few minutes and sync again.",
+  "sync.healthUnavailable":
+    "Google Health is temporarily unavailable. Try again later.",
+  "sync.processing":
+    "GymHub could not process or match some health activities.",
+  "sync.httpRequest":
+    "Could not reach GymHub. Check your connection and try again.",
+  "sync.ui": "The interface could not complete the sync.",
+
+  // Health result pages
+  "healthResult.connected": "Google Health connected",
+  "healthResult.connectedBody":
+    "Your health data will start syncing when you open the health panel.",
+  "healthResult.goHealth": "Go to Health →",
+  "healthResult.failed": "Could not connect Google Health",
+  "healthResult.backSettings": "Back to Settings →",
+
+  // Health page
+  "health.page.title": "Health",
+  "health.page.subtitle": "Sleep · Activity · Heart rate",
+  "health.page.empty": "No data in this period",
+  "health.page.importHistory": "Import your full health history",
+  "health.page.widen": "Try widening the time period.",
+  "health.page.syncing": "Syncing…",
+  "health.page.syncNow": "Sync now",
+  "health.page.syncError": "Could not sync health data",
+  "health.page.loadError":
+    "Could not load your health data. Check your connection and try again.",
 };

@@ -6,16 +6,18 @@ import SleepTrendChart from "./SleepTrendChart";
 import EfficiencyHistogram from "./EfficiencyHistogram";
 import SleepStagesChart from "./SleepStagesChart";
 import SleepLastEntry from "./SleepLastEntry";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: SleepLog[];
 }
 
 const SleepCharts: React.FC<Props> = ({ data }) => {
+  const { t } = useT();
   if (!data.length) {
     return (
       <p className="text-slate-500 text-sm py-6 text-center">
-        Sin datos de sueño en el período seleccionado.
+        {t("health.sleep.empty")}
       </p>
     );
   }
@@ -28,7 +30,7 @@ const SleepCharts: React.FC<Props> = ({ data }) => {
             <Moon size={16} />
           </div>
         }
-        title="Sueño"
+        title={t("health.sleep.title")}
       />
 
       <SleepLastEntry data={data} />

@@ -12,12 +12,14 @@ import {
 import type { SleepLog } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   data: SleepLog[];
 }
 
 const SleepTrendChart: React.FC<Props> = ({ data }) => {
+  const { t } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -56,14 +58,14 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
   return (
     <ChartCard delay={0.05} className="lg:col-span-2">
       <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
-        Duración y eficiencia del sueño
+        {t("health.trend.title")}
       </h3>
       <p className="text-[10px] text-slate-500 mb-5">
-        Media:{" "}
+        {t("analytics.average")}:{" "}
         <span className="text-blue-400 font-bold">{avgHours.toFixed(1)}h</span>{" "}
         ·{" "}
         <span className="text-purple-400 font-bold">
-          {avgEff.toFixed(1)}% eficiencia
+          {t("health.trend.efficiencyValue", { value: avgEff.toFixed(1) })}
         </span>
       </p>
       <div className="h-[220px]">
@@ -119,7 +121,7 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
               yAxisId="horas"
               type="monotone"
               dataKey="horas"
-              name="Horas"
+              name={t("health.trend.hours")}
               stroke="#3b82f6"
               strokeWidth={2.5}
               dot={false}
@@ -129,7 +131,7 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
               yAxisId="efic"
               type="monotone"
               dataKey="eficiencia"
-              name="Eficiencia"
+              name={t("health.sleep.efficiency")}
               stroke="#a855f7"
               strokeWidth={2.5}
               dot={false}
