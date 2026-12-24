@@ -153,7 +153,7 @@ describe("Calendar sync orchestration", () => {
     );
     render(<Calendar />);
     await waitFor(() =>
-      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(1),
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
 
     fireEvent.click(screen.getByTestId("sync"));
@@ -192,7 +192,7 @@ describe("Calendar sync orchestration", () => {
     }));
     render(<Calendar />);
     await waitFor(() =>
-      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(1),
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
     fireEvent.click(screen.getByTestId("sync"));
 
@@ -215,7 +215,7 @@ describe("Calendar sync orchestration", () => {
     );
     render(<Calendar />);
     await waitFor(() =>
-      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(1),
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
     fireEvent.click(screen.getByTestId("sync"));
 
@@ -240,7 +240,7 @@ describe("Calendar sync orchestration", () => {
     );
     // The query cache dedupes StrictMode's replayed mount into one request.
     await waitFor(() =>
-      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(1),
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
 
     fireEvent.click(screen.getByTestId("sync"));
@@ -263,7 +263,7 @@ describe("Calendar sync orchestration", () => {
     );
     render(<Calendar />);
     await waitFor(() =>
-      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(1),
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
     fireEvent.click(screen.getByTestId("sync"));
 
@@ -276,12 +276,14 @@ describe("Calendar sync orchestration", () => {
   });
 
   it("refreshes live modal data after success", async () => {
-    vi.mocked(workoutService.getWorkouts)
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([refreshedWorkout]);
+    // Three month requests on load; the refresh after the sync brings the workout.
+    let calls = 0;
+    vi.mocked(workoutService.getWorkouts).mockImplementation(async () =>
+      ++calls === 4 ? [refreshedWorkout] : [],
+    );
     render(<Calendar />);
     await waitFor(() =>
-      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(1),
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
     fireEvent.click(screen.getByTestId("sync"));
 
@@ -295,11 +297,12 @@ describe("Calendar sync orchestration", () => {
   });
 
   it("does not claim success when the final refresh fails", async () => {
-    vi.mocked(workoutService.getWorkouts)
-      .mockResolvedValueOnce([refreshedWorkout])
-      .mockRejectedValueOnce(
-        invalidSyncResponse("50debc2b-c826-46d0-9b6e-bf2a4dd9257f"),
-      );
+    let calls = 0;
+    vi.mocked(workoutService.getWorkouts).mockImplementation(async () => {
+      if (++calls === 1) return [refreshedWorkout];
+      if (calls <= 3) return [];
+      throw invalidSyncResponse("50debc2b-c826-46d0-9b6e-bf2a4dd9257f");
+    });
     render(<Calendar />);
     await waitFor(() =>
       expect(screen.getByTestId("modal-calories").textContent).toBe("420"),

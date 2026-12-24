@@ -8,16 +8,6 @@ vi.mock("../../../services/workout", () => ({
   workoutService: { getWorkouts: vi.fn() },
 }));
 
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason?: unknown) => void;
-  const promise = new Promise<T>((res, rej) => {
-    resolve = res;
-    reject = rej;
-  });
-  return { promise, resolve, reject };
-}
-
 const workout = (id: string): Workout => ({
   id,
   user_id: "user",
@@ -27,52 +17,107 @@ const workout = (id: string): Workout => ({
   exercise_sets: [],
 });
 
+const inMonth = (id: string, month: number): Workout => ({
+  ...workout(id),
+  start_time: `2026-${String(month).padStart(2, "0")}-10T10:00:00`,
+  end_time: `2026-${String(month).padStart(2, "0")}-10T11:00:00`,
+});
+
+/** Local month (0-11) a request's start bound belongs to. */
+const monthOf = (start?: string) => new Date(`${start}Z`).getMonth();
+
+/** A backend that answers each month request with that month's workout. */
+const serveByMonth = () =>
+  vi.mocked(workoutService.getWorkouts).mockImplementation(async (start) => {
+    const month = monthOf(start) + 1;
+    return [inMonth(`m${month}`, month)];
+  });
+
 describe("useCalendarWorkouts", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => vi.resetAllMocks());
 
-  it("lets only the latest refetch decide the workouts", async () => {
-    const initial = deferred<Workout[]>();
-    const older = deferred<Workout[]>();
-    const newer = deferred<Workout[]>();
-    vi.mocked(workoutService.getWorkouts)
-      .mockReturnValueOnce(initial.promise)
-      .mockReturnValueOnce(older.promise)
-      .mockReturnValueOnce(newer.promise);
-    const { result } = renderHook(() => useCalendarWorkouts());
-    expect(result.current.loading).toBe(true);
-    await act(async () => initial.resolve([workout("first")]));
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    let olderRequest!: Promise<Workout[]>;
-    let newerRequest!: Promise<Workout[]>;
-    act(() => {
-      olderRequest = result.current.fetchWorkouts();
-      newerRequest = result.current.fetchWorkouts();
-    });
-    // A refresh keeps the list on screen instead of going back to loading.
+  it("asks for the visible month and its neighbours, one request each", async () => {
+    serveByMonth();
+    const { result } = renderHook(() =>
+      useCalendarWorkouts(new Date(2026, 6, 16)),
+    );
+    await waitFor(() => expect(result.current.workouts).toHaveLength(3));
+    const months = vi
+      .mocked(workoutService.getWorkouts)
+      .mock.calls.map(([start]) => monthOf(start))
+      .sort();
+    expect(months).toEqual([5, 6, 7]);
     expect(result.current.loading).toBe(false);
-    expect(result.current.workouts[0].id).toBe("first");
+  });
 
-    await act(async () => newer.resolve([workout("new")]));
-    await newerRequest;
-    await act(async () => older.resolve([workout("old")]));
-    await olderRequest;
-    expect(result.current.workouts[0].id).toBe("new");
+  it("loads only the missing month on navigation, and going back is free", async () => {
+    serveByMonth();
+    const { result, rerender } = renderHook(
+      ({ date }) => useCalendarWorkouts(date),
+      { initialProps: { date: new Date(2026, 6, 16) } },
+    );
+    await waitFor(() => expect(result.current.workouts).toHaveLength(3));
+
+    rerender({ date: new Date(2026, 7, 16) });
+    await waitFor(() =>
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(4),
+    );
+    // Only September was missing.
+    expect(
+      monthOf(vi.mocked(workoutService.getWorkouts).mock.calls[3][0]),
+    ).toBe(8);
+    await waitFor(() =>
+      expect(result.current.workouts.map((w) => w.id)).toEqual([
+        "m7",
+        "m8",
+        "m9",
+      ]),
+    );
+
+    rerender({ date: new Date(2026, 6, 16) });
+    await waitFor(() => expect(result.current.workouts).toHaveLength(3));
+    expect(workoutService.getWorkouts).toHaveBeenCalledTimes(4);
+  });
+
+  it("refreshes the visible window and resolves with the fresh list", async () => {
+    serveByMonth();
+    const { result } = renderHook(() =>
+      useCalendarWorkouts(new Date(2026, 6, 16)),
+    );
+    await waitFor(() => expect(result.current.workouts).toHaveLength(3));
+
+    vi.mocked(workoutService.getWorkouts).mockImplementation(async (start) => [
+      inMonth(`fresh${monthOf(start)}`, monthOf(start) + 1),
+    ]);
+    let fresh: Workout[] = [];
+    await act(async () => {
+      fresh = await result.current.fetchWorkouts();
+    });
+    expect(fresh.map((w) => w.id)).toEqual(["fresh5", "fresh6", "fresh7"]);
+    await waitFor(() =>
+      expect(result.current.workouts.map((w) => w.id)).toEqual([
+        "fresh5",
+        "fresh6",
+        "fresh7",
+      ]),
+    );
   });
 
   it("preserves workouts on refresh failure and propagates only when requested", async () => {
-    vi.mocked(workoutService.getWorkouts)
-      .mockResolvedValueOnce([workout("visible")])
-      .mockRejectedValueOnce(new Error("offline"))
-      .mockRejectedValueOnce(new Error("offline"));
-    const { result } = renderHook(() => useCalendarWorkouts());
-    await waitFor(() => expect(result.current.workouts).toHaveLength(1));
+    serveByMonth();
+    const { result } = renderHook(() =>
+      useCalendarWorkouts(new Date(2026, 6, 16)),
+    );
+    await waitFor(() => expect(result.current.workouts).toHaveLength(3));
 
+    vi.mocked(workoutService.getWorkouts).mockRejectedValue(
+      new Error("offline"),
+    );
     await act(async () => {
       expect(await result.current.fetchWorkouts()).toEqual([]);
     });
     await waitFor(() => expect(result.current.error).toBe(true));
-    expect(result.current.workouts[0].id).toBe("visible");
+    expect(result.current.workouts).toHaveLength(3);
 
     await expect(
       act(async () => result.current.fetchWorkouts({ propagateError: true })),

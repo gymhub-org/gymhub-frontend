@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Workouts from "./Workouts";
 import { ToastProvider } from "../context/ToastContext";
@@ -45,7 +45,63 @@ describe("Workouts page states", () => {
 
     await screen.findByText("Sin entrenamientos");
     expect(screen.queryByText("No se pudieron cargar los datos")).toBeNull();
-    expect(http.requests.filter((r) => r.url === "/workouts")).toHaveLength(2);
+  });
+
+  it("opens with the recent window and widens it when nothing recent exists", async () => {
+    const old = {
+      id: "w-old",
+      user_id: "u",
+      title: "Sesión antigua",
+      start_time: "2025-01-10T10:00:00",
+      end_time: "2025-01-10T11:00:00",
+      exercise_sets: [],
+    };
+    const http = installFakeHttp((req) =>
+      req.url === "/workouts"
+        ? {
+            status: 200,
+            data: (req.params as { start_date?: string } | undefined)
+              ?.start_date
+              ? []
+              : [old],
+          }
+        : { status: 200, data: [] },
+    );
+    restore = http.restore;
+    renderPage();
+    await screen.findByText("Sesión antigua");
+    const asks = http.requests.filter((r) => r.url === "/workouts");
+    expect(asks).toHaveLength(2);
+    expect((asks[0].params as { start_date?: string }).start_date).toBeTruthy();
+    expect(asks[1].params).toEqual({});
+    // Everything is loaded: there is nothing older to offer.
+    expect(screen.queryByText("Ver sesiones anteriores")).toBeNull();
+  });
+
+  it("extends the window on demand and stops offering it once nothing older comes back", async () => {
+    const recent = {
+      id: "w-new",
+      user_id: "u",
+      title: "Sesión reciente",
+      start_time: new Date().toISOString().slice(0, 19),
+      end_time: new Date().toISOString().slice(0, 19),
+      exercise_sets: [],
+    };
+    const http = installFakeHttp(() => ({ status: 200, data: [recent] }));
+    restore = http.restore;
+    renderPage();
+    fireEvent.click(await screen.findByText("Ver sesiones anteriores"));
+
+    await waitFor(() =>
+      expect(http.requests.filter((r) => r.url === "/workouts")).toHaveLength(
+        2,
+      ),
+    );
+    // The wider window brought no extra workouts: nothing older exists.
+    await waitFor(() =>
+      expect(screen.queryByText("Ver sesiones anteriores")).toBeNull(),
+    );
+    screen.getByText("Sesión reciente");
   });
 });
 
