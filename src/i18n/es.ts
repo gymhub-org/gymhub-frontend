@@ -570,6 +570,8 @@ export const es = {
   "exercises.refreshError": "Error al actualizar los ejercicios",
 
   // Workouts
+  "workouts.loadOlder": "Ver sesiones anteriores",
+  "workouts.olderError": "No se pudieron cargar las sesiones anteriores",
   "workouts.page": "Página {current} de {total}",
   "workouts.mode.or": "O",
   "workouts.mode.and": "Y",

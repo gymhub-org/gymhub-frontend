@@ -66,6 +66,10 @@ const Workouts: React.FC = () => {
     loading,
     loadError,
     reload: fetchWorkouts,
+    hasOlder,
+    loadingOlder,
+    olderError,
+    loadOlder,
     muscles,
     upcoming,
     history,
@@ -323,6 +327,24 @@ const Workouts: React.FC = () => {
           </>
         )}
       </Reveal>
+
+      {/* ── Older sessions: the history opens with the latest 90 days ── */}
+      {!loading && !loadError && hasOlder && (
+        <div className="flex flex-col items-center gap-2 pt-2">
+          <button
+            onClick={loadOlder}
+            disabled={loadingOlder}
+            className="btn-secondary text-xs px-5 py-2 rounded-xl disabled:opacity-40"
+          >
+            {loadingOlder ? t("common.loading") : t("workouts.loadOlder")}
+          </button>
+          {olderError && (
+            <p role="alert" className="text-danger text-xs">
+              {t("workouts.olderError")}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 };
