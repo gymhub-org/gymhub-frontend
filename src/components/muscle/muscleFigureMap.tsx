@@ -44,16 +44,20 @@ export const FIGURE_PARTS: Record<FigureMuscle, readonly Slug[]> = {
 export const isFigureMuscle = (slug: string): slug is FigureMuscle =>
   Object.prototype.hasOwnProperty.call(FIGURE_PARTS, slug);
 
-/** Primary: solid strong fill. Secondary: light fill with an outline. */
+/**
+ * Primary: solid strong orange. Secondary: an opaque, clearly lighter orange.
+ * (A translucent fill is not an option: over the library's dark body it reads
+ * as plain grey, so secondary groups looked undrawn.)
+ */
 export const PRIMARY_STYLE = {
   fill: "#f97316",
   stroke: "#ffedd5",
   strokeWidth: 1,
 };
 export const SECONDARY_STYLE = {
-  fill: "rgba(249, 115, 22, 0.28)",
-  stroke: "#f97316",
-  strokeWidth: 2,
+  fill: "#fdba74",
+  stroke: "#fed7aa",
+  strokeWidth: 1,
 };
 
 /**
@@ -81,15 +85,19 @@ export function buildFigureData(
   return [...parts.values()];
 }
 
+export const FIGURE_SCALES = { sm: 0.68, md: 0.8, lg: 1.15 } as const;
+export type FigureSize = keyof typeof FIGURE_SCALES;
+
 export const FigureBody: React.FC<{
   data: ExtendedBodyPart[];
   view: FigureView;
-}> = ({ data, view }) => (
+  size?: FigureSize;
+}> = ({ data, view, size = "md" }) => (
   <Body
     data={data}
     side={view}
     gender="male"
-    scale={0.8}
+    scale={FIGURE_SCALES[size]}
     border="none"
     defaultFill="#1e293b"
   />

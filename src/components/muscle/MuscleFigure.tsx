@@ -5,6 +5,7 @@ import {
   SECONDARY_STYLE,
   buildFigureData,
   isFigureMuscle,
+  type FigureSize,
   type FigureView,
 } from "./muscleFigureMap";
 import { useT } from "../../i18n/I18nContext";
@@ -18,6 +19,7 @@ interface Props {
   /** Names to show per slug (translated); falls back to the slug. */
   labels?: Record<string, string>;
   initialView?: FigureView;
+  size?: FigureSize;
 }
 
 const unique = (items: string[]) => [...new Set(items)];
@@ -32,6 +34,7 @@ const MuscleFigure: React.FC<Props> = ({
   secondary = [],
   labels = {},
   initialView = "front",
+  size = "md",
 }) => {
   const { t } = useT();
   const [view, setView] = useState<FigureView>(initialView);
@@ -71,7 +74,7 @@ const MuscleFigure: React.FC<Props> = ({
         data-testid="muscle-figure"
       >
         <div aria-hidden="true">
-          <FigureBody data={data} view={view} />
+          <FigureBody data={data} view={view} size={size} />
         </div>
       </div>
 

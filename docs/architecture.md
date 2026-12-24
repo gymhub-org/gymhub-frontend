@@ -12,7 +12,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 
 ## Source (`src/`)
 
-- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; a Google Calendar is optional and is connected from Settings; `pages/CalendarSetup.tsx` is no longer routed). `ProtectedRoute` and `AppRoutes` are exported for tests. `CALENDAR_CACHE_KEY` constant exported here.
+- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; a Google Calendar is optional and is connected from Settings, including creating a new one via `components/settings/CreateCalendarForm.tsx`). `ProtectedRoute` and `AppRoutes` are exported for tests. `CALENDAR_CACHE_KEY` constant exported here.
 - **`config.ts`** — Single source of runtime configuration (`config.apiUrl`, `config.aiUrl`, `config.googleClientId`). Reads `window.__ENV__` first, falls back to `import.meta.env.VITE_*`. Never read `import.meta.env` anywhere else.
 - **`context/AuthContext.tsx`** — Auth state: JWT in `localStorage`, `useAuth()` hook.
 - **`context/ToastContext.tsx`** — Global toast notifications with optional per-toast duration, `useToast()` hook.
@@ -24,23 +24,24 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`components/settings/LanguageSection.tsx`** — language select (`PUT /users/me/locale`, then `refreshUser` so the select shows the stored value); **`PendingMappingPanel.tsx`** — admin tab "Pendientes": `GET /exercises/pending` with approve (`POST /exercises/{id}/approve`) and merge (existing `POST /exercises/standardize`), four states.
 - **`components/muscle/`** — `MuscleFigure` (props `primary`, `secondary`, `labels`, `initialView`): body figure with a front/back toggle (`aria-pressed`), text list + `aria-label` with the roles, drawing `aria-hidden`; a group that is primary is never drawn as secondary. `muscleFigureMap.tsx` is the only file that knows `react-muscle-highlighter` (bundled, no CDN; `noExternalUrls.test.ts` enforces it). Not wired into `ExerciseModal` yet (phase 6c).
 - **`i18n/`** — own tiny `t()` with typed bundles (`es.ts` is the reference and the fallback, `en.ts` is `Partial`). `translate(locale, key, vars)`; `I18nProvider` (inside `AuthProvider`) uses the profile `locale`, `es` when none/unsupported; `useT()` gives `{t, locale}` and renders Spanish without a provider. Add a key to `es.ts` first. Migrated so far: navigation (`Sidebar`, `Layout`), `Settings`, `LanguageSection`, `PendingMappingPanel`, the admin "Pendientes" tab, `MuscleFigure`.
+- **`components/exercises/ExerciseDetail.tsx`** — rendered inside `ExerciseModal` above the (unchanged) media block (the modal header owns the title): `GET /exercises/{id}` → muscle chips + tracking type, then a compact row with a small `MuscleFigure` on the left and info badges + numbered steps on the right (stacked on mobile). Four states: layout-mirroring skeleton, success, empty (legacy exercise: small centred figure + "no instructions yet" line), error with retry. All static texts and enum labels are Spanish and live in `exerciseInfoLabels.ts` (`DETAIL_TEXT`, `INFO_*_LABELS`, `muscleLabel`), shaped for a later move to i18n.
 - **`utils/url.ts`** — `safeHttpsUrl` / `safeImageUrl` (https-only) and `youtubeEmbedId` (validated 11-char id), used by `ExerciseModal`, `Layout`, `Sidebar`, `Settings`. Calendar diagnostics are covered at pure service, race-safe hook, and page orchestration boundaries.
 
 ### Pages (all protected unless noted)
 
-| Route | Page | Purpose |
-|---|---|---|
-| `/` | `Analytics.tsx` | Dashboard with KPI cards, charts, health section |
-| `/workouts` | `Workouts.tsx` | Workout history with muscle/health-data filters and pagination |
-| `/calendar` | `Calendar.tsx` | Monthly calendar synced with Google Calendar |
-| `/ejercicios` | `Exercises.tsx` | Exercise library with muscle filter pills and media cards |
-| `/health-success` | `HealthResult.tsx` | Landing page after the Google Health consent succeeds |
-| `/health-error` | `HealthResult.tsx` | Landing page after a failed consent; `?reason=<CODE>` is mapped to a fixed message by `utils/healthReasons.ts` (never rendered raw) |
-| `/salud` | `HealthPage.tsx` | Google Health data: activity, sleep, heart rate charts |
-| `/settings` | `Settings.tsx` | Account, integrations, exercise management, admin panel |
-| `/login` | `Login.tsx` | Google OAuth sign-in *(public)* |
-| `/privacy` | `PrivacyPolicy.tsx` | Privacy policy *(public)* |
-| `/terms` | `TermsOfService.tsx` | Terms of service *(public)* |
+| Route             | Page                 | Purpose                                                                                                                             |
+| ----------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `/`               | `Analytics.tsx`      | Dashboard with KPI cards, charts, health section                                                                                    |
+| `/workouts`       | `Workouts.tsx`       | Workout history with muscle/health-data filters and pagination                                                                      |
+| `/calendar`       | `Calendar.tsx`       | Monthly calendar synced with Google Calendar                                                                                        |
+| `/ejercicios`     | `Exercises.tsx`      | Exercise library with muscle filter pills and media cards                                                                           |
+| `/health-success` | `HealthResult.tsx`   | Landing page after the Google Health consent succeeds                                                                               |
+| `/health-error`   | `HealthResult.tsx`   | Landing page after a failed consent; `?reason=<CODE>` is mapped to a fixed message by `utils/healthReasons.ts` (never rendered raw) |
+| `/salud`          | `HealthPage.tsx`     | Google Health data: activity, sleep, heart rate charts                                                                              |
+| `/settings`       | `Settings.tsx`       | Account, integrations, exercise management, admin panel                                                                             |
+| `/login`          | `Login.tsx`          | Google OAuth sign-in _(public)_                                                                                                     |
+| `/privacy`        | `PrivacyPolicy.tsx`  | Privacy policy _(public)_                                                                                                           |
+| `/terms`          | `TermsOfService.tsx` | Terms of service _(public)_                                                                                                         |
 
 ### Key Components
 
