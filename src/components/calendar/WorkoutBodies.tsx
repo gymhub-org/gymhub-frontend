@@ -1,3 +1,4 @@
+import { capitalizeFirst } from "../../services/exercise";
 import React, { useMemo } from "react";
 import { format } from "date-fns";
 import { parseWorkoutTime } from "../../utils/dateUtils";
@@ -19,8 +20,8 @@ import { useExerciseModal } from "../../context/ExerciseModalContext";
 import { useT } from "../../i18n/I18nContext";
 
 export const MuscleLabel: React.FC<{ name: string }> = ({ name }) => (
-  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1 first-letter:uppercase">
-    {name}
+  <p className="text-[9px] font-black text-slate-500 tracking-wide px-1">
+    {capitalizeFirst(name)}
   </p>
 );
 
@@ -140,13 +141,14 @@ const ExerciseLink: React.FC<{
 }> = ({ group, muscleName, className }) => {
   const { openExerciseModal } = useExerciseModal();
   const id = group.sets[0]?.exercise_id;
-  if (!id) return <span className={className}>{group.name}</span>;
+  if (!id)
+    return <span className={className}>{capitalizeFirst(group.name)}</span>;
   return (
     <button
       onClick={() => openExerciseModal({ id, name: group.name, muscleName })}
       className={`${className} hover:text-primary transition-colors cursor-pointer`}
     >
-      {group.name}
+      {capitalizeFirst(group.name)}
     </button>
   );
 };
@@ -160,7 +162,7 @@ const ExerciseRow: React.FC<{ group: ExerciseGroup; muscleName: string }> = ({
       <ExerciseLink
         group={group}
         muscleName={muscleName}
-        className="text-xs font-black text-white capitalize shrink-0"
+        className="text-xs font-black text-white shrink-0"
       />
       <div className="flex flex-wrap gap-1 justify-end">
         {formatExerciseSets(group.sets).map((text, i) => (
@@ -183,7 +185,7 @@ const PlannedExerciseRow: React.FC<{
         <ExerciseLink
           group={group}
           muscleName={muscleName}
-          className="text-xs font-bold text-slate-300 capitalize"
+          className="text-xs font-bold text-slate-300"
         />
       </div>
       {planned && (
@@ -207,9 +209,7 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
           <Zap size={18} className="text-accent" />
         </div>
         <div>
-          <p className="text-lg font-black text-white first-letter:uppercase">
-            {f.activity_name}
-          </p>
+          <p className="text-lg font-black text-white">{f.activity_name}</p>
           <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
             {format(parseWorkoutTime(workout.start_time), "HH:mm")} ·{" "}
             {fmtDuration(f.duration_ms)}

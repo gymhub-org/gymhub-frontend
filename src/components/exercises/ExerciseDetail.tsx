@@ -12,6 +12,7 @@ import {
 import MuscleFigure from "../muscle/MuscleFigure";
 import { SkeletonBlock } from "../ui/Skeleton";
 import {
+  capitalizeFirst,
   exerciseService,
   type ExerciseDetail,
   type ExerciseDetailMuscle,
@@ -137,18 +138,18 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             <span
               key={m.slug}
               data-role="primary"
-              className="px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-[10px] font-black uppercase tracking-widest"
+              className="px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-[10px] font-black tracking-wide"
             >
-              {muscleName(m)}
+              {capitalizeFirst(muscleName(m))}
             </span>
           ))}
           {secondary.map((m) => (
             <span
               key={m.slug}
               data-role="secondary"
-              className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-[10px] font-bold uppercase tracking-widest"
+              className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-[10px] font-bold tracking-wide"
             >
-              {muscleName(m)}
+              {capitalizeFirst(muscleName(m))}
             </span>
           ))}
           {detail.tracking_type && (

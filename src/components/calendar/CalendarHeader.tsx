@@ -65,6 +65,7 @@ const CalendarHeader: React.FC<Props> = ({
         <button
           onClick={onCreateEvent}
           title={t("calendar.header.newEvent")}
+          aria-label={t("calendar.header.newEvent")}
           className="p-2 hover:bg-primary/10 rounded-xl transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20"
         >
           <Plus size={16} />
@@ -73,6 +74,7 @@ const CalendarHeader: React.FC<Props> = ({
           onClick={onSync}
           disabled={isSyncing}
           title={t("calendar.header.sync")}
+          aria-label={t("calendar.header.sync")}
           className="p-2 hover:bg-primary/10 rounded-xl transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20 disabled:opacity-40"
         >
           <RefreshCw size={15} className={isSyncing ? "animate-spin" : ""} />
@@ -80,6 +82,7 @@ const CalendarHeader: React.FC<Props> = ({
         <div className="flex bg-black/40 p-1 rounded-xl border border-white/5 items-center gap-0.5">
           <button
             onClick={onPrev}
+            aria-label={t("common.previous")}
             className="p-1.5 hover:bg-white/5 rounded-lg transition-all text-slate-400 hover:text-white"
           >
             <ChevronLeft size={15} />
@@ -92,6 +95,7 @@ const CalendarHeader: React.FC<Props> = ({
           </button>
           <button
             onClick={onNext}
+            aria-label={t("common.next")}
             className="p-1.5 hover:bg-white/5 rounded-lg transition-all text-slate-400 hover:text-white"
           >
             <ChevronRight size={15} />

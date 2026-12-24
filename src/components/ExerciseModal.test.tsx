@@ -146,3 +146,13 @@ describe("ExerciseModal detail", () => {
     expect(http.requests.some((r) => r.url.endsWith("/media"))).toBe(true);
   });
 });
+
+describe("ExerciseModal without media", () => {
+  it("says there is no media and never leaks server configuration names", async () => {
+    await openWithMedia({});
+    expect(
+      screen.getByText("No hay media disponible para este ejercicio"),
+    ).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/API_KEY/);
+  });
+});

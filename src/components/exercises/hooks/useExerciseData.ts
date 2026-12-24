@@ -34,14 +34,25 @@ export function useExerciseData(): UseExerciseDataResult {
         setLoading(true);
         setError(false);
       }
-      Promise.all([
+      // The catalog is required; personal records are optional, so a failed
+      // max-lifts request must not hide the exercises.
+      Promise.allSettled([
         exerciseService.getExercises(),
         analyticsService.getMaxLifts(),
       ])
-        .then(([exs, lifts]) => {
+        .then(([exsRes, liftsRes]) => {
           if (id !== requestId.current) return;
-          setExercises(exs.sort((a, b) => a.name.localeCompare(b.name)));
-          setPrsMap(Object.fromEntries(lifts.map((l) => [l.exercise_id, l])));
+          if (exsRes.status === "rejected") throw exsRes.reason;
+          setExercises(
+            exsRes.value.sort((a, b) => a.name.localeCompare(b.name)),
+          );
+          setPrsMap(
+            liftsRes.status === "fulfilled"
+              ? Object.fromEntries(
+                  liftsRes.value.map((l) => [l.exercise_id, l]),
+                )
+              : {},
+          );
           setError(false);
         })
         .catch(() => {

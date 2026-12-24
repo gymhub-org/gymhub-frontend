@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import CreateEventModal from "./CreateEventModal";
 import { StaticI18nProvider } from "../../i18n/I18nContext";
-import ToastContainer from "../ui/ToastContainer";
 import { ToastProvider } from "../../context/ToastContext";
 import { installFakeHttp } from "../../test/fakeHttp";
 
@@ -28,7 +27,7 @@ const open = (onSubmit = vi.fn().mockResolvedValue(undefined)) => {
 describe("CreateEventModal", () => {
   it("asks for a muscle group before creating a single event", async () => {
     const onSubmit = open();
-    await screen.findByText("pecho");
+    await screen.findByText("Pecho");
     fireEvent.click(screen.getByRole("button", { name: "Crear evento" }));
     await screen.findByText("Selecciona al menos un grupo muscular");
     expect(onSubmit).not.toHaveBeenCalled();
@@ -36,7 +35,7 @@ describe("CreateEventModal", () => {
 
   it("submits a single event titled after the picked muscle", async () => {
     const onSubmit = open();
-    fireEvent.click(await screen.findByText("pecho"));
+    fireEvent.click(await screen.findByText("Pecho"));
     fireEvent.click(screen.getByRole("button", { name: "Crear evento" }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit.mock.calls[0][0]).toEqual([
@@ -52,13 +51,19 @@ describe("CreateEventModal", () => {
     expect(onSubmit.mock.calls[0][0]).toHaveLength(3);
   });
 
-  it("tells the user when the muscle list could not be loaded", async () => {
-    restore = installFakeHttp(() => ({ status: 500 })).restore;
+  it("shows an error with retry when the muscle list fails, then recovers", async () => {
+    let failing = true;
+    restore = installFakeHttp((req) =>
+      req.url !== "/muscles"
+        ? { status: 404 }
+        : failing
+          ? { status: 500 }
+          : { status: 200, data: [{ id: "m1", name: "pecho" }] },
+    ).restore;
     render(
       <StaticI18nProvider locale="es">
         <ToastProvider>
           <CreateEventModal isOpen onClose={() => {}} onSubmit={vi.fn()} />
-          <ToastContainer />
         </ToastProvider>
       </StaticI18nProvider>,
     );
@@ -67,5 +72,9 @@ describe("CreateEventModal", () => {
       {},
       { timeout: 5000 },
     );
+    expect(screen.queryByText("Cargando grupos musculares…")).toBeNull();
+    failing = false;
+    fireEvent.click(screen.getByRole("button", { name: "Reintentar" }));
+    await screen.findByText("Pecho");
   });
 });

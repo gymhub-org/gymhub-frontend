@@ -48,6 +48,14 @@ const show = (
 };
 
 describe("DayDetailModal", () => {
+  it("is an accessible dialog named after the session and closes on Escape", () => {
+    const { onClose } = show();
+    const dialog = screen.getByRole("dialog", { name: "Pecho" });
+    expect(dialog.getAttribute("aria-modal")).toBe("true");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).toHaveBeenCalled();
+  });
+
   it("shows the day's workout and its source badges", () => {
     show();
     screen.getByText("Pecho");
