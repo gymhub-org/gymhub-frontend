@@ -53,7 +53,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`OnboardingTutorial.tsx`** — First-run guided tour.
 - **`ExerciseModal.tsx`** — Overlay with exercise media (Pexels image + 2 YouTube iframes); triggered via `ExerciseModalContext`.
 - **`components/analytics/`** — KPICards, WeightProgressCard, FrequencyAnalysisCard, WorkoutFrequencyChart, VolumeTrendChart, DurationHistogram, MuscleBalanceChart.
-- **`components/calendar/`** — CalendarGrid, CalendarHeader, DayDetailModal, CreateEventModal, CardioUploadModal, WorkoutBodies, WorkoutIndicator, RouteMap.
+- **`components/calendar/`** — CalendarGrid, CalendarHeader, DayDetailModal, CreateEventModal (modal shell + submit; `eventBuilders.ts` holds the pure split/title/time builders and validation, `EventDatePicker`, `SingleEventPanel` and `WeeklySplitPanel` are the presentational parts), CardioUploadModal, WorkoutBodies, WorkoutIndicator, RouteMap.
 - **`components/health/`** — HealthKpiCards, ActivityCharts, SleepCharts, StepsChart, CaloriesHeartRateChart, and sub-components.
 - **`components/workouts/`** — WorkoutCard (header + body + icon), HealthMetricsCompact, HealthMetricsGrid, HealthZonesBar.
 - **`components/exercises/`** — FilterButton, RequestExerciseCTA (request-an-exercise/muscle entry point at the bottom of the Ejercicios page), ExerciseRequestModals (shared request modals, also imported by Settings' ExerciseRequestSection).
