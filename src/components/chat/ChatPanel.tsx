@@ -2,48 +2,25 @@ import React, { type ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import {
-  Bot,
-  Brain,
-  Check,
-  Loader2,
-  Pencil,
-  Plus,
-  Send,
-  Sparkles,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Bot, Brain, Loader2, Send, Sparkles, Trash2, X } from "lucide-react";
 import {
   type ChatMemoryItem,
   type ChatMessage,
-  type ChatUsage,
   clearHistory,
-  deleteMemoryItem,
   getHistory,
   getMemories,
   getUsage,
-  saveMemoryItem,
   streamChat,
 } from "../../services/chat";
 import { SkeletonBlock } from "../ui/Skeleton";
-import { config } from "../../config";
 import {
   CHAT_COUNTER_THRESHOLD,
   CHAT_MESSAGE_MAX_LENGTH,
-  MEMORY_KEY_MAX_LENGTH,
-  MEMORY_VALUE_MAX_LENGTH,
 } from "../../constants/chatLimits";
 import { useT } from "../../i18n/I18nContext";
-
-const AI_HEALTH_URL = `${config.aiUrl}/health`;
-
-const HEALTH_POLL_INTERVAL_MS = 3000;
-const WAKEUP_SHOW_DELAY_MS = 1500;
-const HEALTH_CHECK_TIMEOUT_MS = 5000;
-// After this long without the ai-server becoming healthy, stop pretending it is
-// "waking up" and surface an explicit error with a retry action.
-const WAKEUP_FAIL_SECONDS = 75;
+import ChatMemoryPanel from "./ChatMemoryPanel";
+import { useAiWakeup } from "./hooks/useAiWakeup";
+import { useChatUsage } from "./hooks/useChatUsage";
 
 interface ChatPanelProps {
   open: boolean;
@@ -135,93 +112,21 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
   const [thinking, setThinking] = useState(false);
   const [streamingContent, setStreamingContent] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [usage, setUsage] = useState<ChatUsage | null>(null);
-  const [timeLeft, setTimeLeft] = useState<number>(0);
+  const { usage, setUsage, timeLeft, refreshUsage } = useChatUsage();
   const [memories, setMemories] = useState<ChatMemoryItem[]>([]);
   const [memoryOpen, setMemoryOpen] = useState(false);
   const [loadingHistory, setLoadingHistory] = useState(false);
-  const [memFormOpen, setMemFormOpen] = useState(false);
-  const [memFormKey, setMemFormKey] = useState("");
-  const [memFormValue, setMemFormValue] = useState("");
-  const [memFormSaving, setMemFormSaving] = useState(false);
-  const [memFormError, setMemFormError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const hasLoadedHistoryRef = useRef(false);
 
-  // ai-server wakeup (Render cold-start can take up to 60s)
-  const [aiReady, setAiReady] = useState(false);
-  const [aiWaking, setAiWaking] = useState(false);
-  const [aiElapsed, setAiElapsed] = useState(0);
-  const [retryKey, setRetryKey] = useState(0);
-  const aiReadyRef = useRef(false);
-  const aiStartRef = useRef(0);
-
-  useEffect(() => {
-    if (!open) {
-      setAiReady(false);
-      setAiWaking(false);
-      setAiElapsed(0);
-      aiReadyRef.current = false;
-      // Messages and usage persist across open/close
-      return;
-    }
-
-    let cancelled = false;
-    let showTimer: ReturnType<typeof setTimeout>;
-    let elapsedTimer: ReturnType<typeof setInterval>;
-    aiStartRef.current = Date.now();
-    setAiElapsed(0);
-    setAiWaking(false);
-
-    let retryDelay = 1000;
-    let retryTimer: ReturnType<typeof setTimeout>;
-
-    const scheduleCheck = () => {
-      retryTimer = setTimeout(doCheck, retryDelay);
-      retryDelay = Math.min(retryDelay * 2, HEALTH_POLL_INTERVAL_MS);
-    };
-
-    const doCheck = async () => {
-      if (cancelled) return;
-      try {
-        const res = await fetch(AI_HEALTH_URL, {
-          signal: AbortSignal.timeout(HEALTH_CHECK_TIMEOUT_MS),
-        });
-        if (res.ok && !cancelled) {
-          clearTimeout(showTimer);
-          clearInterval(elapsedTimer);
-          aiReadyRef.current = true;
-          setAiReady(true);
-          setAiWaking(false);
-          return;
-        }
-      } catch {
-        // still waking up
-      }
-      scheduleCheck();
-    };
-
-    doCheck();
-
-    showTimer = setTimeout(() => {
-      if (!cancelled && !aiReadyRef.current) {
-        setAiWaking(true);
-        elapsedTimer = setInterval(
-          () =>
-            setAiElapsed(Math.floor((Date.now() - aiStartRef.current) / 1000)),
-          1000,
-        );
-      }
-    }, WAKEUP_SHOW_DELAY_MS);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(retryTimer);
-      clearTimeout(showTimer);
-      clearInterval(elapsedTimer);
-    };
-  }, [open, retryKey]);
+  const {
+    aiReady,
+    aiWaking,
+    aiElapsed,
+    aiFailed,
+    retry: handleRetryWakeup,
+  } = useAiWakeup(open);
 
   // Load history and usage once (on first ready), then never auto-reload
   useEffect(() => {
@@ -235,38 +140,6 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     getUsage().then(setUsage);
     getMemories().then(setMemories);
   }, [open, aiReady]);
-
-  const refreshUsage = () => {
-    getUsage().then(setUsage);
-  };
-
-  // Countdown ticker — updates every second. When the window elapses (reaches
-  // 0) we pull fresh usage so the allowance resets on its own, without forcing
-  // the user to reload the page.
-  useEffect(() => {
-    if (!usage?.reset_at) {
-      setTimeLeft(0);
-      return;
-    }
-    const target = new Date(usage.reset_at).getTime();
-    const remaining = () => Math.max(0, target - Date.now());
-
-    const initial = remaining();
-    setTimeLeft(initial);
-    if (initial === 0) {
-      refreshUsage();
-      return;
-    }
-    const id = setInterval(() => {
-      const left = remaining();
-      setTimeLeft(left);
-      if (left === 0) {
-        clearInterval(id);
-        refreshUsage();
-      }
-    }, 1_000);
-    return () => clearInterval(id);
-  }, [usage?.reset_at]);
 
   // Auto-scroll to bottom whenever messages or streaming content changes
   useEffect(() => {
@@ -382,14 +255,6 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     }
   };
 
-  const handleRetryWakeup = () => {
-    aiReadyRef.current = false;
-    setAiReady(false);
-    setAiWaking(false);
-    setAiElapsed(0);
-    setRetryKey((k) => k + 1);
-  };
-
   // Once the reset time has passed, treat the window as open again immediately
   // so the input comes back even before the async usage refresh lands. This
   // depends on timeLeft so it re-evaluates every second as the countdown ticks.
@@ -401,8 +266,6 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     usage !== null &&
     usage.used >= usage.limit &&
     !windowElapsed;
-  // The ai-server never became healthy within the expected window.
-  const aiFailed = !aiReady && aiElapsed >= WAKEUP_FAIL_SECONDS;
   const isEmpty = messages.length === 0 && !streaming && !errorMessage;
   const isInputBlocked = streaming || !aiReady || rateLimitReached;
 
@@ -507,190 +370,11 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
               </div>
             </div>
 
-            {/* Memory panel */}
-            <AnimatePresence>
-              {memoryOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden border-b border-white/8"
-                >
-                  <div className="p-3 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                        {t("chat.memory.title")}
-                      </p>
-                      <button
-                        onClick={() => {
-                          setMemFormKey("");
-                          setMemFormValue("");
-                          setMemFormOpen((v) => !v);
-                        }}
-                        className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
-                      >
-                        <Plus size={12} />
-                        {t("chat.memory.add")}
-                      </button>
-                    </div>
-
-                    {/* Add / edit form */}
-                    <AnimatePresence>
-                      {memFormOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.15 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="flex flex-col gap-1.5 p-2 rounded-lg bg-white/5 border border-white/10">
-                            <input
-                              type="text"
-                              placeholder={t("chat.memory.keyPlaceholder")}
-                              value={memFormKey}
-                              maxLength={MEMORY_KEY_MAX_LENGTH}
-                              onChange={(e) =>
-                                setMemFormKey(
-                                  e.target.value.slice(
-                                    0,
-                                    MEMORY_KEY_MAX_LENGTH,
-                                  ),
-                                )
-                              }
-                              className="input-field text-xs py-1 px-2"
-                            />
-                            <input
-                              type="text"
-                              placeholder={t("chat.memory.valuePlaceholder")}
-                              value={memFormValue}
-                              maxLength={MEMORY_VALUE_MAX_LENGTH}
-                              onChange={(e) =>
-                                setMemFormValue(
-                                  e.target.value.slice(
-                                    0,
-                                    MEMORY_VALUE_MAX_LENGTH,
-                                  ),
-                                )
-                              }
-                              className="input-field text-xs py-1 px-2"
-                            />
-                            {memFormError && (
-                              <p className="text-xs text-red-300">
-                                {memFormError}
-                              </p>
-                            )}
-                            <div className="flex gap-1.5 justify-end">
-                              <button
-                                onClick={() => setMemFormOpen(false)}
-                                className="text-xs text-slate-500 hover:text-slate-300 px-2 py-1"
-                              >
-                                {t("common.cancel")}
-                              </button>
-                              <button
-                                disabled={
-                                  !memFormKey.trim() ||
-                                  !memFormValue.trim() ||
-                                  memFormSaving
-                                }
-                                onClick={async () => {
-                                  if (
-                                    !memFormKey.trim() ||
-                                    !memFormValue.trim()
-                                  )
-                                    return;
-                                  setMemFormSaving(true);
-                                  setMemFormError(null);
-                                  try {
-                                    await saveMemoryItem(
-                                      memFormKey,
-                                      memFormValue,
-                                    );
-                                    const updated = await getMemories();
-                                    setMemories(updated);
-                                    setMemFormOpen(false);
-                                  } catch (err) {
-                                    // Keep the form open with the typed values.
-                                    setMemFormError(
-                                      err instanceof Error
-                                        ? err.message
-                                        : t("chat.memory.saveError"),
-                                    );
-                                  } finally {
-                                    setMemFormSaving(false);
-                                  }
-                                }}
-                                className="flex items-center gap-1 text-xs btn-primary px-2 py-1 rounded-lg disabled:opacity-40"
-                              >
-                                {memFormSaving ? (
-                                  <Loader2 size={10} className="animate-spin" />
-                                ) : (
-                                  <Check size={10} />
-                                )}
-                                {t("common.save")}
-                              </button>
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {memories.length === 0 ? (
-                      <p className="text-xs text-slate-600 italic">
-                        {t("chat.memory.empty")}
-                      </p>
-                    ) : (
-                      <div className="flex flex-wrap gap-1.5">
-                        {memories.map((mem) => (
-                          <span
-                            key={mem.id}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-300"
-                          >
-                            <span className="text-primary font-medium">
-                              {mem.key}:
-                            </span>{" "}
-                            {mem.value}
-                            <button
-                              onClick={() => {
-                                setMemFormKey(mem.key);
-                                setMemFormValue(mem.value);
-                                setMemFormOpen(true);
-                              }}
-                              className="ml-0.5 text-slate-600 hover:text-primary transition-colors"
-                              aria-label={t("chat.memory.edit", {
-                                key: mem.key,
-                              })}
-                            >
-                              <Pencil size={10} />
-                            </button>
-                            <button
-                              onClick={async () => {
-                                try {
-                                  await deleteMemoryItem(mem.id);
-                                } catch {
-                                  // Keep the item visible: it was not deleted.
-                                  return;
-                                }
-                                setMemories((prev) =>
-                                  prev.filter((m) => m.id !== mem.id),
-                                );
-                              }}
-                              className="text-slate-600 hover:text-red-400 transition-colors"
-                              aria-label={t("chat.memory.delete", {
-                                key: mem.key,
-                              })}
-                            >
-                              <X size={10} />
-                            </button>
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <ChatMemoryPanel
+              open={memoryOpen}
+              memories={memories}
+              setMemories={setMemories}
+            />
 
             {/* Messages area */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
