@@ -23,7 +23,7 @@ const CalendarGrid: React.FC<Props> = ({
   loading,
   onDayClick,
 }) => {
-  const { t } = useT();
+  const { t, date } = useT();
   return (
     <div className="glass-card p-4 md:p-6 flex-1 flex flex-col min-h-[350px] md:min-h-[500px]">
       <div className="grid grid-cols-7 mb-1 border-b border-white/5">
@@ -46,15 +46,25 @@ const CalendarGrid: React.FC<Props> = ({
                 isSameDay(parseWorkoutTime(w.start_time), day),
               );
               const outside = day.getMonth() !== currentDate.getMonth();
+              const interactive = !outside && dayWorkouts.length > 0;
+              const Cell = interactive ? motion.button : motion.div;
               return (
-                <motion.div
+                <Cell
                   key={i}
+                  type={interactive ? "button" : undefined}
                   whileHover={{ scale: outside ? 1 : 1.05 }}
-                  onClick={() => {
-                    if (outside || dayWorkouts.length === 0) return;
-                    onDayClick(day, dayWorkouts);
-                  }}
-                  className={`relative rounded-xl md:rounded-2xl border transition-all flex flex-col p-1 md:p-2 min-h-[30px] group ${
+                  onClick={
+                    interactive ? () => onDayClick(day, dayWorkouts) : undefined
+                  }
+                  aria-label={
+                    interactive
+                      ? t("calendar.grid.openDay", {
+                          date: date(day, "PPP"),
+                          count: dayWorkouts.length,
+                        })
+                      : undefined
+                  }
+                  className={`relative rounded-xl md:rounded-2xl border transition-all flex flex-col p-1 md:p-2 min-h-[30px] group text-left ${
                     isToday(day)
                       ? "bg-primary/15 border-primary/50 ring-2 ring-primary/20 z-10 shadow-lg shadow-primary/10"
                       : outside
@@ -74,7 +84,7 @@ const CalendarGrid: React.FC<Props> = ({
                       <WorkoutIndicator key={idx} workout={w} />
                     ))}
                   </div>
-                </motion.div>
+                </Cell>
               );
             })}
       </div>

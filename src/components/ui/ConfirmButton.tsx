@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useT } from "../../i18n/I18nContext";
 
 interface ConfirmButtonProps {
@@ -12,6 +13,13 @@ interface ConfirmButtonProps {
   busy?: boolean;
   /** Classes of the trigger button; the confirmation row is fixed. */
   triggerClassName: string;
+  /** Accessible name of an icon-only trigger. */
+  triggerLabel?: string;
+  /**
+   * Ask in a small floating card under the trigger instead of replacing it,
+   * for triggers that live in a tight toolbar.
+   */
+  popover?: boolean;
 }
 
 /**
@@ -24,19 +32,55 @@ const ConfirmButton: React.FC<ConfirmButtonProps> = ({
   onConfirm,
   busy = false,
   triggerClassName,
+  triggerLabel,
+  popover = false,
 }) => {
   const { t } = useT();
   const [asking, setAsking] = useState(false);
+  const anchorRef = useRef<HTMLSpanElement>(null);
+
+  const trigger = (
+    <button
+      onClick={() => setAsking((v) => (popover ? !v : true))}
+      aria-label={triggerLabel}
+      title={triggerLabel}
+      aria-expanded={popover ? asking : undefined}
+      className={triggerClassName}
+    >
+      {children}
+    </button>
+  );
 
   if (!asking) {
-    return (
-      <button onClick={() => setAsking(true)} className={triggerClassName}>
-        {children}
-      </button>
+    return popover ? (
+      <span ref={anchorRef} className="inline-flex">
+        {trigger}
+      </span>
+    ) : (
+      trigger
     );
   }
-  return (
-    <div className="space-y-2">
+
+  // Portal + fixed: the popover must not be clipped by an `overflow-hidden`
+  // ancestor (the chat memory list).
+  const popoverPosition = (): React.CSSProperties => {
+    const r = anchorRef.current?.getBoundingClientRect();
+    if (!r) return {};
+    return {
+      top: r.bottom + 8,
+      left: Math.max(8, Math.min(r.right - 224, window.innerWidth - 232)),
+    };
+  };
+
+  const question = (
+    <div
+      className={
+        popover ? "fixed w-56 glass-card p-3 space-y-2 z-[150]" : "space-y-2"
+      }
+      style={popover ? popoverPosition() : undefined}
+      role={popover ? "alertdialog" : undefined}
+      aria-label={popover ? message : undefined}
+    >
       <p className="text-[10px] font-black text-danger text-center uppercase tracking-wider">
         {message}
       </p>
@@ -59,6 +103,15 @@ const ConfirmButton: React.FC<ConfirmButtonProps> = ({
         </button>
       </div>
     </div>
+  );
+
+  return popover ? (
+    <span ref={anchorRef} className="inline-flex">
+      {trigger}
+      {createPortal(question, document.body)}
+    </span>
+  ) : (
+    question
   );
 };
 

@@ -130,25 +130,40 @@ const SetChip: React.FC<{ text: string; completed: boolean }> = ({
   </span>
 );
 
+/**
+ * Name that opens the exercise sheet. Without an exercise id (a workout that
+ * predates the catalog) there is nothing to open, so it is plain text.
+ */
+const ExerciseLink: React.FC<{
+  group: ExerciseGroup;
+  muscleName: string;
+  className: string;
+}> = ({ group, muscleName, className }) => {
+  const { openExerciseModal } = useExerciseModal();
+  const id = group.sets[0]?.exercise_id;
+  if (!id)
+    return <span className={className}>{capitalizeFirst(group.name)}</span>;
+  return (
+    <button
+      onClick={() => openExerciseModal({ id, name: group.name, muscleName })}
+      className={`${className} hover:text-primary transition-colors cursor-pointer`}
+    >
+      {capitalizeFirst(group.name)}
+    </button>
+  );
+};
+
 const ExerciseRow: React.FC<{ group: ExerciseGroup; muscleName: string }> = ({
   group,
   muscleName,
 }) => {
-  const { openExerciseModal } = useExerciseModal();
   return (
     <div className="flex items-start justify-between gap-3 px-3 py-2.5 rounded-xl border bg-white/[0.02] border-primary/15 transition-all">
-      <button
-        onClick={() =>
-          openExerciseModal({
-            id: group.sets[0]?.exercise_id ?? "",
-            name: group.name,
-            muscleName,
-          })
-        }
-        className="text-xs font-black text-white shrink-0 hover:text-primary transition-colors cursor-pointer"
-      >
-        {capitalizeFirst(group.name)}
-      </button>
+      <ExerciseLink
+        group={group}
+        muscleName={muscleName}
+        className="text-xs font-black text-white shrink-0"
+      />
       <div className="flex flex-wrap gap-1 justify-end">
         {formatExerciseSets(group.sets).map((text, i) => (
           <SetChip key={i} text={text} completed />
@@ -162,24 +177,16 @@ const PlannedExerciseRow: React.FC<{
   group: ExerciseGroup;
   muscleName: string;
 }> = ({ group, muscleName }) => {
-  const { openExerciseModal } = useExerciseModal();
   const planned = formatExerciseSets(group.sets)[0];
   return (
     <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border border-white/[0.04] bg-white/[0.01]">
       <div className="flex items-center gap-2">
         <div className="w-1.5 h-1.5 rounded-full border border-primary/40 shrink-0" />
-        <button
-          onClick={() =>
-            openExerciseModal({
-              id: group.sets[0]?.exercise_id ?? "",
-              name: group.name,
-              muscleName,
-            })
-          }
-          className="text-xs font-bold text-slate-300 hover:text-primary transition-colors cursor-pointer"
-        >
-          {capitalizeFirst(group.name)}
-        </button>
+        <ExerciseLink
+          group={group}
+          muscleName={muscleName}
+          className="text-xs font-bold text-slate-300"
+        />
       </div>
       {planned && (
         <span className="text-[10px] font-bold text-slate-500 tabular-nums">
@@ -202,9 +209,7 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
           <Zap size={18} className="text-accent" />
         </div>
         <div>
-          <p className="text-lg font-black text-white first-letter:uppercase">
-            {f.activity_name}
-          </p>
+          <p className="text-lg font-black text-white">{f.activity_name}</p>
           <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
             {format(parseWorkoutTime(workout.start_time), "HH:mm")} ·{" "}
             {fmtDuration(f.duration_ms)}

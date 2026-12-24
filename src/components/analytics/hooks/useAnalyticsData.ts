@@ -18,6 +18,9 @@ interface VolumeTrendDataPoint {
   formattedDate: string;
 }
 
+export type AnalyticsSection =
+  "exercises" | "summary" | "frequency" | "volume" | "muscles" | "durations";
+
 interface AnalyticsData {
   exercises: Exercise[];
   summary: AnalyticsSummary | null;
@@ -26,7 +29,10 @@ interface AnalyticsData {
   muscleBalance: MuscleBalancePoint[];
   sessionDurations: SessionDuration[];
   loading: boolean;
+  /** Every request failed: the whole page is an error. */
   error: boolean;
+  /** Sections whose own request failed (their data is reset, never stale). */
+  failed: ReadonlySet<AnalyticsSection>;
   reload: () => void;
 }
 
@@ -52,6 +58,9 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [failed, setFailed] = useState<ReadonlySet<AnalyticsSection>>(
+    new Set(),
+  );
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
@@ -72,23 +81,37 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
 
       if (cancelled) return;
 
-      // A genuine backend failure rejects every request; that must surface as
-      // an error state, not as an empty dashboard. Partial failures keep the
-      // data that did load and are treated as success.
+      // A genuine backend failure rejects every request: that is an error
+      // state, not an empty dashboard.
       if (results.every((r) => r.status === "rejected")) {
         setError(true);
         setLoading(false);
         return;
       }
 
+      // Partial failure: each slice is replaced on every load, so a failed
+      // request clears its data (never stale) and flags only its own card.
       const [exRes, summaryRes, freqRes, volRes, muscleRes, durRes] = results;
-
-      if (exRes.status === "fulfilled") setExercises(exRes.value);
-      if (summaryRes.status === "fulfilled") setSummary(summaryRes.value);
-      if (freqRes.status === "fulfilled") setFreqData(freqRes.value);
-      if (volRes.status === "fulfilled") setRawVolume(volRes.value);
-      if (muscleRes.status === "fulfilled") setMuscleBalance(muscleRes.value);
-      if (durRes.status === "fulfilled") setSessionDurations(durRes.value);
+      const failedNow = new Set<AnalyticsSection>();
+      const apply = <T>(
+        section: AnalyticsSection,
+        res: PromiseSettledResult<T>,
+        set: (v: T) => void,
+        empty: T,
+      ) => {
+        if (res.status === "fulfilled") set(res.value);
+        else {
+          set(empty);
+          failedNow.add(section);
+        }
+      };
+      apply("exercises", exRes, setExercises, []);
+      apply("summary", summaryRes, setSummary, null);
+      apply("frequency", freqRes, setFreqData, []);
+      apply("volume", volRes, setRawVolume, []);
+      apply("muscles", muscleRes, setMuscleBalance, []);
+      apply("durations", durRes, setSessionDurations, []);
+      setFailed(failedNow);
 
       setLoading(false);
     };
@@ -110,6 +133,7 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
     sessionDurations,
     loading,
     error,
+    failed,
     reload,
   };
 }

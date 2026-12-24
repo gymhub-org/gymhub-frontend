@@ -26,7 +26,9 @@ export function useHealthData(hasHealthData: boolean): HealthData {
   const [allSleep, setAllSleep] = useState<SleepLog[]>([]);
   const [allDaily, setAllDaily] = useState<DailyHealth[]>([]);
   const [syncStatus, setSyncStatus] = useState<SyncStatus | null>(null);
-  const [loading, setLoading] = useState(false);
+  // Starts true when there is data to load, so the first paint is a skeleton
+  // and never the empty "import history" state.
+  const [loading, setLoading] = useState(hasHealthData);
   const [error, setError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [autoSyncing, setAutoSyncing] = useState(false);
