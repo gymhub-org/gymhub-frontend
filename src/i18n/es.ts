@@ -449,6 +449,7 @@ export const es = {
   "calendar.cardio.uploadSelected": "Subir seleccionadas",
 
   // Calendar day detail
+  "calendar.grid.openDay": "Abrir el {date}: {count} sesiones",
   "calendar.day.session": "Sesión",
   "calendar.day.sourceDb": "BD",
   "calendar.day.sourceCalendar": "Calendar",

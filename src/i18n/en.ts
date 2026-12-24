@@ -439,6 +439,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Upload selected",
 
   // Calendar day detail
+  "calendar.grid.openDay": "Open {date}: {count} sessions",
   "calendar.day.session": "Session",
   "calendar.day.sourceDb": "DB",
   "calendar.day.sourceCalendar": "Calendar",
