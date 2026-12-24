@@ -26,7 +26,7 @@ interface Props {
 }
 
 const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
-  const { t } = useT();
+  const { t, decimal } = useT();
   const avg =
     data.length > 0 ? data.reduce((s, d) => s + d.count, 0) / data.length : 0;
   const xInterval = Math.max(0, Math.ceil(data.length / 8) - 1);
@@ -56,7 +56,7 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
               {t("analytics.average")}
             </p>
             <p className="text-2xl font-black text-accent tabular-nums">
-              {avg.toFixed(1)}
+              {decimal(avg, 1)}
             </p>
           </div>
         )}
@@ -91,7 +91,7 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
                 axisLine={false}
                 tickLine={false}
                 interval={xInterval}
-                tickFormatter={formatWeek}
+                tickFormatter={(w: string) => formatWeek(w, t)}
               />
               <YAxis
                 stroke={AXIS_TICK_STYLE.fill}

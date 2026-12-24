@@ -32,7 +32,7 @@ interface Props {
 }
 
 const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
-  const { t, number } = useT();
+  const { t, number, decimal } = useT();
   // Legacy (estimated) and load (reps x kg) volume are different formulas: they
   // get their own series and the average only uses the current formula.
   const series = data.map((d) => ({
@@ -80,7 +80,7 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
               {t("analytics.average")}
             </p>
             <p className="text-2xl font-black text-primary tabular-nums">
-              {fmtVolume(avg)}
+              {fmtVolume(avg, decimal)}
             </p>
           </div>
         )}
@@ -123,7 +123,7 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
                 axisLine={false}
                 tickLine={false}
                 width={40}
-                tickFormatter={fmtVolume}
+                tickFormatter={(v: number) => fmtVolume(v, decimal)}
               />
               <Tooltip
                 {...CHART_TOOLTIP_CONFIG}

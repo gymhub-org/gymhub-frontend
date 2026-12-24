@@ -13,13 +13,30 @@ import type { SleepLog } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
 import { useT } from "../../i18n/I18nContext";
+import type { Translate } from "../../i18n";
+
+/**
+ * Tooltip text for one series: hours get an "h" suffix, efficiency a "%".
+ * The series is told apart by its translated name, so it must be compared with
+ * the same translation (a literal would break in the other language).
+ */
+export function formatSleepTooltip(
+  value: number,
+  name: string,
+  t: Translate,
+  decimal: (value: number, digits?: number) => string,
+): [string, string] {
+  return name === t("health.trend.hours")
+    ? [`${decimal(value, 1)}h`, name]
+    : [`${value}%`, name];
+}
 
 interface Props {
   data: SleepLog[];
 }
 
 const SleepTrendChart: React.FC<Props> = ({ data }) => {
-  const { t } = useT();
+  const { t, shortDate, locale, decimal } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -28,11 +45,11 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
   const trendData = useMemo(
     () =>
       sorted.map((s) => ({
-        date: fmtDate(s.date),
+        date: fmtDate(s.date, shortDate),
         horas: parseFloat((s.duration_ms / 3_600_000).toFixed(2)),
         eficiencia: s.efficiency,
       })),
-    [sorted],
+    [sorted, locale],
   );
 
   const avgHours = useMemo(
@@ -62,10 +79,10 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
       </h3>
       <p className="text-[10px] text-slate-500 mb-5">
         {t("analytics.average")}:{" "}
-        <span className="text-blue-400 font-bold">{avgHours.toFixed(1)}h</span>{" "}
+        <span className="text-blue-400 font-bold">{decimal(avgHours, 1)}h</span>{" "}
         ·{" "}
         <span className="text-purple-400 font-bold">
-          {t("health.trend.efficiencyValue", { value: avgEff.toFixed(1) })}
+          {t("health.trend.efficiencyValue", { value: decimal(avgEff, 1) })}
         </span>
       </p>
       <div className="h-[220px]">
@@ -104,11 +121,9 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
             />
             <Tooltip
               {...CHART_TOOLTIP}
-              formatter={(v, name) => {
-                const n = v as number;
-                if (name === "Horas") return [`${n.toFixed(1)}h`, name];
-                return [`${n}%`, name];
-              }}
+              formatter={(v, name) =>
+                formatSleepTooltip(v as number, String(name), t, decimal)
+              }
             />
             <Legend
               wrapperStyle={{

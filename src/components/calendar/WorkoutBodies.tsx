@@ -198,7 +198,7 @@ const PlannedExerciseRow: React.FC<{
 };
 
 export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
-  const { t } = useT();
+  const { t, decimal } = useT();
   const f = workout.health_data!;
   const hasDistance = f.distance_km > 0;
   const hasElevation = f.elevation_gain_m > 0;
@@ -223,7 +223,7 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
             <div className="bg-blue-500/10 border border-blue-500/20 p-3 rounded-2xl text-center">
               <MapPin size={14} className="text-blue-400 mx-auto mb-1" />
               <p className="text-lg font-black text-white">
-                {f.distance_km.toFixed(2)}
+                {decimal(f.distance_km, 2)}
               </p>
               <p className="text-[8px] font-black uppercase tracking-widest text-blue-400">
                 km

@@ -75,7 +75,7 @@ describe("ExerciseModal external media", () => {
     await openWithMedia({
       video_url_1: `https://www.youtube.com/watch?v=${ID}&t=1`,
     });
-    const frame = await screen.findByTitle("Press banca video 1");
+    const frame = await screen.findByTitle("Press banca vídeo 1");
     expect(frame.getAttribute("src")).toBe(
       `https://www.youtube.com/embed/${ID}`,
     );
@@ -83,7 +83,7 @@ describe("ExerciseModal external media", () => {
 
   it("embeds a youtu.be short link", async () => {
     await openWithMedia({ video_url_1: `https://youtu.be/${ID}` });
-    const frame = await screen.findByTitle("Press banca video 1");
+    const frame = await screen.findByTitle("Press banca vídeo 1");
     expect(frame.getAttribute("src")).toBe(
       `https://www.youtube.com/embed/${ID}`,
     );

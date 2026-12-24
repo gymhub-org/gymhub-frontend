@@ -18,6 +18,22 @@ export const isLocale = (value: unknown): value is Locale =>
 export const resolveLocale = (value: unknown): Locale =>
   isLocale(value) ? value : FALLBACK_LOCALE;
 
+/**
+ * The language for screens with no profile (login, legal pages): the browser's
+ * first supported language, Spanish for es*, English for anything else.
+ */
+export const detectBrowserLocale = (
+  languages: readonly string[] | undefined = typeof navigator === "undefined"
+    ? undefined
+    : navigator.languages?.length
+      ? navigator.languages
+      : [navigator.language],
+): Locale => {
+  const first = languages?.find(Boolean)?.toLowerCase();
+  if (!first) return FALLBACK_LOCALE;
+  return first.startsWith("es") ? "es" : "en";
+};
+
 export type Vars = Record<string, string | number>;
 
 /** Signature of `useT().t`, for plain functions that need to translate. */

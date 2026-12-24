@@ -13,21 +13,25 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("GymHub");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [errorKey, setErrorKey] = useState<
+    | "settings.createCalendar.nameRequired"
+    | "settings.createCalendar.error"
+    | null
+  >(null);
 
   const submit = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      setError(t("settings.createCalendar.nameRequired"));
+      setErrorKey("settings.createCalendar.nameRequired");
       return;
     }
-    setError("");
+    setErrorKey(null);
     setBusy(true);
     try {
       await onCreate(trimmed);
       setOpen(false);
     } catch {
-      setError(t("settings.createCalendar.error"));
+      setErrorKey("settings.createCalendar.error");
     } finally {
       setBusy(false);
     }
@@ -72,7 +76,9 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
           {t("common.cancel")}
         </button>
       </div>
-      {error && <p className="text-[10px] font-bold text-red-400">{error}</p>}
+      {errorKey && (
+        <p className="text-[10px] font-bold text-red-400">{t(errorKey)}</p>
+      )}
     </div>
   );
 };

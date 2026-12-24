@@ -13,7 +13,15 @@ export const SLEEP_QUALITY = { EXCELLENT: 85, ACCEPTABLE: 70 } as const;
 export const TARGET_SLEEP_HOURS = 7;
 export const SIGNIFICANT_CHANGE_THRESHOLD = 2;
 
-export const fmtDate = (d: string): string => `${d.slice(8)}/${d.slice(5, 7)}`;
+/** "2026-03-07" as day/month in the active language (07/03 or 03/07). */
+export const fmtDate = (
+  d: string,
+  shortDate: (date: Date, options?: Intl.DateTimeFormatOptions) => string,
+): string =>
+  shortDate(new Date(`${d.slice(0, 10)}T00:00:00`), {
+    day: "2-digit",
+    month: "2-digit",
+  });
 
 export const xTickInterval = (dataLength: number): number =>
   Math.max(0, Math.ceil(dataLength / 8) - 1);

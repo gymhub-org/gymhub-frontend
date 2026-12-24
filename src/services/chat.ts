@@ -1,6 +1,7 @@
 import { getToken } from "./tokenStore";
 import { config } from "../config";
 import type { MessageKey } from "../i18n";
+import { getApiLocale } from "./localeStore";
 
 const AI_URL = config.aiUrl;
 
@@ -24,13 +25,27 @@ export interface ChatEvent {
 }
 
 /**
+ * Error raised by the client itself. It carries a bundle key (and its
+ * variables) so the UI translates it in the active language; `message` is only
+ * a fallback for logs.
+ */
+export class ChatRequestError extends Error {
+  readonly messageKey: MessageKey;
+  readonly vars?: Record<string, string | number>;
+
+  constructor(messageKey: MessageKey, vars?: Record<string, string | number>) {
+    super(messageKey);
+    this.name = "ChatRequestError";
+    this.messageKey = messageKey;
+    this.vars = vars;
+  }
+}
+
+/**
  * Reads the human-readable `detail` of an error response. FastAPI sends a
  * string for HTTPException and a list of `{ msg }` for validation errors (422).
  */
-async function readErrorDetail(
-  response: Response,
-  fallback: string,
-): Promise<string> {
+async function readErrorDetail(response: Response): Promise<string | null> {
   try {
     const body = await response.json();
     if (typeof body?.detail === "string") return body.detail;
@@ -43,16 +58,22 @@ async function readErrorDetail(
       if (msgs.length > 0) return msgs.join(". ");
     }
   } catch {
-    // use fallback
+    // no server detail: the caller falls back to a translated message
   }
-  return fallback;
+  return null;
+}
+
+/** Language and auth headers shared by every request to the AI service. */
+function baseHeaders(token: string | null): Record<string, string> {
+  const headers: Record<string, string> = {
+    "Accept-Language": getApiLocale(),
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
 }
 
 function authHeaders(): HeadersInit {
-  const token = getToken();
-  return token
-    ? { "Content-Type": "application/json", Authorization: `Bearer ${token}` }
-    : { "Content-Type": "application/json" };
+  return { "Content-Type": "application/json", ...baseHeaders(getToken()) };
 }
 
 export async function clearHistory(): Promise<void> {
@@ -61,11 +82,12 @@ export async function clearHistory(): Promise<void> {
   try {
     const res = await fetch(`${AI_URL}/chat/history`, {
       method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
+      headers: baseHeaders(token),
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok)
+      throw new ChatRequestError("chat.error.http", { status: res.status });
   } catch (err) {
-    throw err instanceof Error ? err : new Error("Error al borrar historial");
+    throw err instanceof Error ? err : new ChatRequestError("chat.clearError");
   }
 }
 
@@ -74,7 +96,7 @@ export async function getHistory(): Promise<ChatMessage[]> {
   if (!token) return [];
   try {
     const res = await fetch(`${AI_URL}/chat/history`, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: baseHeaders(token),
     });
     if (!res.ok) return [];
     return (await res.json()) as ChatMessage[];
@@ -95,7 +117,7 @@ export async function getUsage(): Promise<ChatUsage | null> {
   if (!token) return null;
   try {
     const res = await fetch(`${AI_URL}/chat/usage`, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: baseHeaders(token),
     });
     if (!res.ok) return null;
     return (await res.json()) as ChatUsage;
@@ -116,7 +138,7 @@ export async function getMemories(): Promise<ChatMemoryItem[]> {
   if (!token) return [];
   try {
     const res = await fetch(`${AI_URL}/chat/memory`, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: baseHeaders(token),
     });
     if (!res.ok) return [];
     return (await res.json()) as ChatMemoryItem[];
@@ -130,9 +152,11 @@ export async function deleteMemoryItem(id: string): Promise<void> {
   if (!token) return;
   const res = await fetch(`${AI_URL}/chat/memory/${id}`, {
     method: "DELETE",
-    headers: { Authorization: `Bearer ${token}` },
+    headers: baseHeaders(token),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) {
+    throw new ChatRequestError("chat.error.http", { status: res.status });
+  }
 }
 
 export async function saveMemoryItem(
@@ -143,14 +167,14 @@ export async function saveMemoryItem(
   if (!token) return;
   const res = await fetch(`${AI_URL}/chat/memory`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
+    headers: authHeaders(),
     body: JSON.stringify({ key: key.trim(), value: value.trim() }),
   });
   if (!res.ok) {
-    throw new Error(await readErrorDetail(res, `HTTP ${res.status}`));
+    const detail = await readErrorDetail(res);
+    throw detail
+      ? new Error(detail)
+      : new ChatRequestError("chat.error.http", { status: res.status });
   }
 }
 
@@ -189,8 +213,14 @@ export async function* streamChat(
   }
 
   if (!response.ok) {
-    const detail = await readErrorDetail(response, `Error ${response.status}`);
-    yield { type: "error", message: detail, status: response.status };
+    const detail = await readErrorDetail(response);
+    yield detail
+      ? { type: "error", message: detail, status: response.status }
+      : {
+          type: "error",
+          messageKey: "chat.error.http",
+          status: response.status,
+        };
     return;
   }
 

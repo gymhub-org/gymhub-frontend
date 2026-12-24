@@ -19,7 +19,7 @@ interface Props {
 }
 
 const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
-  const { t } = useT();
+  const { t, shortDate, locale, decimal } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -34,7 +34,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
         d.minutes_very_active;
       if (!total)
         return {
-          date: fmtDate(d.date),
+          date: fmtDate(d.date, shortDate),
           sedentario: 0,
           ligero: 0,
           moderado: 0,
@@ -42,14 +42,14 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
         };
       const pct = (v: number): number => Math.round((v / total) * 100);
       return {
-        date: fmtDate(d.date),
+        date: fmtDate(d.date, shortDate),
         sedentario: pct(d.minutes_sedentary),
         ligero: pct(d.minutes_lightly_active),
         moderado: pct(d.minutes_fairly_active),
         intenso: pct(d.minutes_very_active),
       };
     });
-  }, [sorted]);
+  }, [sorted, locale]);
 
   const xInterval = xTickInterval(sorted.length);
 
@@ -88,7 +88,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
               {...CHART_TOOLTIP}
               cursor={{ fill: "rgba(255,255,255,0.02)" }}
               formatter={(v, name) => [
-                `${(v as number).toFixed(1)}%`,
+                `${decimal(v as number, 1)}%`,
                 String(name).charAt(0).toUpperCase() + String(name).slice(1),
               ]}
             />

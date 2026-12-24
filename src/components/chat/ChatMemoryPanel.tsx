@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Loader2, Pencil, Plus, X } from "lucide-react";
 import {
   type ChatMemoryItem,
+  ChatRequestError,
   deleteMemoryItem,
   getMemories,
   saveMemoryItem,
@@ -139,9 +140,11 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                           } catch (err) {
                             // Keep the form open with the typed values.
                             setMemFormError(
-                              err instanceof Error
-                                ? err.message
-                                : t("chat.memory.saveError"),
+                              err instanceof ChatRequestError
+                                ? t(err.messageKey, err.vars)
+                                : err instanceof Error
+                                  ? err.message
+                                  : t("chat.memory.saveError"),
                             );
                           } finally {
                             setMemFormSaving(false);

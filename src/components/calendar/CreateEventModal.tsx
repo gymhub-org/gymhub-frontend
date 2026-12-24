@@ -6,6 +6,7 @@ import { exerciseService } from "../../services/exercise";
 import type { Muscle } from "../../services/exercise";
 import type { WeeklyAssignment } from "./types";
 import { makeDefaultSplit } from "./helpers";
+import type { MessageKey } from "../../i18n";
 import { useT } from "../../i18n/I18nContext";
 import {
   DEFAULT_TIME,
@@ -37,7 +38,8 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [musclesState, setMusclesState] = useState<MusclesState>("loading");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  // A message key, not text: it must follow a language switch.
+  const [errorKey, setErrorKey] = useState<MessageKey | null>(null);
 
   const [selectedMuscles, setSelectedMuscles] = useState<string[]>([]);
   const [singleDate, setSingleDate] = useState(() =>
@@ -78,7 +80,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
     setSingleEnd("11:00");
     setSplitType(3);
     setAssignments(makeDefaultSplit(SPLIT_OFFSETS[3]));
-    setError("");
+    setErrorKey(null);
   };
 
   const handleClose = () => {
@@ -87,18 +89,13 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
   };
 
   const handleSubmit = async () => {
-    setError("");
+    setErrorKey(null);
     let events: EventPayload[];
 
     if (mode === "single") {
-      const err = validateSingleForm(
-        selectedMuscles,
-        singleStart,
-        singleEnd,
-        t,
-      );
+      const err = validateSingleForm(selectedMuscles, singleStart, singleEnd);
       if (err) {
-        setError(err);
+        setErrorKey(err);
         return;
       }
       const title = buildSingleEventTitle(muscles, selectedMuscles);
@@ -112,7 +109,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
       await onSubmit(events);
       reset();
     } catch {
-      setError(t("calendar.create.error"));
+      setErrorKey("calendar.create.error");
     } finally {
       setIsSubmitting(false);
     }
@@ -125,7 +122,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
 
   const setModeAndClear = (m: Mode) => {
     setMode(m);
-    setError("");
+    setErrorKey(null);
   };
 
   return (
@@ -213,8 +210,10 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
               />
             )}
 
-            {error && (
-              <p className="text-[10px] text-danger font-semibold">{error}</p>
+            {errorKey && (
+              <p className="text-[10px] text-danger font-semibold">
+                {t(errorKey)}
+              </p>
             )}
           </div>
 

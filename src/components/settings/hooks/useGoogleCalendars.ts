@@ -15,7 +15,9 @@ export function useGoogleCalendars() {
   const { t } = useT();
   const [calendars, setCalendars] = useState<GoogleCalendar[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // Server detail, or null for the generic message (kept as a key so it
+  // follows a language switch instead of freezing the old translation).
+  const [error, setError] = useState<{ detail: string | null } | null>(null);
 
   const reload = useCallback(async () => {
     setLoading(true);
@@ -33,7 +35,7 @@ export function useGoogleCalendars() {
         }
       }
     } catch (err: any) {
-      setError(err.response?.data?.detail || t("settings.calendarsError"));
+      setError({ detail: err.response?.data?.detail || null });
     } finally {
       setLoading(false);
     }
@@ -71,7 +73,7 @@ export function useGoogleCalendars() {
     calendars,
     selectedCalendar: calendars.find((c) => c.selected),
     loading,
-    error,
+    error: error ? (error.detail ?? t("settings.calendarsError")) : null,
     reload,
     select,
     create,

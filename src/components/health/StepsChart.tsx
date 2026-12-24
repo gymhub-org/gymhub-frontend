@@ -19,7 +19,7 @@ interface Props {
 }
 
 const StepsChart: React.FC<Props> = ({ data }) => {
-  const { t, number } = useT();
+  const { t, number, shortDate, locale } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -34,8 +34,9 @@ const StepsChart: React.FC<Props> = ({ data }) => {
   );
 
   const stepsData = useMemo(
-    () => sorted.map((d) => ({ date: fmtDate(d.date), steps: d.steps })),
-    [sorted],
+    () =>
+      sorted.map((d) => ({ date: fmtDate(d.date, shortDate), steps: d.steps })),
+    [sorted, locale],
   );
 
   const xInterval = xTickInterval(sorted.length);

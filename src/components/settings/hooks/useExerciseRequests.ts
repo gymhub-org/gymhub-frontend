@@ -10,6 +10,7 @@ import {
   type ExerciseRequest,
 } from "../../../services/exerciseRequests";
 import { useT } from "../../../i18n/I18nContext";
+import { useOnLocaleChange } from "../../../i18n/useOnLocaleChange";
 
 /**
  * The user's exercise/muscle requests grouped by status, with the catalog data
@@ -58,6 +59,8 @@ export function useExerciseRequests() {
   useEffect(() => {
     loadData();
   }, []);
+  // Muscle and exercise names come back in the request language.
+  useOnLocaleChange(loadData);
 
   // Check if the created exercise still exists in the catalog.
   // The FK is SET NULL on delete, so if exercise_id is still set the exercise

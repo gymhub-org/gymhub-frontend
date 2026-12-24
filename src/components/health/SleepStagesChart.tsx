@@ -19,7 +19,7 @@ interface Props {
 }
 
 const SleepStagesChart: React.FC<Props> = ({ data }) => {
-  const { t } = useT();
+  const { t, shortDate, locale } = useT();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -28,13 +28,13 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
   const stagesData = useMemo(
     () =>
       sorted.map((s) => ({
-        date: fmtDate(s.date),
+        date: fmtDate(s.date, shortDate),
         profundo: s.minutes_deep,
         ligero: s.minutes_light,
         rem: s.minutes_rem,
         despierto: s.minutes_wake,
       })),
-    [sorted],
+    [sorted, locale],
   );
 
   const xInterval = xTickInterval(sorted.length);

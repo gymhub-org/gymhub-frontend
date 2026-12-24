@@ -15,9 +15,9 @@ import { useT } from "../../i18n/I18nContext";
 
 /** Weight (and body fat, when logged) over the selected period. */
 const WeightChart: React.FC<{ logs: WeightLogEntry[] }> = ({ logs }) => {
-  const { t } = useT();
+  const { t, shortDate } = useT();
   const chartData = logs.map((l) => ({
-    date: fmtDate(l.date),
+    date: fmtDate(l.date, shortDate),
     weight: l.weight_kg,
     fat: l.body_fat_pct ?? undefined,
   }));

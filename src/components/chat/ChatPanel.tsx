@@ -208,7 +208,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
           }
           setErrorMessage(
             event.messageKey
-              ? t(event.messageKey)
+              ? t(event.messageKey, { status: event.status ?? 0 })
               : (event.message ?? t("chat.error.unknown")),
           );
           setStreamingContent("");
