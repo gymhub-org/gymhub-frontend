@@ -392,7 +392,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
                 {mg.exercises.map((eg) => (
                   <span
                     key={eg.name}
-                    className="px-2.5 py-1 rounded-xl bg-white/[0.04] border border-white/8 text-[10px] font-semibold text-slate-400 capitalize"
+                    className="px-2.5 py-1 rounded-xl bg-white/[0.04] border border-white/8 text-[10px] font-semibold text-slate-400 first-letter:uppercase inline-block"
                   >
                     {eg.name}
                   </span>

@@ -1,10 +1,17 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { X, Check, Plus } from "lucide-react";
+import ExerciseSearch from "../exercises/ExerciseSearch";
+import {
+  capitalizeFirst,
+  displayName,
+  type ExerciseSearchHit,
+} from "../../services/exercise";
 import type { DraftSet } from "./types";
 import {
   FIELDS_BY_TYPE,
   FIELD_LABELS,
   emptyInputs,
+  resolveTrackingType,
   type TrackingType,
 } from "../../utils/setModel";
 import { groupDraftSets } from "./helpers";
@@ -68,6 +75,7 @@ const EditBody: React.FC<{
   onChange: (sets: DraftSet[]) => void;
 }> = ({ draftSets, onChange }) => {
   const { t } = useT();
+  const [searching, setSearching] = useState(false);
   const groups = useMemo(() => groupDraftSets(draftSets), [draftSets]);
   const sortedMuscles = useMemo(() => Object.keys(groups).sort(), [groups]);
 
@@ -101,6 +109,18 @@ const EditBody: React.FC<{
     ]);
   };
 
+  const addFromCatalog = (hit: ExerciseSearchHit) => {
+    const existing = draftSets.find((s) => s.exercise_id === hit.id);
+    addSet(
+      hit.id,
+      existing?.exercise_name ?? displayName(hit),
+      existing?.muscle_name ?? hit.muscle?.name ?? "",
+      existing?.muscle_id ?? hit.muscle_id,
+      existing?.tracking_type ?? resolveTrackingType(hit.tracking_type),
+    );
+    setSearching(false);
+  };
+
   return (
     <div className="space-y-5">
       {sortedMuscles.map((muscleName) => {
@@ -118,8 +138,8 @@ const EditBody: React.FC<{
                   key={exId}
                   className="bg-white/[0.02] border border-white/5 rounded-xl overflow-hidden"
                 >
-                  <p className="text-xs font-black text-white capitalize px-3 pt-2.5 pb-1">
-                    {exName}
+                  <p className="text-xs font-black text-white first-letter:uppercase px-3 pt-2.5 pb-1">
+                    {capitalizeFirst(exName)}
                   </p>
                   <div className="px-2 pb-2 space-y-1">
                     {globalIndices.map((gIdx) => (
@@ -152,6 +172,33 @@ const EditBody: React.FC<{
           </div>
         );
       })}
+      {searching ? (
+        <div className="bg-white/[0.02] border border-white/5 rounded-xl p-3 space-y-2">
+          <div className="flex items-center justify-between">
+            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+              {t("exercises.search.add")}
+            </p>
+            <button
+              type="button"
+              onClick={() => setSearching(false)}
+              aria-label={t("common.cancel")}
+              className="text-slate-600 hover:text-white transition-colors"
+            >
+              <X size={13} />
+            </button>
+          </div>
+          <ExerciseSearch autoFocus onSelect={addFromCatalog} />
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setSearching(true)}
+          className="flex items-center gap-1.5 text-[10px] font-black text-slate-500 hover:text-primary transition-colors uppercase tracking-widest"
+        >
+          <Plus size={12} />
+          {t("exercises.search.add")}
+        </button>
+      )}
     </div>
   );
 };

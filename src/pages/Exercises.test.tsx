@@ -46,3 +46,40 @@ describe("Exercises page states", () => {
     expect(screen.queryByText("No se pudieron cargar los datos")).toBeNull();
   });
 });
+
+describe("Exercises page library search", () => {
+  it("opens a search over the whole catalog on demand", async () => {
+    const http = installFakeHttp((req) =>
+      req.url === "/exercises/search"
+        ? {
+            status: 200,
+            data: {
+              items: [
+                {
+                  id: "e1",
+                  name: "Squat",
+                  display_name: "Sentadilla",
+                  muscle_id: "m1",
+                  status: "active",
+                },
+              ],
+              total: 1,
+              limit: 20,
+              offset: 0,
+            },
+          }
+        : { status: 200, data: [] },
+    );
+    restore = http.restore;
+    renderPage();
+    await screen.findByText("Sin ejercicios");
+    expect(http.requests.some((r) => r.url === "/exercises/search")).toBe(
+      false,
+    );
+
+    fireEvent.click(screen.getByText("Buscar en la biblioteca"));
+
+    await screen.findByText("Sentadilla");
+    expect(screen.getByLabelText("Buscar ejercicio")).toBeTruthy();
+  });
+});

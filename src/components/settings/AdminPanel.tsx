@@ -14,7 +14,7 @@ import {
   X,
   XCircle,
 } from "lucide-react";
-import ExerciseLibrary from "./ExerciseLibrary";
+import CatalogPanel from "./CatalogPanel";
 import DataResetPanel from "./DataResetPanel";
 import FeedbackPanel from "./FeedbackPanel";
 import PendingMappingPanel from "./PendingMappingPanel";
@@ -506,7 +506,7 @@ const AdminPanel: React.FC = () => {
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.15 }}
         >
-          {activeTab === "biblioteca" && <ExerciseLibrary />}
+          {activeTab === "biblioteca" && <CatalogPanel />}
           {activeTab === "estandarizar" && <StandardizeExercisesContent />}
           {activeTab === "pendientes" && <PendingMappingPanel />}
           {activeTab === "solicitudes" && <RequestsPanel />}
