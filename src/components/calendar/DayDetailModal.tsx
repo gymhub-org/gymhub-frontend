@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { format, isFuture } from "date-fns";
 import { parseWorkoutTime } from "../../utils/dateUtils";
-import { es } from "date-fns/locale";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -58,6 +57,7 @@ const DayDetailModal: React.FC<Props> = ({
   onDelete,
   onUpdateTime,
 }) => {
+  const { t, date } = useT();
   const {
     deleteConfirmId,
     isDeleting,
@@ -132,23 +132,23 @@ const DayDetailModal: React.FC<Props> = ({
             <div className="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02] rounded-t-[2.5rem]">
               <div>
                 <p className="text-[9px] font-semibold text-slate-500 uppercase tracking-widest mb-0.5">
-                  {format(selectedDay.date, "PPP", { locale: es })}
+                  {date(selectedDay.date, "PPP")}
                 </p>
                 <h3 className="text-lg font-black text-white tracking-tight uppercase leading-none">
-                  {selectedDay.workouts[0]?.title || "Sesión"}
+                  {selectedDay.workouts[0]?.title || t("calendar.day.session")}
                 </h3>
                 <div className="flex items-center gap-2 mt-1.5">
                   <span className="flex items-center gap-1">
                     <div className="w-1.5 h-1.5 rounded-full bg-slate-600" />
                     <span className="text-[8px] font-bold text-slate-600 uppercase tracking-widest">
-                      BD
+                      {t("calendar.day.sourceDb")}
                     </span>
                   </span>
                   {selectedDay.workouts.some((w) => w.google_event_id) && (
                     <span className="flex items-center gap-1">
                       <CalIcon size={9} className="text-slate-500" />
                       <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">
-                        Calendar
+                        {t("calendar.day.sourceCalendar")}
                       </span>
                     </span>
                   )}
@@ -156,7 +156,7 @@ const DayDetailModal: React.FC<Props> = ({
                     <span className="flex items-center gap-1">
                       <Activity size={9} className="text-blue-400/70" />
                       <span className="text-[8px] font-bold text-blue-400/70 uppercase tracking-widest">
-                        Health
+                        {t("calendar.day.sourceHealth")}
                       </span>
                     </span>
                   )}
@@ -174,7 +174,7 @@ const DayDetailModal: React.FC<Props> = ({
                         <button
                           onClick={() => onEnterEdit(w)}
                           className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
-                          title="Editar ejercicios"
+                          title={t("calendar.day.editExercises")}
                         >
                           <Pencil size={15} />
                         </button>
@@ -183,7 +183,7 @@ const DayDetailModal: React.FC<Props> = ({
                         <button
                           onClick={() => startTimeEdit(w)}
                           className="p-2 hover:bg-white/5 rounded-xl transition-colors text-slate-500 hover:text-primary"
-                          title="Editar horario"
+                          title={t("calendar.day.editTime")}
                         >
                           <Clock size={15} />
                         </button>
@@ -196,7 +196,7 @@ const DayDetailModal: React.FC<Props> = ({
                               ? "bg-danger/15 text-danger"
                               : "hover:bg-white/5 text-slate-500 hover:text-danger"
                           }`}
-                          title="Eliminar"
+                          title={t("common.delete")}
                         >
                           <Trash2 size={15} />
                         </button>
@@ -259,18 +259,18 @@ const DayDetailModal: React.FC<Props> = ({
               {deleteConfirmId ? (
                 <div className="space-y-3">
                   <p className="text-[10px] font-bold text-danger text-center leading-relaxed">
-                    ¿Eliminar esta sesión?
+                    {t("calendar.day.deleteTitle")}
                     {selectedDay.workouts.find((w) => w.id === deleteConfirmId)
                       ?.google_event_id && (
                       <span className="block text-slate-500 mt-0.5">
-                        También se borrará el evento de Google Calendar.
+                        {t("calendar.day.deleteBody")}
                       </span>
                     )}
                   </p>
                   <ModalFooter
                     onCancel={clearDelete}
                     onConfirm={() => confirmDelete(onDelete)}
-                    confirmLabel="Eliminar"
+                    confirmLabel={t("common.delete")}
                     confirmIcon={<Trash2 size={13} />}
                     variant="danger"
                     isLoading={isDeleting}
@@ -302,7 +302,7 @@ const DayDetailModal: React.FC<Props> = ({
                   onClick={handleClose}
                   className="w-full py-3 rounded-2xl bg-primary text-white font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:bg-primary/90 transition-all"
                 >
-                  Cerrar
+                  {t("common.close")}
                 </button>
               )}
             </div>
@@ -316,6 +316,7 @@ const DayDetailModal: React.FC<Props> = ({
 /* ── Time edit view ─────────────────────────────────────────── */
 
 import type { TimeEdit } from "./types";
+import { useT } from "../../i18n/I18nContext";
 
 interface TimeEditViewProps {
   workout: Workout;
@@ -328,6 +329,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
   timeEdit,
   onChange,
 }) => {
+  const { t } = useT();
   const muscleGroups = groupWorkoutSets(workout.exercise_sets);
 
   return (
@@ -335,7 +337,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col items-center gap-2">
           <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-            Inicio
+            {t("calendar.day.start")}
           </p>
           <div
             className="flex items-center gap-1 rounded-2xl px-2 py-1"
@@ -357,7 +359,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
 
         <div className="flex flex-col items-center gap-2">
           <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-            Fin
+            {t("calendar.day.end")}
           </p>
           <div
             className="flex items-center gap-1 rounded-2xl px-2 py-1"
@@ -381,7 +383,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
       {muscleGroups.length > 0 && (
         <div className="space-y-3">
           <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest">
-            Grupos musculares
+            {t("calendar.day.muscleGroups")}
           </p>
           {muscleGroups.map((mg) => (
             <div key={mg.name}>

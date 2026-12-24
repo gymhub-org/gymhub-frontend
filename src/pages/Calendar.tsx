@@ -39,8 +39,10 @@ import {
   syncDiagnosticMessage,
   type SyncDiagnostic,
 } from "../services/syncDiagnostics";
+import { useT } from "../i18n/I18nContext";
 
 const Calendar: React.FC = () => {
+  const { t } = useT();
   const { addToast } = useToast();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [isSyncing, setIsSyncing] = useState(false);
@@ -118,9 +120,9 @@ const Calendar: React.FC = () => {
       // The derived day-modal recomputes from the refreshed list and closes
       // itself if this was the day's last workout.
       await fetchWorkouts();
-      addToast("Evento eliminado", "success");
+      addToast(t("calendar.deleted"), "success");
     } catch {
-      addToast("No se pudo eliminar el evento", "error");
+      addToast(t("calendar.deleteError"), "error");
     }
   };
 
@@ -139,8 +141,8 @@ const Calendar: React.FC = () => {
     setIsCreatingEvent(false);
     addToast(
       events.length > 1
-        ? `${events.length} sesiones planificadas correctamente`
-        : "Evento creado correctamente",
+        ? t("calendar.created.many", { count: events.length })
+        : t("calendar.created.one"),
       "success",
     );
   };
@@ -160,14 +162,14 @@ const Calendar: React.FC = () => {
     setIsSyncing(true);
     try {
       // Step 1: pull calendar events into DB
-      setSyncPhase("Calendar");
+      setSyncPhase(t("calendar.phase.calendar"));
       try {
         await workoutService.syncAllFromCalendar(correlationId);
       } catch (syncError) {
         diagnostics.push(normalizeSyncError(syncError, correlationId));
       }
       // Step 2: attach health data to existing gym workouts
-      setSyncPhase("Salud");
+      setSyncPhase(t("calendar.phase.health"));
       try {
         bulkResult = await workoutService.syncHealthBulk(correlationId);
         if (bulkResult.outcome === "partial") {
@@ -194,7 +196,7 @@ const Calendar: React.FC = () => {
         diagnostics.push(normalizeSyncError(syncError, correlationId));
       }
       // Step 3: create standalone workouts for health activities not yet in DB
-      setSyncPhase("Act. nuevas");
+      setSyncPhase(t("calendar.phase.newActivities"));
       try {
         createResult = await workoutService.syncHealthCreate(correlationId);
         if (createResult.outcome === "partial") {
@@ -229,7 +231,7 @@ const Calendar: React.FC = () => {
       if (!mounted.current || syncSequence.current !== operationId) return;
       const primaryDiagnostic = prioritizeDiagnostics(diagnostics);
       if (primaryDiagnostic) {
-        const errMsg = syncDiagnosticMessage(primaryDiagnostic);
+        const errMsg = syncDiagnosticMessage(primaryDiagnostic, t);
         console.log("[Sync error]", {
           diagnostic: primaryDiagnostic,
           message: errMsg,
@@ -247,7 +249,7 @@ const Calendar: React.FC = () => {
         } else if (createMsg) {
           displayMsg = createMsg;
         } else {
-          displayMsg = "Sincronización completada";
+          displayMsg = t("calendar.syncDone");
         }
         console.log("[Sync OK]", {
           message: displayMsg,
@@ -273,7 +275,7 @@ const Calendar: React.FC = () => {
     } catch (uiError) {
       if (mounted.current && syncSequence.current === operationId) {
         const diagnostic = normalizeSyncError(uiError, correlationId);
-        const errMsg = syncDiagnosticMessage(diagnostic);
+        const errMsg = syncDiagnosticMessage(diagnostic, t);
         console.log("[Sync exception]", { diagnostic, message: errMsg });
         addToast(errMsg, "error", 10000);
       }
@@ -326,7 +328,7 @@ const Calendar: React.FC = () => {
 
       {error && !loading ? (
         <ErrorState
-          message="No se pudieron cargar tus entrenamientos. Comprueba tu conexión e inténtalo de nuevo."
+          message={t("calendar.loadError")}
           onRetry={() => fetchWorkouts()}
           retrying={loading}
         />

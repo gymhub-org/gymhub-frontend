@@ -1,5 +1,6 @@
 import React from "react";
 import { Loader2 } from "lucide-react";
+import { useT } from "../../../i18n/I18nContext";
 
 interface Props {
   onCancel: () => void;
@@ -18,6 +19,7 @@ const ModalFooter: React.FC<Props> = ({
   variant = "primary",
   isLoading,
 }) => {
+  const { t } = useT();
   const confirmCls =
     variant === "danger"
       ? "flex-1 py-3 rounded-2xl bg-danger text-white font-black text-[10px] uppercase tracking-widest hover:bg-danger/90 transition-all flex items-center justify-center gap-2 disabled:opacity-40"
@@ -30,7 +32,7 @@ const ModalFooter: React.FC<Props> = ({
         disabled={isLoading}
         className="flex-1 py-3 rounded-2xl bg-white/5 border border-white/10 text-slate-400 font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all disabled:opacity-40"
       >
-        Cancelar
+        {t("common.cancel")}
       </button>
       <button onClick={onConfirm} disabled={isLoading} className={confirmCls}>
         {isLoading ? (

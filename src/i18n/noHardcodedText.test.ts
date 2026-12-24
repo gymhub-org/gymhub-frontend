@@ -60,7 +60,8 @@ const TEXT_PROPERTIES = new Set([
   "buttonLabel",
 ]);
 /** Calls whose first argument is shown to the user. */
-const TEXT_CALLS = new Set(["addToast", "setError", "setMessage", "alert"]);
+const TEXT_CALL =
+  /^(addToast|alert|set\w*(Error|Message|Msg|Phase|Status|Text|Title|Label|Notice|Feedback))$/;
 /** Units and symbols that read the same in every language. */
 const NEUTRAL_WORDS = new Set([
   "kg",
@@ -201,7 +202,7 @@ export function scan(rel: string, text: string): Finding[] {
       literalsIn(node.initializer, (n, t) => report(n, t));
     } else if (
       ts.isCallExpression(node) &&
-      TEXT_CALLS.has(node.expression.getText().split(".").pop() ?? "") &&
+      TEXT_CALL.test(node.expression.getText().split(".").pop() ?? "") &&
       node.arguments[0]
     ) {
       literalsIn(node.arguments[0], (n, t) => report(n, t));

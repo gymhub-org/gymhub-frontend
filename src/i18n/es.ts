@@ -395,6 +395,133 @@ export const es = {
   "health.page.syncError": "Error al sincronizar datos de salud",
   "health.page.loadError":
     "No se pudieron cargar tus datos de salud. Comprueba tu conexión e inténtalo de nuevo.",
+
+  // Calendar
+  "calendar.weekday.mon": "Lun",
+  "calendar.weekday.tue": "Mar",
+  "calendar.weekday.wed": "Mié",
+  "calendar.weekday.thu": "Jue",
+  "calendar.weekday.fri": "Vie",
+  "calendar.weekday.sat": "Sáb",
+  "calendar.weekday.sun": "Dom",
+
+  // Calendar
+  "calendar.title": "Calendario",
+  "calendar.header.uploadCardio":
+    "Subir cardio de Google Health a Google Calendar",
+  "calendar.header.newEvent": "Nuevo evento futuro",
+  "calendar.header.sync": "Sincronizar con Google Calendar y Google Health",
+  "calendar.header.today": "Hoy",
+
+  // Calendar
+  "calendar.legend.withHealth": "Con datos de salud",
+  "calendar.legend.withoutHealth": "Sin datos de salud",
+  "calendar.legend.planned": "Planeado",
+  "calendar.legend.cardio": "Cardio",
+
+  // Calendar
+  "calendar.cardio.title": "Subir cardio a Google Calendar",
+  "calendar.cardio.subtitle": "Actividades de salud sin evento en Calendar",
+  "calendar.cardio.loadError": "Error al cargar las actividades",
+  "calendar.cardio.emptyTitle":
+    "No hay actividades de cardio pendientes de subir",
+  "calendar.cardio.emptyBody":
+    "Todas tus actividades de salud ya tienen evento en Google Calendar, o no tienes actividades de cardio registradas.",
+  "calendar.syncDone": "Sincronización completada",
+  "calendar.cardio.uploaded": "Subidas",
+  "calendar.cardio.failed": "Fallidas",
+  "calendar.cardio.alreadyUploaded": "Ya subidas",
+
+  // Calendar
+  "calendar.cardio.uploading": "Subiendo…",
+
+  // Calendar
+  "calendar.cardio.selectAll": "Seleccionar todo ({count})",
+  "calendar.cardio.uploadOne": "Subir {count} actividad",
+  "calendar.cardio.uploadMany": "Subir {count} actividades",
+  "calendar.cardio.uploadSelected": "Subir seleccionadas",
+
+  // Calendar day detail
+  "calendar.day.session": "Sesión",
+  "calendar.day.sourceDb": "BD",
+  "calendar.day.sourceCalendar": "Calendar",
+  "calendar.day.sourceHealth": "Health",
+  "calendar.day.editExercises": "Editar ejercicios",
+  "calendar.day.editTime": "Editar horario",
+  "calendar.day.deleteTitle": "¿Eliminar esta sesión?",
+  "calendar.day.deleteBody": "También se borrará el evento de Google Calendar.",
+  "calendar.day.start": "Inicio",
+  "calendar.day.end": "Fin",
+  "calendar.day.muscleGroups": "Grupos musculares",
+
+  // Calendar workouts
+  "calendar.workout.zones": "Zonas activas · {total} min",
+  "calendar.workout.fatBurn": "Quema fat · {min}m",
+  "calendar.workout.cardioZone": "Cardio · {min}m",
+  "calendar.workout.peak": "Pico · {min}m",
+  "calendar.workout.durShort": "dur.",
+  "calendar.workout.elevation": "m desnivel",
+  "calendar.workout.noneDone": "Sin ejercicios completados",
+  "calendar.workout.planned": "Sesión planeada",
+  "calendar.workout.nonePlanned": "Sin ejercicios planeados",
+  "calendar.edit.completed": "Completado",
+  "calendar.edit.removeSet": "Quitar serie",
+  "calendar.edit.addSet": "serie",
+  "calendar.edit.fillIn": "Completa los datos de {name}",
+  "calendar.edit.updated": "Sesión actualizada",
+  "calendar.edit.error": "Error al guardar los cambios",
+  "calendar.route.none": "Sin ruta GPS para esta actividad",
+  "calendar.route.error": "No se pudo cargar la ruta",
+  "calendar.route.loading": "Cargando ruta…",
+
+  // Set fields
+  "set.field.reps": "Reps",
+  "set.field.weight": "Peso (kg)",
+  "set.field.duration": "Duración (s)",
+  "set.field.distance": "Distancia (m)",
+
+  // Calendar page
+  "calendar.deleted": "Evento eliminado",
+  "calendar.deleteError": "No se pudo eliminar el evento",
+  "calendar.loadError":
+    "No se pudieron cargar tus entrenamientos. Comprueba tu conexión e inténtalo de nuevo.",
+
+  // Calendar page
+  "calendar.phase.calendar": "Calendar",
+  "calendar.phase.health": "Salud",
+  "calendar.phase.newActivities": "Act. nuevas",
+  "calendar.created.many": "{count} sesiones planificadas correctamente",
+  "calendar.created.one": "Evento creado correctamente",
+
+  // Calendar: create event
+  "calendar.split.backBiceps": "Espalda - Bíceps",
+  "calendar.split.chestShouldersTriceps": "Pecho - Hombros - Tríceps",
+  "calendar.split.legsAbs": "Pierna - Abdominales",
+  "calendar.split.shouldersTriceps": "Hombros - Tríceps",
+  "calendar.split.chestAbs": "Pecho - Abdominales",
+  "calendar.split.legs": "Pierna",
+  "calendar.create.pickMuscle": "Selecciona al menos un grupo muscular",
+  "calendar.create.endAfterStart":
+    "La hora de fin debe ser posterior al inicio",
+  "calendar.create.splitDays": "Split {n} días",
+  "calendar.create.sessionLength":
+    "Cada sesión durará <b>1 hora</b> por defecto. Puedes ajustar el horario desde el calendario.",
+
+  // Calendar: create event
+  "calendar.create.planWeek": "Planificar semana",
+  "calendar.create.create": "Crear evento",
+
+  // Calendar: create event
+  "calendar.create.selectDate": "Seleccionar fecha",
+  "calendar.create.loadingMuscles": "Cargando grupos musculares…",
+  "calendar.create.date": "Fecha",
+  "calendar.create.splitType": "Tipo de split",
+  "calendar.create.startTime": "Hora inicio",
+  "calendar.create.title": "Nuevo Evento",
+  "calendar.create.subtitle": "Planificación futura",
+  "calendar.create.single": "Evento único",
+  "calendar.create.weekly": "Planificación semanal",
+  "calendar.create.error": "Error al crear los eventos",
 } as const;
 
 export type MessageKey = keyof typeof es;
