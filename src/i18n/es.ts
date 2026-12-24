@@ -448,6 +448,7 @@ export const es = {
   "calendar.day.sourceCalendar": "Calendar",
   "calendar.day.sourceHealth": "Health",
   "calendar.day.editExercises": "Editar ejercicios",
+  "calendar.day.saveTime": "Guardar hora",
   "calendar.day.editTime": "Editar horario",
   "calendar.day.deleteTitle": "¿Eliminar esta sesión?",
   "calendar.day.deleteBody": "También se borrará el evento de Google Calendar.",

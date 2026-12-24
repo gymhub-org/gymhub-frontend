@@ -79,15 +79,7 @@ const Calendar: React.FC = () => {
     await fetchWorkouts();
   }, [fetchWorkouts]);
 
-  const {
-    editingWorkoutId,
-    draftSets,
-    isSaving,
-    enterEditMode,
-    cancelEdit,
-    saveEdit,
-    setDraftSets,
-  } = useWorkoutEdit(refreshAll);
+  const workoutEdit = useWorkoutEdit(refreshAll);
 
   const daysInGrid = useMemo(() => {
     const monthStart = startOfMonth(currentDate);
@@ -309,7 +301,7 @@ const Calendar: React.FC = () => {
 
   const closeModal = () => {
     setSelectedDayDate(null);
-    cancelEdit();
+    workoutEdit.cancelEdit();
   };
 
   return (
@@ -358,14 +350,8 @@ const Calendar: React.FC = () => {
 
       <DayDetailModal
         selectedDay={selectedDayWorkouts}
-        editingWorkoutId={editingWorkoutId}
-        draftSets={draftSets}
-        isSaving={isSaving}
+        edit={workoutEdit}
         onClose={closeModal}
-        onEnterEdit={enterEditMode}
-        onCancelEdit={cancelEdit}
-        onSaveEdit={saveEdit}
-        onDraftChange={setDraftSets}
         onDelete={handleDeleteWorkout}
         onUpdateTime={handleUpdateTime}
       />

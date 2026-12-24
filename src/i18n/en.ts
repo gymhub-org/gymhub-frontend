@@ -438,6 +438,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "calendar.day.sourceCalendar": "Calendar",
   "calendar.day.sourceHealth": "Health",
   "calendar.day.editExercises": "Edit exercises",
+  "calendar.day.saveTime": "Save time",
   "calendar.day.editTime": "Edit time",
   "calendar.day.deleteTitle": "Delete this session?",
   "calendar.day.deleteBody": "The Google Calendar event will also be deleted.",
