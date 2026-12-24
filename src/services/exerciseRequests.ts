@@ -1,4 +1,5 @@
 import api from "./api";
+import { invalidating, queryKeys } from "./queryClient";
 import type { Muscle } from "./exercise";
 
 export interface ExerciseRequestUserInfo {
@@ -36,7 +37,7 @@ export interface ExerciseRequestUpdate {
   muscle_name?: string;
 }
 
-export const exerciseRequestService = {
+const rawExerciseRequestService = {
   createRequest: async (
     data: ExerciseRequestCreate,
   ): Promise<ExerciseRequest> => {
@@ -106,4 +107,14 @@ export const exerciseRequestService = {
     );
     return response.data;
   },
+};
+
+/** Approving a request can add an exercise or muscle to the cached catalog. */
+export const exerciseRequestService = {
+  ...rawExerciseRequestService,
+  approveRequest: invalidating(
+    rawExerciseRequestService.approveRequest,
+    queryKeys.exercises,
+    queryKeys.muscles,
+  ),
 };

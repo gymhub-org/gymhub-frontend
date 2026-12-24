@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { workoutService, type Workout } from "../../../services/workout";
-import { exerciseService, type Muscle } from "../../../services/exercise";
-import { useT } from "../../../i18n/I18nContext";
+import {
+  useMusclesQuery,
+  useWorkoutsQuery,
+} from "../../../hooks/useCachedQueries";
 import { paginate, splitWorkouts } from "../../../utils/workoutFilters";
 
 export const WORKOUTS_PER_PAGE = 10;
@@ -11,37 +12,21 @@ export const WORKOUTS_PER_PAGE = 10;
  * reload), the filter state, and the filtered, paginated history.
  */
 export function useWorkoutHistory() {
-  const { locale } = useT();
-  const [workouts, setWorkouts] = useState<Workout[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState(false);
-  const [muscles, setMuscles] = useState<Muscle[]>([]);
+  const query = useWorkoutsQuery();
+  // The muscle filter chips are optional: without them the list still works.
+  const muscles = useMusclesQuery().data ?? [];
+  const workouts = useMemo(() => query.data ?? [], [query.data]);
+  const loading = query.data === undefined && query.isFetching;
+  const loadError =
+    query.isError && query.data === undefined && !query.isFetching;
+  const { refetch } = query;
+  const fetchWorkouts = useCallback(() => {
+    void refetch();
+  }, [refetch]);
   const [currentPage, setCurrentPage] = useState(1);
   const [healthDataOnly, setHealthDataOnly] = useState(false);
   const [selectedMuscles, setSelectedMuscles] = useState<string[]>([]);
   const [muscleFilterMode, setMuscleFilterMode] = useState<"and" | "or">("or");
-
-  const fetchWorkouts = useCallback(async () => {
-    setLoading(true);
-    setLoadError(false);
-    try {
-      setWorkouts(await workoutService.getWorkouts());
-    } catch {
-      setLoadError(true);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchWorkouts();
-    // The muscle filter chips are optional: without them the list still works.
-    exerciseService
-      .getMuscles()
-      .then(setMuscles)
-      .catch(() => {});
-    // Names come back in the request language: refetch when it changes.
-  }, [fetchWorkouts, locale]);
 
   useEffect(() => {
     setCurrentPage(1);
