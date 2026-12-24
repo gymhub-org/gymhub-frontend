@@ -135,8 +135,11 @@ describe("ProtectedRoute", () => {
     });
     restore = http.restore;
     renderAt("/calendar");
-    fireEvent.click(await screen.findByTitle("Nuevo evento futuro"));
-    fireEvent.click(await screen.findByText(/pecho/i));
+    // Generous timeouts: the page chunk loads lazily and the suite runs in parallel.
+    fireEvent.click(
+      await screen.findByTitle("Nuevo evento futuro", {}, { timeout: 5000 }),
+    );
+    fireEvent.click(await screen.findByText(/pecho/i, {}, { timeout: 5000 }));
     fireEvent.click(screen.getByText("Crear evento"));
     await waitFor(() =>
       expect(
