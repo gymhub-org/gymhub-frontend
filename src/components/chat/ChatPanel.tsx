@@ -1,6 +1,12 @@
 import { Z } from "../../constants/zIndex";
 import { useEscapeKey } from "../ui/useEscapeKey";
-import React, { type ReactNode, useEffect, useRef, useState } from "react";
+import React, {
+  Fragment,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -23,6 +29,9 @@ import { useT } from "../../i18n/I18nContext";
 import { useToast } from "../../context/ToastContext";
 import ConfirmButton from "../ui/ConfirmButton";
 import ChatMemoryPanel from "./ChatMemoryPanel";
+import CardRenderer from "./cards/CardRenderer";
+import type { ChatCard } from "./cards/cardSchema";
+import { statusLabelKey } from "./cards/statusLabel";
 import { useAiWakeup } from "./hooks/useAiWakeup";
 import { useChatUsage } from "./hooks/useChatUsage";
 
@@ -38,7 +47,7 @@ const EXAMPLE_PROMPT_KEYS = [
   "chat.example.neglected",
 ] as const;
 
-const ThinkingDots: React.FC = () => (
+const ThinkingDots: React.FC<{ label?: string }> = ({ label }) => (
   <div className="mr-auto max-w-[80%] px-4 py-3 rounded-lg rounded-tl-sm bg-white/5 border border-white/8 flex items-center gap-1.5">
     <span
       className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"
@@ -52,6 +61,7 @@ const ThinkingDots: React.FC = () => (
       className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"
       style={{ animationDelay: "300ms" }}
     />
+    {label && <span className="ml-2 text-sm text-slate-300">{label}</span>}
   </div>
 );
 
@@ -116,6 +126,8 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
   const [streaming, setStreaming] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [streamingContent, setStreamingContent] = useState("");
+  const [status, setStatus] = useState<string | null>(null);
+  const [streamCards, setStreamCards] = useState<ChatCard[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const { usage, setUsage, timeLeft, refreshUsage } = useChatUsage();
   const [memories, setMemories] = useState<ChatMemoryItem[]>([]);
@@ -170,6 +182,8 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     setStreaming(true);
     setThinking(false);
     setStreamingContent("");
+    setStatus(null);
+    setStreamCards([]);
     setErrorMessage(null);
 
     // Optimistic usage bump: reflect the new message in the counter immediately
@@ -178,12 +192,20 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     setUsage((u) => (u && !u.is_root ? { ...u, used: u.used + 1 } : u));
 
     let accumulated = "";
+    const turnCards: ChatCard[] = [];
 
     try {
       const generator = streamChat(nextMessages);
       for await (const event of generator) {
         if (event.type === "thinking") {
           setThinking(true);
+        } else if (event.type === "status") {
+          setStatus(event.code ?? null);
+        } else if (event.type === "card") {
+          if (event.card) {
+            turnCards.push(event.card);
+            setStreamCards([...turnCards]);
+          }
         } else if (event.type === "text") {
           setThinking(false);
           accumulated += event.text ?? "";
@@ -191,9 +213,15 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
         } else if (event.type === "done") {
           setMessages((prev) => [
             ...prev,
-            { role: "assistant", content: accumulated },
+            {
+              role: "assistant",
+              content: accumulated,
+              ...(turnCards.length > 0 ? { cards: turnCards } : {}),
+            },
           ]);
           setStreamingContent("");
+          setStreamCards([]);
+          setStatus(null);
           setStreaming(false);
           setThinking(false);
           refreshUsage();
@@ -212,6 +240,8 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
               : (event.message ?? t("chat.error.unknown")),
           );
           setStreamingContent("");
+          setStreamCards([]);
+          setStatus(null);
           setStreaming(false);
           setThinking(false);
           refreshUsage();
@@ -500,12 +530,32 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                         {msg.content}
                       </div>
                     ) : (
-                      <AssistantBubble key={i} content={msg.content} />
+                      <Fragment key={i}>
+                        {msg.cards?.map((card) => (
+                          <CardRenderer key={card.id} card={card} />
+                        ))}
+                        {msg.content.trim() && (
+                          <AssistantBubble content={msg.content} />
+                        )}
+                      </Fragment>
                     ),
                   )}
 
                   {/* Thinking dots */}
-                  {thinking && <ThinkingDots />}
+                  {thinking && (
+                    <ThinkingDots
+                      label={
+                        statusLabelKey(status)
+                          ? t(statusLabelKey(status)!)
+                          : undefined
+                      }
+                    />
+                  )}
+
+                  {/* Cards of this turn: they come before the text that comments them */}
+                  {streamCards.map((card) => (
+                    <CardRenderer key={card.id} card={card} />
+                  ))}
 
                   {/* Streaming response */}
                   {streaming && streamingContent && (
