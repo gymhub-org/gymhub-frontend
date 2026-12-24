@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
@@ -7,172 +7,39 @@ import {
   Dumbbell,
   Pencil,
   Plus,
-  Save,
   Trash2,
   XCircle,
 } from "lucide-react";
-import { useToast } from "../../context/ToastContext";
-import {
-  exerciseService,
-  type Exercise,
-  type Muscle,
-} from "../../services/exercise";
-import {
-  exerciseRequestService,
-  type ExerciseRequest,
-} from "../../services/exerciseRequests";
 import {
   ExerciseRequestModal,
   MuscleRequestModal,
 } from "../exercises/ExerciseRequestModals";
 import { useT } from "../../i18n/I18nContext";
-
-// ─── Inline Edit Form ─────────────────────────────────────────────────────────
-
-interface InlineEditProps {
-  req: ExerciseRequest;
-  onCancel: () => void;
-  onSaved: () => void;
-}
-
-const InlineEditForm: React.FC<InlineEditProps> = ({
-  req,
-  onCancel,
-  onSaved,
-}) => {
-  const { t } = useT();
-  const { addToast } = useToast();
-  const [exerciseName, setExerciseName] = useState(req.exercise_name);
-  const [saving, setSaving] = useState(false);
-
-  const handleSave = async () => {
-    if (!exerciseName.trim()) return;
-    setSaving(true);
-    try {
-      await exerciseRequestService.updateRequest(req.id, {
-        exercise_name: exerciseName.trim(),
-      });
-      addToast(t("settings.requests.updated"), "success");
-      onSaved();
-    } catch (err: any) {
-      addToast(
-        err.response?.data?.detail || t("settings.requests.updateError"),
-        "error",
-      );
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <div className="flex flex-col gap-2 mt-1">
-      <input
-        type="text"
-        value={exerciseName}
-        onChange={(e) => setExerciseName(e.target.value)}
-        placeholder={t("exercises.request.exerciseName")}
-        className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-lg text-white text-[10px] placeholder-slate-600 focus:outline-none focus:border-primary/40 transition-colors"
-      />
-      <div className="flex gap-1.5">
-        <button
-          onClick={onCancel}
-          className="flex-1 py-1.5 rounded-lg bg-white/5 text-slate-400 font-black text-[9px] uppercase tracking-widest hover:bg-white/10 transition-all"
-        >
-          {t("common.cancel")}
-        </button>
-        <button
-          disabled={saving || !exerciseName.trim()}
-          onClick={handleSave}
-          className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 font-black text-[9px] uppercase tracking-widest hover:bg-primary hover:text-white transition-all disabled:opacity-30"
-        >
-          <Save size={9} />
-          {saving ? t("common.saving") : t("common.save")}
-        </button>
-      </div>
-    </div>
-  );
-};
+import RequestSummary from "./RequestSummary";
+import RequestInlineEditForm from "./RequestInlineEditForm";
+import { useExerciseRequests } from "./hooks/useExerciseRequests";
 
 // ─── Main Section ─────────────────────────────────────────────────────────────
 
 const ExerciseRequestSection: React.FC = () => {
   const { t, shortDate } = useT();
-  const { addToast } = useToast();
-  const [muscles, setMuscles] = useState<Muscle[]>([]);
-  const [exercises, setExercises] = useState<Exercise[]>([]);
-  const [requests, setRequests] = useState<ExerciseRequest[]>([]);
-  const [musclesError, setMusclesError] = useState(false);
-  const [requestsError, setRequestsError] = useState(false);
   const [showExerciseModal, setShowExerciseModal] = useState(false);
   const [showMuscleModal, setShowMuscleModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [approvedOpen, setApprovedOpen] = useState(false);
   const [rejectedOpen, setRejectedOpen] = useState(false);
-
-  const loadMuscles = async () => {
-    try {
-      const m = await exerciseService.getMuscles();
-      setMuscles(m);
-      setMusclesError(false);
-    } catch {
-      setMusclesError(true);
-    }
-  };
-
-  const loadRequests = async () => {
-    try {
-      setRequests(await exerciseRequestService.getMyRequests());
-      setRequestsError(false);
-    } catch {
-      setRequestsError(true);
-    }
-  };
-
-  const loadData = async () => {
-    await Promise.all([
-      loadMuscles(),
-      loadRequests(),
-      exerciseService
-        .getExercises()
-        .then(setExercises)
-        .catch(() => {}),
-    ]);
-  };
-
-  useEffect(() => {
-    loadData();
-  }, []);
-
-  // Check if the created exercise still exists in the catalog.
-  // The FK is SET NULL on delete, so if exercise_id is still set the exercise
-  // definitely exists in the DB — no need to verify against the client list.
-  // For old requests without exercise_id, fall back to name match.
-  const exerciseStillExists = (req: ExerciseRequest) => {
-    if (req.exercise_id != null) return true;
-    return exercises.some(
-      (e) => e.name.toLowerCase() === req.exercise_name.toLowerCase(),
-    );
-  };
-
-  const handleDelete = async (id: string) => {
-    if (!window.confirm(t("settings.requests.confirmDelete"))) return;
-    try {
-      await exerciseRequestService.deleteRequest(id);
-      addToast(t("settings.requests.deleted"), "success");
-      loadData();
-    } catch (err: any) {
-      addToast(
-        err.response?.data?.detail || t("settings.requests.deleteError"),
-        "error",
-      );
-    }
-  };
-
-  const pending = requests.filter((r) => r.status === "pending");
-  const rejected = requests.filter((r) => r.status === "rejected");
-  const approved = requests
-    .filter((r) => r.status === "approved")
-    .filter((r) => exerciseStillExists(r));
+  const {
+    muscles,
+    musclesError,
+    requestsError,
+    loadMuscles,
+    loadRequests,
+    loadData,
+    handleDelete,
+    pending,
+    rejected,
+    approved,
+  } = useExerciseRequests();
 
   return (
     <>
@@ -245,18 +112,10 @@ const ExerciseRequestSection: React.FC = () => {
                   className="flex flex-col px-3 py-2 bg-white/[0.02] rounded-xl border border-white/[0.04]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex flex-col gap-0.5 min-w-0">
-                      <span className="text-[10px] font-black text-white truncate">
-                        {req.exercise_name}
-                      </span>
-                      <span className="text-[9px] text-slate-500 truncate">
-                        {req.type === "exercise"
-                          ? (req.muscle?.name ?? "—")
-                          : t("settings.requests.newMuscle", {
-                              name: req.muscle_name ?? "—",
-                            })}
-                      </span>
-                    </div>
+                    <RequestSummary
+                      req={req}
+                      muscleKey="settings.requests.newMuscle"
+                    />
                     <div className="flex items-center gap-1.5 shrink-0">
                       <span className="flex items-center gap-1 text-[9px] font-black text-amber-400 uppercase tracking-widest">
                         <Clock size={10} />
@@ -281,7 +140,7 @@ const ExerciseRequestSection: React.FC = () => {
                     </div>
                   </div>
                   {editingId === req.id && (
-                    <InlineEditForm
+                    <RequestInlineEditForm
                       req={req}
                       onCancel={() => setEditingId(null)}
                       onSaved={() => {
@@ -327,23 +186,16 @@ const ExerciseRequestSection: React.FC = () => {
                         key={req.id}
                         className="flex items-center justify-between px-3 py-2 bg-danger/[0.03] rounded-xl border border-danger/[0.08]"
                       >
-                        <div className="flex flex-col gap-0.5 min-w-0">
-                          <span className="text-[10px] font-black text-white truncate">
-                            {req.exercise_name}
-                          </span>
-                          <span className="text-[9px] text-slate-500 truncate">
-                            {req.type === "exercise"
-                              ? (req.muscle?.name ?? "—")
-                              : t("settings.requests.newMuscle", {
-                                  name: req.muscle_name ?? "—",
-                                })}
-                          </span>
+                        <RequestSummary
+                          req={req}
+                          muscleKey="settings.requests.newMuscle"
+                        >
                           {req.rejection_reason && (
                             <span className="text-[9px] text-danger/70 truncate">
                               {req.rejection_reason}
                             </span>
                           )}
-                        </div>
+                        </RequestSummary>
                         <span className="flex items-center gap-1 text-[9px] font-black text-danger uppercase tracking-widest shrink-0">
                           <XCircle size={10} />
                           {t("settings.requests.rejectedOne")}
@@ -388,23 +240,16 @@ const ExerciseRequestSection: React.FC = () => {
                         key={req.id}
                         className="flex items-center justify-between px-3 py-2 bg-accent/[0.03] rounded-xl border border-accent/[0.08]"
                       >
-                        <div className="flex flex-col gap-0.5 min-w-0">
-                          <span className="text-[10px] font-black text-white truncate">
-                            {req.exercise_name}
-                          </span>
-                          <span className="text-[9px] text-slate-500 truncate">
-                            {req.type === "exercise"
-                              ? (req.muscle?.name ?? "—")
-                              : t("settings.requests.muscle", {
-                                  name: req.muscle_name ?? "—",
-                                })}
-                          </span>
+                        <RequestSummary
+                          req={req}
+                          muscleKey="settings.requests.muscle"
+                        >
                           {req.reviewed_at && (
                             <span className="text-[9px] text-slate-600 truncate">
                               {shortDate(new Date(req.reviewed_at))}
                             </span>
                           )}
-                        </div>
+                        </RequestSummary>
                         <span className="flex items-center gap-1 text-[9px] font-black text-accent uppercase tracking-widest shrink-0">
                           <CheckCircle2 size={10} />
                           {t("settings.requests.approvedOne")}
