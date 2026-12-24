@@ -69,6 +69,8 @@ function renderAt(path: string) {
 const where = () => screen.getByTestId("where").textContent;
 
 beforeEach(() => {
+  // The onboarding tour navigates to "/" on mount; these tests are about routing.
+  localStorage.setItem("gymhub_onboarding_v1", "1");
   // Layout polls the AI health endpoint with fetch (network boundary).
   vi.stubGlobal(
     "fetch",
@@ -76,6 +78,7 @@ beforeEach(() => {
   );
 });
 afterEach(() => {
+  localStorage.clear();
   restore();
   setToken(null);
   vi.unstubAllGlobals();
