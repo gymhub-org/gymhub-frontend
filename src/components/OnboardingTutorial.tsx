@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import type { MessageKey } from "../i18n";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
@@ -14,85 +15,79 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import { useT } from "../i18n/I18nContext";
 
 const STORAGE_KEY = "gymhub_onboarding_v1";
 
 interface Step {
   route: string;
   icon: React.ReactNode;
-  label: string;
-  title: string;
-  description: string;
+  labelKey: MessageKey;
+  titleKey: MessageKey;
+  descriptionKey: MessageKey;
 }
 
 const steps: Step[] = [
   {
     route: "/",
     icon: <Activity size={18} className="text-primary" />,
-    label: "Inicio",
-    title: "¡Bienvenido a GymHub!",
-    description:
-      "Este tutorial te guiará por las secciones principales. Pulsa Siguiente o los tabs para navegar.",
+    labelKey: "onboarding.welcome.label",
+    titleKey: "onboarding.welcome.title",
+    descriptionKey: "onboarding.welcome.description",
   },
   {
     route: "/",
     icon: <BarChart2 size={18} className="text-secondary" />,
-    label: "Análisis",
-    title: "Dashboard de Analíticas",
-    description:
-      "KPIs del período: entrenamientos, volumen, duración y récords. Los gráficos muestran frecuencia semanal, volumen por sesión y progreso de cargas.",
+    labelKey: "onboarding.analytics.label",
+    titleKey: "onboarding.analytics.title",
+    descriptionKey: "onboarding.analytics.description",
   },
   {
     route: "/calendar",
     icon: <Calendar size={18} className="text-primary" />,
-    label: "Calendario",
-    title: "Calendario de Entrenamiento",
-    description:
-      "Sincroniza con Google Calendar. Usa ↺ para sincronizar, + para crear eventos futuros y ↑ para subir cardio de Google Health a Calendar.",
+    labelKey: "onboarding.calendar.label",
+    titleKey: "onboarding.calendar.title",
+    descriptionKey: "onboarding.calendar.description",
   },
   {
     route: "/workouts",
     icon: <History size={18} className="text-slate-300" />,
-    label: "Historial",
-    title: "Historial de Entrenamientos",
-    description:
-      "Todos tus entrenos, pasados y futuros. Filtra por músculo o por datos de salud. Pulsa cualquier ejercicio para abrir su ficha multimedia.",
+    labelKey: "onboarding.history.label",
+    titleKey: "onboarding.history.title",
+    descriptionKey: "onboarding.history.description",
   },
   {
     route: "/ejercicios",
     icon: <Dumbbell size={18} className="text-primary" />,
-    label: "Ejercicios",
-    title: "Biblioteca de Ejercicios",
-    description:
-      "Ejercicios organizados por músculo con tus récords personales. Pulsa cualquier card para ver vídeos de YouTube e imágenes de referencia.",
+    labelKey: "onboarding.exercises.label",
+    titleKey: "onboarding.exercises.title",
+    descriptionKey: "onboarding.exercises.description",
   },
   {
     route: "/salud",
     icon: <Heart size={18} className="text-red-400" />,
-    label: "Salud",
-    title: "Métricas de Salud",
-    description:
-      "Conecta Google Health desde Ajustes para ver pasos, frecuencia cardíaca, sueño, calorías y zonas activas en un único panel.",
+    labelKey: "onboarding.health.label",
+    titleKey: "onboarding.health.title",
+    descriptionKey: "onboarding.health.description",
   },
   {
     route: "/settings",
     icon: <Settings size={18} className="text-slate-300" />,
-    label: "Perfil",
-    title: "Completa tu perfil",
-    description:
-      "Añade tu altura en Ajustes para que GymChat pueda darte recomendaciones más precisas sobre cargas y progreso. Es opcional — puedes saltarte este paso.",
+    labelKey: "onboarding.profile.label",
+    titleKey: "onboarding.profile.title",
+    descriptionKey: "onboarding.profile.description",
   },
   {
     route: "/",
     icon: <Zap size={18} className="text-primary" />,
-    label: "¡Listo!",
-    title: "¡Ya conoces GymHub!",
-    description:
-      "Empieza conectando Google Calendar y Google Health desde Ajustes. El tutorial está siempre disponible allí si lo necesitas.",
+    labelKey: "onboarding.done.label",
+    titleKey: "onboarding.done.title",
+    descriptionKey: "onboarding.done.description",
   },
 ];
 
 const OnboardingTutorial: React.FC = () => {
+  const { t } = useT();
   const navigate = useNavigate();
   const [visible, setVisible] = useState(
     () => !localStorage.getItem(STORAGE_KEY),
@@ -151,7 +146,7 @@ const OnboardingTutorial: React.FC = () => {
                     }`}
                   >
                     {s.icon}
-                    <span>{s.label}</span>
+                    <span>{t(s.labelKey)}</span>
                   </button>
                 ))}
                 <button
@@ -168,7 +163,7 @@ const OnboardingTutorial: React.FC = () => {
                   {current.icon}
                 </div>
                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest flex-1">
-                  {step + 1} / {steps.length} — {current.label}
+                  {step + 1} / {steps.length} — {t(current.labelKey)}
                 </span>
                 <button
                   onClick={dismiss}
@@ -190,10 +185,10 @@ const OnboardingTutorial: React.FC = () => {
                     className="space-y-1"
                   >
                     <p className="text-sm font-black text-white tracking-tight">
-                      {current.title}
+                      {t(current.titleKey)}
                     </p>
                     <p className="text-xs text-slate-400 leading-relaxed">
-                      {current.description}
+                      {t(current.descriptionKey)}
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -229,7 +224,9 @@ const OnboardingTutorial: React.FC = () => {
                       className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 transition-all"
                     >
                       <ChevronLeft size={13} />
-                      <span className="hidden sm:inline">Atrás</span>
+                      <span className="hidden sm:inline">
+                        {t("common.back")}
+                      </span>
                     </button>
                   )}
                   <button
@@ -237,7 +234,7 @@ const OnboardingTutorial: React.FC = () => {
                     className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black text-white transition-all"
                     style={{ background: "rgba(249,115,22,0.9)" }}
                   >
-                    {isLast ? "¡Empezar!" : "Siguiente"}
+                    {isLast ? t("onboarding.start") : t("common.next")}
                     {!isLast && <ChevronRight size={13} />}
                   </button>
                 </div>

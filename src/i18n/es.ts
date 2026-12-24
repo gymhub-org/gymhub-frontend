@@ -772,6 +772,82 @@ export const es = {
   "admin.reject": "Rechazar",
   "admin.title": "Panel de administración",
   "admin.subtitle": "Gestión de biblioteca, estandarización y datos",
+
+  // Onboarding
+  "onboarding.analytics.description":
+    "KPIs del período: entrenamientos, volumen, duración y récords. Los gráficos muestran frecuencia semanal, volumen por sesión y progreso de cargas.",
+  "onboarding.analytics.label": "Análisis",
+  "onboarding.analytics.title": "Dashboard de Analíticas",
+  "onboarding.calendar.description":
+    "Sincroniza con Google Calendar. Usa ↺ para sincronizar, + para crear eventos futuros y ↑ para subir cardio de Google Health a Calendar.",
+  "onboarding.calendar.label": "Calendario",
+  "onboarding.calendar.title": "Calendario de Entrenamiento",
+  "onboarding.done.description":
+    "Empieza conectando Google Calendar y Google Health desde Ajustes. El tutorial está siempre disponible allí si lo necesitas.",
+  "onboarding.done.label": "¡Listo!",
+  "onboarding.done.title": "¡Ya conoces GymHub!",
+  "onboarding.exercises.description":
+    "Ejercicios organizados por músculo con tus récords personales. Pulsa cualquier card para ver vídeos de YouTube e imágenes de referencia.",
+  "onboarding.exercises.label": "Ejercicios",
+  "onboarding.exercises.title": "Biblioteca de Ejercicios",
+  "onboarding.health.description":
+    "Conecta Google Health desde Ajustes para ver pasos, frecuencia cardíaca, sueño, calorías y zonas activas en un único panel.",
+  "onboarding.health.label": "Salud",
+  "onboarding.health.title": "Métricas de Salud",
+  "onboarding.history.description":
+    "Todos tus entrenos, pasados y futuros. Filtra por músculo o por datos de salud. Pulsa cualquier ejercicio para abrir su ficha multimedia.",
+  "onboarding.history.label": "Historial",
+  "onboarding.history.title": "Historial de Entrenamientos",
+  "onboarding.profile.description":
+    "Añade tu altura en Ajustes para que GymChat pueda darte recomendaciones más precisas sobre cargas y progreso. Es opcional — puedes saltarte este paso.",
+  "onboarding.profile.label": "Perfil",
+  "onboarding.profile.title": "Completa tu perfil",
+  "onboarding.welcome.description":
+    "Este tutorial te guiará por las secciones principales. Pulsa Siguiente o los tabs para navegar.",
+  "onboarding.welcome.label": "Inicio",
+  "onboarding.welcome.title": "¡Bienvenido a GymHub!",
+
+  // Onboarding
+  "onboarding.start": "¡Empezar!",
+  "common.next": "Siguiente",
+
+  // Chat
+  "chat.error.noSession": "Sesión no iniciada. Por favor inicia sesión.",
+  "chat.error.noMessage": "No hay mensaje para enviar.",
+  "chat.error.connect": "No se pudo conectar con GymChat.",
+  "chat.error.connectionLost":
+    "Se perdió la conexión con GymChat. Inténtalo de nuevo.",
+  "chat.error.unknown": "Error desconocido",
+  "chat.error.assistant": "No se pudo conectar con el asistente IA.",
+  "chat.unlimited": "Sin límite",
+  "chat.subtitle": "Asistente de fitness",
+  "chat.memory.aria": "Memoria del asistente",
+  "chat.memory.title": "Memoria",
+  "chat.clear": "Borrar historial",
+  "chat.close": "Cerrar asistente",
+  "chat.memory.add": "Añadir",
+  "chat.memory.keyPlaceholder": "Clave (ej: objetivo)",
+  "chat.memory.valuePlaceholder": "Valor (ej: ganar masa muscular)",
+  "chat.memory.saveError": "No se pudo guardar el recuerdo",
+  "chat.memory.empty": "Sin recuerdos guardados aún",
+  "chat.memory.edit": "Editar recuerdo: {key}",
+  "chat.memory.delete": "Borrar recuerdo: {key}",
+  "chat.startFailed": "No se pudo iniciar el asistente",
+  "chat.startFailedBody":
+    "GymChat no responde tras {seconds}s. El servicio puede estar caído o reiniciándose. Inténtalo de nuevo en unos segundos.",
+  "chat.starting": "Iniciando asistente…",
+  "chat.startingBody":
+    "El servidor está en reposo. El arranque puede tardar hasta 60 segundos en Render (plan gratuito).",
+  "chat.emptyHint": "Pregúntame sobre tus entrenamientos, récords o salud.",
+  "chat.limitReached": "Límite alcanzado",
+  "chat.limitUsed": "Has usado {used}/{limit} consultas.",
+  "chat.limitAvailable": "Disponible en {time}.",
+  "chat.placeholder": "Escribe un mensaje...",
+  "chat.send": "Enviar mensaje",
+  "chat.example.month": "¿Cuántos entrenos hice este mes?",
+  "chat.example.record": "¿Cuál es mi récord en press banca?",
+  "chat.example.cardio": "Sube los cardios pendientes de Google Health",
+  "chat.example.neglected": "¿Qué músculos tengo descuidados?",
 } as const;
 
 export type MessageKey = keyof typeof es;

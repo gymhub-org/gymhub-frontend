@@ -756,4 +756,79 @@ export const en: Partial<Record<MessageKey, string>> = {
   "admin.reject": "Reject",
   "admin.title": "Admin panel",
   "admin.subtitle": "Library, standardization and data management",
+
+  // Onboarding
+  "onboarding.analytics.description":
+    "Period KPIs: workouts, volume, duration and records. The charts show weekly frequency, volume per session and load progress.",
+  "onboarding.analytics.label": "Analytics",
+  "onboarding.analytics.title": "Analytics dashboard",
+  "onboarding.calendar.description":
+    "Syncs with Google Calendar. Use ↺ to sync, + to create future events and ↑ to upload Google Health cardio to Calendar.",
+  "onboarding.calendar.label": "Calendar",
+  "onboarding.calendar.title": "Training calendar",
+  "onboarding.done.description":
+    "Start by connecting Google Calendar and Google Health from Settings. The tutorial is always available there if you need it.",
+  "onboarding.done.label": "Done",
+  "onboarding.done.title": "You now know GymHub!",
+  "onboarding.exercises.description":
+    "Exercises organized by muscle with your personal records. Tap any card to see YouTube videos and reference images.",
+  "onboarding.exercises.label": "Exercises",
+  "onboarding.exercises.title": "Exercise library",
+  "onboarding.health.description":
+    "Connect Google Health from Settings to see steps, heart rate, sleep, calories and active zones in a single dashboard.",
+  "onboarding.health.label": "Health",
+  "onboarding.health.title": "Health metrics",
+  "onboarding.history.description":
+    "All your workouts, past and upcoming. Filter by muscle or by health data. Tap any exercise to open its media sheet.",
+  "onboarding.history.label": "History",
+  "onboarding.history.title": "Workout history",
+  "onboarding.profile.description":
+    "Add your height in Settings so GymChat can give you more precise advice on loads and progress. It is optional — you can skip this step.",
+  "onboarding.profile.label": "Profile",
+  "onboarding.profile.title": "Complete your profile",
+  "onboarding.welcome.description":
+    "This tutorial walks you through the main sections. Press Next or the tabs to navigate.",
+  "onboarding.welcome.label": "Start",
+  "onboarding.welcome.title": "Welcome to GymHub!",
+
+  // Onboarding
+  "onboarding.start": "Get started!",
+  "common.next": "Next",
+
+  // Chat
+  "chat.error.noSession": "You are not signed in. Please sign in.",
+  "chat.error.noMessage": "There is no message to send.",
+  "chat.error.connect": "Could not connect to GymChat.",
+  "chat.error.connectionLost": "The connection to GymChat was lost. Try again.",
+  "chat.error.unknown": "Unknown error",
+  "chat.error.assistant": "Could not connect to the AI assistant.",
+  "chat.unlimited": "No limit",
+  "chat.subtitle": "Fitness assistant",
+  "chat.memory.aria": "Assistant memory",
+  "chat.memory.title": "Memory",
+  "chat.clear": "Clear history",
+  "chat.close": "Close assistant",
+  "chat.memory.add": "Add",
+  "chat.memory.keyPlaceholder": "Key (e.g. goal)",
+  "chat.memory.valuePlaceholder": "Value (e.g. gain muscle mass)",
+  "chat.memory.saveError": "Could not save the memory",
+  "chat.memory.empty": "No saved memories yet",
+  "chat.memory.edit": "Edit memory: {key}",
+  "chat.memory.delete": "Delete memory: {key}",
+  "chat.startFailed": "Could not start the assistant",
+  "chat.startFailedBody":
+    "GymChat has not responded after {seconds}s. The service may be down or restarting. Try again in a few seconds.",
+  "chat.starting": "Starting the assistant…",
+  "chat.startingBody":
+    "The server is idle. Starting up can take up to 60 seconds on Render (free plan).",
+  "chat.emptyHint": "Ask me about your workouts, records or health.",
+  "chat.limitReached": "Limit reached",
+  "chat.limitUsed": "You have used {used}/{limit} queries.",
+  "chat.limitAvailable": "Available in {time}.",
+  "chat.placeholder": "Type a message...",
+  "chat.send": "Send message",
+  "chat.example.month": "How many workouts did I do this month?",
+  "chat.example.record": "What is my bench press record?",
+  "chat.example.cardio": "Upload my pending Google Health cardio",
+  "chat.example.neglected": "Which muscles am I neglecting?",
 };
