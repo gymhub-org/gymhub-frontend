@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, ChevronDown, Dumbbell, Layers, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { Dumbbell, Layers, X } from "lucide-react";
 import { useToast } from "../../context/ToastContext";
 import { exerciseRequestService } from "../../services/exerciseRequests";
 import type { Muscle } from "../../services/exercise";
 import { useT } from "../../i18n/I18nContext";
+import MuscleSelect from "./MuscleSelect";
 
 // ─── Modal shell ──────────────────────────────────────────────────────────────
 
@@ -51,70 +52,6 @@ const Modal: React.FC<ModalProps> = ({ title, icon, onClose, children }) => (
     </motion.div>
   </div>
 );
-
-// ─── Muscle Dropdown ──────────────────────────────────────────────────────────
-
-interface MuscleDropdownProps {
-  muscles: Muscle[];
-  value: string;
-  onChange: (id: string) => void;
-}
-
-const MuscleDropdown: React.FC<MuscleDropdownProps> = ({
-  muscles,
-  value,
-  onChange,
-}) => {
-  const { t } = useT();
-  const [open, setOpen] = useState(false);
-  const selected = muscles.find((m) => m.id === value);
-
-  return (
-    <div className="relative">
-      <button
-        onClick={() => setOpen(!open)}
-        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-black uppercase tracking-widest transition-all ${
-          selected
-            ? "bg-primary/10 border-primary/40 text-primary"
-            : "bg-white/[0.02] border-white/5 hover:border-white/10 text-slate-400"
-        }`}
-      >
-        <span>{selected ? selected.name : t("common.select")}</span>
-        <ChevronDown size={13} className="text-slate-500" />
-      </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            className="absolute top-full left-0 right-0 mt-1.5 bg-surface border border-white/10 rounded-xl shadow-2xl z-50 overflow-hidden"
-          >
-            <div className="max-h-[180px] overflow-y-auto py-1">
-              {muscles.map((m) => (
-                <button
-                  key={m.id}
-                  onClick={() => {
-                    onChange(m.id);
-                    setOpen(false);
-                  }}
-                  className={`w-full flex items-center justify-between px-4 py-2.5 hover:bg-white/5 transition-colors ${
-                    value === m.id ? "text-primary" : "text-slate-400"
-                  }`}
-                >
-                  <span className="text-[10px] font-black uppercase tracking-widest">
-                    {m.name}
-                  </span>
-                  {value === m.id && <CheckCircle2 size={11} />}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
 
 // ─── Exercise Request Modal ───────────────────────────────────────────────────
 
@@ -168,7 +105,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
           <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
             {t("exercises.request.muscleGroup")}
           </p>
-          <MuscleDropdown
+          <MuscleSelect
             muscles={muscles}
             value={muscleId}
             onChange={setMuscleId}
