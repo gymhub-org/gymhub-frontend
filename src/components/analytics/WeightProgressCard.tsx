@@ -23,6 +23,7 @@ import { CHART_HEIGHTS } from "../../constants/dimensions";
 import { capitalize } from "../../utils/chartFormatters";
 import { useWeightProgress } from "./hooks/useWeightProgress";
 import { useDropdown } from "./hooks/useDropdown";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   exercises: Exercise[];
@@ -30,6 +31,7 @@ interface Props {
 }
 
 const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
+  const { t } = useT();
   const {
     selectedExercise,
     setSelectedExercise,
@@ -64,10 +66,10 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
           </div>
           <div>
             <h3 className="font-black text-white text-lg tracking-tight">
-              Rendimiento de Cargas
+              {t("analytics.weight.title")}
             </h3>
             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
-              Progreso temporal por ejercicio
+              {t("analytics.weight.subtitle")}
             </p>
           </div>
         </div>
@@ -90,7 +92,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
                 ? selectedEx.muscle?.name
                   ? `${capitalize(selectedEx.muscle.name)} — ${capitalize(selectedEx.name)}`
                   : capitalize(selectedEx.name)
-                : "Seleccionar ejercicio"}
+                : t("analytics.weight.select")}
             </span>
             <ChevronDown
               size={16}
@@ -143,9 +145,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
           className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-4 text-center border border-dashed border-white/[0.06] rounded-2xl`}
         >
           <TrendingUp size={36} className="text-slate-700" />
-          <p className="text-slate-500 text-sm">
-            Selecciona un ejercicio para ver su progreso.
-          </p>
+          <p className="text-slate-500 text-sm">{t("analytics.weight.pick")}</p>
         </div>
       ) : loading || loadingWeights ? (
         <SkeletonChartArea height={CHART_HEIGHTS.LARGE} />
@@ -154,14 +154,16 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
           className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-2xl`}
         >
           <AlertCircle size={28} className="text-red-500/50" />
-          <p className="text-slate-500 text-sm">Error al cargar los datos.</p>
+          <p className="text-slate-500 text-sm">
+            {t("analytics.weight.error")}
+          </p>
           <button
             onClick={() => {
               setWeightError(false);
             }}
             className="text-xs text-primary hover:underline font-semibold"
           >
-            Reintentar
+            {t("common.retry")}
           </button>
         </div>
       ) : weightData.length === 0 ? (
@@ -170,7 +172,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
         >
           <TrendingUp size={36} className="text-slate-700" />
           <p className="text-slate-500 text-sm">
-            No hay datos para este ejercicio en el período seleccionado.
+            {t("analytics.weight.empty")}
           </p>
         </div>
       ) : (

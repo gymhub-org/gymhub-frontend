@@ -14,7 +14,11 @@ import { Timer } from "lucide-react";
 import { motion } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { SessionDuration } from "../../services/analytics";
-import { CHART_TOOLTIP_CONFIG, AXIS_TICK_STYLE } from "../../constants/chartStyles";
+import {
+  CHART_TOOLTIP_CONFIG,
+  AXIS_TICK_STYLE,
+} from "../../constants/chartStyles";
+import { useT } from "../../i18n/I18nContext";
 
 const BUCKETS = [
   { label: "< 30min", min: 0, max: 30, color: "#64748b" },
@@ -30,6 +34,7 @@ interface Props {
 }
 
 const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
+  const { t } = useT();
   const chartData = useMemo(() => {
     const counts = BUCKETS.map((b) => ({ ...b, count: 0 }));
     for (const d of data) {
@@ -56,16 +61,16 @@ const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
         </div>
         <div>
           <h3 className="font-black text-white text-lg tracking-tight">
-            Duración de Sesiones
+            {t("analytics.duration.title")}
           </h3>
           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
-            Distribución por rango de tiempo
+            {t("analytics.duration.subtitle")}
           </p>
         </div>
         {total > 0 && (
           <div className="ml-auto text-right shrink-0">
             <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-              Sesiones
+              {t("analytics.duration.sessions")}
             </p>
             <p className="text-2xl font-black text-white tabular-nums">
               {total}
@@ -78,7 +83,7 @@ const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
         <SkeletonChartArea height="h-[200px]" />
       ) : total === 0 ? (
         <div className="h-[200px] flex items-center justify-center text-slate-600 text-sm">
-          Sin datos de duración en este período
+          {t("analytics.duration.empty")}
         </div>
       ) : (
         <div className="h-[200px] w-full">
@@ -109,9 +114,16 @@ const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
               <Tooltip
                 {...CHART_TOOLTIP_CONFIG}
                 formatter={(v: unknown) => [
-                  `${v} sesión${Number(v) !== 1 ? "es" : ""} (${
-                    total > 0 ? Math.round((Number(v) / total) * 100) : 0
-                  }%)`,
+                  t(
+                    Number(v) === 1
+                      ? "analytics.duration.tooltipOne"
+                      : "analytics.duration.tooltipMany",
+                    {
+                      count: String(v),
+                      pct:
+                        total > 0 ? Math.round((Number(v) / total) * 100) : 0,
+                    },
+                  ),
                   "",
                 ]}
               />

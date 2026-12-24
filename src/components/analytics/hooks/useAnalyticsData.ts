@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import { format, parseISO } from "date-fns";
-import { es } from "date-fns/locale";
+import { useEffect, useMemo, useState } from "react";
+import { parseISO } from "date-fns";
 import { exerciseService, Exercise } from "../../../services/exercise";
 import {
   analyticsService,
@@ -10,6 +9,7 @@ import {
   SessionDuration,
   VolumeKind,
 } from "../../../services/analytics";
+import { useT } from "../../../i18n/I18nContext";
 
 interface VolumeTrendDataPoint {
   date: string;
@@ -34,7 +34,18 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [freqData, setFreqData] = useState<WorkoutFrequencyPoint[]>([]);
-  const [volumeData, setVolumeData] = useState<VolumeTrendDataPoint[]>([]);
+  const { date: formatDate } = useT();
+  const [rawVolume, setRawVolume] = useState<
+    Omit<VolumeTrendDataPoint, "formattedDate">[]
+  >([]);
+  const volumeData = useMemo<VolumeTrendDataPoint[]>(
+    () =>
+      rawVolume.map((d) => ({
+        ...d,
+        formattedDate: formatDate(parseISO(d.date), "dd MMM"),
+      })),
+    [rawVolume, formatDate],
+  );
   const [muscleBalance, setMuscleBalance] = useState<MuscleBalancePoint[]>([]);
   const [sessionDurations, setSessionDurations] = useState<SessionDuration[]>(
     [],
@@ -75,13 +86,7 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
       if (exRes.status === "fulfilled") setExercises(exRes.value);
       if (summaryRes.status === "fulfilled") setSummary(summaryRes.value);
       if (freqRes.status === "fulfilled") setFreqData(freqRes.value);
-      if (volRes.status === "fulfilled")
-        setVolumeData(
-          volRes.value.map((d) => ({
-            ...d,
-            formattedDate: format(parseISO(d.date), "dd MMM", { locale: es }),
-          })),
-        );
+      if (volRes.status === "fulfilled") setRawVolume(volRes.value);
       if (muscleRes.status === "fulfilled") setMuscleBalance(muscleRes.value);
       if (durRes.status === "fulfilled") setSessionDurations(durRes.value);
 

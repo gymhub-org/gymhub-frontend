@@ -17,6 +17,7 @@ import {
   AXIS_TICK_STYLE,
 } from "../../constants/chartStyles";
 import { fmtVolume } from "../../utils/chartFormatters";
+import { useT } from "../../i18n/I18nContext";
 
 interface DataPoint {
   date: string;
@@ -31,6 +32,7 @@ interface Props {
 }
 
 const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
+  const { t, number } = useT();
   // Legacy (estimated) and load (reps x kg) volume are different formulas: they
   // get their own series and the average only uses the current formula.
   const series = data.map((d) => ({
@@ -61,21 +63,21 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
         </div>
         <div>
           <h3 className="font-black text-white text-lg tracking-tight">
-            Volumen por Sesión
+            {t("analytics.volume.title")}
           </h3>
           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
-            Carga total acumulada por entrenamiento (kg)
+            {t("analytics.volume.subtitle")}
           </p>
           {hasLegacy && hasLoad && (
             <p className="text-[10px] text-slate-600 mt-1">
-              Línea punteada: estimación anterior, no comparable
+              {t("analytics.volume.legacyNote")}
             </p>
           )}
         </div>
         {avg > 0 && (
           <div className="ml-auto text-right shrink-0">
             <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-              Media
+              {t("analytics.average")}
             </p>
             <p className="text-2xl font-black text-primary tabular-nums">
               {fmtVolume(avg)}
@@ -88,7 +90,7 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
         <SkeletonChartArea height="h-[200px]" />
       ) : data.length === 0 ? (
         <div className="h-[200px] flex items-center justify-center text-slate-600 text-sm">
-          Sin datos de volumen en este período
+          {t("analytics.volume.empty")}
         </div>
       ) : (
         <div className="h-[200px] w-full">
@@ -130,7 +132,7 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
                   color: "#f97316",
                 }}
                 formatter={(v: unknown) => [
-                  typeof v === "number" ? `${v.toLocaleString()}kg` : "",
+                  typeof v === "number" ? `${number(v)}kg` : "",
                   "",
                 ]}
               />

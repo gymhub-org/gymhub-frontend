@@ -24,6 +24,7 @@ import TermsOfService from "./pages/TermsOfService";
 import { config } from "./config";
 
 import "./App.css";
+import { useT } from "./i18n/I18nContext";
 
 export const CALENDAR_CACHE_KEY = "gymhub_selected_calendar_id";
 
@@ -31,11 +32,12 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { user, loading } = useAuth();
+  const { t } = useT();
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-neutral-950 text-white text-sm">
-        Cargando…
+        {t("common.loading")}
       </div>
     );
   }

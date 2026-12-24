@@ -10,6 +10,7 @@ import {
 import { motion } from "framer-motion";
 import { SkeletonCard } from "../ui/Skeleton";
 import { AnalyticsSummary } from "../../services/analytics";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   summary: AnalyticsSummary | null;
@@ -21,6 +22,7 @@ const pctChange = (curr: number, prev: number): number | null =>
   prev === 0 ? null : ((curr - prev) / prev) * 100;
 
 const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
+  const { t } = useT();
   if (loading || !summary) {
     return (
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
@@ -35,52 +37,52 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
 
   const cards = [
     {
-      label: "Entrenamientos",
+      label: t("analytics.kpi.workouts"),
       value: summary.workout_count,
       prevValue: summary.prev_workout_count,
       display: String(summary.workout_count),
       sub: showComparison
-        ? `${summary.prev_workout_count} período anterior`
-        : "total en el período",
+        ? t("analytics.kpi.prevPeriod", { count: summary.prev_workout_count })
+        : t("analytics.kpi.totalInPeriod"),
       icon: CalendarDays,
       color: "text-accent",
       bg: "bg-accent/10",
       borderHex: "#3b82f6",
     },
     {
-      label: "Volumen Total",
+      label: t("analytics.kpi.volume"),
       value: summary.total_volume_kg,
       prevValue: summary.prev_total_volume_kg,
       display:
         summary.total_volume_kg >= 1000
           ? `${(summary.total_volume_kg / 1000).toFixed(1)}t`
           : `${Math.round(summary.total_volume_kg)}kg`,
-      sub: "kg totales movidos",
+      sub: t("analytics.kpi.kgMoved"),
       icon: Dumbbell,
       color: "text-primary",
       bg: "bg-primary/10",
       borderHex: "#f97316",
     },
     {
-      label: "Duración Media",
+      label: t("analytics.kpi.duration"),
       value: summary.avg_duration_min ?? 0,
       prevValue: summary.prev_avg_duration_min ?? 0,
       display:
         summary.avg_duration_min != null
           ? `${Math.round(summary.avg_duration_min)}min`
           : "—",
-      sub: "por sesión",
+      sub: t("analytics.kpi.perSession"),
       icon: Clock,
       color: "text-secondary",
       bg: "bg-secondary/10",
       borderHex: "#a855f7",
     },
     {
-      label: "Récords",
+      label: t("analytics.kpi.records"),
       value: summary.pr_count,
       prevValue: summary.prev_pr_count,
       display: String(summary.pr_count),
-      sub: "nuevos máximos este período",
+      sub: t("analytics.kpi.newMaxes"),
       icon: Award,
       color: "text-amber-400",
       bg: "bg-amber-500/10",

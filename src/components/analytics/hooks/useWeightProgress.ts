@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { format, parseISO } from "date-fns";
-import { es } from "date-fns/locale";
+import { useEffect, useMemo, useState } from "react";
+import { parseISO } from "date-fns";
 import { analyticsService } from "../../../services/analytics";
 import { Exercise } from "../../../services/exercise";
+import { useT } from "../../../i18n/I18nContext";
 
 interface WeightDataPoint {
   date: string;
@@ -25,7 +25,18 @@ export function useWeightProgress(
   exercises: Exercise[],
 ): UseWeightProgressResult {
   const [selectedExercise, setSelectedExercise] = useState("");
-  const [weightData, setWeightData] = useState<WeightDataPoint[]>([]);
+  const { date: formatDate } = useT();
+  const [rawWeights, setRawWeights] = useState<
+    Omit<WeightDataPoint, "formattedDate">[]
+  >([]);
+  const weightData = useMemo<WeightDataPoint[]>(
+    () =>
+      rawWeights.map((d) => ({
+        ...d,
+        formattedDate: formatDate(parseISO(d.date), "dd MMM"),
+      })),
+    [rawWeights, formatDate],
+  );
   const [loadingWeights, setLoadingWeights] = useState(false);
   const [weightError, setWeightError] = useState(false);
   const [days, setDays] = useState("30");
@@ -40,18 +51,12 @@ export function useWeightProgress(
     if (!selectedExercise) return;
     let cancelled = false;
     setLoadingWeights(true);
-    setWeightData([]);
+    setRawWeights([]);
     setWeightError(false);
     analyticsService
       .getWeightProgress(selectedExercise, Number(days))
       .then((res) => {
-        if (!cancelled)
-          setWeightData(
-            res.map((d) => ({
-              ...d,
-              formattedDate: format(parseISO(d.date), "dd MMM", { locale: es }),
-            })),
-          );
+        if (!cancelled) setRawWeights(res);
       })
       .catch(() => {
         if (!cancelled) setWeightError(true);

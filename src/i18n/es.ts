@@ -122,6 +122,85 @@ export const es = {
   "muscle.quadriceps": "cuádriceps",
   "muscle.calves": "gemelos",
   "muscle.cardio": "cardio",
+
+  // Shared
+  "common.loading": "Cargando…",
+  "common.close": "Cerrar",
+  "common.delete": "Eliminar",
+  "common.edit": "Editar",
+  "common.back": "Volver",
+  "common.retrying": "Reintentando…",
+  "errorState.title": "No se pudieron cargar los datos",
+  "errorState.message":
+    "Ha ocurrido un problema al conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
+  "period.week": "Semana",
+  "period.month": "Mes",
+  "period.quarter": "Trimestre",
+  "period.halfYear": "Medio año",
+  "period.semester": "Semestre",
+  "period.year": "Año",
+  "period.all": "Todo",
+  "wakeup.title": "Iniciando servidor…",
+  "wakeup.message":
+    "El servidor está en reposo. El arranque puede tardar hasta 60 segundos en Render (plan gratuito).",
+
+  // Analytics: frequency
+  "analytics.frequency.title": "Análisis de Frecuencia",
+  "analytics.frequency.subtitle": "Distribución de entrenamiento",
+  "analytics.frequency.byMuscle": "Músculo",
+  "analytics.frequency.byExercise": "Ejercicio",
+  "analytics.frequency.error": "Error al cargar la frecuencia de ejercicios.",
+  "analytics.frequency.empty": "Sin ejercicios registrados en este período.",
+  "analytics.frequency.byMuscleGroup": "Por Grupo Muscular",
+  "analytics.frequency.byExerciseTable": "Por Ejercicio",
+  "analytics.frequency.volumeMetrics": "Métricas de Volumen",
+  "analytics.frequency.colExercise": "Ejercicio",
+  "analytics.frequency.colSets": "Sets Totales",
+
+  // Analytics: weight progress and KPIs
+  "analytics.weight.title": "Rendimiento de Cargas",
+  "analytics.weight.subtitle": "Progreso temporal por ejercicio",
+  "analytics.weight.select": "Seleccionar ejercicio",
+  "analytics.weight.pick": "Selecciona un ejercicio para ver su progreso.",
+  "analytics.weight.error": "Error al cargar los datos.",
+  "analytics.weight.empty":
+    "No hay datos para este ejercicio en el período seleccionado.",
+  "analytics.kpi.workouts": "Entrenamientos",
+  "analytics.kpi.volume": "Volumen Total",
+  "analytics.kpi.duration": "Duración Media",
+  "analytics.kpi.records": "Récords",
+  "analytics.kpi.prevPeriod": "{count} período anterior",
+  "analytics.kpi.totalInPeriod": "total en el período",
+  "analytics.kpi.kgMoved": "kg totales movidos",
+  "analytics.kpi.perSession": "por sesión",
+  "analytics.kpi.newMaxes": "nuevos máximos este período",
+
+  // Analytics: charts and page
+  "analytics.volume.title": "Volumen por Sesión",
+  "analytics.volume.subtitle": "Carga total acumulada por entrenamiento (kg)",
+  "analytics.volume.legacyNote":
+    "Línea punteada: estimación anterior, no comparable",
+  "analytics.average": "Media",
+  "analytics.volume.empty": "Sin datos de volumen en este período",
+  "analytics.weekly.title": "Frecuencia Semanal",
+  "analytics.weekly.subtitle": "Entrenamientos por semana",
+  "analytics.weekly.empty": "Sin entrenamientos en este período",
+  "analytics.weekly.tooltip": "{count} entrenos",
+  "analytics.duration.title": "Duración de Sesiones",
+  "analytics.duration.subtitle": "Distribución por rango de tiempo",
+  "analytics.duration.sessions": "Sesiones",
+  "analytics.duration.empty": "Sin datos de duración en este período",
+  "analytics.duration.tooltipOne": "{count} sesión ({pct}%)",
+  "analytics.duration.tooltipMany": "{count} sesiones ({pct}%)",
+  "analytics.balance.title": "Balance Muscular",
+  "analytics.balance.subtitle": "Volumen semanal por grupo muscular (kg)",
+  "analytics.balance.empty": "Sin datos en este período",
+  "analytics.page.title": "Análisis de Rendimiento",
+  "analytics.page.subtitle": "Inteligencia de entrenamiento basada en datos",
+  "analytics.page.loadError":
+    "No se pudieron cargar tus analíticas. Comprueba tu conexión e inténtalo de nuevo.",
+  "analytics.page.trends": "Tendencias",
+  "analytics.page.composition": "Composición y consistencia",
 } as const;
 
 export type MessageKey = keyof typeof es;
