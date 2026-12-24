@@ -48,7 +48,7 @@ describe("EditBody set form", () => {
       render(<Harness initial={draft(type as TrackingType)} />);
       expect(screen.getAllByRole("spinbutton")).toHaveLength(expected.length);
       expect(
-        labelsOf(screen.getByText("ejercicio").closest("div")!.parentElement!),
+        labelsOf(screen.getByText("Ejercicio").closest("div")!.parentElement!),
       ).toEqual(expected);
     },
   );
