@@ -1,3 +1,4 @@
+import { queryClient } from "../services/queryClient";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { AuthResponse, User, authService } from "../services/auth";
 import { setToken } from "../services/tokenStore";
@@ -32,6 +33,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   }, []);
 
   const login = (token: string, userData: User) => {
+    // Cached server data belongs to the previous session's user.
+    queryClient.clear();
     setToken(token);
     setUser(userData);
   };
@@ -40,6 +43,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     // Logging out must always succeed locally, even if the server is unreachable.
     await authService.serverLogout().catch(() => {});
     setToken(null);
+    queryClient.clear();
     setUser(null);
   };
 
