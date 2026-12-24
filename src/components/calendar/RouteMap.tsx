@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { MapPinOff } from "lucide-react";
+import { MapPinOff, RotateCw } from "lucide-react";
 import { workoutService } from "../../services/workout";
 
 interface RoutePoint {
@@ -14,13 +14,27 @@ interface Props {
   workoutId: string;
 }
 
+type Status = "loading" | "ok" | "empty" | "error";
+
+/** Shown when the activity has no GPS route (distinct from a failed load). */
+export const NoRouteState: React.FC = () => (
+  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+    <MapPinOff size={15} className="text-slate-600 shrink-0" />
+    <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+      Sin ruta GPS para esta actividad
+    </p>
+  </div>
+);
+
 const RouteMap: React.FC<Props> = ({ workoutId }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const [status, setStatus] = useState<"loading" | "ok" | "error">("loading");
+  const [status, setStatus] = useState<Status>("loading");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
+    setStatus("loading");
 
     const init = async () => {
       let points: RoutePoint[] = [];
@@ -31,8 +45,9 @@ const RouteMap: React.FC<Props> = ({ workoutId }) => {
         return;
       }
 
-      if (cancelled || points.length < 2) {
-        if (!cancelled) setStatus("error");
+      if (cancelled) return;
+      if (points.length < 2) {
+        setStatus("empty");
         return;
       }
 
@@ -89,15 +104,24 @@ const RouteMap: React.FC<Props> = ({ workoutId }) => {
         mapRef.current = null;
       }
     };
-  }, [workoutId]);
+  }, [workoutId, attempt]);
+
+  if (status === "empty") return <NoRouteState />;
 
   if (status === "error") {
     return (
       <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
         <MapPinOff size={15} className="text-slate-600 shrink-0" />
         <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
-          Ruta GPS no disponible
+          No se pudo cargar la ruta
         </p>
+        <button
+          onClick={() => setAttempt((n) => n + 1)}
+          className="ml-auto flex items-center gap-1 text-[10px] font-black text-slate-500 hover:text-primary transition-colors"
+        >
+          <RotateCw size={11} />
+          Reintentar
+        </button>
       </div>
     );
   }

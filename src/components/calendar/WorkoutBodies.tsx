@@ -14,7 +14,7 @@ import type { Workout } from "../../services/workout";
 import { formatExerciseSets } from "../../utils/setModel";
 import { fmtDuration, groupWorkoutSets } from "./helpers";
 import type { ExerciseGroup, HealthActivityData } from "./types";
-import RouteMap from "./RouteMap";
+import RouteMap, { NoRouteState } from "./RouteMap";
 import { useExerciseModal } from "../../context/ExerciseModalContext";
 
 export const MuscleLabel: React.FC<{ name: string }> = ({ name }) => (
@@ -228,7 +228,8 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
         cardio={f.azm_cardio}
         peak={f.azm_peak}
       />
-      {f.health_log_id && <RouteMap workoutId={workout.id} />}
+      {f.health_log_id &&
+        (f.has_gps ? <RouteMap workoutId={workout.id} /> : <NoRouteState />)}
     </div>
   );
 };
