@@ -139,7 +139,7 @@ describe("ExerciseModal detail", () => {
       view.getByText("open").click();
     });
     await screen.findByText("Press it.");
-    expect(screen.getByText("Expert")).toBeTruthy();
+    expect(screen.getByText("Experto")).toBeTruthy();
     await waitFor(() =>
       expect(document.querySelectorAll("img").length).toBe(2),
     );

@@ -62,19 +62,19 @@ describe("ExerciseDetail", () => {
 
   it("renders muscles, info and numbered instructions on success", async () => {
     const http = setup(() => ({ status: 200, data: full }));
-    await screen.findByText("Instructions");
+    await screen.findByText("Instrucciones");
 
     expect(http.requests[0].url).toBe("/exercises/e1");
     // Figure roles come from muscles[].role, with the translated names.
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe(
-      "Primary: Pecho. Secondary: Tríceps, Hombros.",
+      "Principal: Pecho. Secundario: Tríceps, Hombros.",
     );
     // Info list with English enum labels.
-    expect(screen.getByText("Intermediate")).toBeTruthy();
-    expect(screen.getByText("Barbell")).toBeTruthy();
-    expect(screen.getByText("Compound")).toBeTruthy();
-    expect(screen.getByText("Push")).toBeTruthy();
-    expect(screen.getByText("Strength")).toBeTruthy();
+    expect(screen.getByText("Intermedio")).toBeTruthy();
+    expect(screen.getByText("Barra")).toBeTruthy();
+    expect(screen.getByText("Compuesto")).toBeTruthy();
+    expect(screen.getByText("Empuje")).toBeTruthy();
+    expect(screen.getAllByText("Fuerza")).toHaveLength(2); // field label + category
     // Instructions are an ordered list in API order.
     const steps = screen
       .getAllByRole("listitem")
@@ -85,14 +85,19 @@ describe("ExerciseDetail", () => {
 
   it("shows the name, a coloured primary chip, muted secondary chips and the tracking type", async () => {
     setup(() => ({ status: 200, data: full }));
-    await screen.findByRole("heading", { name: "Press de banca" });
+    await screen.findByText("Instrucciones");
+    // The modal header owns the title: the detail must not repeat it.
+    expect(
+      screen.queryByRole("heading", { name: "Press de banca" }),
+    ).toBeNull();
+    expect(screen.queryByText("Press de banca")).toBeNull();
     const chips = (role: string) =>
       Array.from(document.querySelectorAll(`[data-role="${role}"]`)).map(
         (c) => c.textContent,
       );
     expect(chips("primary")).toEqual(["Pecho"]);
     expect(chips("secondary")).toEqual(["Tríceps", "Hombros"]);
-    expect(screen.getByText("Weight × reps")).toBeTruthy();
+    expect(screen.getByText("Peso × reps")).toBeTruthy();
   });
 
   it("draws primary and secondary muscles of the API payload with different fills", async () => {
@@ -105,7 +110,7 @@ describe("ExerciseDetail", () => {
       ],
     };
     setup(() => ({ status: 200, data: payload }));
-    await screen.findByText("Instructions");
+    await screen.findByText("Instrucciones");
     const fillOf = (id: string) =>
       document.querySelector(`path#${id}`)?.getAttribute("fill");
 
@@ -113,14 +118,14 @@ describe("ExerciseDetail", () => {
     expect(fillOf("chest")).toBe(PRIMARY_STYLE.fill);
     expect(fillOf("deltoids")).toBe(SECONDARY_STYLE.fill);
     // Back view: triceps (secondary).
-    fireEvent.click(screen.getByText("Back"));
+    fireEvent.click(screen.getByText("Espalda"));
     expect(fillOf("triceps")).toBe(SECONDARY_STYLE.fill);
     expect(SECONDARY_STYLE.fill).not.toBe(PRIMARY_STYLE.fill);
   });
 
   it("puts the figure and info badges above the instruction steps", async () => {
     setup(() => ({ status: 200, data: full }));
-    await screen.findByText("Instructions");
+    await screen.findByText("Instrucciones");
     const figure = screen.getByTestId("muscle-figure");
     const steps = screen.getByRole("list");
     expect(
@@ -130,12 +135,30 @@ describe("ExerciseDetail", () => {
 
   it("shows the muscles and a short message for a legacy exercise, not an error", async () => {
     setup(() => ({ status: 200, data: legacy }), "e2");
-    await screen.findByText("No instructions available yet.");
+    await screen.findByText("Este ejercicio aún no tiene instrucciones.");
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe(
-      "Primary: Pecho.",
+      "Principal: Pecho.",
     );
-    expect(screen.queryByText("Instructions")).toBeNull();
-    expect(screen.queryByText(/Could not load/)).toBeNull();
+    expect(screen.queryByText("Instrucciones")).toBeNull();
+    expect(screen.queryByText(/No se pudo cargar/)).toBeNull();
+  });
+
+  it("capitalises muscle names and never shows a raw slug", async () => {
+    setup(() => ({
+      status: 200,
+      data: {
+        ...legacy,
+        muscles: [
+          { slug: "abs", display_name: "abdomen", role: "primary" },
+          { slug: "chest", role: "secondary" },
+        ],
+      },
+    }));
+    await screen.findByText("Abdomen", { selector: "[data-role=primary]" });
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe(
+      "Principal: Abdomen. Secundario: Pecho.",
+    );
+    expect(screen.queryByText(/\babs\b|\bchest\b/i)).toBeNull();
   });
 
   it("falls back to a humanised code for an unknown enum value", async () => {
@@ -151,17 +174,17 @@ describe("ExerciseDetail", () => {
     const http = setup(() =>
       failing ? { status: 500 } : { status: 200, data: full },
     );
-    await screen.findByText("Could not load the exercise details");
-    expect(screen.queryByText(/No extra information/)).toBeNull();
+    await screen.findByText("No se pudo cargar el detalle del ejercicio");
+    expect(screen.queryByText(/aún no tiene instrucciones/)).toBeNull();
 
     failing = false;
-    fireEvent.click(screen.getByText("Retry"));
-    await screen.findByText("Instructions");
+    fireEvent.click(screen.getByText("Reintentar"));
+    await screen.findByText("Instrucciones");
     expect(http.requests.filter((r) => r.url === "/exercises/e1")).toHaveLength(
       2,
     );
     expect(
-      screen.queryByText("Could not load the exercise details"),
+      screen.queryByText("No se pudo cargar el detalle del ejercicio"),
     ).toBeNull();
   });
 });

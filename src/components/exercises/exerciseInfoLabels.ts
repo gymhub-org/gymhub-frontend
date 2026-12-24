@@ -1,16 +1,17 @@
 import type { ExerciseInfo } from "../../services/exercise";
 
 /**
- * English labels for the library codes shown in the exercise detail. One map,
- * shaped as `field -> code -> label`, so moving it to the i18n bundles is
- * mechanical. Unknown codes fall back to the code itself, humanised.
+ * Spanish labels (the app's current UI language) for the library codes shown
+ * in the exercise detail. One map, shaped as `field -> code -> label`, so
+ * moving it to the i18n bundles is mechanical. Unknown codes fall back to the
+ * code itself, humanised.
  */
 export const INFO_FIELD_LABELS: Record<keyof ExerciseInfo, string> = {
-  level: "Level",
-  equipment: "Equipment",
-  mechanic: "Mechanic",
-  force: "Force",
-  category: "Category",
+  level: "Nivel",
+  equipment: "Material",
+  mechanic: "Mecánica",
+  force: "Fuerza",
+  category: "Categoría",
 };
 
 export const INFO_VALUE_LABELS: Record<
@@ -18,36 +19,66 @@ export const INFO_VALUE_LABELS: Record<
   Record<string, string>
 > = {
   level: {
-    beginner: "Beginner",
-    intermediate: "Intermediate",
-    expert: "Expert",
+    beginner: "Principiante",
+    intermediate: "Intermedio",
+    expert: "Experto",
   },
   equipment: {
-    barbell: "Barbell",
-    dumbbell: "Dumbbell",
-    cable: "Cable",
-    machine: "Machine",
+    barbell: "Barra",
+    dumbbell: "Mancuerna",
+    cable: "Polea",
+    machine: "Máquina",
     kettlebells: "Kettlebell",
-    "body only": "Body only",
-    bands: "Bands",
-    "e-z curl bar": "EZ bar",
-    "exercise ball": "Exercise ball",
-    "foam roll": "Foam roll",
-    "medicine ball": "Medicine ball",
-    other: "Other",
+    "body only": "Peso corporal",
+    bands: "Bandas",
+    "e-z curl bar": "Barra Z",
+    "exercise ball": "Fitball",
+    "foam roll": "Rodillo",
+    "medicine ball": "Balón medicinal",
+    other: "Otro",
   },
-  mechanic: { compound: "Compound", isolation: "Isolation" },
-  force: { push: "Push", pull: "Pull", static: "Static" },
+  mechanic: { compound: "Compuesto", isolation: "Aislado" },
+  force: { push: "Empuje", pull: "Tirón", static: "Estático" },
   category: {
-    strength: "Strength",
+    strength: "Fuerza",
     powerlifting: "Powerlifting",
-    "olympic weightlifting": "Olympic weightlifting",
+    "olympic weightlifting": "Halterofilia",
     strongman: "Strongman",
     cardio: "Cardio",
-    stretching: "Stretching",
-    plyometrics: "Plyometrics",
+    stretching: "Estiramientos",
+    plyometrics: "Pliometría",
   },
 };
+
+/** Static texts of the detail view (Spanish for now; i18n PR moves them). */
+export const DETAIL_TEXT = {
+  instructions: "Instrucciones",
+  noInstructions: "Este ejercicio aún no tiene instrucciones.",
+  loadError: "No se pudo cargar el detalle del ejercicio",
+  retry: "Reintentar",
+} as const;
+
+/** Muscle names used only when the API sends no `display_name`. */
+const MUSCLE_FALLBACK_LABELS: Record<string, string> = {
+  chest: "Pecho",
+  shoulders: "Hombros",
+  triceps: "Tríceps",
+  biceps: "Bíceps",
+  back: "Espalda",
+  abs: "Abdomen",
+  glutes: "Glúteos",
+  hamstrings: "Isquiotibiales",
+  quadriceps: "Cuádriceps",
+  calves: "Gemelos",
+  cardio: "Cardio",
+};
+
+const capitalise = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Capitalised display name of a muscle; never the raw slug if avoidable. */
+export const muscleLabel = (slug: string, displayName?: string | null) =>
+  capitalise(displayName?.trim() || MUSCLE_FALLBACK_LABELS[slug] || slug);
 
 const humanise = (code: string) => {
   const text = code.replace(/[-_]+/g, " ").trim();
@@ -70,12 +101,12 @@ export function infoRows(info: ExerciseInfo) {
     }));
 }
 
-/** English labels of the tracking types, for the detail header. */
+/** Spanish labels of the tracking types, for the detail header. */
 export const TRACKING_TYPE_LABELS: Record<string, string> = {
-  weight_reps: "Weight × reps",
+  weight_reps: "Peso × reps",
   reps: "Reps",
-  duration: "Duration",
-  weight_duration: "Weight × duration",
+  duration: "Duración",
+  weight_duration: "Peso × duración",
   cardio: "Cardio",
 };
 

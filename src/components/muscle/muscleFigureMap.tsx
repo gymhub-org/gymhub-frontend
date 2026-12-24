@@ -85,7 +85,7 @@ export function buildFigureData(
   return [...parts.values()];
 }
 
-export const FIGURE_SCALES = { md: 0.8, lg: 1.15 } as const;
+export const FIGURE_SCALES = { sm: 0.68, md: 0.8, lg: 1.15 } as const;
 export type FigureSize = keyof typeof FIGURE_SCALES;
 
 export const FigureBody: React.FC<{

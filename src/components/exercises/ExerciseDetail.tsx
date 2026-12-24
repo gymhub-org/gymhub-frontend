@@ -17,7 +17,13 @@ import {
   type ExerciseDetailMuscle,
   type ExerciseInfo,
 } from "../../services/exercise";
-import { infoRows, trackingTypeLabel } from "./exerciseInfoLabels";
+import {
+  DETAIL_TEXT,
+  infoRows,
+  muscleLabel,
+  trackingTypeLabel,
+} from "./exerciseInfoLabels";
+import type { FigureText } from "../muscle/MuscleFigure";
 
 type State =
   | { kind: "loading" }
@@ -34,38 +40,45 @@ const INFO_ICONS: Record<keyof ExerciseInfo, LucideIcon> = {
   category: Tag,
 };
 
-const muscleName = (m: ExerciseDetailMuscle) => m.display_name || m.slug;
+const muscleName = (m: ExerciseDetailMuscle) =>
+  muscleLabel(m.slug, m.display_name);
+
+const FIGURE_TEXT: FigureText = {
+  primary: "Principal",
+  secondary: "Secundario",
+  front: "Frente",
+  back: "Espalda",
+  viewGroup: "Vista de la figura",
+  none: "Sin músculos",
+};
 
 /** Same layout as the loaded view, so nothing jumps when data arrives. */
 const DetailSkeleton: React.FC = () => (
   <div data-testid="exercise-detail-loading" className="space-y-5">
-    <div className="space-y-2.5">
-      <SkeletonBlock className="h-7 w-1/2" />
-      <div className="flex gap-2">
-        <SkeletonBlock className="h-6 w-20 rounded-full" />
-        <SkeletonBlock className="h-6 w-16 rounded-full" />
-        <SkeletonBlock className="h-6 w-24 rounded-full" />
-      </div>
+    <div className="flex gap-2">
+      <SkeletonBlock className="h-6 w-20 rounded-full" />
+      <SkeletonBlock className="h-6 w-16 rounded-full" />
+      <SkeletonBlock className="h-6 w-24 rounded-full" />
     </div>
-    <div className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-5">
-      <SkeletonBlock className="h-80 rounded-2xl" />
-      <div className="grid grid-cols-2 gap-3 content-start">
-        {Array.from({ length: 6 }, (_, i) => (
+    <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-5">
+      <SkeletonBlock className="h-72 w-full md:w-48 rounded-2xl" />
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-3">
+          {Array.from({ length: 4 }, (_, i) => (
+            <SkeletonBlock key={i} className="h-14 rounded-2xl" />
+          ))}
+        </div>
+        {Array.from({ length: 3 }, (_, i) => (
           <SkeletonBlock key={i} className="h-14 rounded-2xl" />
         ))}
       </div>
-    </div>
-    <div className="space-y-2.5">
-      {Array.from({ length: 3 }, (_, i) => (
-        <SkeletonBlock key={i} className="h-16 rounded-2xl" />
-      ))}
     </div>
   </div>
 );
 
 /**
- * Header, numbered steps (the main content), muscle figure and info badges of
- * one exercise. Four states: loading skeleton, success, empty (a legacy or custom
+ * Muscle chips, compact muscle figure, info badges and numbered steps of one
+ * exercise (the modal header already carries the name). Four states: loading skeleton, success, empty (a legacy or custom
  * exercise: header and figure plus a short message, not an error) and error
  * with a working retry. Media is rendered by the modal, separately.
  */
@@ -102,14 +115,12 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
     return (
       <div role="alert" className={`${CARD} flex items-center gap-3 px-4 py-3`}>
         <AlertCircle size={16} className="text-red-500/60 shrink-0" />
-        <p className="text-xs text-slate-500">
-          Could not load the exercise details
-        </p>
+        <p className="text-xs text-slate-500">{DETAIL_TEXT.loadError}</p>
         <button
           onClick={() => setAttempt((n) => n + 1)}
           className="ml-auto text-xs text-primary hover:underline font-semibold"
         >
-          Retry
+          {DETAIL_TEXT.retry}
         </button>
       </div>
     );
@@ -119,20 +130,18 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
   const primary = detail.muscles.filter((m) => m.role === "primary");
   const secondary = detail.muscles.filter((m) => m.role === "secondary");
   const labels = Object.fromEntries(
-    detail.muscles.flatMap((m) =>
-      m.display_name ? [[m.slug, m.display_name]] : [],
-    ),
+    detail.muscles.map((m) => [m.slug, muscleName(m)]),
   );
   const rows = infoRows(detail.info);
-  const title = detail.display_name || detail.name;
-  const hasSide = rows.length > 0;
+  const hasSteps = detail.instructions.length > 0;
+  const hasSide = rows.length > 0 || hasSteps;
+  const emptyLine = (
+    <p className="text-xs text-slate-500">{DETAIL_TEXT.noInstructions}</p>
+  );
 
   return (
-    <div className="space-y-5">
-      <header className="space-y-2.5">
-        <h3 className="text-xl font-black text-white tracking-tight">
-          {title}
-        </h3>
+    <div className="space-y-4">
+      {(detail.muscles.length > 0 || detail.tracking_type) && (
         <div className="flex flex-wrap items-center gap-1.5">
           {primary.map((m) => (
             <span
@@ -159,80 +168,85 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             </span>
           )}
         </div>
-      </header>
+      )}
 
-      {(detail.muscles.length > 0 || rows.length > 0) && (
-        <div
-          className={`grid grid-cols-1 gap-5 ${
-            hasSide ? "md:grid-cols-[5fr_7fr]" : "max-w-sm mx-auto w-full"
-          }`}
-        >
-          {detail.muscles.length > 0 && (
-            <div className={`${CARD} p-4 flex justify-center`}>
-              <MuscleFigure
-                size="lg"
-                primary={primary.map((m) => m.slug)}
-                secondary={secondary.map((m) => m.slug)}
-                labels={labels}
-              />
-            </div>
-          )}
-          {hasSide && (
-            <dl className="grid grid-cols-2 gap-3 content-start min-w-0">
-              {rows.map((r) => {
-                const Icon = INFO_ICONS[r.field];
-                return (
-                  <div
-                    key={r.field}
-                    className={`${CARD} px-3 py-2.5 flex items-center gap-3`}
-                  >
-                    <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/15 text-primary flex items-center justify-center shrink-0">
-                      <Icon size={14} />
+      <div
+        className={
+          hasSide
+            ? "grid grid-cols-1 md:grid-cols-[auto_1fr] gap-5 items-start"
+            : "flex flex-col items-center gap-3"
+        }
+      >
+        {detail.muscles.length > 0 && (
+          <div className={`${CARD} p-3 flex justify-center w-fit mx-auto`}>
+            <MuscleFigure
+              size="sm"
+              text={FIGURE_TEXT}
+              primary={primary.map((m) => m.slug)}
+              secondary={secondary.map((m) => m.slug)}
+              labels={labels}
+            />
+          </div>
+        )}
+        {hasSide ? (
+          <div className="space-y-4 min-w-0">
+            {rows.length > 0 && (
+              <dl className="grid grid-cols-2 gap-3">
+                {rows.map((r) => {
+                  const Icon = INFO_ICONS[r.field];
+                  return (
+                    <div
+                      key={r.field}
+                      className={`${CARD} px-3 py-2.5 flex items-center gap-3`}
+                    >
+                      <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/15 text-primary flex items-center justify-center shrink-0">
+                        <Icon size={14} />
+                      </div>
+                      <div className="min-w-0">
+                        <dt className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+                          {r.label}
+                        </dt>
+                        <dd className="text-sm font-semibold text-white truncate">
+                          {r.value}
+                        </dd>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <dt className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                        {r.label}
-                      </dt>
-                      <dd className="text-sm font-semibold text-white truncate">
-                        {r.value}
-                      </dd>
-                    </div>
-                  </div>
-                );
-              })}
-            </dl>
-          )}
-        </div>
-      )}
-
-      {detail.instructions.length > 0 && (
-        <section>
-          <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
-            Instructions
-          </h4>
-          <ol className="space-y-2.5">
-            {detail.instructions.map((step, i) => (
-              <li key={i} className={`${CARD} flex items-start gap-3 p-4`}>
-                <span
-                  aria-hidden="true"
-                  className="w-8 h-8 rounded-full bg-primary/15 border border-primary/25 text-primary text-sm font-black flex items-center justify-center shrink-0"
-                >
-                  {i + 1}
-                </span>
-                <span className="text-base text-slate-200 leading-relaxed pt-0.5">
-                  {step}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {detail.instructions.length === 0 && (
-        <p className="text-xs text-slate-500 text-center">
-          No instructions available yet.
-        </p>
-      )}
+                  );
+                })}
+              </dl>
+            )}
+            {hasSteps ? (
+              <section>
+                <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
+                  {DETAIL_TEXT.instructions}
+                </h4>
+                <ol className="space-y-2.5">
+                  {detail.instructions.map((step, i) => (
+                    <li
+                      key={i}
+                      className={`${CARD} flex items-start gap-3 p-3.5`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-7 h-7 rounded-full bg-primary/15 border border-primary/25 text-primary text-xs font-black flex items-center justify-center shrink-0"
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="text-sm text-slate-200 leading-relaxed pt-0.5">
+                        {step}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : (
+              emptyLine
+            )}
+          </div>
+        ) : (
+          emptyLine
+        )}
+      </div>
     </div>
   );
 };
