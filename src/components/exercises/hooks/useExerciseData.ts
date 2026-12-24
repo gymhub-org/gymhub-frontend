@@ -1,10 +1,10 @@
-import { useOnLocaleChange } from "../../../i18n/useOnLocaleChange";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { exerciseService } from "../../../services/exercise";
+import { useCallback, useMemo, useState } from "react";
 import type { Exercise } from "../../../services/exercise";
-import { analyticsService, MaxLift } from "../../../services/analytics";
-import { useToast } from "../../../context/ToastContext";
-import { useT } from "../../../i18n/I18nContext";
+import type { MaxLift } from "../../../services/analytics";
+import {
+  useExercisesQuery,
+  useMaxLiftsQuery,
+} from "../../../hooks/useCachedQueries";
 
 interface UseExerciseDataResult {
   exercises: Exercise[];
@@ -16,80 +16,47 @@ interface UseExerciseDataResult {
   reload: () => void;
 }
 
+/**
+ * The exercise list and the user's records, served from the query cache: a
+ * revisit within the stale time shows them instantly, and writes invalidate
+ * them. The catalog is required; personal records are optional, so a failed
+ * max-lifts request never hides the exercises.
+ */
 export function useExerciseData(): UseExerciseDataResult {
-  const { addToast } = useToast();
-  const { t } = useT();
-  const [exercises, setExercises] = useState<Exercise[]>([]);
-  const [prsMap, setPrsMap] = useState<Record<string, MaxLift>>({});
+  const catalog = useExercisesQuery();
+  const lifts = useMaxLiftsQuery();
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  // Only the latest request may write state (guards the visibility refetch race).
-  const requestId = useRef(0);
 
-  const fetchData = useCallback(
-    (background: boolean) => {
-      const id = ++requestId.current;
-      if (!background) {
-        setLoading(true);
-        setError(false);
-      }
-      // The catalog is required; personal records are optional, so a failed
-      // max-lifts request must not hide the exercises.
-      Promise.allSettled([
-        exerciseService.getExercises(),
-        analyticsService.getMaxLifts(),
-      ])
-        .then(([exsRes, liftsRes]) => {
-          if (id !== requestId.current) return;
-          if (exsRes.status === "rejected") throw exsRes.reason;
-          setExercises(
-            exsRes.value.sort((a, b) => a.name.localeCompare(b.name)),
-          );
-          setPrsMap(
-            liftsRes.status === "fulfilled"
-              ? Object.fromEntries(
-                  liftsRes.value.map((l) => [l.exercise_id, l]),
-                )
-              : {},
-          );
-          setError(false);
-        })
-        .catch(() => {
-          if (id !== requestId.current) return;
-          // A failed background refresh keeps the data already on screen.
-          if (background) addToast(t("exercises.refreshError"), "error");
-          else setError(true);
-        })
-        .finally(() => {
-          if (id === requestId.current) setLoading(false);
-        });
-    },
-    [addToast, t],
+  const exercises = useMemo(
+    () =>
+      [...(catalog.data ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
+    [catalog.data],
+  );
+  const prsMap = useMemo(
+    () => Object.fromEntries((lifts.data ?? []).map((l) => [l.exercise_id, l])),
+    [lifts.data],
   );
 
-  useEffect(() => {
-    fetchData(false);
+  const catalogLoading = catalog.data === undefined && catalog.isFetching;
+  const recordsLoading =
+    catalog.data !== undefined && lifts.data === undefined && lifts.isFetching;
 
-    const handleVisibility = () => {
-      if (document.visibilityState === "visible") fetchData(true);
-    };
-    document.addEventListener("visibilitychange", handleVisibility);
-    return () =>
-      document.removeEventListener("visibilitychange", handleVisibility);
-  }, []);
-
-  useOnLocaleChange(() => fetchData(false));
-
-  const reload = useCallback(() => fetchData(false), [fetchData]);
+  const { refetch: refetchCatalog } = catalog;
+  const { refetch: refetchLifts } = lifts;
+  const reload = useCallback(() => {
+    void refetchCatalog();
+    void refetchLifts();
+  }, [refetchCatalog, refetchLifts]);
 
   return {
     exercises,
     prsMap,
     selectedMuscleId,
     setSelectedMuscleId,
-    loading,
-    error,
+    // Wait for both so the records do not pop in after the list. A retry
+    // after an error is "loading" again, not the error screen.
+    loading: catalogLoading || recordsLoading,
+    error: catalog.isError && catalog.data === undefined && !catalog.isFetching,
     reload,
   };
 }

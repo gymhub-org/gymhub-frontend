@@ -22,7 +22,7 @@ Real bugs found and fixed (each with its regression test, own commit):
 
 - `/weight` and `/feedback` were called without the trailing slash the backend registers (307 redirect on every call).
 - `setCalendar` interpolated the calendar id raw into the URL (`#` in holiday calendar ids cut the query string).
-- `StandardizeExercises` never loaded its list when the best-effort `/exercises/cleanup-unused` request failed (spinner forever).
+- `StandardizeExercises` called `POST /exercises/cleanup-unused` on mount (a write on open: in production it deleted catalog exercises). The screen now only reads; the call is gone.
 
 Noted, not changed: `ChatUsage.limit` is typed `number` but the AI server sends `null` for root users (root short-circuits before `limit` is used, so no runtime effect); `AdminPanel` still swallows a failed muscle list load for the edit form.
 

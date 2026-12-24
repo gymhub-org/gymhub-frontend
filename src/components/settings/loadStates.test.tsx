@@ -86,14 +86,14 @@ describe("StandardizeExercises load states", () => {
     await screen.findByText("2 exercises merged into 'Bench press'");
   });
 
-  it("still loads the list when the best-effort cleanup request fails", async () => {
-    const http = installFakeHttp((req) => {
-      if (req.url === "/exercises/cleanup-unused") return { status: 500 };
-      return { status: 200, data: unique };
-    });
+  it("only reads when the screen mounts: no POST, no catalog cleanup", async () => {
+    const http = installFakeHttp(() => ({ status: 200, data: unique }));
     restore = http.restore;
     wrap(<StandardizeExercisesContent />);
     await screen.findByText("Press Banca");
+    expect(http.requests.filter((r) => r.method !== "get")).toEqual([]);
+    expect(http.requests.some((r) => r.url.includes("cleanup"))).toBe(false);
+    expect(http.requests.map((r) => r.url)).toEqual(["/exercises/unique"]);
   });
 
   it("shows an error with retry when the list fails to load, then recovers", async () => {

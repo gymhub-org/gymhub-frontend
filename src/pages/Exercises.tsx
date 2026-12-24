@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from "react";
 import Reveal from "../components/ui/Reveal";
 import { Dumbbell, Search, Trophy } from "lucide-react";
-import { motion } from "framer-motion";
-import { displayName, type Exercise } from "../services/exercise";
+import { motion, useReducedMotion } from "framer-motion";
+import { cardDelay, groupDelay } from "../constants/motion";
+import { displayName, type Exercise, type Muscle } from "../services/exercise";
 import { SkeletonBlock } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 import { useExerciseModal } from "../context/ExerciseModalContext";
@@ -16,6 +17,7 @@ import { useT } from "../i18n/I18nContext";
 
 const Exercises: React.FC = () => {
   const { t } = useT();
+  const reducedMotion = useReducedMotion() ?? false;
   const { openExerciseModal } = useExerciseModal();
   const [searching, setSearching] = useState(false);
   const muscleLabels = useMuscleLabels();
@@ -35,8 +37,10 @@ const Exercises: React.FC = () => {
         .filter((ex) => ex.muscle)
         .map((ex) => [ex.muscle!.id, ex.muscle!]),
     );
-    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
-  }, [exercises]);
+    // Ordered by the label the user reads, not by the stored name.
+    const label = (m: Muscle) => muscleLabels[m.id] ?? displayName(m);
+    return [...map.values()].sort((a, b) => label(a).localeCompare(label(b)));
+  }, [exercises, muscleLabels]);
 
   const filtered = useMemo(
     () =>
@@ -47,10 +51,7 @@ const Exercises: React.FC = () => {
   );
 
   const grouped = useMemo(() => {
-    const g: Record<
-      string,
-      { muscle: { id: string; name: string }; exercises: Exercise[] }
-    > = {};
+    const g: Record<string, { muscle: Muscle; exercises: Exercise[] }> = {};
     filtered.forEach((ex) => {
       const key = ex.muscle?.id ?? "other";
       if (!g[key]) {
@@ -61,10 +62,11 @@ const Exercises: React.FC = () => {
       }
       g[key].exercises.push(ex);
     });
+    const label = (m: Muscle) => muscleLabels[m.id] ?? displayName(m);
     return Object.values(g).sort((a, b) =>
-      a.muscle.name.localeCompare(b.muscle.name),
+      label(a.muscle).localeCompare(label(b.muscle)),
     );
-  }, [filtered]);
+  }, [filtered, muscleLabels]);
 
   return (
     <div className="space-y-8">
@@ -99,7 +101,7 @@ const Exercises: React.FC = () => {
                 id: hit.id,
                 name: displayName(hit),
                 muscleName: hit.muscle
-                  ? (muscleLabels[hit.muscle.id] ?? hit.muscle.name)
+                  ? (muscleLabels[hit.muscle.id] ?? displayName(hit.muscle))
                   : undefined,
                 pr: prsMap[hit.id],
               })
@@ -118,7 +120,7 @@ const Exercises: React.FC = () => {
           {derivedMuscles.map((m) => (
             <FilterButton
               key={m.id}
-              label={muscleLabels[m.id] ?? m.name}
+              label={muscleLabels[m.id] ?? displayName(m)}
               active={selectedMuscleId === m.id}
               onClick={() => setSelectedMuscleId(m.id)}
             />
@@ -161,14 +163,14 @@ const Exercises: React.FC = () => {
                 key={muscle.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: groupIdx * 0.05 }}
+                transition={{ delay: groupDelay(groupIdx, reducedMotion) }}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-8 h-8 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary border border-secondary/20">
                     <Dumbbell size={15} />
                   </div>
                   <h2 className="text-sm font-black text-white uppercase tracking-widest first-letter:uppercase">
-                    {muscleLabels[muscle.id] ?? muscle.name}
+                    {muscleLabels[muscle.id] ?? displayName(muscle)}
                   </h2>
                   <div className="flex-1 h-px bg-white/5" />
                   <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-wider">
@@ -189,7 +191,9 @@ const Exercises: React.FC = () => {
                         key={ex.id}
                         initial={{ opacity: 0, scale: 0.97 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: groupIdx * 0.05 + exIdx * 0.02 }}
+                        transition={{
+                          delay: cardDelay(groupIdx, exIdx, reducedMotion),
+                        }}
                       >
                         <button
                           type="button"
@@ -198,7 +202,8 @@ const Exercises: React.FC = () => {
                               id: ex.id,
                               name: displayName(ex),
                               muscleName: ex.muscle
-                                ? (muscleLabels[ex.muscle.id] ?? ex.muscle.name)
+                                ? (muscleLabels[ex.muscle.id] ??
+                                  displayName(ex.muscle))
                                 : undefined,
                               pr,
                             })

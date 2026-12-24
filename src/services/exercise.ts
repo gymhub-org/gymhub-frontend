@@ -1,4 +1,5 @@
 import api from "./api";
+import { invalidating, queryKeys } from "./queryClient";
 import type { TrackingType } from "../utils/setModel";
 
 export interface Muscle {
@@ -111,7 +112,7 @@ export interface ExerciseMedia {
   image_url: string | null;
 }
 
-export const exerciseService = {
+const rawExerciseService = {
   getMuscles: async (): Promise<Muscle[]> => {
     const response = await api.get<Muscle[]>("/muscles");
     return response.data;
@@ -191,4 +192,21 @@ export const exerciseService = {
     );
     return response.data;
   },
+};
+
+const changesCatalog = [
+  queryKeys.exercises,
+  queryKeys.muscles,
+  queryKeys.maxLifts,
+  queryKeys.workouts,
+] as const;
+
+/** Catalog reads are cached: merging or approving exercises invalidates them. */
+export const exerciseService = {
+  ...rawExerciseService,
+  approvePending: invalidating(
+    rawExerciseService.approvePending,
+    ...changesCatalog,
+  ),
+  standardize: invalidating(rawExerciseService.standardize, ...changesCatalog),
 };

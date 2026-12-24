@@ -238,8 +238,9 @@ describe("Calendar sync orchestration", () => {
         <Calendar />
       </StrictMode>,
     );
+    // The query cache dedupes StrictMode's replayed mount into one request.
     await waitFor(() =>
-      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(2),
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(1),
     );
 
     fireEvent.click(screen.getByTestId("sync"));
