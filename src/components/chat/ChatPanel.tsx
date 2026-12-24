@@ -20,6 +20,8 @@ import {
   CHAT_MESSAGE_MAX_LENGTH,
 } from "../../constants/chatLimits";
 import { useT } from "../../i18n/I18nContext";
+import { useToast } from "../../context/ToastContext";
+import ConfirmButton from "../ui/ConfirmButton";
 import ChatMemoryPanel from "./ChatMemoryPanel";
 import { useAiWakeup } from "./hooks/useAiWakeup";
 import { useChatUsage } from "./hooks/useChatUsage";
@@ -108,6 +110,7 @@ const AssistantBubble: React.FC<{ content: string; cursor?: boolean }> = ({
 
 const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
   const { t } = useT();
+  const { addToast } = useToast();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -242,19 +245,22 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     setTimeout(() => textareaRef.current?.focus(), 0);
   };
 
-  const handleClearHistory = async () => {
+  // Delete on the backend first: the view is only cleared once the history is
+  // really gone, and a failure is reported instead of hidden. The usage counter
+  // lives in a separate table and is preserved, so clearing the chat does not
+  // reset the rate limit.
+  const handleClearHistory = async (): Promise<boolean> => {
+    try {
+      await clearHistory();
+    } catch {
+      addToast(t("chat.clearError"), "error");
+      return false;
+    }
     setMessages([]);
     setErrorMessage(null);
     setStreamingContent("");
     hasLoadedHistoryRef.current = false;
-    // Physically delete the messages on the backend. The usage counter lives in
-    // a separate table and is intentionally preserved, so clearing the chat does
-    // not reset the rate limit.
-    try {
-      await clearHistory();
-    } catch {
-      // The local view is already cleared; ignore a backend failure here.
-    }
+    return true;
   };
 
   // Once the reset time has passed, treat the window as open again immediately
@@ -354,14 +360,15 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   </button>
                 )}
                 {messages.length > 0 && (
-                  <button
-                    onClick={handleClearHistory}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-red-400 hover:bg-white/8 transition-colors"
-                    aria-label={t("chat.clear")}
-                    title={t("chat.clear")}
+                  <ConfirmButton
+                    popover
+                    message={t("chat.clearConfirm")}
+                    onConfirm={handleClearHistory}
+                    triggerLabel={t("chat.clear")}
+                    triggerClassName="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-red-400 hover:bg-white/8 transition-colors"
                   >
                     <Trash2 size={15} />
-                  </button>
+                  </ConfirmButton>
                 )}
                 <button
                   onClick={onClose}

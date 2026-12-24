@@ -12,6 +12,8 @@ import {
   MEMORY_VALUE_MAX_LENGTH,
 } from "../../constants/chatLimits";
 import { useT } from "../../i18n/I18nContext";
+import { useToast } from "../../context/ToastContext";
+import ConfirmButton from "../ui/ConfirmButton";
 
 interface ChatMemoryPanelProps {
   open: boolean;
@@ -26,11 +28,24 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
   setMemories,
 }) => {
   const { t } = useT();
+  const { addToast } = useToast();
   const [memFormOpen, setMemFormOpen] = useState(false);
   const [memFormKey, setMemFormKey] = useState("");
   const [memFormValue, setMemFormValue] = useState("");
   const [memFormSaving, setMemFormSaving] = useState(false);
   const [memFormError, setMemFormError] = useState<string | null>(null);
+
+  // Delete first, then update the view; a failure keeps the item and says so.
+  const handleDelete = async (id: string): Promise<boolean> => {
+    try {
+      await deleteMemoryItem(id);
+    } catch {
+      addToast(t("chat.memory.deleteError"), "error");
+      return false;
+    }
+    setMemories((prev) => prev.filter((m) => m.id !== id));
+    return true;
+  };
 
   return (
     <AnimatePresence>
@@ -173,25 +188,15 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                     >
                       <Pencil size={10} />
                     </button>
-                    <button
-                      onClick={async () => {
-                        try {
-                          await deleteMemoryItem(mem.id);
-                        } catch {
-                          // Keep the item visible: it was not deleted.
-                          return;
-                        }
-                        setMemories((prev) =>
-                          prev.filter((m) => m.id !== mem.id),
-                        );
-                      }}
-                      className="text-slate-600 hover:text-red-400 transition-colors"
-                      aria-label={t("chat.memory.delete", {
-                        key: mem.key,
-                      })}
+                    <ConfirmButton
+                      popover
+                      message={t("chat.memory.deleteConfirm")}
+                      onConfirm={() => handleDelete(mem.id)}
+                      triggerLabel={t("chat.memory.delete", { key: mem.key })}
+                      triggerClassName="text-slate-600 hover:text-red-400 transition-colors"
                     >
                       <X size={10} />
-                    </button>
+                    </ConfirmButton>
                   </span>
                 ))}
               </div>

@@ -20,6 +20,22 @@ const SectionLabel: React.FC<{ children: React.ReactNode }> = ({
   </p>
 );
 
+/** A card that failed on its own: the rest of the page keeps working. */
+const SectionError: React.FC<{ onRetry: () => void; busy: boolean }> = ({
+  onRetry,
+  busy,
+}) => {
+  const { t } = useT();
+  return (
+    <ErrorState
+      variant="inline"
+      title={t("analytics.page.sectionError")}
+      onRetry={onRetry}
+      retrying={busy}
+    />
+  );
+};
+
 const Analytics: React.FC = () => {
   const { t } = useT();
   const [globalDays, setGlobalDays] = useState("30");
@@ -33,6 +49,7 @@ const Analytics: React.FC = () => {
     sessionDurations,
     loading,
     error,
+    failed,
     reload,
   } = useAnalyticsData(globalDays);
 
@@ -64,18 +81,30 @@ const Analytics: React.FC = () => {
       ) : (
         <>
           {/* KPI Cards — Pattern 1: period comparison */}
-          <KPICards
-            summary={summary}
-            loading={loading}
-            days={Number(globalDays)}
-          />
+          {failed.has("summary") ? (
+            <SectionError onRetry={reload} busy={loading} />
+          ) : (
+            <KPICards
+              summary={summary}
+              loading={loading}
+              days={Number(globalDays)}
+            />
+          )}
 
           {/* Tendencias temporales */}
           <div>
             <SectionLabel>{t("analytics.page.trends")}</SectionLabel>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <WorkoutFrequencyChart data={freqData} loading={loading} />
-              <VolumeTrendChart data={volumeData} loading={loading} />
+              {failed.has("frequency") ? (
+                <SectionError onRetry={reload} busy={loading} />
+              ) : (
+                <WorkoutFrequencyChart data={freqData} loading={loading} />
+              )}
+              {failed.has("volume") ? (
+                <SectionError onRetry={reload} busy={loading} />
+              ) : (
+                <VolumeTrendChart data={volumeData} loading={loading} />
+              )}
             </div>
           </div>
 
@@ -83,13 +112,25 @@ const Analytics: React.FC = () => {
           <div>
             <SectionLabel>{t("analytics.page.composition")}</SectionLabel>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <MuscleBalanceChart data={muscleBalance} loading={loading} />
-              <DurationHistogram data={sessionDurations} loading={loading} />
+              {failed.has("muscles") ? (
+                <SectionError onRetry={reload} busy={loading} />
+              ) : (
+                <MuscleBalanceChart data={muscleBalance} loading={loading} />
+              )}
+              {failed.has("durations") ? (
+                <SectionError onRetry={reload} busy={loading} />
+              ) : (
+                <DurationHistogram data={sessionDurations} loading={loading} />
+              )}
             </div>
           </div>
 
           {/* Per-exercise weight progress (own period selector) */}
-          <WeightProgressCard exercises={exercises} loading={loading} />
+          {failed.has("exercises") ? (
+            <SectionError onRetry={reload} busy={loading} />
+          ) : (
+            <WeightProgressCard exercises={exercises} loading={loading} />
+          )}
 
           {/* Frequency distribution */}
           <FrequencyAnalysisCard />
