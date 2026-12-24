@@ -6,16 +6,18 @@ import { formatExerciseSets } from "../../utils/setModel";
 import { useExerciseModal } from "../../context/ExerciseModalContext";
 import HealthMetricsCompact from "./HealthMetricsCompact";
 import HealthMetricsGrid from "./HealthMetricsGrid";
+import { useT } from "../../i18n/I18nContext";
 import HealthZonesBar from "./HealthZonesBar";
 
 /* ── Planned exercise chips (upcoming workouts) ── */
 const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
+  const { t } = useT();
   const nonCardioSets = workout.exercise_sets.filter(
     (s) => s.exercise?.name !== "cardio",
   );
   if (nonCardioSets.length === 0) return null;
 
-  const groups = groupWorkoutSets(nonCardioSets);
+  const groups = groupWorkoutSets(nonCardioSets, t);
   if (groups.length === 0) return null;
 
   const exercises = groups.flatMap((mg) =>
@@ -41,13 +43,14 @@ const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
 
 /* ── Completed exercise list (bodyweight-aware) ── */
 const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
+  const { t } = useT();
   const { openExerciseModal } = useExerciseModal();
   const nonCardioSets = workout.exercise_sets.filter(
     (s) => s.exercise?.name !== "cardio",
   );
   if (nonCardioSets.length === 0) return null;
 
-  const groups = groupWorkoutSets(nonCardioSets);
+  const groups = groupWorkoutSets(nonCardioSets, t);
   if (groups.length === 0) return null;
 
   const visibleGroups = groups

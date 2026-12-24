@@ -12,7 +12,7 @@ import {
   Clock,
 } from "lucide-react";
 import type { Workout } from "../../services/workout";
-import type { DraftSet } from "./types";
+import type { WorkoutEditControls } from "./hooks/useWorkoutEdit";
 import {
   CardioBody,
   FutureBody,
@@ -28,14 +28,9 @@ import ModalFooter from "./components/ModalFooter";
 
 interface Props {
   selectedDay: { date: Date; workouts: Workout[] } | null;
-  editingWorkoutId: string | null;
-  draftSets: DraftSet[];
-  isSaving: boolean;
+  /** The exercise-edit state and actions, passed whole instead of field by field. */
+  edit: WorkoutEditControls;
   onClose: () => void;
-  onEnterEdit: (workout: Workout) => void;
-  onCancelEdit: () => void;
-  onSaveEdit: (workout: Workout) => void;
-  onDraftChange: (sets: DraftSet[]) => void;
   onDelete: (workoutId: string) => Promise<void>;
   onUpdateTime: (
     workoutId: string,
@@ -46,18 +41,21 @@ interface Props {
 
 const DayDetailModal: React.FC<Props> = ({
   selectedDay,
-  editingWorkoutId,
-  draftSets,
-  isSaving,
+  edit,
   onClose,
-  onEnterEdit,
-  onCancelEdit,
-  onSaveEdit,
-  onDraftChange,
   onDelete,
   onUpdateTime,
 }) => {
   const { t, date } = useT();
+  const {
+    editingWorkoutId,
+    draftSets,
+    isSaving,
+    enterEditMode: onEnterEdit,
+    cancelEdit: onCancelEdit,
+    saveEdit: onSaveEdit,
+    setDraftSets: onDraftChange,
+  } = edit;
   const {
     deleteConfirmId,
     isDeleting,
@@ -280,7 +278,7 @@ const DayDetailModal: React.FC<Props> = ({
                 <ModalFooter
                   onCancel={handleCancelTimeEdit}
                   onConfirm={handleSaveTime}
-                  confirmLabel="Guardar hora"
+                  confirmLabel={t("calendar.day.saveTime")}
                   confirmIcon={<Check size={13} />}
                   isLoading={isSavingTime}
                 />
@@ -293,7 +291,7 @@ const DayDetailModal: React.FC<Props> = ({
                     );
                     if (w) onSaveEdit(w);
                   }}
-                  confirmLabel="Guardar"
+                  confirmLabel={t("common.save")}
                   confirmIcon={<Check size={13} />}
                   isLoading={isSaving}
                 />
@@ -330,7 +328,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
   onChange,
 }) => {
   const { t } = useT();
-  const muscleGroups = groupWorkoutSets(workout.exercise_sets);
+  const muscleGroups = groupWorkoutSets(workout.exercise_sets, t);
 
   return (
     <div className="space-y-6">

@@ -21,6 +21,18 @@ import {
 } from "../../../utils/setModel";
 import { useT } from "../../../i18n/I18nContext";
 
+/** What the day modal needs to edit a workout's exercises. */
+export type WorkoutEditControls = Pick<
+  ReturnType<typeof useWorkoutEdit>,
+  | "editingWorkoutId"
+  | "draftSets"
+  | "isSaving"
+  | "enterEditMode"
+  | "cancelEdit"
+  | "saveEdit"
+  | "setDraftSets"
+>;
+
 export function useWorkoutEdit(refresh: () => Promise<void>) {
   const { addToast } = useToast();
   const { t } = useT();
