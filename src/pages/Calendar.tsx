@@ -304,7 +304,7 @@ const Calendar: React.FC = () => {
       exercise_sets: workout.exercise_sets.map(payloadFromStoredSet),
     });
     await refreshAll();
-    addToast("Horario actualizado", "success");
+    addToast(t("calendar.timeUpdated"), "success");
   };
 
   const closeModal = () => {
