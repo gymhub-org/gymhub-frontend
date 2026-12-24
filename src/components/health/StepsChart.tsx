@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   AreaChart,
   Area,
@@ -20,6 +21,7 @@ interface Props {
 
 const StepsChart: React.FC<Props> = ({ data }) => {
   const { t, number, shortDate, locale } = useT();
+  const chartAnimation = useChartAnimation();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -100,6 +102,7 @@ const StepsChart: React.FC<Props> = ({ data }) => {
               strokeWidth={1.5}
             />
             <Area
+              {...chartAnimation}
               type="monotone"
               dataKey="steps"
               stroke="#f97316"

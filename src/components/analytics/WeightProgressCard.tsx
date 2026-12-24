@@ -1,4 +1,5 @@
 import React from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   LineChart,
   Line,
@@ -37,6 +38,7 @@ const exerciseLabel = (ex: Exercise): string =>
 
 const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
   const { t } = useT();
+  const chartAnimation = useChartAnimation();
   const {
     selectedExercise,
     setSelectedExercise,
@@ -219,6 +221,7 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
                 strokeWidth={1.5}
               />
               <Line
+                {...chartAnimation}
                 type="monotone"
                 dataKey="value"
                 stroke="#f97316"
@@ -235,7 +238,6 @@ const WeightProgressCard: React.FC<Props> = ({ exercises, loading }) => {
                   strokeWidth: 2,
                   stroke: "#fff",
                 }}
-                animationDuration={1500}
               />
             </LineChart>
           </ResponsiveContainer>

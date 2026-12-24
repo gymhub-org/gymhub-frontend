@@ -1,4 +1,5 @@
 import { capitalizeFirst } from "../services/exercise";
+import Reveal from "../components/ui/Reveal";
 import React, { useState } from "react";
 import {
   Calendar as CalendarIcon,
@@ -198,128 +199,130 @@ const Workouts: React.FC = () => {
         </div>
       )}
 
-      {loading ? (
-        <div className="grid gap-4">
-          {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
-            <SkeletonWorkoutRow key={i} />
-          ))}
-        </div>
-      ) : loadError ? (
-        <ErrorState onRetry={fetchWorkouts} />
-      ) : workouts.length === 0 ? (
-        <div className="glass-card py-20 text-center">
-          <div className="w-16 h-16 bg-white/[0.03] rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-600">
-            <Dumbbell size={32} />
+      <Reveal loading={loading}>
+        {loading ? (
+          <div className="grid gap-4">
+            {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
+              <SkeletonWorkoutRow key={i} />
+            ))}
           </div>
-          <h3 className="text-xl font-black text-white tracking-tight mb-2">
-            {t("workouts.emptyTitle")}
-          </h3>
-          <p className="text-slate-500 text-sm max-w-xs mx-auto mb-6">
-            {t("workouts.emptyBody")}
-          </p>
-          <button
-            onClick={() => navigate("/settings")}
-            className="btn-primary px-6 py-2.5 text-xs"
-          >
-            {t("workouts.goSettings")}
-          </button>
-        </div>
-      ) : (
-        <>
-          {/* ── Filter empty state ── */}
-          {upcoming.length === 0 && history.length === 0 && (
-            <div className="glass-card py-16 text-center">
-              <div className="w-12 h-12 bg-white/[0.03] rounded-2xl flex items-center justify-center mx-auto mb-4 text-slate-600">
-                <Filter size={22} />
+        ) : loadError ? (
+          <ErrorState onRetry={fetchWorkouts} />
+        ) : workouts.length === 0 ? (
+          <div className="glass-card py-20 text-center">
+            <div className="w-16 h-16 bg-white/[0.03] rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-600">
+              <Dumbbell size={32} />
+            </div>
+            <h3 className="text-xl font-black text-white tracking-tight mb-2">
+              {t("workouts.emptyTitle")}
+            </h3>
+            <p className="text-slate-500 text-sm max-w-xs mx-auto mb-6">
+              {t("workouts.emptyBody")}
+            </p>
+            <button
+              onClick={() => navigate("/settings")}
+              className="btn-primary px-6 py-2.5 text-xs"
+            >
+              {t("workouts.goSettings")}
+            </button>
+          </div>
+        ) : (
+          <>
+            {/* ── Filter empty state ── */}
+            {upcoming.length === 0 && history.length === 0 && (
+              <div className="glass-card py-16 text-center">
+                <div className="w-12 h-12 bg-white/[0.03] rounded-2xl flex items-center justify-center mx-auto mb-4 text-slate-600">
+                  <Filter size={22} />
+                </div>
+                <h3 className="text-base font-black text-white tracking-tight mb-1">
+                  {t("workouts.noResults")}
+                </h3>
+                <p className="text-slate-500 text-xs mb-5">
+                  {t("workouts.noMatch")}
+                </p>
+                <button
+                  onClick={() => {
+                    setHealthDataOnly(false);
+                    setSelectedMuscles([]);
+                  }}
+                  className="btn-secondary text-xs px-5 py-2 rounded-xl"
+                >
+                  {t("workouts.clearFilters")}
+                </button>
               </div>
-              <h3 className="text-base font-black text-white tracking-tight mb-1">
-                {t("workouts.noResults")}
-              </h3>
-              <p className="text-slate-500 text-xs mb-5">
-                {t("workouts.noMatch")}
-              </p>
-              <button
-                onClick={() => {
-                  setHealthDataOnly(false);
-                  setSelectedMuscles([]);
-                }}
-                className="btn-secondary text-xs px-5 py-2 rounded-xl"
-              >
-                {t("workouts.clearFilters")}
-              </button>
-            </div>
-          )}
+            )}
 
-          {/* ── Upcoming section ── */}
-          {upcoming.length > 0 && (
-            <div className="space-y-3">
-              <SectionHeader
-                icon={<CalendarIcon size={11} className="text-primary" />}
-                label={t("workouts.upcoming")}
-                count={upcoming.length}
-                accent
-              />
-              <AnimatePresence>
-                {upcoming.map((w, i) => (
-                  <WorkoutCard key={w.id} workout={w} index={i} isUpcoming />
-                ))}
-              </AnimatePresence>
-            </div>
-          )}
-
-          {/* ── History section ── */}
-          {history.length > 0 && (
-            <div className="space-y-3">
-              <SectionHeader
-                icon={<History size={11} className="text-slate-500" />}
-                label={t("nav.history")}
-                count={history.length}
-              />
-              <div className="grid gap-4">
+            {/* ── Upcoming section ── */}
+            {upcoming.length > 0 && (
+              <div className="space-y-3">
+                <SectionHeader
+                  icon={<CalendarIcon size={11} className="text-primary" />}
+                  label={t("workouts.upcoming")}
+                  count={upcoming.length}
+                  accent
+                />
                 <AnimatePresence>
-                  {paginatedHistory.map((w, i) => (
-                    <WorkoutCard
-                      key={w.id}
-                      workout={w}
-                      index={i}
-                      isUpcoming={false}
-                    />
+                  {upcoming.map((w, i) => (
+                    <WorkoutCard key={w.id} workout={w} index={i} isUpcoming />
                   ))}
                 </AnimatePresence>
               </div>
+            )}
 
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-4 pt-2">
-                  <button
-                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    disabled={currentPage === 1}
-                    aria-label={t("common.previous")}
-                    className="p-2 btn-secondary rounded-xl disabled:opacity-30"
-                  >
-                    <ChevronLeft size={18} />
-                  </button>
-                  <span className="text-xs font-medium text-slate-500">
-                    {t("workouts.page", {
-                      current: currentPage,
-                      total: totalPages,
-                    })}
-                  </span>
-                  <button
-                    onClick={() =>
-                      setCurrentPage((p) => Math.min(totalPages, p + 1))
-                    }
-                    disabled={currentPage === totalPages}
-                    aria-label={t("common.next")}
-                    className="p-2 btn-secondary rounded-xl disabled:opacity-30"
-                  >
-                    <ChevronRight size={18} />
-                  </button>
+            {/* ── History section ── */}
+            {history.length > 0 && (
+              <div className="space-y-3">
+                <SectionHeader
+                  icon={<History size={11} className="text-slate-500" />}
+                  label={t("nav.history")}
+                  count={history.length}
+                />
+                <div className="grid gap-4">
+                  <AnimatePresence>
+                    {paginatedHistory.map((w, i) => (
+                      <WorkoutCard
+                        key={w.id}
+                        workout={w}
+                        index={i}
+                        isUpcoming={false}
+                      />
+                    ))}
+                  </AnimatePresence>
                 </div>
-              )}
-            </div>
-          )}
-        </>
-      )}
+
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-center gap-4 pt-2">
+                    <button
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      disabled={currentPage === 1}
+                      aria-label={t("common.previous")}
+                      className="p-2 btn-secondary rounded-xl disabled:opacity-30"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <span className="text-xs font-medium text-slate-500">
+                      {t("workouts.page", {
+                        current: currentPage,
+                        total: totalPages,
+                      })}
+                    </span>
+                    <button
+                      onClick={() =>
+                        setCurrentPage((p) => Math.min(totalPages, p + 1))
+                      }
+                      disabled={currentPage === totalPages}
+                      aria-label={t("common.next")}
+                      className="p-2 btn-secondary rounded-xl disabled:opacity-30"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </Reveal>
     </div>
   );
 };

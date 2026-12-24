@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useMemo } from "react";
+import Reveal from "../ui/Reveal";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   AreaChart,
   Area,
@@ -33,13 +35,18 @@ interface Props {
 
 const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
   const { t, number, decimal } = useT();
+  const chartAnimation = useChartAnimation();
   // Legacy (estimated) and load (reps x kg) volume are different formulas: they
   // get their own series and the average only uses the current formula.
-  const series = data.map((d) => ({
-    ...d,
-    loadVolume: d.volume_kind === "load" ? d.volume : null,
-    legacyVolume: d.volume_kind === "load" ? null : d.volume,
-  }));
+  const series = useMemo(
+    () =>
+      data.map((d) => ({
+        ...d,
+        loadVolume: d.volume_kind === "load" ? d.volume : null,
+        legacyVolume: d.volume_kind === "load" ? null : d.volume,
+      })),
+    [data],
+  );
   const loadPoints = data.filter((d) => d.volume_kind === "load");
   const averaged = loadPoints.length > 0 ? loadPoints : data;
   const avg =
@@ -86,94 +93,98 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
         )}
       </div>
 
-      {loading ? (
-        <SkeletonChartArea height="h-[200px]" />
-      ) : data.length === 0 ? (
-        <div className="h-[200px] flex items-center justify-center text-slate-600 text-sm">
-          {t("analytics.volume.empty")}
-        </div>
-      ) : (
-        <div className="h-[200px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={series}>
-              <defs>
-                <linearGradient id="volGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f97316" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#f97316" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid
-                strokeDasharray="5 5"
-                stroke="rgba(255,255,255,0.04)"
-                vertical={false}
-              />
-              <XAxis
-                dataKey="formattedDate"
-                stroke={AXIS_TICK_STYLE.fill}
-                fontSize={AXIS_TICK_STYLE.fontSize}
-                fontWeight={AXIS_TICK_STYLE.fontWeight}
-                axisLine={false}
-                tickLine={false}
-                interval={xInterval}
-              />
-              <YAxis
-                stroke={AXIS_TICK_STYLE.fill}
-                fontSize={AXIS_TICK_STYLE.fontSize}
-                fontWeight={AXIS_TICK_STYLE.fontWeight}
-                axisLine={false}
-                tickLine={false}
-                width={40}
-                tickFormatter={(v: number) => fmtVolume(v, decimal)}
-              />
-              <Tooltip
-                {...CHART_TOOLTIP_CONFIG}
-                itemStyle={{
-                  ...CHART_TOOLTIP_CONFIG.itemStyle,
-                  color: "#f97316",
-                }}
-                formatter={(v: unknown) => [
-                  typeof v === "number" ? `${number(v)}kg` : "",
-                  "",
-                ]}
-              />
-              <ReferenceLine
-                y={avg}
-                stroke="#a855f7"
-                strokeDasharray="5 4"
-                strokeOpacity={0.5}
-                strokeWidth={1.5}
-              />
-              {hasLegacy && (
+      <Reveal loading={loading}>
+        {loading ? (
+          <SkeletonChartArea height="h-[200px]" />
+        ) : data.length === 0 ? (
+          <div className="h-[200px] flex items-center justify-center text-slate-600 text-sm">
+            {t("analytics.volume.empty")}
+          </div>
+        ) : (
+          <div className="h-[200px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={series}>
+                <defs>
+                  <linearGradient id="volGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#f97316" stopOpacity={0.25} />
+                    <stop offset="95%" stopColor="#f97316" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid
+                  strokeDasharray="5 5"
+                  stroke="rgba(255,255,255,0.04)"
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="formattedDate"
+                  stroke={AXIS_TICK_STYLE.fill}
+                  fontSize={AXIS_TICK_STYLE.fontSize}
+                  fontWeight={AXIS_TICK_STYLE.fontWeight}
+                  axisLine={false}
+                  tickLine={false}
+                  interval={xInterval}
+                />
+                <YAxis
+                  stroke={AXIS_TICK_STYLE.fill}
+                  fontSize={AXIS_TICK_STYLE.fontSize}
+                  fontWeight={AXIS_TICK_STYLE.fontWeight}
+                  axisLine={false}
+                  tickLine={false}
+                  width={40}
+                  tickFormatter={(v: number) => fmtVolume(v, decimal)}
+                />
+                <Tooltip
+                  {...CHART_TOOLTIP_CONFIG}
+                  itemStyle={{
+                    ...CHART_TOOLTIP_CONFIG.itemStyle,
+                    color: "#f97316",
+                  }}
+                  formatter={(v: unknown) => [
+                    typeof v === "number" ? `${number(v)}kg` : "",
+                    "",
+                  ]}
+                />
+                <ReferenceLine
+                  y={avg}
+                  stroke="#a855f7"
+                  strokeDasharray="5 4"
+                  strokeOpacity={0.5}
+                  strokeWidth={1.5}
+                />
+                {hasLegacy && (
+                  <Area
+                    {...chartAnimation}
+                    type="monotone"
+                    dataKey="legacyVolume"
+                    stroke="#64748b"
+                    strokeDasharray="4 3"
+                    strokeWidth={2}
+                    fill="none"
+                    dot={false}
+                    connectNulls={false}
+                  />
+                )}
                 <Area
+                  {...chartAnimation}
                   type="monotone"
-                  dataKey="legacyVolume"
-                  stroke="#64748b"
-                  strokeDasharray="4 3"
-                  strokeWidth={2}
-                  fill="none"
+                  dataKey="loadVolume"
+                  stroke="#f97316"
+                  strokeWidth={2.5}
+                  fill="url(#volGrad)"
                   dot={false}
                   connectNulls={false}
+                  activeDot={{
+                    r: 6,
+                    fill: "#f97316",
+                    stroke: "#fff",
+                    strokeWidth: 2,
+                  }}
                 />
-              )}
-              <Area
-                type="monotone"
-                dataKey="loadVolume"
-                stroke="#f97316"
-                strokeWidth={2.5}
-                fill="url(#volGrad)"
-                dot={false}
-                connectNulls={false}
-                activeDot={{
-                  r: 6,
-                  fill: "#f97316",
-                  stroke: "#fff",
-                  strokeWidth: 2,
-                }}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-      )}
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+      </Reveal>
     </motion.div>
   );
 };

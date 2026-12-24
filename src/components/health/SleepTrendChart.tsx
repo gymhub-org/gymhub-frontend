@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   LineChart,
   Line,
@@ -37,6 +38,7 @@ interface Props {
 
 const SleepTrendChart: React.FC<Props> = ({ data }) => {
   const { t, shortDate, locale, decimal } = useT();
+  const chartAnimation = useChartAnimation();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -133,6 +135,7 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
               }}
             />
             <Line
+              {...chartAnimation}
               yAxisId="horas"
               type="monotone"
               dataKey="horas"
@@ -143,6 +146,7 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
               activeDot={{ r: 4, fill: "#3b82f6" }}
             />
             <Line
+              {...chartAnimation}
               yAxisId="efic"
               type="monotone"
               dataKey="eficiencia"

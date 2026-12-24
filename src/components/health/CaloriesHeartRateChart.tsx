@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   ComposedChart,
   Bar,
@@ -21,6 +22,7 @@ interface Props {
 
 const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
   const { t, number, shortDate, locale } = useT();
+  const chartAnimation = useChartAnimation();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -97,6 +99,7 @@ const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
               }}
             />
             <Bar
+              {...chartAnimation}
               yAxisId="left"
               dataKey="calorias"
               name={t("health.calories.name")}
@@ -106,6 +109,7 @@ const CaloriesHeartRateChart: React.FC<Props> = ({ data }) => {
               radius={[4, 4, 0, 0]}
             />
             <Line
+              {...chartAnimation}
               yAxisId="right"
               type="monotone"
               dataKey="fc"

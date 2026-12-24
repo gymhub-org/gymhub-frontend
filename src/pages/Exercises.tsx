@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import Reveal from "../components/ui/Reveal";
 import { Dumbbell, Search, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 import { displayName, type Exercise } from "../services/exercise";
@@ -125,117 +126,119 @@ const Exercises: React.FC = () => {
         </div>
       )}
 
-      {loading ? (
-        <div className="space-y-6">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="space-y-3">
-              <SkeletonBlock className="h-6 w-32 rounded-xl" />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {Array.from({ length: 3 }).map((_, j) => (
-                  <SkeletonBlock key={j} className="h-16 rounded-2xl" />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : error ? (
-        <ErrorState onRetry={reload} />
-      ) : grouped.length === 0 ? (
-        <div className="glass-card py-20 text-center">
-          <div className="w-16 h-16 bg-white/[0.03] rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-600">
-            <Dumbbell size={32} />
-          </div>
-          <h3 className="text-xl font-black text-white tracking-tight mb-2">
-            {t("exercises.emptyTitle")}
-          </h3>
-          <p className="text-slate-500 text-sm max-w-xs mx-auto">
-            {t("exercises.emptyBody")}
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-8">
-          {grouped.map(({ muscle, exercises: groupExs }, groupIdx) => (
-            <motion.div
-              key={muscle.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: groupIdx * 0.05 }}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary border border-secondary/20">
-                  <Dumbbell size={15} />
+      <Reveal loading={loading}>
+        {loading ? (
+          <div className="space-y-6">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="space-y-3">
+                <SkeletonBlock className="h-6 w-32 rounded-xl" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {Array.from({ length: 3 }).map((_, j) => (
+                    <SkeletonBlock key={j} className="h-16 rounded-2xl" />
+                  ))}
                 </div>
-                <h2 className="text-sm font-black text-white uppercase tracking-widest first-letter:uppercase">
-                  {muscleLabels[muscle.id] ?? muscle.name}
-                </h2>
-                <div className="flex-1 h-px bg-white/5" />
-                <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-wider">
-                  {t(
-                    groupExs.length === 1
-                      ? "exercises.countOne"
-                      : "exercises.countMany",
-                    { count: groupExs.length },
-                  )}
-                </span>
               </div>
+            ))}
+          </div>
+        ) : error ? (
+          <ErrorState onRetry={reload} />
+        ) : grouped.length === 0 ? (
+          <div className="glass-card py-20 text-center">
+            <div className="w-16 h-16 bg-white/[0.03] rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-600">
+              <Dumbbell size={32} />
+            </div>
+            <h3 className="text-xl font-black text-white tracking-tight mb-2">
+              {t("exercises.emptyTitle")}
+            </h3>
+            <p className="text-slate-500 text-sm max-w-xs mx-auto">
+              {t("exercises.emptyBody")}
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-8">
+            {grouped.map(({ muscle, exercises: groupExs }, groupIdx) => (
+              <motion.div
+                key={muscle.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: groupIdx * 0.05 }}
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary border border-secondary/20">
+                    <Dumbbell size={15} />
+                  </div>
+                  <h2 className="text-sm font-black text-white uppercase tracking-widest first-letter:uppercase">
+                    {muscleLabels[muscle.id] ?? muscle.name}
+                  </h2>
+                  <div className="flex-1 h-px bg-white/5" />
+                  <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-wider">
+                    {t(
+                      groupExs.length === 1
+                        ? "exercises.countOne"
+                        : "exercises.countMany",
+                      { count: groupExs.length },
+                    )}
+                  </span>
+                </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {groupExs.map((ex, exIdx) => {
-                  const pr = prsMap[ex.id];
-                  return (
-                    <motion.div
-                      key={ex.id}
-                      initial={{ opacity: 0, scale: 0.97 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: groupIdx * 0.05 + exIdx * 0.02 }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openExerciseModal({
-                            id: ex.id,
-                            name: displayName(ex),
-                            muscleName: ex.muscle
-                              ? (muscleLabels[ex.muscle.id] ?? ex.muscle.name)
-                              : undefined,
-                            pr,
-                          })
-                        }
-                        className="glass-card p-4 flex items-center gap-4 cursor-pointer hover:border-white/15 transition-all group w-full text-left"
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {groupExs.map((ex, exIdx) => {
+                    const pr = prsMap[ex.id];
+                    return (
+                      <motion.div
+                        key={ex.id}
+                        initial={{ opacity: 0, scale: 0.97 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: groupIdx * 0.05 + exIdx * 0.02 }}
                       >
-                        <div className="w-9 h-9 bg-white/[0.04] rounded-xl flex items-center justify-center text-slate-500 border border-white/8 shrink-0 group-hover:border-white/15 transition-all">
-                          <Dumbbell size={14} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <span className="block text-sm font-bold text-white first-letter:uppercase leading-tight truncate">
-                            {displayName(ex)}
-                          </span>
-                          {pr ? (
-                            <div className="flex items-center gap-1 mt-0.5">
-                              <Trophy
-                                size={9}
-                                className="text-primary shrink-0"
-                              />
-                              <span className="block text-[10px] text-slate-500">
-                                {pr.max_value}{" "}
-                                {measurementLabel(pr.measurement, t)}
-                              </span>
-                            </div>
-                          ) : (
-                            <span className="block text-[10px] text-slate-600 mt-0.5">
-                              {t("exercises.noRecord")}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openExerciseModal({
+                              id: ex.id,
+                              name: displayName(ex),
+                              muscleName: ex.muscle
+                                ? (muscleLabels[ex.muscle.id] ?? ex.muscle.name)
+                                : undefined,
+                              pr,
+                            })
+                          }
+                          className="glass-card p-4 flex items-center gap-4 cursor-pointer hover:border-white/15 transition-all group w-full text-left"
+                        >
+                          <div className="w-9 h-9 bg-white/[0.04] rounded-xl flex items-center justify-center text-slate-500 border border-white/8 shrink-0 group-hover:border-white/15 transition-all">
+                            <Dumbbell size={14} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <span className="block text-sm font-bold text-white first-letter:uppercase leading-tight truncate">
+                              {displayName(ex)}
                             </span>
-                          )}
-                        </div>
-                      </button>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      )}
+                            {pr ? (
+                              <div className="flex items-center gap-1 mt-0.5">
+                                <Trophy
+                                  size={9}
+                                  className="text-primary shrink-0"
+                                />
+                                <span className="block text-[10px] text-slate-500">
+                                  {pr.max_value}{" "}
+                                  {measurementLabel(pr.measurement, t)}
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="block text-[10px] text-slate-600 mt-0.5">
+                                {t("exercises.noRecord")}
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
+      </Reveal>
 
       {/* Entry point to request an exercise/muscle when it's not in the catalog */}
       {!loading && !error && <RequestExerciseCTA />}

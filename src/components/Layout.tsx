@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { DURATION, EASE_OUT } from "../constants/motion";
+import { useReducedMotion } from "../hooks/useMotion";
 import { useLocation } from "react-router-dom";
 import { Menu, Dumbbell, MessageCircle } from "lucide-react";
 import { NavLink } from "react-router-dom";
@@ -8,7 +10,7 @@ import ExerciseModal from "./ExerciseModal";
 import OnboardingTutorial from "./OnboardingTutorial";
 import ChatPanel from "./chat/ChatPanel";
 import { ExerciseModalProvider } from "../context/ExerciseModalContext";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
 import { useT } from "../i18n/I18nContext";
 import { safeImageUrl } from "../utils/url";
@@ -21,6 +23,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [chatOpen, setChatOpen] = useState(false);
   const [aiHealthy, setAiHealthy] = useState(false);
   const location = useLocation();
+  const reducedMotion = useReducedMotion();
   const { user } = useAuth();
   const { t } = useT();
 
@@ -89,17 +92,15 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           </div>
 
           <div className="p-5 md:p-10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={location.pathname}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-              >
-                {children}
-              </motion.div>
-            </AnimatePresence>
+            {/* No exit animation: the next page is never held back by the last one. */}
+            <motion.div
+              key={location.pathname}
+              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION.base, ease: EASE_OUT }}
+            >
+              {children}
+            </motion.div>
           </div>
         </main>
 

@@ -1,4 +1,5 @@
 import React from "react";
+import AnimatedNumber from "../ui/AnimatedNumber";
 import {
   TrendingUp,
   TrendingDown,
@@ -40,7 +41,7 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
       label: t("analytics.kpi.workouts"),
       value: summary.workout_count,
       prevValue: summary.prev_workout_count,
-      display: String(summary.workout_count),
+      format: (n: number) => String(Math.round(n)),
       sub: showComparison
         ? t("analytics.kpi.prevPeriod", { count: summary.prev_workout_count })
         : t("analytics.kpi.totalInPeriod"),
@@ -53,10 +54,8 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
       label: t("analytics.kpi.volume"),
       value: summary.total_volume_kg,
       prevValue: summary.prev_total_volume_kg,
-      display:
-        summary.total_volume_kg >= 1000
-          ? `${decimal(summary.total_volume_kg / 1000, 1)}t`
-          : `${Math.round(summary.total_volume_kg)}kg`,
+      format: (n: number) =>
+        n >= 1000 ? `${decimal(n / 1000, 1)}t` : `${Math.round(n)}kg`,
       sub: t("analytics.kpi.kgMoved"),
       icon: Dumbbell,
       color: "text-primary",
@@ -67,10 +66,8 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
       label: t("analytics.kpi.duration"),
       value: summary.avg_duration_min ?? 0,
       prevValue: summary.prev_avg_duration_min ?? 0,
-      display:
-        summary.avg_duration_min != null
-          ? `${Math.round(summary.avg_duration_min)}min`
-          : "—",
+      format: (n: number) =>
+        summary.avg_duration_min != null ? `${Math.round(n)}min` : "—",
       sub: t("analytics.kpi.perSession"),
       icon: Clock,
       color: "text-secondary",
@@ -81,7 +78,7 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
       label: t("analytics.kpi.records"),
       value: summary.pr_count,
       prevValue: summary.prev_pr_count,
-      display: String(summary.pr_count),
+      format: (n: number) => String(Math.round(n)),
       sub: t("analytics.kpi.newMaxes"),
       icon: Award,
       color: "text-amber-400",
@@ -117,7 +114,7 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
               </p>
               <div className="flex items-baseline gap-2 mt-1">
                 <p className="text-3xl font-black text-white tabular-nums leading-none">
-                  {card.display}
+                  <AnimatedNumber value={card.value} format={card.format} />
                 </p>
                 {pct !== null && (
                   <span

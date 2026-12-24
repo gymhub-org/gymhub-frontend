@@ -1,5 +1,6 @@
 import type { MessageKey } from "../../i18n";
-import React from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
+import React, { useMemo } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { motion } from "framer-motion";
 import { Moon } from "lucide-react";
@@ -30,14 +31,23 @@ const fmtMin = (m: number) => {
 
 const SleepLastEntry: React.FC<Props> = ({ data }) => {
   const { t } = useT();
-  const last = [...data].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const chartAnimation = useChartAnimation();
+  const last = useMemo(
+    () => [...data].sort((a, b) => b.date.localeCompare(a.date))[0],
+    [data],
+  );
+  const pieData = useMemo(
+    () =>
+      last
+        ? PHASES.map((p) => ({
+            name: t(p.labelKey),
+            value: last[p.key as keyof SleepLog] as number,
+            color: p.color,
+          })).filter((d) => d.value > 0)
+        : [],
+    [last, t],
+  );
   if (!last) return null;
-
-  const pieData = PHASES.map((p) => ({
-    name: t(p.labelKey),
-    value: last[p.key as keyof SleepLog] as number,
-    color: p.color,
-  })).filter((d) => d.value > 0);
 
   const totalMinutes = last.minutes_asleep;
 
@@ -67,6 +77,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
+                  {...chartAnimation}
                   data={pieData}
                   cx="50%"
                   cy="50%"

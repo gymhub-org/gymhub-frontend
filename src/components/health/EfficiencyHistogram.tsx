@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useChartAnimation } from "../../hooks/useMotion";
 import {
   BarChart,
   Bar,
@@ -22,6 +23,7 @@ const HISTOGRAM_COLORS = ["#ef4444", "#f59e0b", "#f97316", "#10b981"];
 
 const EfficiencyHistogram: React.FC<Props> = ({ data }) => {
   const { t } = useT();
+  const chartAnimation = useChartAnimation();
   const sorted = useMemo(
     () => [...data].sort((a, b) => a.date.localeCompare(b.date)),
     [data],
@@ -81,6 +83,7 @@ const EfficiencyHistogram: React.FC<Props> = ({ data }) => {
               }}
             />
             <Bar
+              {...chartAnimation}
               dataKey="count"
               name={t("health.efficiency.nights")}
               radius={[6, 6, 0, 0]}

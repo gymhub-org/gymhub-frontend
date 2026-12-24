@@ -1,4 +1,5 @@
 import { capitalizeFirst } from "../../services/exercise";
+import ProgressBar from "../ui/ProgressBar";
 import React, { useMemo } from "react";
 import { format } from "date-fns";
 import { parseWorkoutTime } from "../../utils/dateUtils";
@@ -76,22 +77,19 @@ export const AZMBar: React.FC<{
       </p>
       <div className="flex rounded-full overflow-hidden h-2 gap-px">
         {fatBurn > 0 && (
-          <div
-            style={{ width: `${(fatBurn / total) * 100}%` }}
+          <ProgressBar
+            percent={(fatBurn / total) * 100}
             className="bg-yellow-400"
           />
         )}
         {cardio > 0 && (
-          <div
-            style={{ width: `${(cardio / total) * 100}%` }}
+          <ProgressBar
+            percent={(cardio / total) * 100}
             className="bg-orange-500"
           />
         )}
         {peak > 0 && (
-          <div
-            style={{ width: `${(peak / total) * 100}%` }}
-            className="bg-red-500"
-          />
+          <ProgressBar percent={(peak / total) * 100} className="bg-red-500" />
         )}
       </div>
       <div className="flex gap-4 text-[9px] font-bold">
