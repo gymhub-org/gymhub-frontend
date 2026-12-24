@@ -3,6 +3,7 @@ import type { MessageKey } from "./es";
 /** English bundle. A key that is missing here falls back to Spanish. */
 export const en: Partial<Record<MessageKey, string>> = {
   "common.retry": "Retry",
+  "common.musclesLoadError": "Could not load muscles",
   "common.cancel": "Cancel",
   "common.save": "Save",
 
@@ -42,6 +43,10 @@ export const en: Partial<Record<MessageKey, string>> = {
   "pending.empty": "No exercises are waiting to be mapped.",
   "pending.errorTitle": "Could not load the pending exercises",
   "pending.summary": "{muscle} · {sets} sets · {users} users",
+  "calendar.noGroup": "No group",
+  "calendar.timeUpdated": "Time updated",
+  "health.page.synced": "Data synced successfully",
+  "analytics.frequency.other": "Other",
   "pending.noMuscle": "No group",
   "pending.approve": "Approve",
   "pending.approved": '"{name}" approved',
@@ -438,6 +443,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "calendar.day.sourceCalendar": "Calendar",
   "calendar.day.sourceHealth": "Health",
   "calendar.day.editExercises": "Edit exercises",
+  "calendar.day.saveTime": "Save time",
   "calendar.day.editTime": "Edit time",
   "calendar.day.deleteTitle": "Delete this session?",
   "calendar.day.deleteBody": "The Google Calendar event will also be deleted.",

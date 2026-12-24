@@ -37,6 +37,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const logout = async () => {
+    // Logging out must always succeed locally, even if the server is unreachable.
     await authService.serverLogout().catch(() => {});
     setToken(null);
     setUser(null);

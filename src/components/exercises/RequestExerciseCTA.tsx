@@ -7,6 +7,7 @@ import {
   MuscleRequestModal,
 } from "./ExerciseRequestModals";
 import { useT } from "../../i18n/I18nContext";
+import { useToast } from "../../context/ToastContext";
 
 /**
  * Entry point on the Exercises page: when a user can't find the exercise they
@@ -15,6 +16,7 @@ import { useT } from "../../i18n/I18nContext";
  */
 const RequestExerciseCTA: React.FC = () => {
   const { t } = useT();
+  const { addToast } = useToast();
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [showExerciseModal, setShowExerciseModal] = useState(false);
   const [showMuscleModal, setShowMuscleModal] = useState(false);
@@ -23,7 +25,7 @@ const RequestExerciseCTA: React.FC = () => {
     exerciseService
       .getMuscles()
       .then(setMuscles)
-      .catch(() => {});
+      .catch(() => addToast(t("common.musclesLoadError"), "error"));
   }, []);
 
   return (
