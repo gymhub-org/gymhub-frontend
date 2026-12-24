@@ -25,6 +25,7 @@ import {
   ExerciseRequestModal,
   MuscleRequestModal,
 } from "../exercises/ExerciseRequestModals";
+import { useT } from "../../i18n/I18nContext";
 
 // ─── Inline Edit Form ─────────────────────────────────────────────────────────
 
@@ -39,6 +40,7 @@ const InlineEditForm: React.FC<InlineEditProps> = ({
   onCancel,
   onSaved,
 }) => {
+  const { t } = useT();
   const { addToast } = useToast();
   const [exerciseName, setExerciseName] = useState(req.exercise_name);
   const [saving, setSaving] = useState(false);
@@ -50,11 +52,11 @@ const InlineEditForm: React.FC<InlineEditProps> = ({
       await exerciseRequestService.updateRequest(req.id, {
         exercise_name: exerciseName.trim(),
       });
-      addToast("Solicitud actualizada", "success");
+      addToast(t("settings.requests.updated"), "success");
       onSaved();
     } catch (err: any) {
       addToast(
-        err.response?.data?.detail || "Error al actualizar la solicitud",
+        err.response?.data?.detail || t("settings.requests.updateError"),
         "error",
       );
     } finally {
@@ -68,7 +70,7 @@ const InlineEditForm: React.FC<InlineEditProps> = ({
         type="text"
         value={exerciseName}
         onChange={(e) => setExerciseName(e.target.value)}
-        placeholder="Nombre del ejercicio"
+        placeholder={t("exercises.request.exerciseName")}
         className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-lg text-white text-[10px] placeholder-slate-600 focus:outline-none focus:border-primary/40 transition-colors"
       />
       <div className="flex gap-1.5">
@@ -76,7 +78,7 @@ const InlineEditForm: React.FC<InlineEditProps> = ({
           onClick={onCancel}
           className="flex-1 py-1.5 rounded-lg bg-white/5 text-slate-400 font-black text-[9px] uppercase tracking-widest hover:bg-white/10 transition-all"
         >
-          Cancelar
+          {t("common.cancel")}
         </button>
         <button
           disabled={saving || !exerciseName.trim()}
@@ -84,7 +86,7 @@ const InlineEditForm: React.FC<InlineEditProps> = ({
           className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 font-black text-[9px] uppercase tracking-widest hover:bg-primary hover:text-white transition-all disabled:opacity-30"
         >
           <Save size={9} />
-          {saving ? "Guardando..." : "Guardar"}
+          {saving ? t("common.saving") : t("common.save")}
         </button>
       </div>
     </div>
@@ -94,6 +96,7 @@ const InlineEditForm: React.FC<InlineEditProps> = ({
 // ─── Main Section ─────────────────────────────────────────────────────────────
 
 const ExerciseRequestSection: React.FC = () => {
+  const { t, shortDate } = useT();
   const { addToast } = useToast();
   const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -152,14 +155,14 @@ const ExerciseRequestSection: React.FC = () => {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("¿Eliminar esta solicitud pendiente?")) return;
+    if (!window.confirm(t("settings.requests.confirmDelete"))) return;
     try {
       await exerciseRequestService.deleteRequest(id);
-      addToast("Solicitud eliminada", "success");
+      addToast(t("settings.requests.deleted"), "success");
       loadData();
     } catch (err: any) {
       addToast(
-        err.response?.data?.detail || "Error al eliminar la solicitud",
+        err.response?.data?.detail || t("settings.requests.deleteError"),
         "error",
       );
     }
@@ -180,34 +183,34 @@ const ExerciseRequestSection: React.FC = () => {
           </div>
           <div>
             <h3 className="text-sm font-black text-white uppercase tracking-tighter">
-              Solicitudes de ejercicio
+              {t("settings.requests.title")}
             </h3>
             <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
-              Propón nuevos ejercicios o grupos musculares al administrador
+              {t("settings.requests.subtitle")}
             </p>
           </div>
         </div>
 
         {musclesError && (
           <div className="flex items-center justify-between px-3 py-2 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[10px] font-bold text-amber-400">
-            <span>Error cargando músculos — el servidor está arrancando</span>
+            <span>{t("settings.requests.musclesError")}</span>
             <button
               onClick={loadMuscles}
               className="ml-2 underline hover:text-amber-300 transition-colors shrink-0"
             >
-              Reintentar
+              {t("common.retry")}
             </button>
           </div>
         )}
 
         {requestsError && (
           <div className="flex items-center justify-between px-3 py-2 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[10px] font-bold text-amber-400">
-            <span>Error cargando solicitudes</span>
+            <span>{t("settings.requests.loadError")}</span>
             <button
               onClick={loadRequests}
               className="ml-2 underline hover:text-amber-300 transition-colors shrink-0"
             >
-              Reintentar
+              {t("common.retry")}
             </button>
           </div>
         )}
@@ -218,14 +221,14 @@ const ExerciseRequestSection: React.FC = () => {
             className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-primary/10 hover:border-primary/30 text-slate-400 hover:text-primary font-black text-[9px] uppercase tracking-widest transition-all"
           >
             <Plus size={12} />
-            Solicitar ejercicio
+            {t("exercises.cta.exercise")}
           </button>
           <button
             onClick={() => setShowMuscleModal(true)}
             className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-primary/10 hover:border-primary/30 text-slate-400 hover:text-primary font-black text-[9px] uppercase tracking-widest transition-all"
           >
             <Plus size={12} />
-            Solicitar músculo
+            {t("exercises.cta.muscle")}
           </button>
         </div>
 
@@ -233,7 +236,7 @@ const ExerciseRequestSection: React.FC = () => {
         {pending.length > 0 && (
           <div className="flex flex-col gap-2">
             <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em]">
-              Pendientes
+              {t("settings.requests.pendingHeader")}
             </p>
             <div className="flex flex-col gap-1.5">
               {pending.map((req) => (
@@ -249,27 +252,29 @@ const ExerciseRequestSection: React.FC = () => {
                       <span className="text-[9px] text-slate-500 truncate">
                         {req.type === "exercise"
                           ? (req.muscle?.name ?? "—")
-                          : `Nuevo grupo: ${req.muscle_name}`}
+                          : t("settings.requests.newMuscle", {
+                              name: req.muscle_name ?? "—",
+                            })}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <span className="flex items-center gap-1 text-[9px] font-black text-amber-400 uppercase tracking-widest">
                         <Clock size={10} />
-                        Pendiente
+                        {t("settings.requests.pending")}
                       </span>
                       <button
                         onClick={() =>
                           setEditingId(editingId === req.id ? null : req.id)
                         }
                         className="p-1 rounded-lg text-slate-500 hover:text-primary hover:bg-primary/10 transition-all"
-                        title="Editar nombre"
+                        title={t("settings.requests.editName")}
                       >
                         <Pencil size={11} />
                       </button>
                       <button
                         onClick={() => handleDelete(req.id)}
                         className="p-1 rounded-lg text-slate-500 hover:text-danger hover:bg-danger/10 transition-all"
-                        title="Eliminar"
+                        title={t("common.delete")}
                       >
                         <Trash2 size={11} />
                       </button>
@@ -305,7 +310,7 @@ const ExerciseRequestSection: React.FC = () => {
               >
                 <ChevronRight size={11} />
               </motion.span>
-              Denegadas ({rejected.length})
+              {t("settings.requests.rejected", { count: rejected.length })}
             </button>
             <AnimatePresence initial={false}>
               {rejectedOpen && (
@@ -329,7 +334,9 @@ const ExerciseRequestSection: React.FC = () => {
                           <span className="text-[9px] text-slate-500 truncate">
                             {req.type === "exercise"
                               ? (req.muscle?.name ?? "—")
-                              : `Nuevo grupo: ${req.muscle_name}`}
+                              : t("settings.requests.newMuscle", {
+                                  name: req.muscle_name ?? "—",
+                                })}
                           </span>
                           {req.rejection_reason && (
                             <span className="text-[9px] text-danger/70 truncate">
@@ -339,7 +346,7 @@ const ExerciseRequestSection: React.FC = () => {
                         </div>
                         <span className="flex items-center gap-1 text-[9px] font-black text-danger uppercase tracking-widest shrink-0">
                           <XCircle size={10} />
-                          Denegada
+                          {t("settings.requests.rejectedOne")}
                         </span>
                       </div>
                     ))}
@@ -364,7 +371,7 @@ const ExerciseRequestSection: React.FC = () => {
               >
                 <ChevronRight size={11} />
               </motion.span>
-              Aprobadas ({approved.length})
+              {t("settings.requests.approved", { count: approved.length })}
             </button>
             <AnimatePresence initial={false}>
               {approvedOpen && (
@@ -388,17 +395,19 @@ const ExerciseRequestSection: React.FC = () => {
                           <span className="text-[9px] text-slate-500 truncate">
                             {req.type === "exercise"
                               ? (req.muscle?.name ?? "—")
-                              : `Músculo: ${req.muscle_name}`}
+                              : t("settings.requests.muscle", {
+                                  name: req.muscle_name ?? "—",
+                                })}
                           </span>
                           {req.reviewed_at && (
                             <span className="text-[9px] text-slate-600 truncate">
-                              {new Date(req.reviewed_at).toLocaleDateString()}
+                              {shortDate(new Date(req.reviewed_at))}
                             </span>
                           )}
                         </div>
                         <span className="flex items-center gap-1 text-[9px] font-black text-accent uppercase tracking-widest shrink-0">
                           <CheckCircle2 size={10} />
-                          Aprobada
+                          {t("settings.requests.approvedOne")}
                         </span>
                       </div>
                     ))}

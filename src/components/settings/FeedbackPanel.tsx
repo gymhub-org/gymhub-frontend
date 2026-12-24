@@ -4,6 +4,7 @@ import {
   feedbackService,
   FeedbackResponse,
 } from "../../services/feedbackService";
+import { useT } from "../../i18n/I18nContext";
 
 const Stars: React.FC<{ rating: number | null }> = ({ rating }) => {
   if (rating == null) return <span className="text-slate-600 text-xs">—</span>;
@@ -25,6 +26,7 @@ const Stars: React.FC<{ rating: number | null }> = ({ rating }) => {
 type State = "loading" | "success" | "empty" | "error";
 
 const FeedbackPanel: React.FC = () => {
+  const { t, shortDate } = useT();
   const [items, setItems] = useState<FeedbackResponse[]>([]);
   const [state, setState] = useState<State>("loading");
 
@@ -49,7 +51,7 @@ const FeedbackPanel: React.FC = () => {
   if (state === "error") {
     return (
       <p className="text-center text-slate-500 py-10 text-sm">
-        Error al cargar el feedback.
+        {t("admin.feedback.error")}
       </p>
     );
   }
@@ -57,7 +59,7 @@ const FeedbackPanel: React.FC = () => {
   if (state === "empty") {
     return (
       <p className="text-center text-slate-500 py-10 text-sm">
-        Aún no hay feedback de usuarios.
+        {t("admin.feedback.empty")}
       </p>
     );
   }
@@ -69,7 +71,7 @@ const FeedbackPanel: React.FC = () => {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <span className="text-xs font-black text-white truncate">
-                {item.user_name || "Sin nombre"}
+                {item.user_name || t("admin.feedback.noName")}
               </span>
               <span className="text-[10px] text-slate-500 truncate hidden sm:block">
                 {item.user_email}
@@ -78,7 +80,7 @@ const FeedbackPanel: React.FC = () => {
             <div className="flex items-center gap-3 shrink-0">
               <Stars rating={item.rating} />
               <span className="text-[9px] text-slate-600 whitespace-nowrap">
-                {new Date(item.created_at).toLocaleDateString("es-ES", {
+                {shortDate(new Date(item.created_at), {
                   day: "2-digit",
                   month: "short",
                   year: "numeric",

@@ -683,6 +683,64 @@ export const es = {
   "exercises.request.musclePlaceholder": "ej. Antebrazos",
   "exercises.request.firstExercise": "Primer ejercicio",
   "exercises.request.firstPlaceholder": "ej. Curl de muñeca",
+
+  // Admin: feedback
+  "admin.feedback.error": "Error al cargar el feedback.",
+  "admin.feedback.empty": "Aún no hay feedback de usuarios.",
+  "admin.feedback.noName": "Sin nombre",
+
+  // Settings: health connection
+  "settings.healthConn.connectError": "Error al conectar Google Health",
+  "settings.healthConn.disconnected":
+    "Google Health desconectado correctamente",
+  "settings.healthConn.disconnectError": "Error al desconectar Google Health",
+  "settings.healthConn.subtitle": "FC, calorías, sueño y minutos de actividad",
+  "settings.healthConn.active": "Activo",
+  "settings.healthConn.checkError": "No se pudo comprobar la conexión",
+  "settings.healthConn.reconnectTitle": "Necesitas volver a conectar tu cuenta",
+  "settings.healthConn.none": "Sin dispositivos conectados",
+  "settings.healthConn.reconnectBody":
+    "La conexión anterior dejó de estar disponible. Conecta Google Health para seguir sincronizando; tus datos anteriores se conservan.",
+  "settings.healthConn.reconnect": "Reconectar con Google Health",
+  "settings.healthConn.link": "Vincular Google Health",
+  "settings.healthConn.incomplete": "Permisos incompletos",
+  "settings.healthConn.connected": "Servicio Conectado",
+  "settings.healthConn.missingPerms": "Falta aceptar algunos permisos",
+  "settings.healthConn.syncActive": "Sincronización biométrica activa",
+  "settings.healthConn.grantPerms": "Conceder permisos",
+  "settings.healthConn.grant": "Conceder",
+  "settings.healthConn.confirmDisconnect":
+    "¿Desconectar? Los datos ya sincronizados se conservan.",
+  "settings.healthConn.unlink": "Desvincular Dispositivo",
+
+  // Settings: health connection
+  "settings.healthConn.noLocation":
+    "Sin permiso de ubicación no se mostrarán las rutas GPS de tus entrenos.",
+
+  // Settings: exercise requests
+  "settings.requests.newMuscle": "Nuevo grupo: {name}",
+  "settings.requests.muscle": "Músculo: {name}",
+  "settings.requests.rejected": "Denegadas ({count})",
+  "settings.requests.approved": "Aprobadas ({count})",
+
+  // Settings: exercise requests
+  "settings.requests.updated": "Solicitud actualizada",
+  "settings.requests.updateError": "Error al actualizar la solicitud",
+  "common.saving": "Guardando...",
+  "settings.requests.confirmDelete": "¿Eliminar esta solicitud pendiente?",
+  "settings.requests.deleted": "Solicitud eliminada",
+  "settings.requests.deleteError": "Error al eliminar la solicitud",
+  "settings.requests.title": "Solicitudes de ejercicio",
+  "settings.requests.subtitle":
+    "Propón nuevos ejercicios o grupos musculares al administrador",
+  "settings.requests.musclesError":
+    "Error cargando músculos — el servidor está arrancando",
+  "settings.requests.loadError": "Error cargando solicitudes",
+  "settings.requests.pendingHeader": "Pendientes",
+  "settings.requests.pending": "Pendiente",
+  "settings.requests.editName": "Editar nombre",
+  "settings.requests.rejectedOne": "Denegada",
+  "settings.requests.approvedOne": "Aprobada",
 } as const;
 
 export type MessageKey = keyof typeof es;

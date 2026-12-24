@@ -668,4 +668,61 @@ export const en: Partial<Record<MessageKey, string>> = {
   "exercises.request.musclePlaceholder": "e.g. Forearms",
   "exercises.request.firstExercise": "First exercise",
   "exercises.request.firstPlaceholder": "e.g. Wrist curl",
+
+  // Admin: feedback
+  "admin.feedback.error": "Could not load the feedback.",
+  "admin.feedback.empty": "No user feedback yet.",
+  "admin.feedback.noName": "No name",
+
+  // Settings: health connection
+  "settings.healthConn.connectError": "Could not connect Google Health",
+  "settings.healthConn.disconnected": "Google Health disconnected successfully",
+  "settings.healthConn.disconnectError": "Could not disconnect Google Health",
+  "settings.healthConn.subtitle": "HR, calories, sleep and active minutes",
+  "settings.healthConn.active": "Active",
+  "settings.healthConn.checkError": "Could not check the connection",
+  "settings.healthConn.reconnectTitle": "You need to reconnect your account",
+  "settings.healthConn.none": "No connected devices",
+  "settings.healthConn.reconnectBody":
+    "The previous connection is no longer available. Connect Google Health to keep syncing; your earlier data is kept.",
+  "settings.healthConn.reconnect": "Reconnect Google Health",
+  "settings.healthConn.link": "Link Google Health",
+  "settings.healthConn.incomplete": "Incomplete permissions",
+  "settings.healthConn.connected": "Service connected",
+  "settings.healthConn.missingPerms": "Some permissions are still missing",
+  "settings.healthConn.syncActive": "Biometric sync active",
+  "settings.healthConn.grantPerms": "Grant permissions",
+  "settings.healthConn.grant": "Grant",
+  "settings.healthConn.confirmDisconnect":
+    "Disconnect? Data already synced is kept.",
+  "settings.healthConn.unlink": "Unlink device",
+
+  // Settings: health connection
+  "settings.healthConn.noLocation":
+    "Without location permission your workouts' GPS routes will not be shown.",
+
+  // Settings: exercise requests
+  "settings.requests.newMuscle": "New group: {name}",
+  "settings.requests.muscle": "Muscle: {name}",
+  "settings.requests.rejected": "Rejected ({count})",
+  "settings.requests.approved": "Approved ({count})",
+
+  // Settings: exercise requests
+  "settings.requests.updated": "Request updated",
+  "settings.requests.updateError": "Could not update the request",
+  "common.saving": "Saving...",
+  "settings.requests.confirmDelete": "Delete this pending request?",
+  "settings.requests.deleted": "Request deleted",
+  "settings.requests.deleteError": "Could not delete the request",
+  "settings.requests.title": "Exercise requests",
+  "settings.requests.subtitle":
+    "Suggest new exercises or muscle groups to the administrator",
+  "settings.requests.musclesError":
+    "Could not load muscles — the server is starting up",
+  "settings.requests.loadError": "Could not load requests",
+  "settings.requests.pendingHeader": "Pending",
+  "settings.requests.pending": "Pending",
+  "settings.requests.editName": "Edit name",
+  "settings.requests.rejectedOne": "Rejected",
+  "settings.requests.approvedOne": "Approved",
 };
