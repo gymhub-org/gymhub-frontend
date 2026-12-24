@@ -512,6 +512,7 @@ export const en: Partial<Record<MessageKey, string>> = {
 
   // Calendar: create event
   "calendar.create.selectDate": "Select date",
+  "calendar.create.noMuscles": "There are no muscle groups yet",
   "calendar.create.loadingMuscles": "Loading muscle groups…",
   "calendar.create.date": "Date",
   "calendar.create.splitType": "Split type",
@@ -531,8 +532,6 @@ export const en: Partial<Record<MessageKey, string>> = {
   // Exercise modal
   "exercise.modal.videoTitle": "{name} video {n}",
   "exercise.modal.watchOnYoutube": "Watch video {n} on YouTube",
-  "exercise.modal.configure":
-    "Set {youtube} and {google} on the backend to enable this feature.",
   "exercise.modal.mediaError": "Could not load the media",
   "exercise.modal.noMedia": "No media available for this exercise",
 
