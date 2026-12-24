@@ -197,6 +197,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "analytics.balance.empty": "No data in this period",
   "analytics.page.title": "Performance Analysis",
   "analytics.page.subtitle": "Data-driven training intelligence",
+  "analytics.page.sectionError": "Could not load this section",
   "analytics.page.loadError":
     "Could not load your analytics. Check your connection and try again.",
   "analytics.page.trends": "Trends",
@@ -438,6 +439,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Upload selected",
 
   // Calendar day detail
+  "calendar.grid.openDay": "Open {date}: {count} sessions",
   "calendar.day.session": "Session",
   "calendar.day.sourceDb": "DB",
   "calendar.day.sourceCalendar": "Calendar",
@@ -807,6 +809,10 @@ export const en: Partial<Record<MessageKey, string>> = {
   "chat.subtitle": "Fitness assistant",
   "chat.memory.aria": "Assistant memory",
   "chat.memory.title": "Memory",
+  "chat.clearConfirm": "Delete the whole history?",
+  "chat.clearError": "Could not delete the history",
+  "chat.memory.deleteConfirm": "Delete this memory?",
+  "chat.memory.deleteError": "Could not delete the memory",
   "chat.clear": "Clear history",
   "chat.close": "Close assistant",
   "chat.memory.add": "Add",
