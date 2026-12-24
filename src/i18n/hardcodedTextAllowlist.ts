@@ -5,10 +5,6 @@
 
 /** Whole files exempt from the scan (path relative to `src/`). */
 export const ALLOWED_FILES = new Set<string>([
-  // Legal texts: they need a real (reviewed) translation, not a machine one.
-  // Tracked as a follow-up; they stay in Spanish until then.
-  "pages/PrivacyPolicy.tsx",
-  "pages/TermsOfService.tsx",
 ]);
 
 /** Single literals exempt from the scan, as `path::text`. */

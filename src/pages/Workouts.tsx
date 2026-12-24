@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Calendar as CalendarIcon,
   ChevronLeft,
@@ -8,19 +8,14 @@ import {
   History,
   X,
 } from "lucide-react";
-import { workoutService, Workout } from "../services/workout";
-import { exerciseService, Muscle } from "../services/exercise";
-import { isFuture } from "date-fns";
-import { parseWorkoutTime } from "../utils/dateUtils";
 import { AnimatePresence } from "framer-motion";
 import { SkeletonWorkoutRow } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 import { useNavigate } from "react-router-dom";
 import WorkoutCard from "../components/workouts/WorkoutCard";
-import { filterByMuscle, filterByHealthData } from "../utils/workoutFilters";
+import { useWorkoutHistory } from "../components/workouts/hooks/useWorkoutHistory";
 import { useT } from "../i18n/I18nContext";
 
-const ITEMS_PER_PAGE = 10;
 const SKELETON_COUNT = 5;
 
 /* ── Section header ───────────────────────────────────────────── */
@@ -63,61 +58,26 @@ const Workouts: React.FC = () => {
   const { t } = useT();
   const navigate = useNavigate();
 
-  const [workouts, setWorkouts] = useState<Workout[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [muscles, setMuscles] = useState<Muscle[]>([]);
   const [showFilters, setShowFilters] = useState(false);
-  const [healthDataOnly, setHealthDataOnly] = useState(false);
-  const [selectedMuscles, setSelectedMuscles] = useState<string[]>([]);
-  const [muscleFilterMode, setMuscleFilterMode] = useState<"and" | "or">("or");
-
-  useEffect(() => {
-    fetchWorkouts();
-    exerciseService
-      .getMuscles()
-      .then(setMuscles)
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [healthDataOnly, selectedMuscles, muscleFilterMode]);
-
-  const fetchWorkouts = async () => {
-    setLoading(true);
-    setLoadError(false);
-    try {
-      const data = await workoutService.getWorkouts();
-      setWorkouts(data);
-    } catch {
-      setLoadError(true);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const upcoming = filterByMuscle(
-    workouts.filter((w) => isFuture(parseWorkoutTime(w.start_time))),
-    selectedMuscles,
-    muscleFilterMode,
-  );
-
-  const history = filterByHealthData(
-    filterByMuscle(
-      workouts.filter((w) => !isFuture(parseWorkoutTime(w.start_time))),
-      selectedMuscles,
-      muscleFilterMode,
-    ),
+  const {
+    workouts,
+    loading,
+    loadError,
+    reload: fetchWorkouts,
+    muscles,
+    upcoming,
+    history,
+    paginatedHistory,
+    totalPages,
+    currentPage,
+    setCurrentPage,
     healthDataOnly,
-  );
-
-  const totalPages = Math.ceil(history.length / ITEMS_PER_PAGE);
-  const paginatedHistory = history.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE,
-  );
+    setHealthDataOnly,
+    selectedMuscles,
+    setSelectedMuscles,
+    muscleFilterMode,
+    setMuscleFilterMode,
+  } = useWorkoutHistory();
 
   return (
     <div className="space-y-8">

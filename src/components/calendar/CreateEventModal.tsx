@@ -1,384 +1,33 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Loader2, CalendarDays, LayoutGrid, Check } from "lucide-react";
-import { addHours, format } from "date-fns";
-import type { MessageKey, Translate } from "../../i18n";
-import type { Formatters } from "../../i18n/format";
+import { format } from "date-fns";
 import { exerciseService } from "../../services/exercise";
 import type { Muscle } from "../../services/exercise";
 import type { WeeklyAssignment } from "./types";
 import { makeDefaultSplit } from "./helpers";
 import { useT } from "../../i18n/I18nContext";
+import {
+  DEFAULT_TIME,
+  SPLIT_OFFSETS,
+  buildSingleEvent,
+  buildSingleEventTitle,
+  buildWeeklyEvents,
+  validateSingleForm,
+  type EventPayload,
+  type Mode,
+  type SplitType,
+} from "./eventBuilders";
+import SingleEventPanel from "./SingleEventPanel";
+import WeeklySplitPanel from "./WeeklySplitPanel";
 
-export interface EventPayload {
-  title: string;
-  start: string;
-  end: string;
-}
+export type { EventPayload } from "./eventBuilders";
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (events: EventPayload[]) => Promise<void>;
 }
-
-type Mode = "single" | "weekly";
-type SplitType = 3 | 4;
-
-const SPLITS: Record<SplitType, { labelKey: MessageKey }[]> = {
-  3: [
-    { labelKey: "calendar.split.backBiceps" },
-    { labelKey: "calendar.split.chestShouldersTriceps" },
-    { labelKey: "calendar.split.legsAbs" },
-  ],
-  4: [
-    { labelKey: "calendar.split.backBiceps" },
-    { labelKey: "calendar.split.shouldersTriceps" },
-    { labelKey: "calendar.split.chestAbs" },
-    { labelKey: "calendar.split.legs" },
-  ],
-};
-
-const DEFAULT_TIME = "10:00";
-const SPLIT_OFFSETS: Record<SplitType, number[]> = {
-  3: [1, 3, 5],
-  4: [1, 2, 4, 5],
-};
-
-function daysFromNow(n: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + n);
-  return format(d, "yyyy-MM-dd");
-}
-
-function buildEventTimes(
-  date: string,
-  time: string,
-): { start: string; end: string } {
-  const [h, m] = time.split(":").map(Number);
-  const start = new Date(`${date}T${time}`);
-  start.setHours(h, m, 0, 0);
-  const end = addHours(start, 1);
-  return {
-    start: start.toISOString().slice(0, 19),
-    end: end.toISOString().slice(0, 19),
-  };
-}
-
-function fmtDate(dateStr: string, formatDate: Formatters["date"]): string {
-  const [y, mo, d] = dateStr.split("-").map(Number);
-  return formatDate(new Date(y, mo - 1, d), "eee d MMM");
-}
-
-function validateSingleForm(
-  selectedMuscles: string[],
-  singleStart: string,
-  singleEnd: string,
-  t: Translate,
-): string | null {
-  if (selectedMuscles.length === 0) return t("calendar.create.pickMuscle");
-  if (singleEnd <= singleStart) return t("calendar.create.endAfterStart");
-  return null;
-}
-
-function buildSingleEventTitle(
-  muscles: Muscle[],
-  selectedIds: string[],
-): string {
-  return selectedIds
-    .map((id) => muscles.find((m) => m.id === id)?.name ?? "")
-    .filter(Boolean)
-    .map((n) => n.charAt(0).toUpperCase() + n.slice(1))
-    .join(" - ");
-}
-
-function buildSingleEvent(
-  title: string,
-  date: string,
-  startTime: string,
-  endTime: string,
-): EventPayload {
-  return {
-    title,
-    start: new Date(`${date}T${startTime}`).toISOString().slice(0, 19),
-    end: new Date(`${date}T${endTime}`).toISOString().slice(0, 19),
-  };
-}
-
-function buildWeeklyEvents(
-  splitType: SplitType,
-  assignments: Record<number, WeeklyAssignment>,
-  t: Translate,
-): EventPayload[] {
-  return SPLITS[splitType].map((day, i) => ({
-    title: t(day.labelKey),
-    ...buildEventTimes(
-      assignments[i]?.date ?? daysFromNow(i + 1),
-      assignments[i]?.time ?? DEFAULT_TIME,
-    ),
-  }));
-}
-
-// ── Date picker ─────────────────────────────────────────────────────────────
-
-interface DatePickerProps {
-  value: string;
-  onChange: (v: string) => void;
-  className?: string;
-}
-
-const DatePicker: React.FC<DatePickerProps> = ({
-  value,
-  onChange,
-  className = "",
-}) => {
-  const { t, date } = useT();
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const open = () => {
-    try {
-      inputRef.current?.showPicker();
-    } catch {
-      inputRef.current?.click();
-    }
-  };
-
-  return (
-    <div className={`relative ${className}`}>
-      <button
-        type="button"
-        onClick={open}
-        aria-label={t("calendar.create.selectDate")}
-        className="flex items-center gap-2 w-full bg-black/30 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white hover:border-primary/40 transition-colors cursor-pointer"
-      >
-        <CalendarDays size={14} className="text-slate-400 shrink-0" />
-        <span className="capitalize">
-          {value ? fmtDate(value, date) : t("calendar.create.selectDate")}
-        </span>
-      </button>
-      <input
-        ref={inputRef}
-        type="date"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        tabIndex={-1}
-        style={{
-          position: "absolute",
-          opacity: 0,
-          pointerEvents: "none",
-          width: 1,
-          height: 1,
-          top: 0,
-          left: 0,
-        }}
-      />
-    </div>
-  );
-};
-
-// ── Single-event panel ──────────────────────────────────────────────────────
-
-interface SinglePanelProps {
-  muscles: Muscle[];
-  selectedMuscles: string[];
-  onToggle: (id: string) => void;
-  date: string;
-  onDateChange: (v: string) => void;
-  startTime: string;
-  onStartChange: (v: string) => void;
-  endTime: string;
-  onEndChange: (v: string) => void;
-}
-
-const SinglePanel: React.FC<SinglePanelProps> = ({
-  muscles,
-  selectedMuscles,
-  onToggle,
-  date,
-  onDateChange,
-  startTime,
-  onStartChange,
-  endTime,
-  onEndChange,
-}) => {
-  const { t } = useT();
-  return (
-    <div className="space-y-5">
-      <div>
-        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">
-          {t("calendar.day.muscleGroups")}
-        </p>
-        {muscles.length === 0 ? (
-          <p className="text-[10px] text-slate-600 font-semibold">
-            {t("calendar.create.loadingMuscles")}
-          </p>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {muscles.map((m) => {
-              const on = selectedMuscles.includes(m.id);
-              return (
-                <button
-                  key={m.id}
-                  onClick={() => onToggle(m.id)}
-                  className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all capitalize ${
-                    on
-                      ? "bg-primary/15 border-primary/40 text-primary"
-                      : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-300"
-                  }`}
-                >
-                  {m.name}
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      <div>
-        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
-          {t("calendar.create.date")}
-        </p>
-        <DatePicker value={date} onChange={onDateChange} />
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
-            {t("calendar.day.start")}
-          </p>
-          <input
-            type="time"
-            value={startTime}
-            onChange={(e) => onStartChange(e.target.value)}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
-          />
-        </div>
-        <div>
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
-            {t("calendar.day.end")}
-          </p>
-          <input
-            type="time"
-            value={endTime}
-            onChange={(e) => onEndChange(e.target.value)}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
-          />
-        </div>
-      </div>
-    </div>
-  );
-};
-// ── Weekly-planning panel ───────────────────────────────────────────────────
-
-interface WeeklyPanelProps {
-  splitType: SplitType;
-  onSplitChange: (t: SplitType) => void;
-  assignments: Record<number, WeeklyAssignment>;
-  onAssignmentChange: (i: number, val: WeeklyAssignment) => void;
-}
-
-const WeeklyPanel: React.FC<WeeklyPanelProps> = ({
-  splitType,
-  onSplitChange,
-  assignments,
-  onAssignmentChange,
-}) => {
-  const { t } = useT();
-  const split = SPLITS[splitType];
-  return (
-    <div className="space-y-4">
-      <div>
-        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">
-          {t("calendar.create.splitType")}
-        </p>
-        <div className="grid grid-cols-2 gap-2">
-          {([3, 4] as SplitType[]).map((n) => (
-            <button
-              key={n}
-              onClick={() => onSplitChange(n)}
-              className={`py-2.5 rounded-2xl text-xs font-black uppercase tracking-widest border transition-all ${
-                splitType === n
-                  ? "bg-primary/15 border-primary/40 text-primary"
-                  : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20"
-              }`}
-            >
-              {t("calendar.create.splitDays", { n })}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-2.5">
-        {split.map((day, i) => {
-          const asgn = assignments[i];
-          if (!asgn) return null;
-          return (
-            <div
-              key={i}
-              className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-4"
-            >
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-5 h-5 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center shrink-0">
-                  <span className="text-[9px] font-black text-primary">
-                    {String.fromCharCode(65 + i)}
-                  </span>
-                </div>
-                <p className="text-[11px] font-black text-white leading-tight">
-                  {t(day.labelKey)}
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <p className="text-[8px] font-black text-slate-600 uppercase tracking-widest mb-1.5">
-                    {t("calendar.create.date")}
-                  </p>
-                  <DatePicker
-                    value={asgn.date}
-                    onChange={(v) =>
-                      onAssignmentChange(i, { ...asgn, date: v })
-                    }
-                    className="text-xs"
-                  />
-                </div>
-                <div>
-                  <p className="text-[8px] font-black text-slate-600 uppercase tracking-widest mb-1.5">
-                    {t("calendar.create.startTime")}
-                  </p>
-                  <input
-                    type="time"
-                    value={asgn.time}
-                    onChange={(e) =>
-                      onAssignmentChange(i, { ...asgn, time: e.target.value })
-                    }
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-2 py-2 text-xs text-white outline-none focus:border-primary/50"
-                  />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="px-3 py-2.5 rounded-xl bg-primary/5 border border-primary/15">
-        <p className="text-[9px] text-slate-400 leading-relaxed">
-          {t("calendar.create.sessionLength")
-            .split(/<\/?b>/)
-            .map((part, i) =>
-              i === 1 ? (
-                <span key={i} className="text-white font-bold">
-                  {part}
-                </span>
-              ) : (
-                part
-              ),
-            )}
-        </p>
-      </div>
-    </div>
-  );
-};
-
-// ── Main modal ──────────────────────────────────────────────────────────────
 
 const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
   const { t } = useT();
@@ -536,7 +185,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
             {/* Body */}
             <div className="p-6 space-y-5">
               {mode === "single" ? (
-                <SinglePanel
+                <SingleEventPanel
                   muscles={muscles}
                   selectedMuscles={selectedMuscles}
                   onToggle={toggleMuscle}
@@ -548,7 +197,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
                   onEndChange={setSingleEnd}
                 />
               ) : (
-                <WeeklyPanel
+                <WeeklySplitPanel
                   splitType={splitType}
                   onSplitChange={setSplitType}
                   assignments={assignments}
