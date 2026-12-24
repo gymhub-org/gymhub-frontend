@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Dumbbell, Search, Trophy } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { cardDelay, groupDelay } from "../utils/stagger";
 import { displayName, type Exercise } from "../services/exercise";
 import { SkeletonBlock } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
@@ -15,6 +16,7 @@ import { useT } from "../i18n/I18nContext";
 
 const Exercises: React.FC = () => {
   const { t } = useT();
+  const reducedMotion = useReducedMotion() ?? false;
   const { openExerciseModal } = useExerciseModal();
   const [searching, setSearching] = useState(false);
   const muscleLabels = useMuscleLabels();
@@ -159,7 +161,7 @@ const Exercises: React.FC = () => {
               key={muscle.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: groupIdx * 0.05 }}
+              transition={{ delay: groupDelay(groupIdx, reducedMotion) }}
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-8 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary border border-secondary/20">
@@ -187,7 +189,9 @@ const Exercises: React.FC = () => {
                       key={ex.id}
                       initial={{ opacity: 0, scale: 0.97 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: groupIdx * 0.05 + exIdx * 0.02 }}
+                      transition={{
+                        delay: cardDelay(groupIdx, exIdx, reducedMotion),
+                      }}
                     >
                       <button
                         type="button"
