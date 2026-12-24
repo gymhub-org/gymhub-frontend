@@ -66,3 +66,27 @@ None remain in code: no `useFitbitHealthData`, `services/fitbit` or `pages/Fitbi
 ## 9. Left for pass 2
 
 `useCalendarSync`, `DayDetailModal` modes + prop drilling, `WeightSection`, `StandardizeExercises`, `ExerciseRequestSection` hooks, shared `ConfirmButton` and collapsible request list, error-state unification, silent catches, `Settings.tsx` section split.
+
+## 10. Pass 2 result
+
+Each item was one behavior-preserving branch from `origin/main`; existing tests were the safety net and new tests were added where the extracted piece had none.
+
+| Item | Branch | Outcome |
+| --- | --- | --- |
+| Fallback literals ("Sin grupo", "Otro", 2 toasts) | `feat/i18n-fallback-literals` | i18n keys; the hard-coded text scan now catches bare literals in `addToast`/`set*Error` calls and prose-like ternary/`??` branches |
+| `useCalendarSync` | `refactor/use-calendar-sync` | `Calendar.tsx` 376 → 209 lines |
+| `DayDetailModal` prop drilling | `refactor/day-detail-context` | 11 props → 5; the edit controls travel as one `WorkoutEditControls` object (composition, not Context: only two levels) |
+| `WeightSection` | `refactor/weight-section` | 472 → 205; `WeightEntryForm`, `WeightChart`, `KpiCard`, pure `weightMetrics.ts` |
+| `StandardizeExercises` | `refactor/standardize-exercises` | 419 → 57; `useStandardizeExercises` + three presentational parts |
+| `ExerciseRequestSection` | `refactor/exercise-request-section` | 441 → 286; `useExerciseRequests`, `RequestSummary` (was copied 3 times), `RequestInlineEditForm` |
+| Collapsible list | `refactor/collapsible-list` | `ui/CollapsibleSection`; `AdminRequestsPanel` never had one, the only consumers were the approved/rejected lists |
+| `ConfirmButton` | `refactor/confirm-button` | `ui/ConfirmButton`, used by `HealthConnectionSection` |
+| Error state + silent catches | `refactor/error-state-and-catches` | `ErrorState variant="inline"`; 3 silent catches now toast, 3 more commented as deliberate, the rest already were |
+| `Settings.tsx` + skeletons | `refactor/settings-sections` | 313 → 49; `ProfileSection`, `GoogleCalendarSection`; ad-hoc `animate-pulse` blocks replaced by `SkeletonBlock` |
+
+### Deliberately skipped
+
+- `DataResetPanel` has no confirmation step at all (a single click). Adding one is a product decision, not a refactor.
+- `ExerciseRequestSection` still uses `window.confirm` for deleting a request; swapping it for `ConfirmButton` changes the interaction.
+- Skeletons that are `glass-card` + `rounded-2xl` (`WeightSection`, `HealthPage`) were not moved to `SkeletonBlock`: its default `rounded-xl` would fight the class order.
+- `TimeEditView` in `DayDetailModal` still calls `groupWorkoutSets` without `t`; a one-line follow-up once the fallback-literals branch is merged.

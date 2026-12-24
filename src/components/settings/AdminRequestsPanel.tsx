@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { CheckCircle2, Pencil, XCircle } from "lucide-react";
 import AdminEditForm from "./AdminEditForm";
+import { SkeletonBlock } from "../ui/Skeleton";
 import { useT } from "../../i18n/I18nContext";
 import { useToast } from "../../context/ToastContext";
 import type { MessageKey } from "../../i18n";
@@ -108,7 +109,7 @@ const AdminRequestsPanel: React.FC = () => {
       {loading ? (
         <div className="flex flex-col gap-1.5">
           {[1, 2].map((i) => (
-            <div key={i} className="h-14 bg-white/5 rounded-xl animate-pulse" />
+            <SkeletonBlock key={i} className="h-14" />
           ))}
         </div>
       ) : loadError ? (
