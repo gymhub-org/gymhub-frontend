@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Loader2, Search, X } from "lucide-react";
 import ErrorState from "../ui/ErrorState";
+import { SkeletonBlock } from "../ui/Skeleton";
 import { useT } from "../../i18n/I18nContext";
 import {
   displayName,
@@ -118,7 +119,7 @@ const ExerciseSearch: React.FC<ExerciseSearchProps> = ({
       {search.state === "loading" && (
         <div aria-busy="true" className="space-y-1.5">
           {Array.from({ length: SKELETON_ROWS }, (_, i) => (
-            <div key={i} className="h-11 bg-white/5 rounded-xl animate-pulse" />
+            <SkeletonBlock key={i} className="h-11" />
           ))}
         </div>
       )}

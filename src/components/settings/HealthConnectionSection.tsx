@@ -13,6 +13,7 @@ import {
   healthConnectionService,
   type HealthConnectionStatus,
 } from "../../services/healthConnection";
+import { SkeletonBlock } from "../ui/Skeleton";
 import { useT } from "../../i18n/I18nContext";
 
 type Load =
@@ -100,10 +101,9 @@ const HealthConnectionSection: React.FC = () => {
       </div>
 
       {load.state === "loading" && (
-        <div
-          aria-busy="true"
-          className="h-16 rounded-xl bg-white/5 animate-pulse"
-        />
+        <div aria-busy="true">
+          <SkeletonBlock className="h-16" />
+        </div>
       )}
 
       {load.state === "error" && (
