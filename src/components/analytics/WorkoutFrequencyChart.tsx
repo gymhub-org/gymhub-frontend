@@ -11,7 +11,7 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
-import { Activity } from "lucide-react";
+import ChartHeader from "./ChartHeader";
 import { motion } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { WorkoutFrequencyPoint } from "../../services/analytics";
@@ -20,6 +20,7 @@ import {
   AXIS_TICK_STYLE,
 } from "../../constants/chartStyles";
 import { formatWeek } from "../../utils/chartFormatters";
+import { halfChange } from "../../utils/trend";
 import { useT } from "../../i18n/I18nContext";
 
 interface Props {
@@ -41,29 +42,19 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
       transition={{ delay: 0.15 }}
       className="glass-card p-6 md:p-8"
     >
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center text-accent border border-accent/20">
-          <Activity size={22} />
-        </div>
-        <div>
-          <h3 className="font-bold text-white text-lg tracking-tight">
-            {t("analytics.weekly.title")}
-          </h3>
-          <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
-            {t("analytics.weekly.subtitle")}
-          </p>
-        </div>
-        {avg > 0 && (
-          <div className="ml-auto text-right shrink-0">
-            <p className="text-xs font-bold text-slate-500 tracking-wide">
-              {t("analytics.average")}
-            </p>
-            <p className="text-2xl font-bold text-accent tabular-nums">
-              {decimal(avg, 1)}
-            </p>
-          </div>
-        )}
-      </div>
+      <ChartHeader
+        title={t("analytics.weekly.title")}
+        stat={
+          avg > 0
+            ? {
+                label: t("analytics.average"),
+                value: decimal(avg, 1),
+                className: "text-accent",
+                delta: halfChange(data.map((d) => d.count)),
+              }
+            : undefined
+        }
+      />
 
       <Reveal loading={loading}>
         {loading ? (

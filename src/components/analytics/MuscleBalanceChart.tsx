@@ -11,7 +11,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { Layers } from "lucide-react";
+import ChartHeader from "./ChartHeader";
 import { motion } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { MuscleBalancePoint } from "../../services/analytics";
@@ -76,19 +76,7 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
       transition={{ delay: 0.1 }}
       className="glass-card p-6 md:p-8"
     >
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary border border-secondary/20">
-          <Layers size={22} />
-        </div>
-        <div>
-          <h3 className="font-bold text-white text-lg tracking-tight">
-            {t("analytics.balance.title")}
-          </h3>
-          <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
-            {t("analytics.balance.subtitle")}
-          </p>
-        </div>
-      </div>
+      <ChartHeader title={t("analytics.balance.title")} />
 
       <Reveal loading={loading}>
         {loading ? (

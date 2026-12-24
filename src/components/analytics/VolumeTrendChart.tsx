@@ -11,7 +11,7 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
-import { BarChart2 } from "lucide-react";
+import ChartHeader from "./ChartHeader";
 import { motion } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import {
@@ -19,6 +19,7 @@ import {
   AXIS_TICK_STYLE,
 } from "../../constants/chartStyles";
 import { fmtVolume } from "../../utils/chartFormatters";
+import { halfChange } from "../../utils/trend";
 import { useT } from "../../i18n/I18nContext";
 
 interface DataPoint {
@@ -64,34 +65,24 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
       transition={{ delay: 0.2 }}
       className="glass-card p-6 md:p-8"
     >
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary border border-primary/20">
-          <BarChart2 size={22} />
-        </div>
-        <div>
-          <h3 className="font-bold text-white text-lg tracking-tight">
-            {t("analytics.volume.title")}
-          </h3>
-          <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
-            {t("analytics.volume.subtitle")}
-          </p>
-          {hasLegacy && hasLoad && (
-            <p className="text-xs text-slate-600 mt-1">
-              {t("analytics.volume.legacyNote")}
-            </p>
-          )}
-        </div>
-        {avg > 0 && (
-          <div className="ml-auto text-right shrink-0">
-            <p className="text-xs font-bold text-slate-500 tracking-wide">
-              {t("analytics.average")}
-            </p>
-            <p className="text-2xl font-bold text-primary tabular-nums">
-              {fmtVolume(avg, decimal)}
-            </p>
-          </div>
-        )}
-      </div>
+      <ChartHeader
+        title={t("analytics.volume.title")}
+        stat={
+          avg > 0
+            ? {
+                label: t("analytics.average"),
+                value: fmtVolume(avg, decimal),
+                className: "text-primary",
+                delta: halfChange(averaged.map((d) => d.volume)),
+              }
+            : undefined
+        }
+      />
+      {hasLegacy && hasLoad && (
+        <p className="text-xs text-slate-600 -mt-4 mb-4">
+          {t("analytics.volume.legacyNote")}
+        </p>
+      )}
 
       <Reveal loading={loading}>
         {loading ? (
