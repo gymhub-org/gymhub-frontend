@@ -49,7 +49,6 @@ export interface ExerciseDetail {
   display_name?: string | null;
   tracking_type?: TrackingType | null;
   /** Short lead text; optional, shown only when the API sends a non-empty one. */
-  description?: string | null;
   muscles: ExerciseDetailMuscle[];
   info: ExerciseInfo;
   instructions: string[];

@@ -47,7 +47,11 @@ const DetailSkeleton: React.FC = () => (
         <SkeletonBlock className="h-6 w-24 rounded-full" />
       </div>
     </div>
-    <SkeletonBlock className="h-4 w-full" />
+    <div className="space-y-2.5">
+      {Array.from({ length: 3 }, (_, i) => (
+        <SkeletonBlock key={i} className="h-16 rounded-2xl" />
+      ))}
+    </div>
     <div className="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-5">
       <SkeletonBlock className="h-80 rounded-2xl" />
       <div className="grid grid-cols-2 gap-3 content-start">
@@ -56,17 +60,12 @@ const DetailSkeleton: React.FC = () => (
         ))}
       </div>
     </div>
-    <div className="space-y-2">
-      {Array.from({ length: 3 }, (_, i) => (
-        <SkeletonBlock key={i} className="h-14 rounded-2xl" />
-      ))}
-    </div>
   </div>
 );
 
 /**
- * Header, description, muscle figure, info badges and numbered steps of one
- * exercise. Four states: loading skeleton, success, empty (a legacy or custom
+ * Header, numbered steps (the main content), muscle figure and info badges of
+ * one exercise. Four states: loading skeleton, success, empty (a legacy or custom
  * exercise: header and figure plus a short message, not an error) and error
  * with a working retry. Media is rendered by the modal, separately.
  */
@@ -125,11 +124,9 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
     ),
   );
   const rows = infoRows(detail.info);
-  const description = detail.description?.trim() ?? "";
   const title = detail.display_name || detail.name;
-  const hasSide = rows.length > 0 || detail.instructions.length > 0;
-  const isEmpty =
-    rows.length === 0 && detail.instructions.length === 0 && !description;
+  const hasSide = rows.length > 0;
+  const isEmpty = rows.length === 0 && detail.instructions.length === 0;
 
   return (
     <div className="space-y-5">
@@ -165,15 +162,30 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
         </div>
       </header>
 
-      {description && (
-        <p className="text-base text-slate-300 leading-relaxed">
-          {description}
-        </p>
+      {detail.instructions.length > 0 && (
+        <section>
+          <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
+            Instructions
+          </h4>
+          <ol className="space-y-2.5">
+            {detail.instructions.map((step, i) => (
+              <li key={i} className={`${CARD} flex items-start gap-3 p-4`}>
+                <span
+                  aria-hidden="true"
+                  className="w-8 h-8 rounded-full bg-primary/15 border border-primary/25 text-primary text-sm font-black flex items-center justify-center shrink-0"
+                >
+                  {i + 1}
+                </span>
+                <span className="text-base text-slate-200 leading-relaxed pt-0.5">
+                  {step}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
 
-      {(detail.muscles.length > 0 ||
-        rows.length > 0 ||
-        detail.instructions.length > 0) && (
+      {(detail.muscles.length > 0 || rows.length > 0) && (
         <div
           className={`grid grid-cols-1 gap-5 ${
             hasSide ? "md:grid-cols-[5fr_7fr]" : "max-w-sm mx-auto w-full"
@@ -190,58 +202,29 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             </div>
           )}
           {hasSide && (
-            <div className="space-y-5 min-w-0">
-              {rows.length > 0 && (
-                <dl className="grid grid-cols-2 gap-3 content-start">
-                  {rows.map((r) => {
-                    const Icon = INFO_ICONS[r.field];
-                    return (
-                      <div
-                        key={r.field}
-                        className={`${CARD} px-3 py-2.5 flex items-center gap-3`}
-                      >
-                        <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/15 text-primary flex items-center justify-center shrink-0">
-                          <Icon size={14} />
-                        </div>
-                        <div className="min-w-0">
-                          <dt className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                            {r.label}
-                          </dt>
-                          <dd className="text-sm font-semibold text-white truncate">
-                            {r.value}
-                          </dd>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </dl>
-              )}
-              {detail.instructions.length > 0 && (
-                <section>
-                  <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
-                    Instructions
-                  </h4>
-                  <ol className="space-y-2.5">
-                    {detail.instructions.map((step, i) => (
-                      <li
-                        key={i}
-                        className={`${CARD} flex items-start gap-3 p-3.5`}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="w-7 h-7 rounded-full bg-primary/15 border border-primary/25 text-primary text-xs font-black flex items-center justify-center shrink-0"
-                        >
-                          {i + 1}
-                        </span>
-                        <span className="text-sm text-slate-300 leading-relaxed pt-0.5">
-                          {step}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              )}
-            </div>
+            <dl className="grid grid-cols-2 gap-3 content-start min-w-0">
+              {rows.map((r) => {
+                const Icon = INFO_ICONS[r.field];
+                return (
+                  <div
+                    key={r.field}
+                    className={`${CARD} px-3 py-2.5 flex items-center gap-3`}
+                  >
+                    <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/15 text-primary flex items-center justify-center shrink-0">
+                      <Icon size={14} />
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+                        {r.label}
+                      </dt>
+                      <dd className="text-sm font-semibold text-white truncate">
+                        {r.value}
+                      </dd>
+                    </div>
+                  </div>
+                );
+              })}
+            </dl>
           )}
         </div>
       )}

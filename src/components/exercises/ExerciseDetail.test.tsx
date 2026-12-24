@@ -12,7 +12,6 @@ const full = {
   name: "Bench press",
   display_name: "Press de banca",
   tracking_type: "weight_reps",
-  description: "A compound chest press done lying on a bench.",
   muscles: [
     { slug: "chest", display_name: "Pecho", role: "primary" },
     { slug: "triceps", display_name: "Tríceps", role: "secondary" },
@@ -94,23 +93,6 @@ describe("ExerciseDetail", () => {
     expect(chips("secondary")).toEqual(["Tríceps", "Hombros"]);
     expect(screen.getByText("Weight × reps")).toBeTruthy();
   });
-
-  it("renders the description when the API sends one", async () => {
-    setup(() => ({ status: 200, data: full }));
-    await screen.findByText("A compound chest press done lying on a bench.");
-  });
-
-  it.each([null, "", "   "])(
-    "renders no description paragraph for %j",
-    async (description) => {
-      setup(() => ({ status: 200, data: { ...full, description } }));
-      await screen.findByText("Instructions");
-      expect(
-        screen.queryByText("A compound chest press done lying on a bench."),
-      ).toBeNull();
-      expect(document.querySelector("p.leading-relaxed")).toBeNull();
-    },
-  );
 
   it("shows the muscles and a short message for a legacy exercise, not an error", async () => {
     setup(() => ({ status: 200, data: legacy }), "e2");
