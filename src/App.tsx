@@ -10,7 +10,6 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
 import Layout from "./components/Layout";
 import BackendWakeup from "./components/BackendWakeup";
-import CalendarSetup from "./pages/CalendarSetup";
 import Analytics from "./pages/Analytics";
 import Login from "./pages/Login";
 import Workouts from "./pages/Workouts";
@@ -21,7 +20,6 @@ import { HealthSuccess, HealthError } from "./pages/HealthResult";
 import HealthPage from "./pages/HealthPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
-import { workoutService } from "./services/workout";
 import { config } from "./config";
 
 import "./App.css";
@@ -45,26 +43,7 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
     return <Navigate to="/login" />;
   }
 
-  if (!user.has_calendar) {
-    return (
-      <CalendarSetup
-        fetchCalendars={workoutService.getCalendars}
-        onSelect={async (id) => {
-          localStorage.setItem(CALENDAR_CACHE_KEY, id);
-          await workoutService.setCalendar(id);
-          await workoutService.syncAllFromCalendar().catch(() => {});
-          window.location.href = "/";
-        }}
-        onCreateCalendar={async (name) => {
-          // Only create the calendar and return it. Selecting it (setCalendar +
-          // sync + continue) happens via onSelect after the user confirms.
-          const created = await workoutService.createCalendar(name);
-          return { id: created.id, summary: created.summary };
-        }}
-      />
-    );
-  }
-
+  // A Calendar is optional: it is connected from Settings, never required here.
   return <Layout>{children}</Layout>;
 };
 

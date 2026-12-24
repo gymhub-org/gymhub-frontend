@@ -17,6 +17,7 @@ import {
 import ExerciseLibrary from "./ExerciseLibrary";
 import DataResetPanel from "./DataResetPanel";
 import FeedbackPanel from "./FeedbackPanel";
+import PendingMappingPanel from "./PendingMappingPanel";
 import { StandardizeExercisesContent } from "../../pages/StandardizeExercises";
 import { useToast } from "../../context/ToastContext";
 import { exerciseService, type Muscle } from "../../services/exercise";
@@ -396,7 +397,12 @@ const RequestsPanel: React.FC = () => {
 // ─── Admin Panel ──────────────────────────────────────────────────────────────
 
 type AdminTab =
-  "biblioteca" | "estandarizar" | "solicitudes" | "datos" | "feedback";
+  | "biblioteca"
+  | "estandarizar"
+  | "pendientes"
+  | "solicitudes"
+  | "datos"
+  | "feedback";
 
 const AdminPanel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AdminTab>("biblioteca");
@@ -412,6 +418,7 @@ const AdminPanel: React.FC = () => {
   const TABS: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
     { id: "biblioteca", label: "Biblioteca", icon: <Dumbbell size={11} /> },
     { id: "estandarizar", label: "Estandarizar", icon: <GitMerge size={11} /> },
+    { id: "pendientes", label: "Pendientes", icon: <Inbox size={11} /> },
     {
       id: "solicitudes",
       label: "Solicitudes",
@@ -480,6 +487,7 @@ const AdminPanel: React.FC = () => {
         >
           {activeTab === "biblioteca" && <ExerciseLibrary />}
           {activeTab === "estandarizar" && <StandardizeExercisesContent />}
+          {activeTab === "pendientes" && <PendingMappingPanel />}
           {activeTab === "solicitudes" && <RequestsPanel />}
           {activeTab === "datos" && <DataResetPanel />}
           {activeTab === "feedback" && <FeedbackPanel />}

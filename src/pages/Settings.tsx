@@ -22,6 +22,7 @@ import HealthConnectionSection from "../components/settings/HealthConnectionSect
 import AdminPanel from "../components/settings/AdminPanel";
 import ExerciseRequestSection from "../components/settings/ExerciseRequestSection";
 import FeedbackSection from "../components/settings/FeedbackSection";
+import LanguageSection from "../components/settings/LanguageSection";
 import { CALENDAR_CACHE_KEY } from "../App";
 
 const Settings: React.FC = () => {
@@ -206,6 +207,8 @@ const Settings: React.FC = () => {
         <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 blur-[60px] -z-10 group-hover:bg-primary/10 transition-all duration-700" />
       </section>
 
+      <LanguageSection />
+
       {/* Integrations — compact row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Google Calendar */}
@@ -219,8 +222,13 @@ const Settings: React.FC = () => {
                 Google Calendar
               </h3>
               <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
-                Sincroniza entrenamientos con tu calendario
+                Opcional: sincroniza entrenamientos con tu calendario
               </p>
+              {!user?.has_calendar && (
+                <p className="text-[10px] text-slate-600 leading-snug mt-0.5">
+                  Puedes registrar entrenamientos sin conectarlo.
+                </p>
+              )}
             </div>
           </div>
 

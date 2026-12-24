@@ -12,7 +12,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 
 ## Source (`src/`)
 
-- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; redirects to `CalendarSetup` if no calendar connected). `ProtectedRoute` and `AppRoutes` are exported for tests. `CALENDAR_CACHE_KEY` constant exported here.
+- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; a Google Calendar is optional and is connected from Settings; `pages/CalendarSetup.tsx` is no longer routed). `ProtectedRoute` and `AppRoutes` are exported for tests. `CALENDAR_CACHE_KEY` constant exported here.
 - **`config.ts`** — Single source of runtime configuration (`config.apiUrl`, `config.aiUrl`, `config.googleClientId`). Reads `window.__ENV__` first, falls back to `import.meta.env.VITE_*`. Never read `import.meta.env` anywhere else.
 - **`context/AuthContext.tsx`** — Auth state: JWT in `localStorage`, `useAuth()` hook.
 - **`context/ToastContext.tsx`** — Global toast notifications with optional per-toast duration, `useToast()` hook.
@@ -21,6 +21,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`test/setup.ts`** — Shared Vitest/jsdom cleanup for React Testing Library.
 - **`test/fakeHttp.ts`** — `installFakeHttp(handler)` swaps the transport of the real axios instance (network boundary) so tests exercise interceptors and services unmocked. Records method, url, params, body, `Authorization` and `X-Correlation-ID` of each request.
 - **`utils/setModel.ts`** — set model helpers: tracking types, the inputs each one needs (`FIELDS_BY_TYPE`), `buildSetFields` (typed text → API fields), `payloadFromStoredSet` (re-send a stored set in the shape it has) and `formatExerciseSets` (card chips: `40x10`, `3x20s`, legacy `value`+`measurement` fallback). `EditBody` renders one row per set with the inputs of the exercise's `tracking_type` (declared, else inferred from its sets, else `weight_reps`). `analytics.getVolumeTrend` annotates `volume_kind` (`legacy`|`load`) and `VolumeTrendChart` draws them as separate series.
+- **`components/settings/LanguageSection.tsx`** — language select (`PUT /users/me/locale`, then `refreshUser` so the select shows the stored value); **`PendingMappingPanel.tsx`** — admin tab "Pendientes": `GET /exercises/pending` with approve (`POST /exercises/{id}/approve`) and merge (existing `POST /exercises/standardize`), four states.
 - **`components/muscle/`** — `MuscleFigure` (props `primary`, `secondary`, `labels`, `initialView`): body figure with a front/back toggle (`aria-pressed`), text list + `aria-label` with the roles, drawing `aria-hidden`; a group that is primary is never drawn as secondary. `muscleFigureMap.tsx` is the only file that knows `react-muscle-highlighter` (bundled, no CDN; `noExternalUrls.test.ts` enforces it). Not wired into `ExerciseModal` yet (phase 6c).
 - **`utils/url.ts`** — `safeHttpsUrl` / `safeImageUrl` (https-only) and `youtubeEmbedId` (validated 11-char id), used by `ExerciseModal`, `Layout`, `Sidebar`, `Settings`. Calendar diagnostics are covered at pure service, race-safe hook, and page orchestration boundaries.
 

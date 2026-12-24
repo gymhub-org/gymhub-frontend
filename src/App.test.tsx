@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AppRoutes } from "./App";
@@ -106,13 +106,41 @@ describe("ProtectedRoute", () => {
     expect(screen.queryByText("Google Health conectado")).toBeNull();
   });
 
-  it("shows the calendar setup instead of the page when the user has no calendar", async () => {
+  it("lets a user without a calendar reach the app (a calendar is optional)", async () => {
     backend({ user: { ...baseUser, has_calendar: false } });
     renderAt("/health-success");
-    await screen.findByText("Mi calendario");
-    expect(screen.getByText(/Selecciona tu calendario/)).toBeTruthy();
-    expect(screen.queryByText("Google Health conectado")).toBeNull();
-    expect(screen.queryByText("Historial")).toBeNull();
+    await screen.findByText("Google Health conectado");
+    expect(screen.getByRole("link", { name: /Historial/ })).toBeTruthy();
+    expect(screen.queryByText(/Selecciona tu calendario/)).toBeNull();
+    expect(where()).toBe("/health-success");
+  });
+
+  it("lets a user without a calendar log a workout from the calendar page", async () => {
+    const http = installFakeHttp(async (req) => {
+      if (req.url === "/auth/refresh")
+        return {
+          status: 200,
+          data: {
+            access_token: "tok",
+            token_type: "bearer",
+            user: { ...baseUser, has_calendar: false },
+          },
+        };
+      if (req.url === "/muscles")
+        return { status: 200, data: [{ id: "m1", name: "pecho" }] };
+      return { status: 200, data: req.method === "post" ? {} : [] };
+    });
+    restore = http.restore;
+    renderAt("/calendar");
+    fireEvent.click(await screen.findByTitle("Nuevo evento futuro"));
+    fireEvent.click(await screen.findByText(/pecho/i));
+    fireEvent.click(screen.getByText("Crear evento"));
+    await waitFor(() =>
+      expect(
+        http.requests.some((r) => r.method === "post" && r.url === "/workouts"),
+      ).toBe(true),
+    );
+    expect(screen.queryByText(/Selecciona tu calendario/)).toBeNull();
   });
 
   it("renders the layout (navigation) around the page for a ready user", async () => {
