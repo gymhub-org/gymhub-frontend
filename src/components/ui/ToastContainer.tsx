@@ -1,3 +1,4 @@
+import { Z } from "../../constants/zIndex";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
 import { useT } from "../../i18n/I18nContext";
@@ -23,7 +24,7 @@ const ToastContainer: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-24 right-6 z-[200] flex flex-col gap-2 pointer-events-none"
+      className={`fixed bottom-24 right-6 ${Z.toast} flex flex-col gap-2 pointer-events-none`}
     >
       <AnimatePresence>
         {toasts.map((toast) => (

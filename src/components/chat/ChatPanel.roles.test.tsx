@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import ChatPanel from "./ChatPanel";
+import { ToastProvider } from "../../context/ToastContext";
+import ToastContainer from "../ui/ToastContainer";
 import { setToken } from "../../services/tokenStore";
 
 // The AI service is reached with fetch: that is the network boundary.
@@ -64,7 +66,12 @@ const CASES: [Role, Usage][] = [
 describe.each(CASES)("ChatPanel as %s with usage %s", (role, usage) => {
   it("shows the right counter and blocks the input only when it should", async () => {
     currentUsage = () => usageReply(role, usage);
-    render(<ChatPanel open onClose={() => {}} />);
+    render(
+      <ToastProvider>
+        <ChatPanel open onClose={() => {}} />
+        <ToastContainer />
+      </ToastProvider>,
+    );
 
     const box = (await screen.findByPlaceholderText(
       /Escribe un mensaje|Límite/,

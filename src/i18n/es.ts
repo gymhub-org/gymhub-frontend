@@ -204,6 +204,7 @@ export const es = {
   "analytics.balance.empty": "Sin datos en este período",
   "analytics.page.title": "Análisis de Rendimiento",
   "analytics.page.subtitle": "Inteligencia de entrenamiento basada en datos",
+  "analytics.page.sectionError": "No se pudo cargar esta sección",
   "analytics.page.loadError":
     "No se pudieron cargar tus analíticas. Comprueba tu conexión e inténtalo de nuevo.",
   "analytics.page.trends": "Tendencias",
@@ -449,6 +450,7 @@ export const es = {
   "calendar.cardio.uploadSelected": "Subir seleccionadas",
 
   // Calendar day detail
+  "calendar.grid.openDay": "Abrir el {date}: {count} sesiones",
   "calendar.day.session": "Sesión",
   "calendar.day.sourceDb": "BD",
   "calendar.day.sourceCalendar": "Calendar",
@@ -823,6 +825,10 @@ export const es = {
   "chat.subtitle": "Asistente de fitness",
   "chat.memory.aria": "Memoria del asistente",
   "chat.memory.title": "Memoria",
+  "chat.clearConfirm": "¿Borrar todo el historial?",
+  "chat.clearError": "No se pudo borrar el historial",
+  "chat.memory.deleteConfirm": "¿Borrar este recuerdo?",
+  "chat.memory.deleteError": "No se pudo borrar el recuerdo",
   "chat.clear": "Borrar historial",
   "chat.close": "Cerrar asistente",
   "chat.memory.add": "Añadir",
