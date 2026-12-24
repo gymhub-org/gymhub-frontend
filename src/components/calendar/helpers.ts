@@ -1,5 +1,6 @@
 import type { ExerciseSet } from "../../services/workout";
 import { displayName } from "../../services/exercise";
+import { translateEs, type Translate } from "../../i18n";
 import type {
   DraftSet,
   ExerciseGroup,
@@ -55,13 +56,16 @@ export const fmtDuration = (ms: number) => {
   return h > 0 ? `${h}h ${m}m` : `${m}m`;
 };
 
-export const groupWorkoutSets = (sets: ExerciseSet[]): MuscleGroup[] => {
+export const groupWorkoutSets = (
+  sets: ExerciseSet[],
+  t: Translate = translateEs,
+): MuscleGroup[] => {
   const map: Record<string, MuscleGroup> = {};
   for (const s of sets) {
     if (!s.exercise?.name) continue; // skip sets with missing exercise data
     const mName = s.exercise.muscle
       ? displayName(s.exercise.muscle)
-      : "Sin grupo";
+      : t("calendar.noGroup");
     const eName = displayName(s.exercise);
     if (!map[mName]) map[mName] = { name: mName, exercises: [] };
     const mg = map[mName];

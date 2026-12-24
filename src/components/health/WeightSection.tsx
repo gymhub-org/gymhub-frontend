@@ -1,38 +1,23 @@
-import type { MessageKey } from "../../i18n";
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { Loader2, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import { healthService, WeightLogEntry } from "../../services/health";
 import { useToast } from "../../context/ToastContext";
 import { useAuth } from "../../context/AuthContext";
-import ChartCard from "./components/ChartCard";
-import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import PeriodSelector from "../ui/PeriodSelector";
 import ErrorState from "../ui/ErrorState";
+import WeightChart from "./WeightChart";
+import KpiCard from "./components/KpiCard";
+import WeightEntryForm from "./WeightEntryForm";
+import {
+  bmiCategoryKey,
+  computeWeightMetrics,
+  todayIso,
+} from "./weightMetrics";
 import { GLOBAL_PERIODS } from "../../constants/periods";
 import { useT } from "../../i18n/I18nContext";
 
-const today = () => new Date().toISOString().slice(0, 10);
-
 type State = "loading" | "success" | "empty" | "error";
-
-const bmiCategoryKey = (b: number): MessageKey =>
-  b < 18.5
-    ? "health.weight.bmi.under"
-    : b < 25
-      ? "health.weight.bmi.normal"
-      : b < 30
-        ? "health.weight.bmi.over"
-        : "health.weight.bmi.obese";
 
 const WeightSection: React.FC = () => {
   const { t } = useT();
@@ -45,7 +30,7 @@ const WeightSection: React.FC = () => {
   const [state, setState] = useState<State>("loading");
 
   const [formOpen, setFormOpen] = useState(false);
-  const [dateInput, setDateInput] = useState(today());
+  const [dateInput, setDateInput] = useState(todayIso());
   const [weightInput, setWeightInput] = useState("");
   const [fatInput, setFatInput] = useState("");
   const [saving, setSaving] = useState(false);
@@ -95,39 +80,8 @@ const WeightSection: React.FC = () => {
     }
   };
 
-  // KPI deltas — compare latest vs first entry in the selected period
-  const latest = logs.at(-1);
-  const first = logs.length > 1 ? logs[0] : null;
-  const weightDelta =
-    latest && first ? latest.weight_kg - first.weight_kg : null;
-  const fatDelta =
-    latest?.body_fat_pct != null && first?.body_fat_pct != null
-      ? latest.body_fat_pct - first.body_fat_pct
-      : null;
-
-  // Derived body composition metrics
-  const bmi = heightM && latest ? latest.weight_kg / heightM ** 2 : null;
-  const bmiFirst = heightM && first ? first.weight_kg / heightM ** 2 : null;
-  const bmiDelta = bmi != null && bmiFirst != null ? bmi - bmiFirst : null;
-
-  const leanMass =
-    latest?.body_fat_pct != null
-      ? latest.weight_kg * (1 - latest.body_fat_pct / 100)
-      : null;
-  const leanMassFirst =
-    first?.body_fat_pct != null
-      ? first.weight_kg * (1 - first.body_fat_pct / 100)
-      : null;
-  const leanDelta =
-    leanMass != null && leanMassFirst != null ? leanMass - leanMassFirst : null;
-
-  const chartData = logs.map((l) => ({
-    date: fmtDate(l.date),
-    weight: l.weight_kg,
-    fat: l.body_fat_pct ?? undefined,
-  }));
-  const xInterval = xTickInterval(chartData.length);
-  const hasFat = logs.some((l) => l.body_fat_pct != null);
+  const { latest, weightDelta, fatDelta, bmi, bmiDelta, leanMass, leanDelta } =
+    computeWeightMetrics(logs, heightM);
 
   return (
     <motion.section
@@ -164,75 +118,18 @@ const WeightSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Entry form */}
       {formOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          className="glass-card p-4 overflow-hidden"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="flex flex-col gap-1">
-              <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                {t("health.weight.date")}
-              </label>
-              <input
-                type="date"
-                value={dateInput}
-                max={today()}
-                onChange={(e) => setDateInput(e.target.value)}
-                className="input-field text-xs py-2 px-3"
-              />
-            </div>
-            <div className="flex flex-col gap-1">
-              <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                {t("health.weight.weightKg")}
-              </label>
-              <input
-                type="number"
-                step="0.1"
-                min={1}
-                max={500}
-                placeholder="70.5"
-                value={weightInput}
-                onChange={(e) => setWeightInput(e.target.value)}
-                className="input-field text-xs py-2 px-3"
-              />
-            </div>
-            <div className="flex flex-col gap-1">
-              <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
-                {t("health.weight.fatOptional")}
-              </label>
-              <input
-                type="number"
-                step="0.1"
-                min={1}
-                max={70}
-                placeholder="18.0"
-                value={fatInput}
-                onChange={(e) => setFatInput(e.target.value)}
-                className="input-field text-xs py-2 px-3"
-              />
-            </div>
-          </div>
-          <div className="flex gap-2 justify-end mt-3">
-            <button
-              onClick={() => setFormOpen(false)}
-              className="text-xs text-slate-500 hover:text-slate-300 px-3 py-2"
-            >
-              {t("common.cancel")}
-            </button>
-            <button
-              onClick={handleSave}
-              disabled={saving || !weightInput}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-all disabled:opacity-40"
-            >
-              {saving && <Loader2 size={12} className="animate-spin" />}
-              {t("common.save")}
-            </button>
-          </div>
-        </motion.div>
+        <WeightEntryForm
+          date={dateInput}
+          weight={weightInput}
+          fat={fatInput}
+          saving={saving}
+          onDateChange={setDateInput}
+          onWeightChange={setWeightInput}
+          onFatChange={setFatInput}
+          onSave={handleSave}
+          onCancel={() => setFormOpen(false)}
+        />
       )}
 
       {/* States */}
@@ -298,174 +195,10 @@ const WeightSection: React.FC = () => {
             )}
           </div>
 
-          {/* Chart */}
-          <ChartCard delay={0.05}>
-            <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
-              {t("health.weight.trend")}
-            </h3>
-            <p className="text-[10px] text-slate-500 mb-5">
-              {hasFat
-                ? t("health.weight.chartSubtitleFat")
-                : t("health.weight.chartSubtitle")}
-            </p>
-            <div className="h-[220px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData}>
-                  <defs>
-                    <linearGradient id="weightGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#2dd4bf" stopOpacity={0.3} />
-                      <stop
-                        offset="95%"
-                        stopColor="#2dd4bf"
-                        stopOpacity={0.02}
-                      />
-                    </linearGradient>
-                    {hasFat && (
-                      <linearGradient id="fatGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop
-                          offset="5%"
-                          stopColor="#a78bfa"
-                          stopOpacity={0.25}
-                        />
-                        <stop
-                          offset="95%"
-                          stopColor="#a78bfa"
-                          stopOpacity={0.02}
-                        />
-                      </linearGradient>
-                    )}
-                  </defs>
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="rgba(255,255,255,0.04)"
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="date"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: "#475569", fontSize: 10 }}
-                    interval={xInterval}
-                  />
-                  <YAxis
-                    yAxisId="weight"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: "#475569", fontSize: 10 }}
-                    width={36}
-                    domain={["auto", "auto"]}
-                    tickFormatter={(v: number) => `${v}`}
-                  />
-                  {hasFat && (
-                    <YAxis
-                      yAxisId="fat"
-                      orientation="right"
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fill: "#475569", fontSize: 10 }}
-                      width={28}
-                      domain={["auto", "auto"]}
-                      tickFormatter={(v: number) => `${v}%`}
-                    />
-                  )}
-                  <Tooltip
-                    {...CHART_TOOLTIP}
-                    cursor={{
-                      stroke: "rgba(255,255,255,0.06)",
-                      strokeWidth: 1,
-                    }}
-                    formatter={(v, name) =>
-                      name === "fat"
-                        ? [`${v}%`, t("health.weight.fat")]
-                        : [`${v} kg`, t("health.weight.weight")]
-                    }
-                  />
-                  <Area
-                    yAxisId="weight"
-                    type="monotone"
-                    dataKey="weight"
-                    stroke="#2dd4bf"
-                    strokeWidth={2}
-                    fill="url(#weightGrad)"
-                    dot={false}
-                    activeDot={{ r: 4, fill: "#2dd4bf" }}
-                  />
-                  {hasFat && (
-                    <Area
-                      yAxisId="fat"
-                      type="monotone"
-                      dataKey="fat"
-                      stroke="#a78bfa"
-                      strokeWidth={1.5}
-                      fill="url(#fatGrad)"
-                      dot={false}
-                      activeDot={{ r: 4, fill: "#a78bfa" }}
-                      connectNulls
-                    />
-                  )}
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </ChartCard>
+          <WeightChart logs={logs} />
         </>
       )}
     </motion.section>
-  );
-};
-
-// ── Sub-components ────────────────────────────────────────────────────────────
-
-interface KpiCardProps {
-  label: string;
-  value: string;
-  delta: number | null;
-  unit: string;
-  color: string;
-  subtitle?: string;
-}
-
-const KpiCard: React.FC<KpiCardProps> = ({
-  label,
-  value,
-  delta,
-  unit,
-  color,
-  subtitle,
-}) => {
-  const { t } = useT();
-  const sign = delta != null ? (delta > 0 ? "+" : "") : "";
-  const deltaColor =
-    delta == null
-      ? "text-slate-500"
-      : delta === 0
-        ? "text-slate-400"
-        : delta < 0
-          ? "text-emerald-400"
-          : "text-rose-400";
-
-  return (
-    <div className="glass-card p-5 flex flex-col gap-2">
-      <p
-        className="text-[9px] font-black uppercase tracking-[0.25em]"
-        style={{ color }}
-      >
-        {label}
-      </p>
-      <p className="text-3xl font-black text-white tracking-tight">{value}</p>
-      {subtitle && (
-        <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">
-          {subtitle}
-        </p>
-      )}
-      {delta != null && (
-        <p className={`text-xs font-bold ${deltaColor}`}>
-          {t("health.weight.deltaPeriod", {
-            delta: `${sign}${delta.toFixed(1)}`,
-            unit,
-          })}
-        </p>
-      )}
-    </div>
   );
 };
 
