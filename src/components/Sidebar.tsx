@@ -1,3 +1,5 @@
+import { Z } from "../constants/zIndex";
+import { useEscapeKey } from "./ui/useEscapeKey";
 import React from "react";
 import { NavLink } from "react-router-dom";
 import {
@@ -151,10 +153,11 @@ const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 };
 
 const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
+  useEscapeKey(isOpen, onClose);
   return (
     <>
       {/* Desktop: always visible */}
-      <div className="hidden md:block fixed left-0 top-0 z-50">
+      <div className={`hidden md:block fixed left-0 top-0 ${Z.drawer}`}>
         <SidebarContent onClose={onClose} />
       </div>
 
@@ -168,7 +171,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/70 z-40 md:hidden"
+              className={`fixed inset-0 bg-black/70 ${Z.backdrop} md:hidden`}
               onClick={onClose}
             />
             <motion.div
@@ -177,7 +180,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed left-0 top-0 z-50 md:hidden"
+              className={`fixed left-0 top-0 ${Z.drawer} md:hidden`}
             >
               <SidebarContent onClose={onClose} />
             </motion.div>
