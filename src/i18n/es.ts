@@ -741,6 +741,37 @@ export const es = {
   "settings.requests.editName": "Editar nombre",
   "settings.requests.rejectedOne": "Denegada",
   "settings.requests.approvedOne": "Aprobada",
+
+  // Admin panel
+  "admin.requests.muscle": "Músculo: {name}",
+  "admin.requests.newMuscle": "Nuevo músculo: {name}",
+  "admin.requests.reason": "Razón: {reason}",
+  "admin.filter.pending": "Pendientes",
+  "admin.filter.approved": "Aprobadas",
+  "admin.filter.rejected": "Rechazadas",
+
+  // Admin panel
+  "admin.tab.library": "Biblioteca",
+  "admin.tab.standardize": "Estandarizar",
+  "admin.tab.requests": "Solicitudes",
+  "admin.tab.data": "Base de datos",
+  "admin.tab.feedback": "Feedback",
+
+  // Admin panel
+  "admin.selectMuscle": "Seleccionar músculo",
+  "admin.editError": "Error al editar la solicitud",
+  "admin.editBeforeApprove": "Editar antes de aprobar",
+  "admin.approved": "Solicitud aprobada",
+  "admin.approveError": "Error al aprobar",
+  "admin.rejected": "Solicitud rechazada",
+  "admin.rejectError": "Error al rechazar",
+  "admin.requests.loadError": "No se pudieron cargar las solicitudes",
+  "admin.requests.empty": "Sin solicitudes",
+  "admin.reasonPlaceholder": "Razón (opcional)",
+  "admin.approve": "Aprobar",
+  "admin.reject": "Rechazar",
+  "admin.title": "Panel de administración",
+  "admin.subtitle": "Gestión de biblioteca, estandarización y datos",
 } as const;
 
 export type MessageKey = keyof typeof es;

@@ -725,4 +725,35 @@ export const en: Partial<Record<MessageKey, string>> = {
   "settings.requests.editName": "Edit name",
   "settings.requests.rejectedOne": "Rejected",
   "settings.requests.approvedOne": "Approved",
+
+  // Admin panel
+  "admin.requests.muscle": "Muscle: {name}",
+  "admin.requests.newMuscle": "New muscle: {name}",
+  "admin.requests.reason": "Reason: {reason}",
+  "admin.filter.pending": "Pending",
+  "admin.filter.approved": "Approved",
+  "admin.filter.rejected": "Rejected",
+
+  // Admin panel
+  "admin.tab.library": "Library",
+  "admin.tab.standardize": "Standardize",
+  "admin.tab.requests": "Requests",
+  "admin.tab.data": "Database",
+  "admin.tab.feedback": "Feedback",
+
+  // Admin panel
+  "admin.selectMuscle": "Select muscle",
+  "admin.editError": "Could not edit the request",
+  "admin.editBeforeApprove": "Edit before approving",
+  "admin.approved": "Request approved",
+  "admin.approveError": "Could not approve",
+  "admin.rejected": "Request rejected",
+  "admin.rejectError": "Could not reject",
+  "admin.requests.loadError": "Could not load the requests",
+  "admin.requests.empty": "No requests",
+  "admin.reasonPlaceholder": "Reason (optional)",
+  "admin.approve": "Approve",
+  "admin.reject": "Reject",
+  "admin.title": "Admin panel",
+  "admin.subtitle": "Library, standardization and data management",
 };
