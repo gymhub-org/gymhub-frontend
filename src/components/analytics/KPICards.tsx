@@ -20,6 +20,16 @@ interface Kpi {
   format: (n: number) => string;
 }
 
+// The highlighted half is outlined in the primary colour on a faint tint of it;
+// the other half is the plain dark card colour.
+const OUTLINED = {
+  fill: "rgba(249,115,22,0.14)",
+  stroke: "#f97316",
+  strokeWidth: 1.5,
+  vectorEffect: "non-scaling-stroke",
+} as const;
+const PLAIN = { fill: "#0b1220", stroke: "none" } as const;
+
 const perSession = (total: number | undefined, sessions: number): number =>
   sessions > 0 ? (total ?? 0) / sessions : 0;
 
@@ -104,12 +114,28 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
   const pairs = [0, 2, 4, 6].map((i) => cards.slice(i, i + 2));
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       {pairs.map((pair, p) => (
         <div
           key={p}
-          className={`grid grid-cols-2 gap-6 ${p >= 2 ? "md:pt-8 md:border-t md:border-white/5" : ""}`}
+          className="relative min-h-[128px] sm:min-h-[148px] rounded-lg border border-white/10 p-3 sm:p-5 flex flex-col justify-between overflow-hidden"
         >
+          {/* The diagonal splits the box in two halves: one in the primary colour, the other dark; they swap in every other box. */}
+          <svg
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full pointer-events-none"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
+            <polygon
+              points="0,0 100,0 0,100"
+              {...(p % 2 === 0 ? OUTLINED : PLAIN)}
+            />
+            <polygon
+              points="100,0 100,100 0,100"
+              {...(p % 2 === 0 ? PLAIN : OUTLINED)}
+            />
+          </svg>
           {pair.map((card, j) => {
             const pct = showComparison
               ? pctChange(card.value, card.prevValue)
@@ -120,17 +146,30 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: (p * 2 + j) * 0.05 }}
-                className="min-w-0"
+                className={`relative min-w-0 ${j === 1 ? "text-right self-end" : ""}`}
               >
-                <p className="text-xs font-semibold text-slate-500 truncate">
-                  {card.label}
-                </p>
-                <div className="flex items-baseline gap-2 mt-2">
-                  <p className="text-3xl font-bold text-white tabular-nums leading-none">
+                {j === 0 && (
+                  <p
+                    className={`text-xs font-semibold truncate text-slate-500`}
+                  >
+                    {card.label}
+                  </p>
+                )}
+                <div
+                  className={`flex flex-wrap items-baseline gap-x-2 ${j === 1 ? "justify-end mb-1" : "mt-1"}`}
+                >
+                  <p className="text-2xl sm:text-3xl font-bold text-white tabular-nums leading-none">
                     <AnimatedNumber value={card.value} format={card.format} />
                   </p>
                   <DeltaBadge pct={pct} />
                 </div>
+                {j === 1 && (
+                  <p
+                    className={`text-xs font-semibold truncate text-slate-500`}
+                  >
+                    {card.label}
+                  </p>
+                )}
               </motion.div>
             );
           })}
