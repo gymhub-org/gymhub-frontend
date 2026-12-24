@@ -4,6 +4,7 @@ import {
   PRIMARY_STYLE,
   SECONDARY_STYLE,
   buildFigureData,
+  type FigureSize,
   type FigureView,
 } from "./muscleFigureMap";
 
@@ -29,6 +30,7 @@ interface Props {
   /** Names to show per slug (translated); falls back to the slug. */
   labels?: Record<string, string>;
   initialView?: FigureView;
+  size?: FigureSize;
 }
 
 const unique = (items: string[]) => [...new Set(items)];
@@ -43,6 +45,7 @@ const MuscleFigure: React.FC<Props> = ({
   secondary = [],
   labels = {},
   initialView = "front",
+  size = "md",
 }) => {
   const [view, setView] = useState<FigureView>(initialView);
 
@@ -73,7 +76,7 @@ const MuscleFigure: React.FC<Props> = ({
         data-testid="muscle-figure"
       >
         <div aria-hidden="true">
-          <FigureBody data={data} view={view} />
+          <FigureBody data={data} view={view} size={size} />
         </div>
       </div>
 

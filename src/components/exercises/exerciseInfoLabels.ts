@@ -69,3 +69,15 @@ export function infoRows(info: ExerciseInfo) {
       value: infoValueLabel(field, info[field] as string),
     }));
 }
+
+/** English labels of the tracking types, for the detail header. */
+export const TRACKING_TYPE_LABELS: Record<string, string> = {
+  weight_reps: "Weight × reps",
+  reps: "Reps",
+  duration: "Duration",
+  weight_duration: "Weight × duration",
+  cardio: "Cardio",
+};
+
+export const trackingTypeLabel = (type: string): string =>
+  TRACKING_TYPE_LABELS[type] ?? humanise(type);

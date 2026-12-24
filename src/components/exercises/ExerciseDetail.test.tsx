@@ -12,6 +12,7 @@ const full = {
   name: "Bench press",
   display_name: "Press de banca",
   tracking_type: "weight_reps",
+  description: "A compound chest press done lying on a bench.",
   muscles: [
     { slug: "chest", display_name: "Pecho", role: "primary" },
     { slug: "triceps", display_name: "Tríceps", role: "secondary" },
@@ -75,10 +76,41 @@ describe("ExerciseDetail", () => {
     expect(screen.getByText("Push")).toBeTruthy();
     expect(screen.getByText("Strength")).toBeTruthy();
     // Instructions are an ordered list in API order.
-    const steps = screen.getAllByRole("listitem").map((li) => li.textContent);
+    const steps = screen
+      .getAllByRole("listitem")
+      .map((li) => li.lastElementChild?.textContent);
     expect(steps).toEqual(["Lie on the bench.", "Lower the bar.", "Press up."]);
     expect(screen.getByRole("list").tagName).toBe("OL");
   });
+
+  it("shows the name, a coloured primary chip, muted secondary chips and the tracking type", async () => {
+    setup(() => ({ status: 200, data: full }));
+    await screen.findByRole("heading", { name: "Press de banca" });
+    const chips = (role: string) =>
+      Array.from(document.querySelectorAll(`[data-role="${role}"]`)).map(
+        (c) => c.textContent,
+      );
+    expect(chips("primary")).toEqual(["Pecho"]);
+    expect(chips("secondary")).toEqual(["Tríceps", "Hombros"]);
+    expect(screen.getByText("Weight × reps")).toBeTruthy();
+  });
+
+  it("renders the description when the API sends one", async () => {
+    setup(() => ({ status: 200, data: full }));
+    await screen.findByText("A compound chest press done lying on a bench.");
+  });
+
+  it.each([null, "", "   "])(
+    "renders no description paragraph for %j",
+    async (description) => {
+      setup(() => ({ status: 200, data: { ...full, description } }));
+      await screen.findByText("Instructions");
+      expect(
+        screen.queryByText("A compound chest press done lying on a bench."),
+      ).toBeNull();
+      expect(document.querySelector("p.leading-relaxed")).toBeNull();
+    },
+  );
 
   it("shows the muscles and a short message for a legacy exercise, not an error", async () => {
     setup(() => ({ status: 200, data: legacy }), "e2");

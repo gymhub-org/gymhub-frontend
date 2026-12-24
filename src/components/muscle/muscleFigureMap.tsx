@@ -81,15 +81,19 @@ export function buildFigureData(
   return [...parts.values()];
 }
 
+export const FIGURE_SCALES = { md: 0.8, lg: 1.15 } as const;
+export type FigureSize = keyof typeof FIGURE_SCALES;
+
 export const FigureBody: React.FC<{
   data: ExtendedBodyPart[];
   view: FigureView;
-}> = ({ data, view }) => (
+  size?: FigureSize;
+}> = ({ data, view, size = "md" }) => (
   <Body
     data={data}
     side={view}
     gender="male"
-    scale={0.8}
+    scale={FIGURE_SCALES[size]}
     border="none"
     defaultFill="#1e293b"
   />
