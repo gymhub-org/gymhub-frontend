@@ -15,6 +15,24 @@ const past = {
   exercise_sets: [],
 } as unknown as Workout;
 
+const future = {
+  ...past,
+  id: "w2",
+  title: "Pierna",
+  start_time: "2999-01-01T10:00:00",
+  end_time: "2999-01-01T11:00:00",
+  google_event_id: null,
+} as unknown as Workout;
+
+const second = {
+  ...past,
+  id: "w3",
+  title: "Espalda",
+  start_time: "2020-03-02T18:00:00",
+  end_time: "2020-03-02T19:00:00",
+  google_event_id: null,
+} as unknown as Workout;
+
 const makeEdit = (over: Partial<WorkoutEditControls> = {}) =>
   ({
     editingWorkoutId: null,
@@ -29,14 +47,18 @@ const makeEdit = (over: Partial<WorkoutEditControls> = {}) =>
 
 const show = (
   edit = makeEdit(),
-  handlers: { onDelete?: () => Promise<void>; onClose?: () => void } = {},
+  handlers: {
+    onDelete?: (id: string) => Promise<void>;
+    onClose?: () => void;
+  } = {},
+  workouts: Workout[] = [past],
 ) => {
   const onClose = handlers.onClose ?? vi.fn();
   const onDelete = handlers.onDelete ?? vi.fn().mockResolvedValue(undefined);
   render(
     <StaticI18nProvider locale="es">
       <DayDetailModal
-        selectedDay={{ date: new Date(2020, 2, 2), workouts: [past] }}
+        selectedDay={{ date: new Date(2020, 2, 2), workouts }}
         edit={edit}
         onClose={onClose}
         onDelete={onDelete}
@@ -91,5 +113,40 @@ describe("DayDetailModal", () => {
     const closers = screen.getAllByRole("button", { name: "Cerrar" });
     fireEvent.click(closers[closers.length - 1]);
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it("lets a future workout be deleted without leaving a time editor open", async () => {
+    const { onDelete, onClose } = show(makeEdit(), {}, [future]);
+    fireEvent.click(screen.getByTitle("Eliminar"));
+    const confirmButtons = screen.getAllByRole("button", { name: "Eliminar" });
+    fireEvent.click(confirmButtons[confirmButtons.length - 1]);
+    await waitFor(() => expect(onDelete).toHaveBeenCalledWith("w2"));
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("cancelling the time editor of a future workout keeps the modal open", () => {
+    // jsdom has no scrollTo; the wheel pickers call it on mount.
+    Element.prototype.scrollTo = vi.fn();
+    const { onClose } = show(makeEdit(), {}, [future]);
+    fireEvent.click(screen.getByTitle("Editar horario"));
+    fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    expect(onClose).not.toHaveBeenCalled();
+    screen.getByTitle("Editar horario");
+    screen.getByTitle("Eliminar");
+  });
+
+  it("deletes only the chosen workout when the day has several", async () => {
+    const { onDelete } = show(makeEdit(), {}, [past, second]);
+    const trashes = screen.getAllByTitle("Eliminar");
+    expect(trashes).toHaveLength(2);
+
+    fireEvent.click(trashes[1]);
+    // One confirm step, tied to the second workout only.
+    expect(screen.getAllByText("¿Eliminar esta sesión?")).toHaveLength(1);
+    expect(onDelete).not.toHaveBeenCalled();
+    const confirmButtons = screen.getAllByRole("button", { name: "Eliminar" });
+    fireEvent.click(confirmButtons[confirmButtons.length - 1]);
+    await waitFor(() => expect(onDelete).toHaveBeenCalledTimes(1));
+    expect(onDelete).toHaveBeenCalledWith("w3");
   });
 });
