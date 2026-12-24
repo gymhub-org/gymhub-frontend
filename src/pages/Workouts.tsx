@@ -1,3 +1,4 @@
+import { capitalizeFirst } from "../services/exercise";
 import React, { useState } from "react";
 import {
   Calendar as CalendarIcon,
@@ -181,13 +182,13 @@ const Workouts: React.FC = () => {
                             : [...prev, m.id],
                         )
                       }
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold capitalize border transition-all ${
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all ${
                         active
                           ? "bg-primary/15 border-primary/40 text-primary"
                           : "bg-white/[0.03] border-white/8 text-slate-500 hover:text-white hover:border-white/20"
                       }`}
                     >
-                      {m.name}
+                      {capitalizeFirst(m.name)}
                     </button>
                   );
                 })}

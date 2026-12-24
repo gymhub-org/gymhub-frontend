@@ -1,5 +1,5 @@
 import React from "react";
-import type { Muscle } from "../../services/exercise";
+import { displayName, type Muscle } from "../../services/exercise";
 import { useT } from "../../i18n/I18nContext";
 import EventDatePicker from "./EventDatePicker";
 interface SingleEventPanelProps {
@@ -44,13 +44,13 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
                 <button
                   key={m.id}
                   onClick={() => onToggle(m.id)}
-                  className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all capitalize ${
+                  className={`px-3 py-1.5 rounded-xl text-[10px] font-black tracking-wide border transition-all ${
                     on
                       ? "bg-primary/15 border-primary/40 text-primary"
                       : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-300"
                   }`}
                 >
-                  {m.name}
+                  {displayName(m)}
                 </button>
               );
             })}

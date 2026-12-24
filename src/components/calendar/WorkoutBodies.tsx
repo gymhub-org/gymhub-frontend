@@ -1,3 +1,4 @@
+import { capitalizeFirst } from "../../services/exercise";
 import React, { useMemo } from "react";
 import { format } from "date-fns";
 import { parseWorkoutTime } from "../../utils/dateUtils";
@@ -19,8 +20,8 @@ import { useExerciseModal } from "../../context/ExerciseModalContext";
 import { useT } from "../../i18n/I18nContext";
 
 export const MuscleLabel: React.FC<{ name: string }> = ({ name }) => (
-  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1 first-letter:uppercase">
-    {name}
+  <p className="text-[9px] font-black text-slate-500 tracking-wide px-1">
+    {capitalizeFirst(name)}
   </p>
 );
 
@@ -144,9 +145,9 @@ const ExerciseRow: React.FC<{ group: ExerciseGroup; muscleName: string }> = ({
             muscleName,
           })
         }
-        className="text-xs font-black text-white capitalize shrink-0 hover:text-primary transition-colors cursor-pointer"
+        className="text-xs font-black text-white shrink-0 hover:text-primary transition-colors cursor-pointer"
       >
-        {group.name}
+        {capitalizeFirst(group.name)}
       </button>
       <div className="flex flex-wrap gap-1 justify-end">
         {formatExerciseSets(group.sets).map((text, i) => (
@@ -175,9 +176,9 @@ const PlannedExerciseRow: React.FC<{
               muscleName,
             })
           }
-          className="text-xs font-bold text-slate-300 capitalize hover:text-primary transition-colors cursor-pointer"
+          className="text-xs font-bold text-slate-300 hover:text-primary transition-colors cursor-pointer"
         >
-          {group.name}
+          {capitalizeFirst(group.name)}
         </button>
       </div>
       {planned && (

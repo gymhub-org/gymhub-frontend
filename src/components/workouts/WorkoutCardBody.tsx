@@ -1,3 +1,4 @@
+import { capitalizeFirst } from "../../services/exercise";
 import React from "react";
 import { Zap } from "lucide-react";
 import { Workout } from "../../services/workout";
@@ -29,9 +30,9 @@ const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
       {exercises.map((ex) => (
         <span
           key={ex.name}
-          className="px-2 py-1 rounded-lg bg-white/[0.04] border border-white/8 text-[10px] text-slate-500 first-letter:uppercase inline-block"
+          className="px-2 py-1 rounded-lg bg-white/[0.04] border border-white/8 text-[10px] text-slate-500 inline-block"
         >
-          {ex.name}
+          {capitalizeFirst(ex.name)}
           {ex.sets > 1 && (
             <span className="ml-1 text-slate-600">×{ex.sets}</span>
           )}
@@ -93,9 +94,9 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
                         muscleName: mg.name,
                       })
                     }
-                    className="text-sm font-semibold text-white capitalize min-w-0 shrink-0 hover:text-primary transition-colors cursor-pointer"
+                    className="text-sm font-semibold text-white min-w-0 shrink-0 hover:text-primary transition-colors cursor-pointer"
                   >
-                    {eg.name}
+                    {capitalizeFirst(eg.name)}
                   </button>
                   <div className="flex flex-wrap gap-1">
                     {(chips.length > 0 ? chips : ["✓"]).map((text, i) => (
