@@ -4,6 +4,7 @@ import { Check, Loader2, Pencil, Plus, X } from "lucide-react";
 import {
   type ChatMemoryItem,
   ChatRequestError,
+  ChatServerError,
   deleteMemoryItem,
   getMemories,
   saveMemoryItem,
@@ -142,7 +143,7 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                             setMemFormError(
                               err instanceof ChatRequestError
                                 ? t(err.messageKey, err.vars)
-                                : err instanceof Error
+                                : err instanceof ChatServerError
                                   ? err.message
                                   : t("chat.memory.saveError"),
                             );

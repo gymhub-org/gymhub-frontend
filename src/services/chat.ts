@@ -41,6 +41,14 @@ export class ChatRequestError extends Error {
   }
 }
 
+/** An error answered by the AI service: its text is already in the request language. */
+export class ChatServerError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ChatServerError";
+  }
+}
+
 /**
  * Reads the human-readable `detail` of an error response. FastAPI sends a
  * string for HTTPException and a list of `{ msg }` for validation errors (422).
@@ -87,7 +95,10 @@ export async function clearHistory(): Promise<void> {
     if (!res.ok)
       throw new ChatRequestError("chat.error.http", { status: res.status });
   } catch (err) {
-    throw err instanceof Error ? err : new ChatRequestError("chat.clearError");
+    // A network failure carries the browser's English text: show our own.
+    throw err instanceof ChatRequestError
+      ? err
+      : new ChatRequestError("chat.clearError");
   }
 }
 
@@ -173,7 +184,7 @@ export async function saveMemoryItem(
   if (!res.ok) {
     const detail = await readErrorDetail(res);
     throw detail
-      ? new Error(detail)
+      ? new ChatServerError(detail)
       : new ChatRequestError("chat.error.http", { status: res.status });
   }
 }

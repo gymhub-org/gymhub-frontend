@@ -1,3 +1,4 @@
+import { calendarImportSummary } from "../../utils/syncSummary";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -40,8 +41,8 @@ const GoogleCalendarSection: React.FC = () => {
   const handleSyncAll = async () => {
     setIsSyncing(true);
     try {
-      const { message } = await workoutService.syncAllFromCalendar();
-      addToast(message || t("settings.calendar.syncDone"), "success");
+      const result = await workoutService.syncAllFromCalendar();
+      addToast(calendarImportSummary(result, t), "success");
       await refreshUser();
     } catch (error: any) {
       addToast(

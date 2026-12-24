@@ -1,6 +1,6 @@
 import type { ExerciseSet } from "../../services/workout";
 import { displayName } from "../../services/exercise";
-import { translateEs, type Translate } from "../../i18n";
+import { type Translate } from "../../i18n";
 import type {
   DraftSet,
   ExerciseGroup,
@@ -58,7 +58,7 @@ export const fmtDuration = (ms: number) => {
 
 export const groupWorkoutSets = (
   sets: ExerciseSet[],
-  t: Translate = translateEs,
+  t: Translate,
 ): MuscleGroup[] => {
   const map: Record<string, MuscleGroup> = {};
   for (const s of sets) {

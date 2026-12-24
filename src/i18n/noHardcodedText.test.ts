@@ -29,7 +29,13 @@ const TEXT_ATTRIBUTES = new Set([
   "placeholder",
   "alt",
   "label",
+  "aria-valuetext",
+  "aria-roledescription",
+  "aria-placeholder",
+  "unit",
 ]);
+/** Chart series: their `name` is the legend/tooltip text. */
+const SERIES_ELEMENTS = new Set(["Bar", "Line", "Area", "Radar", "Scatter"]);
 /** Object properties that hold display text (labels, titles, messages...). */
 const TEXT_PROPERTIES = new Set([
   "label",
@@ -58,10 +64,16 @@ const TEXT_PROPERTIES = new Set([
   "emptyMessage",
   "errorMessage",
   "buttonLabel",
+  "unit",
+  "helperText",
+  "errorText",
+  "successMessage",
+  "emptyLabel",
+  "loadingText",
 ]);
 /** Calls whose first argument is shown to the user. */
 const TEXT_CALL =
-  /^(addToast|alert|set\w*(Error|Message|Msg|Phase|Status|Text|Title|Label|Notice|Feedback))$/;
+  /^(addToast|showToast|toast|notify|alert|confirm|prompt|set\w*(Error|Message|Msg|Phase|Status|Text|Title|Label|Notice|Feedback))$/;
 /** Product names that are written the same in every language. */
 const BRANDS =
   /Google Calendar|Google Health|Google|GymHub|GymChat|YouTube|Render|Fitbit|Gym|Hub/g;
@@ -124,6 +136,32 @@ function looksSpanish(text: string): boolean {
     ),
   );
   return hits.size >= 2;
+}
+
+/** English function words: two of them in one literal means an English sentence. */
+const ENGLISH_WORDS = new Set(
+  "the to of is are and for with not your you this that has have been could please try again failed cannot could no or an a it was were from into when will be can".split(
+    " ",
+  ),
+);
+/**
+ * True when a string literal reads as English prose: the safety net for text that
+ * only exists in one language (`"Could not load data"`), like the Spanish one.
+ */
+function looksEnglish(text: string): boolean {
+  // URLs, selectors and CSS class lists (`bg-gradient-to-br from-a to-b`) are not prose.
+  if (/^(https?:|\/|\.|#|@)|\w-\w|[[\]()]/.test(text.trim())) return false;
+  const words = text.toLowerCase().match(/\p{L}+/gu) ?? [];
+  if (words.length < 3) return false;
+  return new Set(words.filter((w) => ENGLISH_WORDS.has(w))).size >= 2;
+}
+
+/** True inside `console.log(...)` and friends: developer output, never shown to the user. */
+function inConsoleCall(node: ts.Node): boolean {
+  for (let n = node.parent; n; n = n.parent)
+    if (ts.isCallExpression(n) && /^console\./.test(n.expression.getText()))
+      return true;
+  return false;
 }
 
 export interface Finding {
@@ -267,7 +305,14 @@ export function scan(rel: string, text: string): Finding[] {
     } else if (ts.isJsxAttribute(node)) {
       const name = node.name.getText();
       const init = node.initializer;
-      if (TEXT_ATTRIBUTES.has(name) && init) {
+      const tag = ts.isJsxOpeningLikeElement(node.parent.parent)
+        ? node.parent.parent.tagName.getText()
+        : "";
+      if (
+        (TEXT_ATTRIBUTES.has(name) ||
+          (name === "name" && SERIES_ELEMENTS.has(tag))) &&
+        init
+      ) {
         if (ts.isStringLiteral(init)) report(init, init.text);
         else if (ts.isJsxExpression(init) && init.expression)
           literalsIn(init.expression, (n, t) => report(n, t));
@@ -367,7 +412,7 @@ export function scan(rel: string, text: string): Finding[] {
       const { line } = source.getLineAndCharacterOfPosition(node.getStart());
       const clean = text.replace(/\s+/g, " ").trim();
       if (
-        looksSpanish(text) &&
+        (looksSpanish(text) || (looksEnglish(text) && !inConsoleCall(node))) &&
         !ALLOWED_TEXTS.has(`${rel}::${clean}`) &&
         !found.some((f) => f.line === line + 1 && f.text === clean)
       )
@@ -396,6 +441,32 @@ describe("no hard-coded user-visible text", () => {
     expect(
       findings.map((f) => `${f.file}:${f.line}: ${f.text}`),
       "Move these strings into src/i18n/es.ts and en.ts (or allowlist them with a reason)",
+    ).toEqual([]);
+  });
+
+  it("has no translator that silently defaults to Spanish", () => {
+    const offenders = Object.entries(FILES)
+      .filter(([, text]) => /=\s*translateEs\b/.test(text))
+      .map(([rel]) => rel);
+    expect(
+      offenders,
+      "Make `t` a required parameter: a missing one would show Spanish in English",
+    ).toEqual([]);
+  });
+
+  it("formats words of a date (month, weekday, long forms) only through useT().date", () => {
+    const offenders = Object.entries(FILES)
+      .filter(
+        ([rel, text]) =>
+          rel !== "i18n/format.ts" && /from\s+["']date-fns["']/.test(text),
+      )
+      .filter(([, text]) =>
+        /\bformat\([^)]*["'`][^"'`]*(MMM|EEE|PP|ppp?|LLL)/.test(text),
+      )
+      .map(([rel]) => rel);
+    expect(
+      offenders,
+      "Use `date(value, pattern)` from useT() to get the locale",
     ).toEqual([]);
   });
 
@@ -438,6 +509,28 @@ describe("no hard-coded user-visible text", () => {
         "Error al borrar historial",
       ]);
       expect(texts("throw new Error(`Fallo ${status}`);")).toEqual(["Fallo"]);
+    });
+
+    it("catches a chart series name and the units/prompts of text-showing calls", () => {
+      expect(texts('const a = <Bar dataKey="v" name="Horas" />;')).toEqual([
+        "Horas",
+      ]);
+      expect(texts('const a = <Bar dataKey="v" name={t("a.b")} />;')).toEqual(
+        [],
+      );
+      expect(texts('const a = <input name="Email" />;')).toEqual([]);
+      expect(texts('window.confirm("Delete it?");')).toEqual(["Delete it?"]);
+      expect(texts('confirm("Delete this workout?");')).toEqual([
+        "Delete this workout?",
+      ]);
+    });
+
+    it("catches an English sentence like a Spanish one", () => {
+      expect(texts('const m = "Could not load the data";')).toEqual([
+        "Could not load the data",
+      ]);
+      expect(texts('console.log("Failed to refresh the user");')).toEqual([]);
+      expect(texts('const c = "bg-gradient-to-br from-a to-b";')).toEqual([]);
     });
 
     it("catches a series compared with a hard-coded display name", () => {

@@ -24,7 +24,20 @@ interface SyncResponseBase {
   message?: string;
 }
 
+/** Result of `/workouts/sync-all`: the counts build the text in the UI language. */
+export interface CalendarImportResponse {
+  message?: string;
+  correlation_id?: string;
+  sync_type?: "full" | "incremental";
+  processed?: number;
+  deleted?: number;
+  kept_unchanged?: number;
+}
+
 export interface HealthBulkSyncResponse extends SyncResponseBase {
+  calendar_updated?: number;
+  repaired?: number;
+  remaining?: number;
   synced: number;
   not_found: number;
   total: number;
@@ -244,15 +257,15 @@ const rawWorkoutService = {
   },
   syncAllFromCalendar: async (
     correlationId?: string,
-  ): Promise<{ message: string; correlation_id?: string }> => {
-    const response = await api.get<{
-      message: string;
-      correlation_id?: string;
-    }>("/workouts/sync-all", {
-      headers: correlationId
-        ? { "X-Correlation-ID": correlationId }
-        : undefined,
-    });
+  ): Promise<CalendarImportResponse> => {
+    const response = await api.get<CalendarImportResponse>(
+      "/workouts/sync-all",
+      {
+        headers: correlationId
+          ? { "X-Correlation-ID": correlationId }
+          : undefined,
+      },
+    );
     return response.data;
   },
   syncHealthBulk: async (

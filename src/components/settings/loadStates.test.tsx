@@ -62,7 +62,7 @@ describe("StandardizeExercises load states", () => {
     expect(screen.getAllByText("Chest").length).toBeGreaterThan(0);
   });
 
-  it("shows the server's merge message, already in the user's language", async () => {
+  it("builds the merge message from the server's params, in the UI language", async () => {
     const http = installFakeHttp((req) => {
       if (req.url === "/exercises/unique") return { status: 200, data: unique };
       if (req.url === "/exercises/standardize")
@@ -71,7 +71,7 @@ describe("StandardizeExercises load states", () => {
           data: {
             message: "2 exercises merged into 'Bench press'",
             code: "EXERCISES_MERGED",
-            params: { count: 2 },
+            params: { merged: 2, standard_name: "Press de banca", workouts: 3 },
           },
         };
       return { status: 200, data: {} };
@@ -83,7 +83,9 @@ describe("StandardizeExercises load states", () => {
     fireEvent.click(
       await screen.findByRole("button", { name: /Unificar \(2\)/ }),
     );
-    await screen.findByText("2 exercises merged into 'Bench press'");
+    await screen.findByText(
+      "Se unificaron 2 ejercicios en «Press de banca». Se actualizaron 3 entrenamientos.",
+    );
   });
 
   it("only reads when the screen mounts: no POST, no catalog cleanup", async () => {

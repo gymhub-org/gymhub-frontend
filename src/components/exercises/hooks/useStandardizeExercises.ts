@@ -170,15 +170,25 @@ export function useStandardizeExercises() {
       });
       // clearSelection also clears the message, so it must run first.
       clearSelection();
-      setMessage({ text: res.data.message, type: "success" });
+      const { merged, standard_name, workouts } = res.data.params ?? {};
+      setMessage({
+        text: t("standardize.merged", {
+          merged: merged ?? selectedIds.size,
+          name: standard_name ?? standardName.trim(),
+          workouts: workouts ?? 0,
+        }),
+        type: "success",
+      });
       await fetchExercises();
     } catch (err: unknown) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : ((err as { response?: { data?: { detail?: string } } })?.response
-              ?.data?.detail ?? t("standardize.error"));
-      setMessage({ text: msg, type: "error" });
+      // The backend's `detail` is already in the request language; the generic
+      // message of an Axios error ("Request failed with status code 400") is not.
+      const detail = (err as { response?: { data?: { detail?: unknown } } })
+        ?.response?.data?.detail;
+      setMessage({
+        text: typeof detail === "string" ? detail : t("standardize.error"),
+        type: "error",
+      });
     } finally {
       setIsSubmitting(false);
     }
