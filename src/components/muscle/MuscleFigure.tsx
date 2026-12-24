@@ -85,7 +85,7 @@ const MuscleFigure: React.FC<Props> = ({
             type="button"
             aria-pressed={view === v}
             onClick={() => setView(v)}
-            className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest border transition-colors ${
+            className={`px-3 py-1 rounded-md text-xs font-bold tracking-wide border transition-colors ${
               view === v
                 ? "bg-primary/20 border-primary/40 text-white"
                 : "bg-white/5 border-white/10 text-slate-500 hover:text-white"

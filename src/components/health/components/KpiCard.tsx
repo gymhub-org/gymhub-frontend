@@ -31,15 +31,12 @@ const KpiCard: React.FC<KpiCardProps> = ({
 
   return (
     <div className="glass-card p-5 flex flex-col gap-2">
-      <p
-        className="text-[9px] font-black uppercase tracking-[0.25em]"
-        style={{ color }}
-      >
+      <p className="text-xs font-bold tracking-[0.25em]" style={{ color }}>
         {label}
       </p>
-      <p className="text-3xl font-black text-white tracking-tight">{value}</p>
+      <p className="text-3xl font-bold text-white tracking-tight">{value}</p>
       {subtitle && (
-        <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">
+        <p className="text-xs font-bold text-slate-500 tracking-wide">
           {subtitle}
         </p>
       )}

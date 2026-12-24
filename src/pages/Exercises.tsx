@@ -71,7 +71,7 @@ const Exercises: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-4xl font-black text-white tracking-tight">
+        <h1 className="text-4xl font-bold text-white tracking-tight">
           {t("nav.exercises")}
         </h1>
         <p className="text-slate-500 text-xs font-medium mt-2">
@@ -81,7 +81,7 @@ const Exercises: React.FC = () => {
           type="button"
           onClick={() => setSearching((v) => !v)}
           aria-expanded={searching}
-          className="mt-4 flex items-center gap-2 text-[10px] font-black text-slate-400 hover:text-primary uppercase tracking-widest transition-colors"
+          className="mt-4 flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-primary tracking-wide transition-colors"
         >
           <Search size={12} />
           {t("exercises.search.toggle")}
@@ -90,7 +90,7 @@ const Exercises: React.FC = () => {
 
       {searching && (
         <section className="glass-card p-4 space-y-3">
-          <p className="text-[10px] text-slate-500">
+          <p className="text-xs text-slate-500">
             {t("exercises.search.libraryHint")}
           </p>
           <ExerciseSearch
@@ -133,10 +133,10 @@ const Exercises: React.FC = () => {
           <div className="space-y-6">
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="space-y-3">
-                <SkeletonBlock className="h-6 w-32 rounded-xl" />
+                <SkeletonBlock className="h-6 w-32 rounded-md" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {Array.from({ length: 3 }).map((_, j) => (
-                    <SkeletonBlock key={j} className="h-16 rounded-2xl" />
+                    <SkeletonBlock key={j} className="h-16 rounded-lg" />
                   ))}
                 </div>
               </div>
@@ -146,10 +146,10 @@ const Exercises: React.FC = () => {
           <ErrorState onRetry={reload} />
         ) : grouped.length === 0 ? (
           <div className="glass-card py-20 text-center">
-            <div className="w-16 h-16 bg-white/[0.03] rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-600">
+            <div className="w-16 h-16 bg-white/[0.03] rounded-lg flex items-center justify-center mx-auto mb-6 text-slate-600">
               <Dumbbell size={32} />
             </div>
-            <h3 className="text-xl font-black text-white tracking-tight mb-2">
+            <h3 className="text-xl font-bold text-white tracking-tight mb-2">
               {t("exercises.emptyTitle")}
             </h3>
             <p className="text-slate-500 text-sm max-w-xs mx-auto">
@@ -166,14 +166,14 @@ const Exercises: React.FC = () => {
                 transition={{ delay: groupDelay(groupIdx, reducedMotion) }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary border border-secondary/20">
+                  <div className="w-8 h-8 bg-secondary/10 rounded-md flex items-center justify-center text-secondary border border-secondary/20">
                     <Dumbbell size={15} />
                   </div>
-                  <h2 className="text-sm font-black text-white uppercase tracking-widest first-letter:uppercase">
+                  <h2 className="text-sm font-bold text-white tracking-wide first-letter:uppercase">
                     {muscleLabels[muscle.id] ?? displayName(muscle)}
                   </h2>
                   <div className="flex-1 h-px bg-white/5" />
-                  <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-slate-600 tracking-wide">
                     {t(
                       groupExs.length === 1
                         ? "exercises.countOne"
@@ -210,7 +210,7 @@ const Exercises: React.FC = () => {
                           }
                           className="glass-card p-4 flex items-center gap-4 cursor-pointer hover:border-white/15 transition-all group w-full text-left"
                         >
-                          <div className="w-9 h-9 bg-white/[0.04] rounded-xl flex items-center justify-center text-slate-500 border border-white/8 shrink-0 group-hover:border-white/15 transition-all">
+                          <div className="w-9 h-9 bg-white/[0.04] rounded-md flex items-center justify-center text-slate-500 border border-white/8 shrink-0 group-hover:border-white/15 transition-all">
                             <Dumbbell size={14} />
                           </div>
                           <div className="flex-1 min-w-0">
@@ -223,13 +223,13 @@ const Exercises: React.FC = () => {
                                   size={9}
                                   className="text-primary shrink-0"
                                 />
-                                <span className="block text-[10px] text-slate-500">
+                                <span className="block text-xs text-slate-500">
                                   {pr.max_value}{" "}
                                   {measurementLabel(pr.measurement, t)}
                                 </span>
                               </div>
                             ) : (
-                              <span className="block text-[10px] text-slate-600 mt-0.5">
+                              <span className="block text-xs text-slate-600 mt-0.5">
                                 {t("exercises.noRecord")}
                               </span>
                             )}

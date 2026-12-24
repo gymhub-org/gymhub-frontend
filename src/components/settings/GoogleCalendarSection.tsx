@@ -57,18 +57,18 @@ const GoogleCalendarSection: React.FC = () => {
   return (
     <section className="glass-card p-5 flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 bg-primary/10 text-primary rounded-xl flex items-center justify-center border border-primary/20 shrink-0">
+        <div className="w-9 h-9 bg-primary/10 text-primary rounded-md flex items-center justify-center border border-primary/20 shrink-0">
           <Calendar size={18} />
         </div>
         <div className="min-w-0">
-          <h3 className="text-sm font-black text-white uppercase tracking-tighter">
+          <h3 className="text-sm font-bold text-white tracking-tighter">
             Google Calendar
           </h3>
-          <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
+          <p className="text-xs text-slate-500 leading-snug mt-0.5">
             {t("settings.calendar.description")}
           </p>
           {!user?.has_calendar && (
-            <p className="text-[10px] text-slate-600 leading-snug mt-0.5">
+            <p className="text-xs text-slate-600 leading-snug mt-0.5">
               {t("settings.calendar.withoutIt")}
             </p>
           )}
@@ -77,9 +77,9 @@ const GoogleCalendarSection: React.FC = () => {
 
       <div className="flex-1">
         {calendarError ? (
-          <div className="p-3 bg-amber-500/10 rounded-xl border border-dashed border-amber-500/20 flex items-center gap-3">
+          <div className="p-3 bg-amber-500/10 rounded-md border border-dashed border-amber-500/20 flex items-center gap-3">
             <AlertCircle className="text-amber-400 shrink-0" size={16} />
-            <p className="text-[10px] font-bold text-amber-400 leading-snug">
+            <p className="text-xs font-bold text-amber-400 leading-snug">
               {calendarError}
             </p>
             <button
@@ -92,7 +92,7 @@ const GoogleCalendarSection: React.FC = () => {
           </div>
         ) : (
           <div className="relative">
-            <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-1.5">
+            <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
               {t("settings.calendar.active")}
             </p>
             {loadingCalendars ? (
@@ -101,7 +101,7 @@ const GoogleCalendarSection: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setIsCalendarListOpen(!isCalendarListOpen)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all border text-xs font-black uppercase tracking-widest ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md transition-all border text-xs font-bold tracking-wide ${
                     selectedCalendar
                       ? "bg-primary/10 border-primary/40 text-primary"
                       : "bg-white/[0.02] border-white/5 hover:border-white/10 text-slate-400"
@@ -125,7 +125,7 @@ const GoogleCalendarSection: React.FC = () => {
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
-                      className="absolute top-full left-0 right-0 mt-1.5 bg-surface border border-white/10 rounded-xl shadow-2xl z-50 overflow-hidden"
+                      className="absolute top-full left-0 right-0 mt-1.5 bg-surface border border-white/10 rounded-md shadow-lg z-50 overflow-hidden"
                     >
                       <div className="max-h-[180px] overflow-y-auto py-1">
                         {calendars.map((cal) => (
@@ -136,7 +136,7 @@ const GoogleCalendarSection: React.FC = () => {
                               cal.selected ? "text-primary" : "text-slate-400"
                             }`}
                           >
-                            <span className="text-[10px] font-black uppercase tracking-widest">
+                            <span className="text-xs font-bold tracking-wide">
                               {cal.summary}
                             </span>
                             {cal.selected && <CheckCircle2 size={11} />}
@@ -159,7 +159,7 @@ const GoogleCalendarSection: React.FC = () => {
       <button
         onClick={handleSyncAll}
         disabled={isSyncing || !user?.has_calendar}
-        className="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] transition-all disabled:opacity-20"
+        className="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white py-2.5 rounded-md font-bold text-xs tracking-wide transition-all disabled:opacity-20"
       >
         <RefreshCw size={13} className={isSyncing ? "animate-spin" : ""} />
         {t("settings.calendar.syncHistory")}

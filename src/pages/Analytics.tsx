@@ -15,7 +15,7 @@ import { useT } from "../i18n/I18nContext";
 const SectionLabel: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
-  <p className="text-[9px] font-black uppercase tracking-[0.3em] text-slate-600 mb-6">
+  <p className="text-xs font-bold tracking-wide text-slate-600 mb-6">
     {children}
   </p>
 );
@@ -59,10 +59,10 @@ const Analytics: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <h2 className="text-4xl font-black text-white tracking-tight">
+          <h2 className="text-4xl font-bold text-white tracking-tight">
             {t("analytics.page.title")}
           </h2>
-          <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">
+          <p className="text-slate-500 font-bold text-xs tracking-wide mt-2">
             {t("analytics.page.subtitle")}
           </p>
         </div>

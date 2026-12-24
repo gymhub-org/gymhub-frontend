@@ -34,7 +34,7 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
   return (
     <div className="flex items-start gap-4 relative z-10">
       <div
-        className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
+        className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 border ${
           isUpcoming
             ? "bg-primary/5 border-primary/20 text-primary/50"
             : cardio
@@ -47,16 +47,16 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap mb-1">
-          <h3 className="text-base font-black text-white tracking-tight">
+          <h3 className="text-base font-bold text-white tracking-tight">
             {workout.title || t("workouts.defaultTitle")}
           </h3>
           {isUpcoming && (
-            <span className="px-2 py-0.5 bg-primary/10 text-primary text-[8px] font-black uppercase tracking-widest rounded-lg border border-primary/20">
+            <span className="px-2 py-0.5 bg-primary/10 text-primary text-xs font-bold tracking-wide rounded-md border border-primary/20">
               {relativeDate(workout.start_time, t, relative)}
             </span>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-medium text-slate-500">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-500">
           <span className="flex items-center gap-1.5">
             <Clock size={11} className="text-primary" />
             {date(parseWorkoutTime(workout.start_time), "PPP · HH:mm")}

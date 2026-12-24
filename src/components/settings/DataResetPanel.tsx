@@ -32,12 +32,12 @@ const DataResetPanel: React.FC = () => {
   return (
     <div className="space-y-3">
       {/* Reformat calendar */}
-      <div className="p-3 bg-white/[0.02] rounded-xl border border-white/[0.06] space-y-2.5">
+      <div className="p-3 bg-white/[0.02] rounded-md border border-white/[0.06] space-y-2.5">
         <div>
-          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">
+          <p className="text-xs font-bold text-slate-400 tracking-wide mb-1">
             {t("settings.reset.reformatTitle")}
           </p>
-          <p className="text-[10px] text-slate-600 leading-relaxed">
+          <p className="text-xs text-slate-600 leading-relaxed">
             {t("settings.reset.reformatBody")}
           </p>
         </div>
@@ -49,7 +49,7 @@ const DataResetPanel: React.FC = () => {
           }
           onConfirm={handleReformatAll}
           busy={isReformatting}
-          triggerClassName="w-full flex items-center justify-center gap-2 bg-primary/10 text-primary border border-primary/20 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary hover:text-white transition-all"
+          triggerClassName="w-full flex items-center justify-center gap-2 bg-primary/10 text-primary border border-primary/20 py-2.5 rounded-md font-bold text-xs tracking-wide hover:bg-primary hover:text-white transition-all"
         >
           <CalendarSync size={13} />
           {t("settings.reset.reformat")}

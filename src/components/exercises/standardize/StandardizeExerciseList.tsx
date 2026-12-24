@@ -77,7 +77,7 @@ const StandardizeExerciseList: React.FC<{ state: StandardizeState }> = ({
                     {displayName(ex)}
                   </span>
                   <span
-                    className={`text-[11px] font-mono px-2 py-0.5 rounded-full tabular-nums ${
+                    className={`text-xs font-mono px-2 py-0.5 rounded-full tabular-nums ${
                       ex.usage_count > 0
                         ? "bg-white/5 text-slate-500"
                         : "bg-red-500/10 text-red-500/60"

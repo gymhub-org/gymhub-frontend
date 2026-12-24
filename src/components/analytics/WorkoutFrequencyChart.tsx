@@ -42,23 +42,23 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
       className="glass-card p-6 md:p-8"
     >
       <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center text-accent border border-accent/20">
+        <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center text-accent border border-accent/20">
           <Activity size={22} />
         </div>
         <div>
-          <h3 className="font-black text-white text-lg tracking-tight">
+          <h3 className="font-bold text-white text-lg tracking-tight">
             {t("analytics.weekly.title")}
           </h3>
-          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">
+          <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
             {t("analytics.weekly.subtitle")}
           </p>
         </div>
         {avg > 0 && (
           <div className="ml-auto text-right shrink-0">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+            <p className="text-xs font-bold text-slate-500 tracking-wide">
               {t("analytics.average")}
             </p>
-            <p className="text-2xl font-black text-accent tabular-nums">
+            <p className="text-2xl font-bold text-accent tabular-nums">
               {decimal(avg, 1)}
             </p>
           </div>

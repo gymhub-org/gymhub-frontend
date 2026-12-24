@@ -24,7 +24,7 @@ const NotConnectedState: React.FC<Props> = ({
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
-      <p className="text-white text-xl font-black">
+      <p className="text-white text-xl font-bold">
         {reconnectRequired
           ? t("health.notConnected.reconnectTitle")
           : t("health.notConnected.title")}
@@ -36,7 +36,7 @@ const NotConnectedState: React.FC<Props> = ({
       </p>
       <button
         onClick={handleClick}
-        className="px-5 py-2.5 bg-primary text-white font-bold rounded-xl text-sm hover:bg-primary/80 transition-colors"
+        className="px-5 py-2.5 bg-primary text-white font-bold rounded-md text-sm hover:bg-primary/80 transition-colors"
       >
         {reconnectRequired
           ? t("health.notConnected.reconnectCta")

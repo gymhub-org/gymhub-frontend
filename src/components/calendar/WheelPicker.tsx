@@ -73,7 +73,7 @@ const WheelPicker: React.FC<Props> = ({ items, selectedIndex, onChange }) => {
             onClick={() => onChange(i)}
           >
             <span
-              className="font-black tabular-nums transition-all duration-150"
+              className="font-bold tabular-nums transition-all duration-150"
               style={{
                 fontSize:
                   i === selectedIndex

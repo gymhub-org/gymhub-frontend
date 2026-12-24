@@ -78,10 +78,10 @@ const HealthPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 className="text-4xl font-black text-white tracking-tight">
+          <h2 className="text-4xl font-bold text-white tracking-tight">
             {t("health.page.title")}
           </h2>
-          <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">
+          <p className="text-slate-500 font-bold text-xs tracking-wide mt-2">
             {t("health.page.subtitle")}
           </p>
           <SyncStatusDisplay
@@ -104,7 +104,7 @@ const HealthPage: React.FC = () => {
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="glass-card h-16 animate-pulse rounded-2xl"
+                className="glass-card h-16 animate-pulse rounded-lg"
               />
             ))}
           </div>
@@ -116,7 +116,7 @@ const HealthPage: React.FC = () => {
           />
         ) : !hasData ? (
           <div className="glass-card p-10 text-center">
-            <p className="text-white font-black text-lg mb-2">
+            <p className="text-white font-bold text-lg mb-2">
               {t("health.page.empty")}
             </p>
             <p className="text-slate-500 text-sm mb-6">
@@ -128,7 +128,7 @@ const HealthPage: React.FC = () => {
               <button
                 onClick={handleManualSync}
                 disabled={manualSyncing || autoSyncing}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-md font-bold transition-colors"
               >
                 <RefreshCw
                   size={16}

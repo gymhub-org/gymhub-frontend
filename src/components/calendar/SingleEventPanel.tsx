@@ -37,11 +37,11 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">
+        <p className="text-xs font-bold text-slate-500 tracking-wide mb-3">
           {t("calendar.day.muscleGroups")}
         </p>
         {musclesState === "loading" ? (
-          <p className="text-[10px] text-slate-600 font-semibold">
+          <p className="text-xs text-slate-600 font-semibold">
             {t("calendar.create.loadingMuscles")}
           </p>
         ) : musclesState === "error" ? (
@@ -51,7 +51,7 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
             onRetry={onRetryMuscles}
           />
         ) : musclesState === "empty" ? (
-          <p className="text-[10px] text-slate-600 font-semibold">
+          <p className="text-xs text-slate-600 font-semibold">
             {t("calendar.create.noMuscles")}
           </p>
         ) : (
@@ -62,7 +62,7 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
                 <button
                   key={m.id}
                   onClick={() => onToggle(m.id)}
-                  className={`px-3 py-1.5 rounded-xl text-[10px] font-black tracking-wide border transition-all ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-bold tracking-wide border transition-all ${
                     on
                       ? "bg-primary/15 border-primary/40 text-primary"
                       : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-300"
@@ -77,7 +77,7 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
       </div>
 
       <div>
-        <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
+        <p className="text-xs font-bold text-slate-500 tracking-wide mb-2">
           {t("calendar.create.date")}
         </p>
         <EventDatePicker value={date} onChange={onDateChange} />
@@ -85,25 +85,25 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
+          <p className="text-xs font-bold text-slate-500 tracking-wide mb-2">
             {t("calendar.day.start")}
           </p>
           <input
             type="time"
             value={startTime}
             onChange={(e) => onStartChange(e.target.value)}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
+            className="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
           />
         </div>
         <div>
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-2">
+          <p className="text-xs font-bold text-slate-500 tracking-wide mb-2">
             {t("calendar.day.end")}
           </p>
           <input
             type="time"
             value={endTime}
             onChange={(e) => onEndChange(e.target.value)}
-            className="w-full bg-black/30 border border-white/10 rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
+            className="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-3 text-xs text-white outline-none focus:border-primary/50 transition-colors"
           />
         </div>
       </div>

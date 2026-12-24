@@ -26,7 +26,7 @@ const SleepCharts: React.FC<Props> = ({ data }) => {
     <div className="space-y-6">
       <SectionHeader
         icon={
-          <div className="w-9 h-9 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-400 border border-blue-500/20">
+          <div className="w-9 h-9 bg-blue-500/10 rounded-md flex items-center justify-center text-blue-400 border border-blue-500/20">
             <Moon size={16} />
           </div>
         }

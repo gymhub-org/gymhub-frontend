@@ -38,7 +38,7 @@ const WeightEntryForm: React.FC<WeightEntryFormProps> = ({
     >
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+          <label className="text-xs font-bold text-slate-500 tracking-wide">
             {t("health.weight.date")}
           </label>
           <input
@@ -50,7 +50,7 @@ const WeightEntryForm: React.FC<WeightEntryFormProps> = ({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+          <label className="text-xs font-bold text-slate-500 tracking-wide">
             {t("health.weight.weightKg")}
           </label>
           <input
@@ -65,7 +65,7 @@ const WeightEntryForm: React.FC<WeightEntryFormProps> = ({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+          <label className="text-xs font-bold text-slate-500 tracking-wide">
             {t("health.weight.fatOptional")}
           </label>
           <input
@@ -90,7 +90,7 @@ const WeightEntryForm: React.FC<WeightEntryFormProps> = ({
         <button
           onClick={onSave}
           disabled={saving || !weight}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-black uppercase tracking-wider hover:bg-primary/90 transition-all disabled:opacity-40"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-white text-xs font-bold tracking-wide hover:bg-primary/90 transition-all disabled:opacity-40"
         >
           {saving && <Loader2 size={12} className="animate-spin" />}
           {t("common.save")}

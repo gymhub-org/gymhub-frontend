@@ -32,10 +32,10 @@ const WeightChart: React.FC<{ logs: WeightLogEntry[] }> = ({ logs }) => {
 
   return (
     <ChartCard delay={0.05}>
-      <h3 className="font-black text-white text-sm tracking-tight mb-0.5">
+      <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.weight.trend")}
       </h3>
-      <p className="text-[10px] text-slate-500 mb-5">
+      <p className="text-xs text-slate-500 mb-5">
         {hasFat
           ? t("health.weight.chartSubtitleFat")
           : t("health.weight.chartSubtitle")}

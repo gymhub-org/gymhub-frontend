@@ -71,14 +71,14 @@ const FrequencyAnalysisCard: React.FC = () => {
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary border border-secondary/20">
+          <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary border border-secondary/20">
             <BarChart2 size={24} />
           </div>
           <div>
-            <h3 className="font-black text-white text-lg tracking-tight">
+            <h3 className="font-bold text-white text-lg tracking-tight">
               {t("analytics.frequency.title")}
             </h3>
-            <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
+            <p className="text-xs font-bold text-slate-500 tracking-wide">
               {t("analytics.frequency.subtitle")}
             </p>
           </div>
@@ -88,7 +88,7 @@ const FrequencyAnalysisCard: React.FC = () => {
             options={PERIOD_OPTIONS}
             value={String(frequencyDays)}
             onChange={(v) => setFrequencyDays(Number(v))}
-            activeClass="bg-secondary shadow-lg shadow-secondary/20"
+            activeClass="bg-secondary shadow-lg "
           />
           <PeriodSelector
             options={[
@@ -97,7 +97,7 @@ const FrequencyAnalysisCard: React.FC = () => {
             ]}
             value={viewType}
             onChange={(v) => setViewType(v as "muscle" | "exercise")}
-            activeClass="bg-secondary shadow-lg shadow-secondary/20"
+            activeClass="bg-secondary shadow-lg "
           />
         </div>
       </div>
@@ -106,7 +106,7 @@ const FrequencyAnalysisCard: React.FC = () => {
         {loading ? (
           <SkeletonChartArea height="h-[400px]" />
         ) : error ? (
-          <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-2xl">
+          <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-lg">
             <AlertCircle size={28} className="text-red-500/50" />
             <p className="text-slate-500 text-sm">
               {t("analytics.frequency.error")}
@@ -119,7 +119,7 @@ const FrequencyAnalysisCard: React.FC = () => {
             </button>
           </div>
         ) : chartData.length === 0 ? (
-          <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-white/[0.06] rounded-2xl">
+          <div className="h-[400px] flex flex-col items-center justify-center gap-3 text-center border border-dashed border-white/[0.06] rounded-lg">
             <BarChart2 size={28} className="text-slate-700" />
             <p className="text-slate-500 text-sm">
               {t("analytics.frequency.empty")}
@@ -186,14 +186,14 @@ const FrequencyAnalysisCard: React.FC = () => {
               </ResponsiveContainer>
             </div>
 
-            <div className="bg-black/20 rounded-[2rem] border border-white/5 overflow-hidden">
+            <div className="bg-black/20 rounded-lg border border-white/5 overflow-hidden">
               <div className="flex items-center justify-between p-6 border-b border-white/5 bg-white/[0.02]">
-                <h4 className="text-[10px] font-black uppercase text-slate-500 tracking-widest">
+                <h4 className="text-xs font-bold text-slate-500 tracking-wide">
                   {viewType === "muscle"
                     ? t("analytics.frequency.byMuscleGroup")
                     : t("analytics.frequency.byExerciseTable")}
                 </h4>
-                <span className="text-[10px] font-black text-primary uppercase">
+                <span className="text-xs font-bold text-primary">
                   {t("analytics.frequency.volumeMetrics")}
                 </span>
               </div>
@@ -201,10 +201,10 @@ const FrequencyAnalysisCard: React.FC = () => {
                 <table className="w-full text-left">
                   <thead className="sticky top-0 bg-[#090e1c] z-10">
                     <tr>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest border-b border-white/5">
+                      <th className="px-6 py-4 text-xs font-bold text-slate-600 tracking-wide border-b border-white/5">
                         {t("analytics.frequency.colExercise")}
                       </th>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-600 uppercase tracking-widest text-right border-b border-white/5">
+                      <th className="px-6 py-4 text-xs font-bold text-slate-600 tracking-wide text-right border-b border-white/5">
                         {t("analytics.frequency.colSets")}
                       </th>
                     </tr>
@@ -225,7 +225,7 @@ const FrequencyAnalysisCard: React.FC = () => {
                               {name}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-right text-sm font-black text-white">
+                          <td className="px-6 py-4 text-right text-sm font-bold text-white">
                             {count}
                           </td>
                         </tr>

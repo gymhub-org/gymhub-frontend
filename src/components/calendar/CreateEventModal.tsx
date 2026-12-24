@@ -131,25 +131,25 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
         <Modal
           onClose={handleClose}
           labelledBy={titleId}
-          panelClassName="bg-surface rounded-t-[2.5rem] sm:rounded-[2rem] border border-white/10 shadow-2xl w-full sm:max-w-lg max-h-[90vh] overflow-y-auto"
+          panelClassName="bg-surface rounded-t-lg sm:rounded-lg border border-white/10 shadow-lg w-full sm:max-w-lg max-h-[90vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="px-6 py-5 border-b border-white/5 flex justify-between items-center sticky top-0 bg-surface z-10">
             <div>
               <h3
                 id={titleId}
-                className="text-lg font-black text-white tracking-tight"
+                className="text-lg font-bold text-white tracking-tight"
               >
                 {t("calendar.create.title")}
               </h3>
-              <p className="text-[10px] text-primary font-semibold uppercase tracking-widest mt-0.5">
+              <p className="text-xs text-primary font-semibold tracking-wide mt-0.5">
                 {t("calendar.create.subtitle")}
               </p>
             </div>
             <button
               onClick={handleClose}
               aria-label={t("common.close")}
-              className="p-2 hover:bg-white/5 rounded-xl text-slate-500 hover:text-white transition-colors"
+              className="p-2 hover:bg-white/5 rounded-md text-slate-500 hover:text-white transition-colors"
             >
               <X size={18} />
             </button>
@@ -157,12 +157,12 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
 
           {/* Mode switcher */}
           <div className="px-6 pt-5">
-            <div className="flex gap-1 p-1 bg-black/30 rounded-2xl border border-white/[0.05]">
+            <div className="flex gap-1 p-1 bg-black/30 rounded-lg border border-white/[0.05]">
               <button
                 onClick={() => setModeAndClear("single")}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-md text-xs font-bold tracking-wide transition-all ${
                   mode === "single"
-                    ? "bg-primary text-white shadow-lg shadow-primary/20"
+                    ? "bg-primary text-white shadow-lg "
                     : "text-slate-500 hover:text-slate-300"
                 }`}
               >
@@ -171,9 +171,9 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
               </button>
               <button
                 onClick={() => setModeAndClear("weekly")}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-md text-xs font-bold tracking-wide transition-all ${
                   mode === "weekly"
-                    ? "bg-primary text-white shadow-lg shadow-primary/20"
+                    ? "bg-primary text-white shadow-lg "
                     : "text-slate-500 hover:text-slate-300"
                 }`}
               >
@@ -211,9 +211,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
             )}
 
             {errorKey && (
-              <p className="text-[10px] text-danger font-semibold">
-                {t(errorKey)}
-              </p>
+              <p className="text-xs text-danger font-semibold">{t(errorKey)}</p>
             )}
           </div>
 
@@ -221,14 +219,14 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
           <div className="px-6 pb-6 flex gap-3">
             <button
               onClick={handleClose}
-              className="flex-1 py-3 rounded-2xl bg-white/5 border border-white/10 text-slate-400 font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all"
+              className="flex-1 py-3 rounded-lg bg-white/5 border border-white/10 text-slate-400 font-bold text-xs tracking-wide hover:bg-white/10 transition-all"
             >
               {t("common.cancel")}
             </button>
             <button
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="flex-1 py-3 rounded-2xl bg-primary text-white font-black text-[10px] uppercase tracking-widest shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="flex-1 py-3 rounded-lg bg-primary text-white font-bold text-xs tracking-wide shadow-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isSubmitting ? (
                 <Loader2 size={13} className="animate-spin" />

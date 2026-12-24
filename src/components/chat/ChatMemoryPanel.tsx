@@ -61,7 +61,7 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
         >
           <div className="p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              <p className="text-xs font-semibold text-slate-400 tracking-wide">
                 {t("chat.memory.title")}
               </p>
               <button
@@ -87,7 +87,7 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                   transition={{ duration: 0.15 }}
                   className="overflow-hidden"
                 >
-                  <div className="flex flex-col gap-1.5 p-2 rounded-lg bg-white/5 border border-white/10">
+                  <div className="flex flex-col gap-1.5 p-2 rounded-md bg-white/5 border border-white/10">
                     <input
                       type="text"
                       placeholder={t("chat.memory.keyPlaceholder")}
@@ -151,7 +151,7 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                             setMemFormSaving(false);
                           }
                         }}
-                        className="flex items-center gap-1 text-xs btn-primary px-2 py-1 rounded-lg disabled:opacity-40"
+                        className="flex items-center gap-1 text-xs btn-primary px-2 py-1 rounded-md disabled:opacity-40"
                       >
                         {memFormSaving ? (
                           <Loader2 size={10} className="animate-spin" />
@@ -175,9 +175,10 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                 {memories.map((mem) => (
                   <span
                     key={mem.id}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-300"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-300"
                   >
-                    <span className="text-primary font-medium">{mem.key}:</span>{" "}
+                    <span className="text-primary font-medium">{mem.key}:</span>
+                    {""}
                     {mem.value}
                     <button
                       onClick={() => {

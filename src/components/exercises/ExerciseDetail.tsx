@@ -26,7 +26,7 @@ type State =
   | { kind: "error" }
   | { kind: "ready"; detail: ExerciseDetail };
 
-const CARD = "rounded-2xl bg-white/[0.03] border border-white/[0.06]";
+const CARD = "rounded-lg bg-white/[0.03] border border-white/[0.06]";
 
 const INFO_ICONS: Record<keyof ExerciseInfo, LucideIcon> = {
   level: Gauge,
@@ -45,15 +45,15 @@ const DetailSkeleton: React.FC = () => (
       <SkeletonBlock className="h-6 w-24 rounded-full" />
     </div>
     <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-5">
-      <SkeletonBlock className="h-72 w-full md:w-48 rounded-2xl" />
+      <SkeletonBlock className="h-72 w-full md:w-48 rounded-lg" />
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           {Array.from({ length: 4 }, (_, i) => (
-            <SkeletonBlock key={i} className="h-14 rounded-2xl" />
+            <SkeletonBlock key={i} className="h-14 rounded-lg" />
           ))}
         </div>
         {Array.from({ length: 3 }, (_, i) => (
-          <SkeletonBlock key={i} className="h-14 rounded-2xl" />
+          <SkeletonBlock key={i} className="h-14 rounded-lg" />
         ))}
       </div>
     </div>
@@ -138,7 +138,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             <span
               key={m.slug}
               data-role="primary"
-              className="px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-[10px] font-black tracking-wide"
+              className="px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-bold tracking-wide"
             >
               {capitalizeFirst(muscleName(m))}
             </span>
@@ -147,13 +147,13 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             <span
               key={m.slug}
               data-role="secondary"
-              className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-[10px] font-bold tracking-wide"
+              className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-bold tracking-wide"
             >
               {capitalizeFirst(muscleName(m))}
             </span>
           ))}
           {detail.tracking_type && (
-            <span className="ml-auto flex items-center gap-1 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+            <span className="ml-auto flex items-center gap-1 text-xs font-bold text-slate-500 tracking-wide">
               <Timer size={11} />
               {trackingTypeLabel(t, detail.tracking_type)}
             </span>
@@ -189,11 +189,11 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
                       key={r.field}
                       className={`${CARD} px-3 py-2.5 flex items-center gap-3`}
                     >
-                      <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/15 text-primary flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-md bg-primary/10 border border-primary/15 text-primary flex items-center justify-center shrink-0">
                         <Icon size={14} />
                       </div>
                       <div className="min-w-0">
-                        <dt className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+                        <dt className="text-xs font-bold text-slate-500 tracking-wide">
                           {r.label}
                         </dt>
                         <dd className="text-sm font-semibold text-white truncate">
@@ -207,7 +207,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             )}
             {hasSteps ? (
               <section>
-                <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
+                <h4 className="text-xs font-bold text-slate-500 tracking-wide mb-3">
                   {t("exercise.detail.instructions")}
                 </h4>
                 <ol className="space-y-2.5">
@@ -218,7 +218,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
                     >
                       <span
                         aria-hidden="true"
-                        className="w-7 h-7 rounded-full bg-primary/15 border border-primary/25 text-primary text-xs font-black flex items-center justify-center shrink-0"
+                        className="w-7 h-7 rounded-full bg-primary/15 border border-primary/25 text-primary text-xs font-bold flex items-center justify-center shrink-0"
                       >
                         {i + 1}
                       </span>
