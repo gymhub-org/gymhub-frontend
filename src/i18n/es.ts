@@ -631,21 +631,13 @@ export const es = {
     "Calendario actualizado: {updated} eventos reformateados",
   "settings.reset.reformattedFailed":
     "Calendario actualizado: {updated} eventos reformateados, {failed} fallidos",
-  "settings.reset.body":
-    "Borra <b>todos</b> los entrenamientos, series, ejercicios, grupos musculares y datos de salud. Tu cuenta y la conexión con Google Calendar se conservan.",
 
   // Settings: data reset
-  "settings.reset.done":
-    "Base de datos limpiada. Sincroniza el calendario para reimportar.",
   "settings.reset.reformatTitle": "Reformatear Google Calendar",
   "settings.reset.reformatBody":
     "Aplica migraciones de BD y reescribe la descripción de todos los eventos del calendario con el formato actual.",
   "settings.reset.reformatting": "Reformateando...",
   "settings.reset.reformat": "Reformatear calendario",
-  "settings.reset.cleaning": "Limpiando...",
-  "settings.reset.clearTitle": "Limpiar base de datos",
-  "settings.reset.confirm": "¿Confirmar? Esta acción no se puede deshacer.",
-  "settings.reset.clearError": "Error al limpiar la base de datos",
   "settings.reset.reformatError": "Error al reformatear el calendario",
 
   // Common
@@ -754,7 +746,7 @@ export const es = {
   "admin.tab.library": "Biblioteca",
   "admin.tab.standardize": "Estandarizar",
   "admin.tab.requests": "Solicitudes",
-  "admin.tab.data": "Base de datos",
+  "admin.tab.data": "Datos",
   "admin.tab.feedback": "Feedback",
 
   // Admin panel
@@ -871,6 +863,29 @@ export const es = {
   "standardize.title": "Estandarizar ejercicios",
   "standardize.subtitle":
     "Selecciona ejercicios equivalentes y unifícalos bajo un nombre canónico",
+
+  // Exercise search
+  "exercises.search.placeholder": "Buscar ejercicio por nombre…",
+  "exercises.search.label": "Buscar ejercicio",
+  "exercises.search.clear": "Borrar búsqueda",
+  "exercises.search.muscleFilter": "Filtrar por músculo",
+  "exercises.search.error": "No se pudo buscar en el catálogo",
+  "exercises.search.empty": "Ningún ejercicio coincide con tu búsqueda",
+  "exercises.search.count": "{shown} de {total}",
+  "exercises.search.more": "Ver más",
+  "exercises.search.alias": "también «{name}»",
+  "exercises.search.add": "Añadir ejercicio",
+  "exercises.search.library": "Biblioteca de ejercicios",
+  "exercises.search.libraryHint":
+    "Busca en todo el catálogo, también en inglés",
+
+  // Admin catalog
+  "admin.catalog.hint":
+    "Catálogo de solo lectura. Los ejercicios nuevos llegan por solicitudes; los duplicados se unifican en «Estandarizar» y «Pendientes».",
+
+  // Exercises page
+  "exercises.other": "Otros",
+  "exercises.search.toggle": "Buscar en la biblioteca",
 } as const;
 
 export type MessageKey = keyof typeof es;

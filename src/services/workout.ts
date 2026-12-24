@@ -302,12 +302,6 @@ export const workoutService = {
     }>("/workouts/reformat-all");
     return response.data;
   },
-  resetAll: async (): Promise<{ message: string }> => {
-    const response = await api.post<{ message: string }>(
-      "/exercises/reset-all",
-    );
-    return response.data;
-  },
   getCardioPending: async (): Promise<CardioPendingWorkout[]> => {
     const response = await api.get<CardioPendingWorkout[]>(
       "/workouts/cardio-pending",

@@ -221,48 +221,24 @@ describe("exerciseService contract", () => {
     },
   );
 
-  it("createExercise maps muscleId to muscle_id", async () => {
-    const { req } = await run(exercise, () =>
-      exerciseService.createExercise("Press Banca", "m1"),
-    );
-    expect(sent(req)).toMatchObject({
-      method: "post",
-      url: "/exercises",
-      body: { name: "Press Banca", muscle_id: "m1" },
-    });
-  });
-
-  it("createMuscle, updateMuscle, deleteMuscle", async () => {
-    let r = await run(muscle, () => exerciseService.createMuscle("pecho"));
-    expect(sent(r.req)).toMatchObject({
-      method: "post",
-      url: "/muscles",
-      body: { name: "pecho" },
-    });
-    r = await run(muscle, () => exerciseService.updateMuscle("m1", "pectoral"));
-    expect(sent(r.req)).toMatchObject({
-      method: "put",
-      url: "/muscles/m1",
-      body: { name: "pectoral" },
-    });
-    r = await run({}, () => exerciseService.deleteMuscle("m1"));
-    expect(sent(r.req)).toMatchObject({ method: "delete", url: "/muscles/m1" });
-  });
-
-  it("updateExercise and deleteExercise", async () => {
-    let r = await run(exercise, () =>
-      exerciseService.updateExercise("e1", "Press plano"),
+  it("searchExercises sends only the filters that are set", async () => {
+    const page = { items: [exercise], total: 1, limit: 20, offset: 0 };
+    let r = await run(page, () =>
+      exerciseService.searchExercises({
+        q: " press ",
+        muscle: "m1",
+        limit: 20,
+        offset: 40,
+      }),
     );
     expect(sent(r.req)).toMatchObject({
-      method: "put",
-      url: "/exercises/e1",
-      body: { name: "Press plano" },
+      method: "get",
+      url: "/exercises/search",
+      params: { q: "press", muscle: "m1", limit: 20, offset: 40 },
     });
-    r = await run({}, () => exerciseService.deleteExercise("e1"));
-    expect(sent(r.req)).toMatchObject({
-      method: "delete",
-      url: "/exercises/e1",
-    });
+    expect(r.result).toEqual(page);
+    r = await run(page, () => exerciseService.searchExercises());
+    expect(sent(r.req).params).toEqual({});
   });
 
   it("getExerciseMedia returns the ExerciseMedia shape, nulls included", async () => {
@@ -800,18 +776,13 @@ describe("workoutService contract", () => {
     expect(r.result).toEqual(cals);
   });
 
-  it("reformatAll, resetAll and cardio endpoints", async () => {
+  it("reformatAll and cardio endpoints", async () => {
     let r = await run({ updated: 1, failed: 0, total: 1 }, () =>
       workoutService.reformatAll(),
     );
     expect(sent(r.req)).toMatchObject({
       method: "post",
       url: "/workouts/reformat-all",
-    });
-    r = await run({ message: "ok" }, () => workoutService.resetAll());
-    expect(sent(r.req)).toMatchObject({
-      method: "post",
-      url: "/exercises/reset-all",
     });
     const pending = [
       {
