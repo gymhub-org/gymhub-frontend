@@ -13,6 +13,7 @@ import {
   ExerciseRequestModal,
   MuscleRequestModal,
 } from "../exercises/ExerciseRequestModals";
+import ErrorState from "../ui/ErrorState";
 import { useT } from "../../i18n/I18nContext";
 import CollapsibleSection from "../ui/CollapsibleSection";
 import RequestSummary from "./RequestSummary";
@@ -57,27 +58,19 @@ const ExerciseRequestSection: React.FC = () => {
         </div>
 
         {musclesError && (
-          <div className="flex items-center justify-between px-3 py-2 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[10px] font-bold text-amber-400">
-            <span>{t("settings.requests.musclesError")}</span>
-            <button
-              onClick={loadMuscles}
-              className="ml-2 underline hover:text-amber-300 transition-colors shrink-0"
-            >
-              {t("common.retry")}
-            </button>
-          </div>
+          <ErrorState
+            variant="inline"
+            title={t("settings.requests.musclesError")}
+            onRetry={loadMuscles}
+          />
         )}
 
         {requestsError && (
-          <div className="flex items-center justify-between px-3 py-2 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[10px] font-bold text-amber-400">
-            <span>{t("settings.requests.loadError")}</span>
-            <button
-              onClick={loadRequests}
-              className="ml-2 underline hover:text-amber-300 transition-colors shrink-0"
-            >
-              {t("common.retry")}
-            </button>
-          </div>
+          <ErrorState
+            variant="inline"
+            title={t("settings.requests.loadError")}
+            onRetry={loadRequests}
+          />
         )}
 
         <div className="grid grid-cols-2 gap-2">

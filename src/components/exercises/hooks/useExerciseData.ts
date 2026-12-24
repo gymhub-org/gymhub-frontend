@@ -66,7 +66,6 @@ export function useExerciseData(): UseExerciseDataResult {
     document.addEventListener("visibilitychange", handleVisibility);
     return () =>
       document.removeEventListener("visibilitychange", handleVisibility);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useOnLocaleChange(() => fetchData(false));

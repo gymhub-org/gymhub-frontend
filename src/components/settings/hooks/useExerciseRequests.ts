@@ -50,6 +50,7 @@ export function useExerciseRequests() {
       exerciseService
         .getExercises()
         .then(setExercises)
+        // Only used to hide approved requests whose exercise was deleted.
         .catch(() => {}),
     ]);
   };

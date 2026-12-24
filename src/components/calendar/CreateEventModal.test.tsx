@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import CreateEventModal from "./CreateEventModal";
 import { StaticI18nProvider } from "../../i18n/I18nContext";
+import ToastContainer from "../ui/ToastContainer";
+import { ToastProvider } from "../../context/ToastContext";
 import { installFakeHttp } from "../../test/fakeHttp";
 
 let restore = () => {};
@@ -15,7 +17,9 @@ const open = (onSubmit = vi.fn().mockResolvedValue(undefined)) => {
   ).restore;
   render(
     <StaticI18nProvider locale="es">
-      <CreateEventModal isOpen onClose={() => {}} onSubmit={onSubmit} />
+      <ToastProvider>
+        <CreateEventModal isOpen onClose={() => {}} onSubmit={onSubmit} />
+      </ToastProvider>
     </StaticI18nProvider>,
   );
   return onSubmit;
@@ -46,5 +50,22 @@ describe("CreateEventModal", () => {
     fireEvent.click(screen.getByRole("button", { name: /Crear|Planificar/ }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit.mock.calls[0][0]).toHaveLength(3);
+  });
+
+  it("tells the user when the muscle list could not be loaded", async () => {
+    restore = installFakeHttp(() => ({ status: 500 })).restore;
+    render(
+      <StaticI18nProvider locale="es">
+        <ToastProvider>
+          <CreateEventModal isOpen onClose={() => {}} onSubmit={vi.fn()} />
+          <ToastContainer />
+        </ToastProvider>
+      </StaticI18nProvider>,
+    );
+    await screen.findByText(
+      "No se pudieron cargar los músculos",
+      {},
+      { timeout: 5000 },
+    );
   });
 });

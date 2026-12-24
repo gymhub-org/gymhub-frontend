@@ -4,6 +4,7 @@
  */
 export const es = {
   "common.retry": "Reintentar",
+  "common.musclesLoadError": "No se pudieron cargar los músculos",
   "common.cancel": "Cancelar",
   "common.save": "Guardar",
 

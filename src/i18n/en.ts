@@ -3,6 +3,7 @@ import type { MessageKey } from "./es";
 /** English bundle. A key that is missing here falls back to Spanish. */
 export const en: Partial<Record<MessageKey, string>> = {
   "common.retry": "Retry",
+  "common.musclesLoadError": "Could not load muscles",
   "common.cancel": "Cancel",
   "common.save": "Save",
 

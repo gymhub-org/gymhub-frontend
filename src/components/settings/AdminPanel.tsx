@@ -36,6 +36,7 @@ const AdminPanel: React.FC = () => {
     exerciseRequestService
       .getAllRequests("pending")
       .then((r) => setPendingCount(r.length))
+      // The badge is a hint: without the count the panel still works.
       .catch(() => {});
   }, []);
 
