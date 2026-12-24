@@ -15,6 +15,16 @@ export interface Exercise {
   tracking_type?: TrackingType | null;
 }
 
+/** An unknown Calendar exercise name waiting for root to approve or merge it. */
+export interface PendingExercise {
+  id: string;
+  name: string;
+  muscle_id: string;
+  muscle_name?: string | null;
+  sets: number;
+  users: number;
+}
+
 export interface ExerciseMedia {
   video_url_1: string | null;
   video_url_2: string | null;
@@ -61,6 +71,28 @@ export const exerciseService = {
   },
   deleteExercise: async (exerciseId: string): Promise<void> => {
     await api.delete(`/exercises/${exerciseId}`);
+  },
+  getPending: async (): Promise<PendingExercise[]> => {
+    const response = await api.get<PendingExercise[]>("/exercises/pending");
+    return response.data;
+  },
+  approvePending: async (exerciseId: string): Promise<Exercise> => {
+    const response = await api.post<Exercise>(
+      `/exercises/${exerciseId}/approve`,
+    );
+    return response.data;
+  },
+  /** Merge exercises into the standard one (the existing standardize flow). */
+  standardize: async (data: {
+    standard_name: string;
+    exercise_ids_to_merge: string[];
+    muscle_id: string;
+  }): Promise<{ message: string }> => {
+    const response = await api.post<{ message: string }>(
+      "/exercises/standardize",
+      data,
+    );
+    return response.data;
   },
   getExerciseMedia: async (exerciseId: string): Promise<ExerciseMedia> => {
     const response = await api.get<ExerciseMedia>(
