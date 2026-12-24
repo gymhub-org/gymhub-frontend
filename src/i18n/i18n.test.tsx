@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { detectBrowserLocale, translate } from "./index";
+import { makeFormatters } from "./format";
 import enLocale from "./locales/en";
 import esLocale from "./locales/es";
 import { I18nProvider, useT } from "./I18nContext";
@@ -212,5 +213,12 @@ describe("I18nProvider without a session", () => {
       expect(screen.getByTestId("probe").textContent).toBe("en:History"),
     );
     expect(document.documentElement.lang).toBe("en");
+  });
+});
+
+describe("makeFormatters().lower", () => {
+  it("lowercases by the language's rules", () => {
+    expect(makeFormatters("tr").lower("DİYET I")).toBe("diyet ı");
+    expect(makeFormatters("en").lower("DIET I")).toBe("diet i");
   });
 });

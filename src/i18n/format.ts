@@ -12,6 +12,8 @@ export interface Formatters {
   number: (value: number, options?: Intl.NumberFormatOptions) => string;
   /** Fixed number of decimals with the active language's separators. */
   decimal: (value: number, digits?: number) => string;
+  /** Lowercase by the active language's rules (Turkish `İ` → `i`, `I` → `ı`). */
+  lower: (text: string) => string;
   /** `Date#toLocaleDateString` in the active language. */
   shortDate: (
     date: Date | number,
@@ -31,6 +33,7 @@ export function makeFormatters(locale: Locale): Formatters {
         minimumFractionDigits: digits,
         maximumFractionDigits: digits,
       }),
+    lower: (text) => text.toLocaleLowerCase(tag),
     shortDate: (date, options) =>
       new Date(date).toLocaleDateString(tag, options),
   };
