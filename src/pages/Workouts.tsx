@@ -1,4 +1,4 @@
-import { capitalizeFirst } from "../services/exercise";
+import { displayName } from "../services/exercise";
 import React, { useState } from "react";
 import {
   Calendar as CalendarIcon,
@@ -188,7 +188,7 @@ const Workouts: React.FC = () => {
                           : "bg-white/[0.03] border-white/8 text-slate-500 hover:text-white hover:border-white/20"
                       }`}
                     >
-                      {capitalizeFirst(m.name)}
+                      {displayName(m)}
                     </button>
                   );
                 })}

@@ -132,6 +132,20 @@ export interface Finding {
   text: string;
 }
 
+/**
+ * Variables that hold a catalog Muscle/Exercise in JSX. Rendering their stored
+ * `.name` shows the canonical (Spanish) name whatever the UI language is: the
+ * text must go through `displayName(...)`.
+ */
+const CATALOG_ROWS = new Set([
+  "m",
+  "muscle",
+  "exercise",
+  "ex",
+  "hit",
+  "selected",
+]);
+
 export function scan(rel: string, text: string): Finding[] {
   if (ALLOWED_FILES.has(rel)) return [];
   const source = ts.createSourceFile(
@@ -314,8 +328,32 @@ export function scan(rel: string, text: string): Finding[] {
     } else if (ts.isStringLiteralLike(node) && isProseValue(node)) {
       report(node, node.text);
     }
+    if (ts.isJsxExpression(node) && node.expression) {
+      // A catalog row's raw `.name` rendered as text (child or text attribute).
+      const inText =
+        !ts.isJsxAttribute(node.parent) || isTextAttribute(node.parent);
+      const rawName = (n: ts.Node): void => {
+        if (
+          ts.isPropertyAccessExpression(n) &&
+          n.name.text === "name" &&
+          ts.isIdentifier(n.expression) &&
+          CATALOG_ROWS.has(n.expression.text)
+        ) {
+          const { line } = source.getLineAndCharacterOfPosition(n.getStart());
+          const text = n.getText();
+          if (!ALLOWED_TEXTS.has(`${rel}::${text}`))
+            found.push({ file: rel, line: line + 1, text });
+        }
+        if (ts.isCallExpression(n) && n.expression.getText() === "displayName")
+          return;
+        ts.forEachChild(n, rawName);
+      };
+      if (inText) rawName(node.expression);
+    }
     ts.forEachChild(node, visit);
   };
+  const isTextAttribute = (a: ts.Node) =>
+    ts.isJsxAttribute(a) && TEXT_ATTRIBUTES.has(a.name.getText());
   visit(source);
   // Safety net: any literal anywhere that reads as Spanish prose.
   const spanish = (node: ts.Node) => {
@@ -412,6 +450,21 @@ describe("no hard-coded user-visible text", () => {
       expect(texts("const w = (n) => `S${n}`;")).toEqual(["`S${n}`"]);
       expect(texts("const w = (n) => `${n}kg`;")).toEqual([]);
       expect(texts("const w = (n) => `${n}h`;")).toEqual([]);
+    });
+
+    it("catches a catalog row's raw .name rendered instead of displayName", () => {
+      expect(texts("const a = <b>{m.name}</b>;")).toEqual(["m.name"]);
+      expect(texts("const a = <b>{capitalizeFirst(ex.name)}</b>;")).toEqual([
+        "ex.name",
+      ]);
+      expect(texts("const a = <C label={map[m.id] ?? m.name} />;")).toEqual([
+        "m.name",
+      ]);
+      expect(texts("const a = <b>{displayName(m)}</b>;")).toEqual([]);
+      // Keys, handlers and non-text attributes may keep the canonical name.
+      expect(
+        texts("const a = <b key={m.name} onClick={() => f(m.name)} />;"),
+      ).toEqual([]);
     });
 
     it("ignores lower-case codes and comparisons", () => {

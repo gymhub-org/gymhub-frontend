@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, ChevronDown } from "lucide-react";
-import type { Muscle } from "../../services/exercise";
+import { displayName, type Muscle } from "../../services/exercise";
 import { useT } from "../../i18n/I18nContext";
 
 interface MuscleSelectProps {
@@ -61,7 +61,9 @@ const MuscleSelect: React.FC<MuscleSelectProps> = ({
         }`}
       >
         <span>
-          {selected ? selected.name : (placeholder ?? t("common.select"))}
+          {selected
+            ? displayName(selected)
+            : (placeholder ?? t("common.select"))}
         </span>
         <ChevronDown size={s.chevron} className="text-slate-500" />
       </button>
@@ -88,7 +90,7 @@ const MuscleSelect: React.FC<MuscleSelectProps> = ({
                   <span
                     className={`${s.labelSize} font-black uppercase tracking-widest`}
                   >
-                    {m.name}
+                    {displayName(m)}
                   </span>
                   {value === m.id && <CheckCircle2 size={s.check} />}
                 </button>
