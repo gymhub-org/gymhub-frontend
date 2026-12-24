@@ -201,7 +201,9 @@ export const StandardizeExercisesContent: React.FC = () => {
                   : "text-slate-400 hover:text-white hover:bg-white/5"
               }`}
             >
-              <span className="capitalize">{muscle}</span>
+              <span className="first-letter:uppercase inline-block">
+                {muscle}
+              </span>
               <div className="flex items-center gap-1.5">
                 {hasSelected && (
                   <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
@@ -269,7 +271,7 @@ export const StandardizeExercisesContent: React.FC = () => {
                       {isSelected && <Check size={10} className="text-white" />}
                     </div>
                     <span
-                      className={`flex-1 text-sm capitalize transition-colors ${
+                      className={`flex-1 text-sm first-letter:uppercase transition-colors ${
                         isSelected ? "text-white font-medium" : "text-slate-300"
                       }`}
                     >
@@ -318,7 +320,7 @@ export const StandardizeExercisesContent: React.FC = () => {
               {selectedExercises.map((ex) => (
                 <div key={ex.id} className="flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                  <span className="flex-1 text-xs text-white capitalize truncate">
+                  <span className="flex-1 text-xs text-white first-letter:uppercase truncate">
                     {ex.name}
                   </span>
                   <span className="text-[10px] text-slate-600 shrink-0">

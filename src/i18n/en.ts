@@ -617,20 +617,13 @@ export const en: Partial<Record<MessageKey, string>> = {
     "Calendar updated: {updated} events reformatted",
   "settings.reset.reformattedFailed":
     "Calendar updated: {updated} events reformatted, {failed} failed",
-  "settings.reset.body":
-    "Deletes <b>all</b> workouts, sets, exercises, muscle groups and health data. Your account and the Google Calendar connection are kept.",
 
   // Settings: data reset
-  "settings.reset.done": "Database cleared. Sync the calendar to re-import.",
   "settings.reset.reformatTitle": "Reformat Google Calendar",
   "settings.reset.reformatBody":
     "Applies DB migrations and rewrites the description of every calendar event in the current format.",
   "settings.reset.reformatting": "Reformatting...",
   "settings.reset.reformat": "Reformat calendar",
-  "settings.reset.cleaning": "Clearing...",
-  "settings.reset.clearTitle": "Clear database",
-  "settings.reset.confirm": "Confirm? This action cannot be undone.",
-  "settings.reset.clearError": "Could not clear the database",
   "settings.reset.reformatError": "Could not reformat the calendar",
 
   // Common
@@ -738,7 +731,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "admin.tab.library": "Library",
   "admin.tab.standardize": "Standardize",
   "admin.tab.requests": "Requests",
-  "admin.tab.data": "Database",
+  "admin.tab.data": "Data",
   "admin.tab.feedback": "Feedback",
 
   // Admin panel
@@ -853,4 +846,26 @@ export const en: Partial<Record<MessageKey, string>> = {
   "standardize.title": "Standardize exercises",
   "standardize.subtitle":
     "Select equivalent exercises and merge them under one canonical name",
+
+  // Exercise search
+  "exercises.search.placeholder": "Search an exercise by name…",
+  "exercises.search.label": "Search exercise",
+  "exercises.search.clear": "Clear search",
+  "exercises.search.muscleFilter": "Filter by muscle",
+  "exercises.search.error": "Could not search the catalog",
+  "exercises.search.empty": "No exercise matches your search",
+  "exercises.search.count": "{shown} of {total}",
+  "exercises.search.more": "Show more",
+  "exercises.search.alias": "also “{name}”",
+  "exercises.search.add": "Add exercise",
+  "exercises.search.library": "Exercise library",
+  "exercises.search.libraryHint": "Search the whole catalog, in any language",
+
+  // Admin catalog
+  "admin.catalog.hint":
+    "Read-only catalog. New exercises come in through requests; duplicates are merged from “Standardize” and “Pending”.",
+
+  // Exercises page
+  "exercises.other": "Other",
+  "exercises.search.toggle": "Search the library",
 };

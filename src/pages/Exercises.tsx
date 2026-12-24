@@ -1,7 +1,7 @@
-import React, { useMemo } from "react";
-import { Dumbbell, Trophy } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { Dumbbell, Search, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
-import type { Exercise } from "../services/exercise";
+import { displayName, type Exercise } from "../services/exercise";
 import { SkeletonBlock } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 import { useExerciseModal } from "../context/ExerciseModalContext";
@@ -9,11 +9,15 @@ import { useExerciseData } from "../components/exercises/hooks/useExerciseData";
 import FilterButton from "../components/exercises/FilterButton";
 import RequestExerciseCTA from "../components/exercises/RequestExerciseCTA";
 import { measurementLabel } from "../constants/measurements";
+import ExerciseSearch from "../components/exercises/ExerciseSearch";
+import { useMuscleLabels } from "../components/exercises/hooks/useMuscleLabels";
 import { useT } from "../i18n/I18nContext";
 
 const Exercises: React.FC = () => {
   const { t } = useT();
   const { openExerciseModal } = useExerciseModal();
+  const [searching, setSearching] = useState(false);
+  const muscleLabels = useMuscleLabels();
   const {
     exercises,
     prsMap,
@@ -50,7 +54,7 @@ const Exercises: React.FC = () => {
       const key = ex.muscle?.id ?? "other";
       if (!g[key]) {
         g[key] = {
-          muscle: ex.muscle ?? { id: "other", name: "Otros" },
+          muscle: ex.muscle ?? { id: "other", name: t("exercises.other") },
           exercises: [],
         };
       }
@@ -70,7 +74,38 @@ const Exercises: React.FC = () => {
         <p className="text-slate-500 text-xs font-medium mt-2">
           {t("exercises.subtitle")}
         </p>
+        <button
+          type="button"
+          onClick={() => setSearching((v) => !v)}
+          aria-expanded={searching}
+          className="mt-4 flex items-center gap-2 text-[10px] font-black text-slate-400 hover:text-primary uppercase tracking-widest transition-colors"
+        >
+          <Search size={12} />
+          {t("exercises.search.toggle")}
+        </button>
       </div>
+
+      {searching && (
+        <section className="glass-card p-4 space-y-3">
+          <p className="text-[10px] text-slate-500">
+            {t("exercises.search.libraryHint")}
+          </p>
+          <ExerciseSearch
+            autoFocus
+            listClassName="max-h-96"
+            onSelect={(hit) =>
+              openExerciseModal({
+                id: hit.id,
+                name: displayName(hit),
+                muscleName: hit.muscle
+                  ? (muscleLabels[hit.muscle.id] ?? hit.muscle.name)
+                  : undefined,
+                pr: prsMap[hit.id],
+              })
+            }
+          />
+        </section>
+      )}
 
       {!loading && !error && derivedMuscles.length > 0 && (
         <div className="flex flex-wrap gap-2">
@@ -82,7 +117,7 @@ const Exercises: React.FC = () => {
           {derivedMuscles.map((m) => (
             <FilterButton
               key={m.id}
-              label={m.name}
+              label={muscleLabels[m.id] ?? m.name}
               active={selectedMuscleId === m.id}
               onClick={() => setSelectedMuscleId(m.id)}
             />
@@ -130,8 +165,8 @@ const Exercises: React.FC = () => {
                 <div className="w-8 h-8 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary border border-secondary/20">
                   <Dumbbell size={15} />
                 </div>
-                <h2 className="text-sm font-black text-white uppercase tracking-widest capitalize">
-                  {muscle.name}
+                <h2 className="text-sm font-black text-white uppercase tracking-widest first-letter:uppercase">
+                  {muscleLabels[muscle.id] ?? muscle.name}
                 </h2>
                 <div className="flex-1 h-px bg-white/5" />
                 <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-wider">
@@ -158,8 +193,10 @@ const Exercises: React.FC = () => {
                         onClick={() =>
                           openExerciseModal({
                             id: ex.id,
-                            name: ex.name,
-                            muscleName: ex.muscle?.name,
+                            name: displayName(ex),
+                            muscleName: ex.muscle
+                              ? (muscleLabels[ex.muscle.id] ?? ex.muscle.name)
+                              : undefined,
                             pr,
                           })
                         }
@@ -169,8 +206,8 @@ const Exercises: React.FC = () => {
                           <Dumbbell size={14} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-bold text-white capitalize leading-tight truncate">
-                            {ex.name}
+                          <p className="text-sm font-bold text-white first-letter:uppercase leading-tight truncate">
+                            {displayName(ex)}
                           </p>
                           {pr ? (
                             <div className="flex items-center gap-1 mt-0.5">

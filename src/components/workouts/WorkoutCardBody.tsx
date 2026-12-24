@@ -27,7 +27,7 @@ const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
       {exercises.map((ex) => (
         <span
           key={ex.name}
-          className="px-2 py-1 rounded-lg bg-white/[0.04] border border-white/8 text-[10px] text-slate-500 capitalize"
+          className="px-2 py-1 rounded-lg bg-white/[0.04] border border-white/8 text-[10px] text-slate-500 first-letter:uppercase inline-block"
         >
           {ex.name}
           {ex.sets > 1 && (

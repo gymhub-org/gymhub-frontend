@@ -19,7 +19,7 @@ import { useExerciseModal } from "../../context/ExerciseModalContext";
 import { useT } from "../../i18n/I18nContext";
 
 export const MuscleLabel: React.FC<{ name: string }> = ({ name }) => (
-  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1 capitalize">
+  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1 first-letter:uppercase">
     {name}
   </p>
 );
@@ -201,7 +201,7 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
           <Zap size={18} className="text-accent" />
         </div>
         <div>
-          <p className="text-lg font-black text-white capitalize">
+          <p className="text-lg font-black text-white first-letter:uppercase">
             {f.activity_name}
           </p>
           <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">

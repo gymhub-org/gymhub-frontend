@@ -4,16 +4,61 @@ import type { TrackingType } from "../utils/setModel";
 export interface Muscle {
   id: string;
   name: string;
+  /** Stable English identifier; never shown. */
+  slug?: string | null;
+  /** Name in the user's language; fall back to `name` when absent. */
+  display_name?: string | null;
 }
 
 export interface Exercise {
   id: string;
   name: string;
+  slug?: string | null;
+  /** Name in the user's language; fall back to `name` when absent. */
+  display_name?: string | null;
   muscle_id: string;
   muscle?: Muscle;
   /** Which inputs a set of this exercise needs; absent until the API exposes it. */
   tracking_type?: TrackingType | null;
 }
+
+/** One result of the catalog search. */
+export interface ExerciseSearchHit extends Exercise {
+  status?: "active" | "pending" | null;
+  equipment?: string | null;
+  /** The name or alias that matched, when it is not the displayed name. */
+  matched_name?: string | null;
+}
+
+export interface ExerciseSearchPage {
+  items: ExerciseSearchHit[];
+  /** All matches, not only this page. */
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface ExerciseSearchParams {
+  q?: string;
+  /** Muscle id or name. */
+  muscle?: string;
+  equipment?: string;
+  limit?: number;
+  offset?: number;
+}
+
+/** Upper-cases only the first letter: the API sends names in lowercase. */
+export const capitalizeFirst = (text: string): string =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+/**
+ * The name to show for an exercise or muscle: the localized one, else the
+ * stored one, with the first letter capitalized everywhere the same way.
+ */
+export const displayName = (item: {
+  name: string;
+  display_name?: string | null;
+}): string => capitalizeFirst(item.display_name?.trim() || item.name);
 
 /** An unknown Calendar exercise name waiting for root to approve or merge it. */
 export interface PendingExercise {
@@ -72,35 +117,30 @@ export const exerciseService = {
     const response = await api.get<Exercise[]>("/exercises", { params });
     return response.data;
   },
-  createExercise: async (name: string, muscleId: string): Promise<Exercise> => {
-    const response = await api.post<Exercise>("/exercises", {
-      name,
-      muscle_id: muscleId,
+  /** Search the whole catalog by name or alias in any language; empty browses. */
+  searchExercises: async (
+    params: ExerciseSearchParams = {},
+    signal?: AbortSignal,
+  ): Promise<ExerciseSearchPage> => {
+    const query: Record<string, string | number> = {};
+    if (params.q?.trim()) query.q = params.q.trim();
+    if (params.muscle) query.muscle = params.muscle;
+    if (params.equipment) query.equipment = params.equipment;
+    if (params.limit != null) query.limit = params.limit;
+    if (params.offset != null) query.offset = params.offset;
+    const response = await api.get<ExerciseSearchPage>("/exercises/search", {
+      params: query,
+      signal,
     });
-    return response.data;
-  },
-  createMuscle: async (name: string): Promise<Muscle> => {
-    const response = await api.post<Muscle>("/muscles", { name });
-    return response.data;
-  },
-  updateMuscle: async (muscleId: string, name: string): Promise<Muscle> => {
-    const response = await api.put<Muscle>(`/muscles/${muscleId}`, { name });
-    return response.data;
-  },
-  deleteMuscle: async (muscleId: string): Promise<void> => {
-    await api.delete(`/muscles/${muscleId}`);
-  },
-  updateExercise: async (
-    exerciseId: string,
-    name: string,
-  ): Promise<Exercise> => {
-    const response = await api.put<Exercise>(`/exercises/${exerciseId}`, {
-      name,
-    });
-    return response.data;
-  },
-  deleteExercise: async (exerciseId: string): Promise<void> => {
-    await api.delete(`/exercises/${exerciseId}`);
+    const page = response.data as Partial<ExerciseSearchPage> | undefined;
+    // Never trust the shape: a malformed answer must not crash the picker.
+    const items = Array.isArray(page?.items) ? page.items : [];
+    return {
+      items,
+      total: typeof page?.total === "number" ? page.total : items.length,
+      limit: page?.limit ?? params.limit ?? items.length,
+      offset: page?.offset ?? params.offset ?? 0,
+    };
   },
   /** One exercise with its muscles by role, info codes and instructions. */
   getExerciseDetail: async (exerciseId: string): Promise<ExerciseDetail> => {
