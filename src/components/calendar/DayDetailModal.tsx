@@ -328,7 +328,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
   onChange,
 }) => {
   const { t } = useT();
-  const muscleGroups = groupWorkoutSets(workout.exercise_sets);
+  const muscleGroups = groupWorkoutSets(workout.exercise_sets, t);
 
   return (
     <div className="space-y-6">

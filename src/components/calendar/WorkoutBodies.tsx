@@ -252,8 +252,12 @@ export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
   const { t } = useT();
   const f = workout.health_data;
   const muscleGroups = useMemo(
-    () => groupWorkoutSets(workout.exercise_sets.filter((s) => s.is_completed)),
-    [workout.exercise_sets],
+    () =>
+      groupWorkoutSets(
+        workout.exercise_sets.filter((s) => s.is_completed),
+        t,
+      ),
+    [workout.exercise_sets, t],
   );
   return (
     <div className="space-y-5">
@@ -283,8 +287,8 @@ export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
 export const FutureBody: React.FC<{ workout: Workout }> = ({ workout }) => {
   const { t } = useT();
   const muscleGroups = useMemo(
-    () => groupWorkoutSets(workout.exercise_sets),
-    [workout.exercise_sets],
+    () => groupWorkoutSets(workout.exercise_sets, t),
+    [workout.exercise_sets, t],
   );
   return (
     <div className="space-y-4">

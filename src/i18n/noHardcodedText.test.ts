@@ -159,6 +159,27 @@ export function scan(rel: string, text: string): Finding[] {
       return false;
     return true;
   };
+  /**
+   * A capitalized phrase used as a value that ends up on screen (a ternary
+   * branch, a `??` / `||` fallback, a returned value): `x ?? "Sin grupo"`.
+   * Lower-case words are usually codes and keys, so they are not flagged.
+   */
+  const isProseValue = (n: ts.Node): boolean => {
+    const text = (n as ts.StringLiteralLike).text.trim();
+    if (!/^[A-ZÁÉÍÓÚÑ][\p{L}]+(?: [\p{L}]+)*$/u.test(text)) return false;
+    const p = n.parent;
+    if (!p) return false;
+    if (ts.isConditionalExpression(p)) return p.condition !== n;
+    if (ts.isBinaryExpression(p))
+      return (
+        p.right === n &&
+        [
+          ts.SyntaxKind.QuestionQuestionToken,
+          ts.SyntaxKind.BarBarToken,
+        ].includes(p.operatorToken.kind)
+      );
+    return ts.isReturnStatement(p);
+  };
   const seen = new Set<number>();
   const literalsIn = (
     node: ts.Node,
@@ -216,7 +237,16 @@ export function scan(rel: string, text: string): Finding[] {
       TEXT_CALL.test(node.expression.getText().split(".").pop() ?? "") &&
       node.arguments[0]
     ) {
-      literalsIn(node.arguments[0], (n, t) => report(n, t));
+      // A text-showing call (`addToast("…")`): even a bare literal argument is
+      // user-visible, unlike an argument of any other call.
+      const arg = node.arguments[0];
+      // `setStatus("loading")` passes a state code, not prose: prose starts with a
+      // capital or has several words.
+      if (ts.isStringLiteralLike(arg)) {
+        if (/^[A-ZÁÉÍÓÚÑ¿¡]|\s/.test(arg.text.trim())) report(arg, arg.text);
+      } else literalsIn(arg, (n, t) => report(n, t));
+    } else if (ts.isStringLiteralLike(node) && isProseValue(node)) {
+      report(node, node.text);
     }
     ts.forEachChild(node, visit);
   };
@@ -275,5 +305,33 @@ describe("no hard-coded user-visible text", () => {
       )
       .map(([rel]) => rel);
     expect(offenders).toEqual([]);
+  });
+
+  describe("scan rules", () => {
+    const texts = (code: string) => scan("x.tsx", code).map((f) => f.text);
+
+    it("catches a bare literal passed to a text-showing call", () => {
+      expect(texts('addToast("Horario actualizado", "success");')).toEqual([
+        "Horario actualizado",
+      ]);
+      expect(texts('addToast(t("a.b"), "success");')).toEqual([]);
+    });
+
+    it("does not flag state codes passed to the same kind of call", () => {
+      expect(texts('setStatus("loading");')).toEqual([]);
+    });
+
+    it("catches a capitalized fallback phrase used as a value", () => {
+      expect(texts('const g = muscle ?? "Sin grupo";')).toEqual(["Sin grupo"]);
+      expect(texts('const g = ok ? "Otro" : name;')).toEqual(["Otro"]);
+      expect(texts('const g = () => { return "Sin datos"; };')).toEqual([
+        "Sin datos",
+      ]);
+    });
+
+    it("ignores lower-case codes and comparisons", () => {
+      expect(texts('const g = kind ?? "primary";')).toEqual([]);
+      expect(texts('if (kind === "Cardio") run();')).toEqual([]);
+    });
   });
 });
