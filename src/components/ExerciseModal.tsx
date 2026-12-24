@@ -39,7 +39,7 @@ const ExerciseModal: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/75 z-50 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 z-[110] backdrop-blur-sm"
             onClick={closeModal}
           />
 
@@ -50,7 +50,7 @@ const ExerciseModal: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 pointer-events-none"
+            className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center sm:p-4 pointer-events-none"
           >
             <div
               className="glass-card w-full sm:max-w-4xl max-h-[90vh] overflow-y-auto rounded-b-none sm:rounded-2xl pointer-events-auto"
