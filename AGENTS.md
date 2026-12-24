@@ -129,6 +129,8 @@ Keep PRs small and focused.
 | `docs/architecture.md` | Pages, components, services |
 | `docs/environment.md` | Environment variables |
 | `docs/UI/` | UI/UX principles — consult before building any interface component |
+| `docs/UI/anti-slop-principles.md` | Binding UI rules (cards, headings, tokens, effects); every UI PR must follow them |
+| `docs/UI/screen-audit-2026-12-24.md` | Per-screen slop audit and the order of the redesign PRs |
 | `docs/new-implementations/` | Specs for pending frontend refactors |
 | [Roadmap](https://github.com/gymhub-org/.github/blob/main/docs/roadmap.md) | Status, phases, decisions log (org-wide) |
 | [TODO](https://github.com/gymhub-org/.github/blob/main/docs/TODO.md) | Pending work by area (org-wide) |
