@@ -12,7 +12,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 
 ## Source (`src/`)
 
-- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; a Google Calendar is optional and is connected from Settings, including creating a new one via `components/settings/CreateCalendarForm.tsx`). `ProtectedRoute` and `AppRoutes` are exported for tests. `CALENDAR_CACHE_KEY` constant exported here.
+- **`App.tsx`** — React Router setup with `ProtectedRoute` (redirects to `/login` if unauthenticated; a Google Calendar is optional and is connected from Settings, including creating a new one via `components/settings/CreateCalendarForm.tsx`). `ProtectedRoute` and `AppRoutes` are exported for tests. Every page except `Login` is `React.lazy` (one chunk per route); a `Suspense` fallback (`common.loading`) sits inside `Layout` so the shell stays mounted while a chunk downloads. `CALENDAR_CACHE_KEY` constant exported here.
 - **`config.ts`** — Single source of runtime configuration (`config.apiUrl`, `config.aiUrl`, `config.googleClientId`). Reads `window.__ENV__` first, falls back to `import.meta.env.VITE_*`. Never read `import.meta.env` anywhere else.
 - **`context/AuthContext.tsx`** — Auth state: JWT in `localStorage`, `useAuth()` hook.
 - **`context/ToastContext.tsx`** — Global toast notifications with optional per-toast duration, `useToast()` hook.
