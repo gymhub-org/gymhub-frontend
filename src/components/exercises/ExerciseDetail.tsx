@@ -17,13 +17,8 @@ import {
   type ExerciseDetailMuscle,
   type ExerciseInfo,
 } from "../../services/exercise";
-import {
-  DETAIL_TEXT,
-  infoRows,
-  muscleLabel,
-  trackingTypeLabel,
-} from "./exerciseInfoLabels";
-import type { FigureText } from "../muscle/MuscleFigure";
+import { infoRows, muscleLabel, trackingTypeLabel } from "./exerciseInfoLabels";
+import { useT } from "../../i18n/I18nContext";
 
 type State =
   | { kind: "loading" }
@@ -38,18 +33,6 @@ const INFO_ICONS: Record<keyof ExerciseInfo, LucideIcon> = {
   mechanic: Layers,
   force: MoveRight,
   category: Tag,
-};
-
-const muscleName = (m: ExerciseDetailMuscle) =>
-  muscleLabel(m.slug, m.display_name);
-
-const FIGURE_TEXT: FigureText = {
-  primary: "Principal",
-  secondary: "Secundario",
-  front: "Frente",
-  back: "Espalda",
-  viewGroup: "Vista de la figura",
-  none: "Sin músculos",
 };
 
 /** Same layout as the loaded view, so nothing jumps when data arrives. */
@@ -85,6 +68,9 @@ const DetailSkeleton: React.FC = () => (
 const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
   exerciseId,
 }) => {
+  const { t } = useT();
+  const muscleName = (m: ExerciseDetailMuscle) =>
+    muscleLabel(t, m.slug, m.display_name);
   const [state, setState] = useState<State>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
 
@@ -115,12 +101,14 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
     return (
       <div role="alert" className={`${CARD} flex items-center gap-3 px-4 py-3`}>
         <AlertCircle size={16} className="text-red-500/60 shrink-0" />
-        <p className="text-xs text-slate-500">{DETAIL_TEXT.loadError}</p>
+        <p className="text-xs text-slate-500">
+          {t("exercise.detail.loadError")}
+        </p>
         <button
           onClick={() => setAttempt((n) => n + 1)}
           className="ml-auto text-xs text-primary hover:underline font-semibold"
         >
-          {DETAIL_TEXT.retry}
+          {t("common.retry")}
         </button>
       </div>
     );
@@ -132,11 +120,13 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
   const labels = Object.fromEntries(
     detail.muscles.map((m) => [m.slug, muscleName(m)]),
   );
-  const rows = infoRows(detail.info);
+  const rows = infoRows(t, detail.info);
   const hasSteps = detail.instructions.length > 0;
   const hasSide = rows.length > 0 || hasSteps;
   const emptyLine = (
-    <p className="text-xs text-slate-500">{DETAIL_TEXT.noInstructions}</p>
+    <p className="text-xs text-slate-500">
+      {t("exercise.detail.noInstructions")}
+    </p>
   );
 
   return (
@@ -164,7 +154,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
           {detail.tracking_type && (
             <span className="ml-auto flex items-center gap-1 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
               <Timer size={11} />
-              {trackingTypeLabel(detail.tracking_type)}
+              {trackingTypeLabel(t, detail.tracking_type)}
             </span>
           )}
         </div>
@@ -181,7 +171,6 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
           <div className={`${CARD} p-3 flex justify-center w-fit mx-auto`}>
             <MuscleFigure
               size="sm"
-              text={FIGURE_TEXT}
               primary={primary.map((m) => m.slug)}
               secondary={secondary.map((m) => m.slug)}
               labels={labels}
@@ -218,7 +207,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             {hasSteps ? (
               <section>
                 <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
-                  {DETAIL_TEXT.instructions}
+                  {t("exercise.detail.instructions")}
                 </h4>
                 <ol className="space-y-2.5">
                   {detail.instructions.map((step, i) => (

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import ExerciseDetailView from "./ExerciseDetail";
 import { PRIMARY_STYLE, SECONDARY_STYLE } from "../muscle/muscleFigureMap";
+import { StaticI18nProvider } from "../../i18n/I18nContext";
 import { installFakeHttp, type RecordedRequest } from "../../test/fakeHttp";
 
 let restore = () => {};
@@ -186,5 +187,24 @@ describe("ExerciseDetail", () => {
     expect(
       screen.queryByText("No se pudo cargar el detalle del ejercicio"),
     ).toBeNull();
+  });
+
+  it("renders in English when the locale is English", async () => {
+    const http = installFakeHttp((() => ({
+      status: 200,
+      data: full,
+    })) as never);
+    restore = http.restore;
+    render(
+      <StaticI18nProvider locale="en">
+        <ExerciseDetailView exerciseId="e1" />
+      </StaticI18nProvider>,
+    );
+    await screen.findByText("Instructions");
+    expect(screen.getByText("Intermediate")).toBeTruthy();
+    expect(screen.getByText("Weight × reps")).toBeTruthy();
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe(
+      "Primary: Pecho. Secondary: Tríceps, Hombros.",
+    );
   });
 });

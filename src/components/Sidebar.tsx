@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
+import { useT } from "../i18n/I18nContext";
+import type { MessageKey } from "../i18n";
 import { safeImageUrl } from "../utils/url";
 
 interface SidebarProps {
@@ -18,16 +20,17 @@ interface SidebarProps {
   onClose: () => void;
 }
 
-const navItems = [
-  { to: "/", icon: <BarChart2 size={18} />, label: "Análisis" },
-  { to: "/calendar", icon: <CalendarIcon size={18} />, label: "Calendario" },
-  { to: "/workouts", icon: <History size={18} />, label: "Historial" },
-  { to: "/ejercicios", icon: <Dumbbell size={18} />, label: "Ejercicios" },
-  { to: "/salud", icon: <Heart size={18} />, label: "Salud" },
+const navItems: { to: string; icon: React.ReactNode; label: MessageKey }[] = [
+  { to: "/", icon: <BarChart2 size={18} />, label: "nav.analytics" },
+  { to: "/calendar", icon: <CalendarIcon size={18} />, label: "nav.calendar" },
+  { to: "/workouts", icon: <History size={18} />, label: "nav.history" },
+  { to: "/ejercicios", icon: <Dumbbell size={18} />, label: "nav.exercises" },
+  { to: "/salud", icon: <Heart size={18} />, label: "nav.health" },
 ];
 
 const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const { user } = useAuth();
+  const { t } = useT();
 
   return (
     <div
@@ -93,7 +96,7 @@ const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                 >
                   {item.icon}
                 </div>
-                <span className="tracking-tight">{item.label}</span>
+                <span className="tracking-tight">{t(item.label)}</span>
                 {isActive && (
                   <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary" />
                 )}

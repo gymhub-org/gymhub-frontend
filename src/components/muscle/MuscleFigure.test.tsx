@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render as rtlRender, screen } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { StaticI18nProvider } from "../../i18n/I18nContext";
 import MuscleFigure from "./MuscleFigure";
 import {
   FIGURE_MUSCLES,
@@ -8,6 +10,10 @@ import {
   SECONDARY_STYLE,
   buildFigureData,
 } from "./muscleFigureMap";
+
+// The figure texts are asserted in English.
+const render = (ui: ReactElement) =>
+  rtlRender(<StaticI18nProvider locale="en">{ui}</StaticI18nProvider>);
 
 describe("buildFigureData", () => {
   it.each(FIGURE_MUSCLES)("%s maps to its library slugs as primary", (m) => {
