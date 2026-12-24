@@ -13,7 +13,7 @@ const FilterButton: React.FC<FilterButtonProps> = ({
 }) => (
   <button
     onClick={onClick}
-    className={`px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest border transition-all capitalize ${
+    className={`px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest border transition-all first-letter:uppercase ${
       active
         ? "bg-primary/15 border-primary/40 text-primary"
         : "bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-300"

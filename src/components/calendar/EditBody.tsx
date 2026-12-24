@@ -1,7 +1,11 @@
 import React, { useMemo, useState } from "react";
 import { X, Check, Plus } from "lucide-react";
 import ExerciseSearch from "../exercises/ExerciseSearch";
-import { displayName, type ExerciseSearchHit } from "../../services/exercise";
+import {
+  capitalizeFirst,
+  displayName,
+  type ExerciseSearchHit,
+} from "../../services/exercise";
 import type { DraftSet } from "./types";
 import {
   FIELDS_BY_TYPE,
@@ -134,8 +138,8 @@ const EditBody: React.FC<{
                   key={exId}
                   className="bg-white/[0.02] border border-white/5 rounded-xl overflow-hidden"
                 >
-                  <p className="text-xs font-black text-white capitalize px-3 pt-2.5 pb-1">
-                    {exName}
+                  <p className="text-xs font-black text-white first-letter:uppercase px-3 pt-2.5 pb-1">
+                    {capitalizeFirst(exName)}
                   </p>
                   <div className="px-2 pb-2 space-y-1">
                     {globalIndices.map((gIdx) => (

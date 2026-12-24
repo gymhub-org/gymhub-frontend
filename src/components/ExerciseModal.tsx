@@ -62,11 +62,11 @@ const ExerciseModal: React.FC = () => {
                   <Dumbbell size={14} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-black text-white capitalize tracking-tight truncate">
+                  <p className="text-sm font-black text-white first-letter:uppercase tracking-tight truncate">
                     {modalInfo.name}
                   </p>
                   {modalInfo.muscleName && (
-                    <p className="text-[10px] text-slate-500 capitalize mt-0.5">
+                    <p className="text-[10px] text-slate-500 first-letter:uppercase mt-0.5">
                       {modalInfo.muscleName}
                     </p>
                   )}

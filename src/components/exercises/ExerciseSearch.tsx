@@ -215,11 +215,13 @@ const ResultRow: React.FC<{
       onClick={() => onSelect(hit)}
       className="w-full text-left px-3 py-2 rounded-xl bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-white/5 transition-all"
     >
-      <span className="block text-sm font-bold text-white capitalize">
+      <span className="block text-sm font-bold text-white first-letter:uppercase">
         {name}
       </span>
       <span className="flex flex-wrap gap-x-2 text-[10px] text-slate-500">
-        {muscle && <span className="capitalize">{muscle}</span>}
+        {muscle && (
+          <span className="first-letter:uppercase inline-block">{muscle}</span>
+        )}
         {hit.equipment && (
           <span>{infoValueLabel(t, "equipment", hit.equipment)}</span>
         )}

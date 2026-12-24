@@ -47,11 +47,18 @@ export interface ExerciseSearchParams {
   offset?: number;
 }
 
-/** The name to show for an exercise or muscle: the localized one, else the stored one. */
+/** Upper-cases only the first letter: the API sends names in lowercase. */
+export const capitalizeFirst = (text: string): string =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+/**
+ * The name to show for an exercise or muscle: the localized one, else the
+ * stored one, with the first letter capitalized everywhere the same way.
+ */
 export const displayName = (item: {
   name: string;
   display_name?: string | null;
-}): string => item.display_name?.trim() || item.name;
+}): string => capitalizeFirst(item.display_name?.trim() || item.name);
 
 /** An unknown Calendar exercise name waiting for root to approve or merge it. */
 export interface PendingExercise {

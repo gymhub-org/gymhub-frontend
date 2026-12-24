@@ -165,7 +165,7 @@ const Exercises: React.FC = () => {
                 <div className="w-8 h-8 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary border border-secondary/20">
                   <Dumbbell size={15} />
                 </div>
-                <h2 className="text-sm font-black text-white uppercase tracking-widest capitalize">
+                <h2 className="text-sm font-black text-white uppercase tracking-widest first-letter:uppercase">
                   {muscleLabels[muscle.id] ?? muscle.name}
                 </h2>
                 <div className="flex-1 h-px bg-white/5" />
@@ -206,7 +206,7 @@ const Exercises: React.FC = () => {
                           <Dumbbell size={14} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-bold text-white capitalize leading-tight truncate">
+                          <p className="text-sm font-bold text-white first-letter:uppercase leading-tight truncate">
                             {displayName(ex)}
                           </p>
                           {pr ? (
