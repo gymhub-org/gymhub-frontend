@@ -4,6 +4,7 @@ import ErrorState from "../ui/ErrorState";
 import { useToast } from "../../context/ToastContext";
 import { useT } from "../../i18n/I18nContext";
 import {
+  displayName,
   exerciseService,
   type Exercise,
   type PendingExercise,
@@ -84,7 +85,7 @@ const MergeForm: React.FC<{
         </option>
         {targets.map((t) => (
           <option key={t.id} value={t.name} className="bg-surface">
-            {t.name}
+            {displayName(t)}
           </option>
         ))}
       </select>
