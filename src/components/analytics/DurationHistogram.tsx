@@ -12,7 +12,7 @@ import {
   Cell,
   LabelList,
 } from "recharts";
-import { Timer } from "lucide-react";
+import ChartHeader from "./ChartHeader";
 import { motion } from "framer-motion";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { SessionDuration } from "../../services/analytics";
@@ -58,29 +58,14 @@ const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
       transition={{ delay: 0.05 }}
       className="glass-card p-6 md:p-8"
     >
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400 border border-emerald-500/20">
-          <Timer size={22} />
-        </div>
-        <div>
-          <h3 className="font-bold text-white text-lg tracking-tight">
-            {t("analytics.duration.title")}
-          </h3>
-          <p className="text-xs font-bold text-slate-500 tracking-wide mt-0.5">
-            {t("analytics.duration.subtitle")}
-          </p>
-        </div>
-        {total > 0 && (
-          <div className="ml-auto text-right shrink-0">
-            <p className="text-xs font-bold text-slate-500 tracking-wide">
-              {t("analytics.duration.sessions")}
-            </p>
-            <p className="text-2xl font-bold text-white tabular-nums">
-              {total}
-            </p>
-          </div>
-        )}
-      </div>
+      <ChartHeader
+        title={t("analytics.duration.title")}
+        stat={
+          total > 0
+            ? { label: t("analytics.duration.sessions"), value: total }
+            : undefined
+        }
+      />
 
       <Reveal loading={loading}>
         {loading ? (

@@ -7,7 +7,7 @@ export const CHART_TOOLTIP_CONFIG = {
     boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
   },
   labelStyle: { color: "#94a3b8", fontSize: 11 },
-  itemStyle: { fontWeight: "700", fontSize: "13px" },
+  itemStyle: { fontWeight: "700", fontSize: "13px", color: "#e2e8f0" },
 };
 
 export const AXIS_TICK_STYLE = {

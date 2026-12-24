@@ -1,82 +1,66 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { parseISO } from "date-fns";
 import { analyticsService } from "../../../services/analytics";
-import { Exercise } from "../../../services/exercise";
 import { useT } from "../../../i18n/I18nContext";
 
-interface WeightDataPoint {
+export interface WeightDataPoint {
   date: string;
   value: number;
   formattedDate: string;
 }
 
 interface UseWeightProgressResult {
-  selectedExercise: string;
-  setSelectedExercise: (id: string) => void;
   weightData: WeightDataPoint[];
-  loadingWeights: boolean;
-  weightError: boolean;
-  setWeightError: (v: boolean) => void;
-  days: string;
-  setDays: (d: string) => void;
+  loading: boolean;
+  error: boolean;
+  retry: () => void;
 }
 
+/** Best value per day of one exercise over the period; idle without an exercise. */
 export function useWeightProgress(
-  exercises: Exercise[],
+  exerciseId: string | null,
+  days: string,
 ): UseWeightProgressResult {
-  const [selectedExercise, setSelectedExercise] = useState("");
   const { date: formatDate } = useT();
-  const [rawWeights, setRawWeights] = useState<
-    Omit<WeightDataPoint, "formattedDate">[]
-  >([]);
+  const [raw, setRaw] = useState<Omit<WeightDataPoint, "formattedDate">[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   const weightData = useMemo<WeightDataPoint[]>(
     () =>
-      rawWeights.map((d) => ({
+      raw.map((d) => ({
         ...d,
         formattedDate: formatDate(parseISO(d.date), "dd MMM"),
       })),
-    [rawWeights, formatDate],
+    [raw, formatDate],
   );
-  const [loadingWeights, setLoadingWeights] = useState(false);
-  const [weightError, setWeightError] = useState(false);
-  const [days, setDays] = useState("30");
 
   useEffect(() => {
-    if (exercises.length > 0 && !selectedExercise) {
-      setSelectedExercise(exercises[0].id);
+    if (!exerciseId) {
+      setRaw([]);
+      return;
     }
-  }, [exercises]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    if (!selectedExercise) return;
     let cancelled = false;
-    setLoadingWeights(true);
-    setRawWeights([]);
-    setWeightError(false);
+    setLoading(true);
+    setRaw([]);
+    setError(false);
     analyticsService
-      .getWeightProgress(selectedExercise, Number(days))
+      .getWeightProgress(exerciseId, Number(days))
       .then((res) => {
-        if (!cancelled) setRawWeights(res);
+        if (!cancelled) setRaw(res);
       })
       .catch(() => {
-        if (!cancelled) setWeightError(true);
+        if (!cancelled) setError(true);
       })
       .finally(() => {
-        if (!cancelled) setLoadingWeights(false);
+        if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;
     };
-  }, [selectedExercise, days]);
+  }, [exerciseId, days, attempt]);
 
-  return {
-    selectedExercise,
-    setSelectedExercise,
-    weightData,
-    loadingWeights,
-    weightError,
-    setWeightError,
-    days,
-    setDays,
-  };
+  const retry = useCallback(() => setAttempt((a) => a + 1), []);
+  return { weightData, loading, error, retry };
 }

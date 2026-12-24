@@ -98,7 +98,7 @@ describe("useAnalyticsData per-section loading", () => {
     http.restore();
   });
 
-  it("changing the period reloads the charts but not the dropdown", async () => {
+  it("changing the period reloads the charts and the picker options with the period", async () => {
     const http = installFakeHttp((req) => ({
       status: 200,
       data: req.url === "/analytics/summary" ? {} : [],
@@ -114,7 +114,11 @@ describe("useAnalyticsData per-section loading", () => {
 
     rerender({ days: "90" });
     await waitFor(() => expect(result.current.loading).toBe(false));
-    expect(liftCalls()).toBe(1);
+    expect(liftCalls()).toBe(2);
+    const periods = http.requests
+      .filter((r) => r.url === "/analytics/max-lifts")
+      .map((r) => r.params?.days);
+    expect(periods).toEqual([30, 90]);
     expect(
       http.requests.filter((r) => r.url === "/analytics/summary"),
     ).toHaveLength(2);

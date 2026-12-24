@@ -109,9 +109,9 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
   const byPeriod = [days, reloadKey, locale] as const;
 
   const lifts = useSection(
-    () => analyticsService.getMaxLifts(),
+    () => analyticsService.getMaxLifts(days),
     [] as MaxLift[],
-    [reloadKey, locale],
+    byPeriod,
   );
   const summary = useSection(
     () => analyticsService.getSummary(days),

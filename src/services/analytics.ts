@@ -102,8 +102,11 @@ export const analyticsService = {
     );
     return response.data;
   },
-  getMaxLifts: async (): Promise<MaxLift[]> => {
-    const response = await api.get<MaxLift[]>("/analytics/max-lifts");
+  /** With `days`, only the exercises trained in that period (the pickers' options). */
+  getMaxLifts: async (days?: number): Promise<MaxLift[]> => {
+    const response = await api.get<MaxLift[]>("/analytics/max-lifts", {
+      params: days ? { days } : undefined,
+    });
     return response.data;
   },
   getExerciseHistory: async (exerciseId: string): Promise<any[]> => {
