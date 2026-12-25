@@ -7,7 +7,11 @@ import Calendar from "./Calendar";
 
 vi.mock("../context/ToastContext", () => ({ useToast: vi.fn() }));
 vi.mock("../services/workout", () => ({
-  workoutService: { getWorkouts: vi.fn(), updateWorkout: vi.fn() },
+  workoutService: {
+    getWorkouts: vi.fn(),
+    updateWorkout: vi.fn(),
+    updateWorkoutTimes: vi.fn(),
+  },
 }));
 vi.mock("../features/calendar/hooks/useCalendarModals", () => ({
   useCalendarModals: () => ({
@@ -67,7 +71,9 @@ describe("Calendar time save", () => {
   });
 
   it("shows an error and keeps the time editor open when the save fails", async () => {
-    vi.mocked(workoutService.updateWorkout).mockRejectedValue(new Error("500"));
+    vi.mocked(workoutService.updateWorkoutTimes).mockRejectedValue(
+      new Error("500"),
+    );
 
     await saveTime("2999-01-01T11:00:00");
 
@@ -89,7 +95,24 @@ describe("Calendar time save", () => {
         "error",
       ),
     );
-    expect(workoutService.updateWorkout).not.toHaveBeenCalled();
+    expect(workoutService.updateWorkoutTimes).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: /Guardar hora/ })).not.toBeNull();
+  });
+
+  it("sends only the new times, without re-sending the sets", async () => {
+    vi.mocked(workoutService.updateWorkoutTimes).mockResolvedValue(
+      planned("2999-01-01T11:00:00"),
+    );
+
+    await saveTime("2999-01-01T11:00:00");
+
+    await waitFor(() =>
+      expect(addToast).toHaveBeenCalledWith("Horario actualizado", "success"),
+    );
+    expect(workoutService.updateWorkoutTimes).toHaveBeenCalledWith("w1", {
+      start_time: expect.stringMatching(/T\d{2}:00:00$/),
+      end_time: expect.stringMatching(/T\d{2}:00:00$/),
+    });
+    expect(workoutService.updateWorkout).not.toHaveBeenCalled();
   });
 });

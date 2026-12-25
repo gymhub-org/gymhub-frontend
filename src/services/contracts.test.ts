@@ -665,6 +665,18 @@ describe("workoutService contract", () => {
       url: "/workouts/w1",
       body: workoutCreate,
     });
+    const times = {
+      start_time: workoutCreate.start_time,
+      end_time: workoutCreate.end_time,
+    };
+    r = await run(workout, () =>
+      workoutService.updateWorkoutTimes("w1", times),
+    );
+    expect(sent(r.req)).toMatchObject({
+      method: "patch",
+      url: "/workouts/w1",
+      body: times,
+    });
     r = await run({ message: "deleted" }, () =>
       workoutService.deleteWorkout("w1"),
     );

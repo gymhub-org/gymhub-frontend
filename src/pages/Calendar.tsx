@@ -12,7 +12,6 @@ import DayDetailModal from "../features/calendar/components/DayDetailModal";
 import CardioUploadModal from "../features/calendar/components/CardioUploadModal";
 import { useCalendarSync } from "../features/calendar/api/useCalendarSync";
 import { useCalendarWorkouts } from "../features/calendar/api/useCalendarWorkouts";
-import { payloadFromStoredSet } from "../utils/setModel";
 import { useWorkoutEdit } from "../features/calendar/api/useWorkoutEdit";
 import { useCalendarModals } from "../features/calendar/hooks/useCalendarModals";
 import {
@@ -99,8 +98,6 @@ const Calendar: React.FC = () => {
     startTime: string,
     endTime: string,
   ) => {
-    const workout = workouts.find((w) => w.id === workoutId);
-    if (!workout) return;
     // Both are UTC ISO strings in the same format, so they compare as text.
     // Throwing tells the time editor to stay open.
     if (endTime <= startTime) {
@@ -108,11 +105,9 @@ const Calendar: React.FC = () => {
       throw new RangeError();
     }
     try {
-      await workoutService.updateWorkout(workoutId, {
+      await workoutService.updateWorkoutTimes(workoutId, {
         start_time: startTime,
         end_time: endTime,
-        title: workout.title,
-        exercise_sets: workout.exercise_sets.map(payloadFromStoredSet),
       });
     } catch (error) {
       addToast(t("calendar.timeUpdateError"), "error");
