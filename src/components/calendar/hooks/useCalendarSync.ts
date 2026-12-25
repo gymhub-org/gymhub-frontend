@@ -112,44 +112,18 @@ export function useCalendarSync(
       if (!mounted.current || syncSequence.current !== operationId) return;
       const primaryDiagnostic = prioritizeDiagnostics(diagnostics);
       if (primaryDiagnostic) {
-        const errMsg = syncDiagnosticMessage(primaryDiagnostic, t);
-        console.log("[Sync error]", {
-          diagnostic: primaryDiagnostic,
-          message: errMsg,
-        });
-        addToast(errMsg, "error", 10000);
+        addToast(syncDiagnosticMessage(primaryDiagnostic, t), "error", 10000);
       } else {
         // Built from the counts, in the UI language (not the backend's text).
         const displayMsg =
           healthSyncSummary(bulkResult, createResult, t) ||
           t("calendar.syncDone");
-        console.log("[Sync OK]", {
-          message: displayMsg,
-          bulk: bulkResult
-            ? {
-                outcome: bulkResult.outcome,
-                synced: bulkResult.synced,
-                not_found: bulkResult.not_found,
-                total: bulkResult.total,
-                message: bulkResult.message,
-              }
-            : null,
-          createMissing: createResult
-            ? {
-                outcome: createResult.outcome,
-                created: createResult.created,
-                message: createResult.message,
-              }
-            : null,
-        });
         addToast(displayMsg, "success");
       }
     } catch (uiError) {
       if (mounted.current && syncSequence.current === operationId) {
         const diagnostic = normalizeSyncError(uiError, correlationId);
-        const errMsg = syncDiagnosticMessage(diagnostic, t);
-        console.log("[Sync exception]", { diagnostic, message: errMsg });
-        addToast(errMsg, "error", 10000);
+        addToast(syncDiagnosticMessage(diagnostic, t), "error", 10000);
       }
     } finally {
       if (syncSequence.current === operationId) {

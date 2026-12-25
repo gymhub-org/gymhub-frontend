@@ -178,6 +178,33 @@ describe("Calendar sync orchestration", () => {
     expect(addToast).toHaveBeenCalledTimes(1);
   });
 
+  it("builds the success toast from the counts, not the backend text, and logs nothing", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.mocked(workoutService.syncHealthBulk).mockImplementation(async (id) => ({
+      synced: 2,
+      not_found: 1,
+      total: 3,
+      failed: 0,
+      outcome: "success",
+      correlation_id: id,
+      issues: [],
+      message: "BACKEND TEXT",
+    }));
+    render(<Calendar />);
+    await waitFor(() =>
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
+    );
+    fireEvent.click(screen.getByTestId("sync"));
+
+    await waitFor(() => expect(addToast).toHaveBeenCalled());
+    expect(addToast).toHaveBeenCalledWith(
+      "Sincronización de salud: 2 emparejado(s), 1 sin coincidencia.",
+      "success",
+    );
+    expect(log).not.toHaveBeenCalled();
+    log.mockRestore();
+  });
+
   it("treats partial 200 responses as stage-aware diagnostics", async () => {
     vi.mocked(workoutService.syncHealthBulk).mockImplementation(async (id) => ({
       synced: 1,
