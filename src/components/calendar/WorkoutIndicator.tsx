@@ -1,21 +1,19 @@
 import React from "react";
 import { Zap } from "lucide-react";
-import { isFuture } from "date-fns";
-import { parseWorkoutTime } from "../../utils/dateUtils";
 import type { Workout } from "../../services/workout";
-import { isCardioWorkout } from "./helpers";
+import { classifyWorkout } from "./classifyWorkout";
 
 const WorkoutIndicator: React.FC<{ workout: Workout }> = ({ workout }) => {
-  const future = isFuture(parseWorkoutTime(workout.start_time));
-  const cardio = isCardioWorkout(workout);
+  const kind = classifyWorkout(workout);
   const hasHealthData = !!workout.health_data;
   const hasSets = workout.exercise_sets.length > 0;
 
-  if (future)
+  if (kind === "planned")
     return (
       <div className="w-2.5 h-2.5 rounded-full border-2 border-primary/60" />
     );
-  if (cardio) return <Zap size={11} className="text-accent fill-accent" />;
+  if (kind === "cardio")
+    return <Zap size={11} className="text-accent fill-accent" />;
   if (hasHealthData)
     return <div className="w-2.5 h-2.5 rounded-full bg-primary" />;
   if (hasSets)

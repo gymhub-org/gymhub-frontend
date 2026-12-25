@@ -2,7 +2,8 @@ import { capitalizeFirst } from "../../services/exercise";
 import React from "react";
 import { Zap } from "lucide-react";
 import { Workout } from "../../services/workout";
-import { isCardioWorkout, groupWorkoutSets } from "../calendar/helpers";
+import { groupWorkoutSets } from "../calendar/helpers";
+import { classifyWorkout } from "../calendar/classifyWorkout";
 import { formatExerciseSets } from "../../utils/setModel";
 import { useExerciseModal } from "../../context/ExerciseModalContext";
 import HealthMetricsCompact from "./HealthMetricsCompact";
@@ -156,7 +157,7 @@ const WorkoutCardBody: React.FC<WorkoutCardBodyProps> = ({
   workout,
   isUpcoming,
 }) => {
-  const cardio = isCardioWorkout(workout);
+  const cardio = classifyWorkout(workout) === "cardio";
 
   if (isUpcoming) return <PlannedExerciseList workout={workout} />;
   if (cardio) return <CardioCard workout={workout} />;

@@ -40,15 +40,6 @@ function daysFromNow(n: number): string {
   return `${year}-${month}-${day}`;
 }
 
-export const isCardioWorkout = (w: {
-  health_data?: { activity_name?: string } | null;
-}) => {
-  const name = (w.health_data?.activity_name ?? "").toLowerCase();
-  return (
-    !!w.health_data && name !== "" && name !== "weights" && name !== "walk"
-  );
-};
-
 export const fmtDuration = (ms: number) => {
   const total = Math.round(ms / 60000);
   const h = Math.floor(total / 60);
