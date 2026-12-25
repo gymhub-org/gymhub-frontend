@@ -13,7 +13,8 @@ import {
   LabelList,
 } from "recharts";
 import ChartHeader from "./ChartHeader";
-import { motion } from "framer-motion";
+import ChartFrame from "./ChartFrame";
+import { CHART_HEIGHTS } from "../../constants/dimensions";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { SessionDuration } from "../../services/analytics";
 import {
@@ -33,9 +34,16 @@ const BUCKETS = [
 interface Props {
   data: SessionDuration[];
   loading: boolean;
+  /** Inside a chat card: no frame, no title (the card has them), shorter. */
+  compact?: boolean;
 }
 
-const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
+const DurationHistogram: React.FC<Props> = ({
+  data,
+  loading,
+  compact = false,
+}) => {
+  const h = compact ? CHART_HEIGHTS.COMPACT : "h-[200px]";
   const { t } = useT();
   const chartAnimation = useChartAnimation();
   const chartData = useMemo(() => {
@@ -52,30 +60,29 @@ const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
   const total = chartData.reduce((s, b) => s + b.count, 0);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.05 }}
-      className="glass-card p-6 md:p-8"
-    >
-      <ChartHeader
-        title={t("analytics.duration.title")}
-        stat={
-          total > 0
-            ? { label: t("analytics.duration.sessions"), value: total }
-            : undefined
-        }
-      />
+    <ChartFrame compact={compact} delay={0.05}>
+      {!compact && (
+        <ChartHeader
+          title={t("analytics.duration.title")}
+          stat={
+            total > 0
+              ? { label: t("analytics.duration.sessions"), value: total }
+              : undefined
+          }
+        />
+      )}
 
       <Reveal loading={loading}>
         {loading ? (
-          <SkeletonChartArea height="h-[200px]" />
+          <SkeletonChartArea height={h} />
         ) : total === 0 ? (
-          <div className="h-[200px] flex items-center justify-center text-slate-600 text-sm">
+          <div
+            className={`${h} flex items-center justify-center text-slate-600 text-sm`}
+          >
             {t("analytics.duration.empty")}
           </div>
         ) : (
-          <div className="h-[200px] w-full">
+          <div className={`${h} w-full`}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} barCategoryGap="24%">
                 <CartesianGrid
@@ -141,7 +148,7 @@ const DurationHistogram: React.FC<Props> = ({ data, loading }) => {
           </div>
         )}
       </Reveal>
-    </motion.div>
+    </ChartFrame>
   );
 };
 

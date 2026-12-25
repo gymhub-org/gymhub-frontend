@@ -1,11 +1,14 @@
 import type { ComponentType } from "react";
 import CardFallback from "./CardFallback";
+import ChartCard from "./ChartCard";
 import { CARD_KINDS, type CardKinds, type ChatCard } from "./cardSchema";
 
 export type CardView = ComponentType<{ card: ChatCard }>;
 
 /** Component per kind. A kind is added here together with its guard in `CARD_KINDS`. */
-export const CARD_VIEWS: Record<string, CardView> = {};
+export const CARD_VIEWS: Record<string, CardView> = {
+  chart: ChartCard,
+};
 
 interface CardRendererProps {
   card: ChatCard;
