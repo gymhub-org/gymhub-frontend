@@ -22,7 +22,7 @@ vi.mock("../services/workout", () => ({
     updateWorkout: vi.fn(),
   },
 }));
-vi.mock("../components/calendar/hooks/useWorkoutEdit", () => ({
+vi.mock("../features/calendar/api/useWorkoutEdit", () => ({
   useWorkoutEdit: () => ({
     editingWorkoutId: null,
     draftSets: [],
@@ -33,7 +33,7 @@ vi.mock("../components/calendar/hooks/useWorkoutEdit", () => ({
     setDraftSets: vi.fn(),
   }),
 }));
-vi.mock("../components/calendar/hooks/useCalendarModals", () => ({
+vi.mock("../features/calendar/hooks/useCalendarModals", () => ({
   useCalendarModals: () => ({
     selectedDayDate: new Date(2026, 6, 16, 12),
     setSelectedDayDate: vi.fn(),
@@ -43,7 +43,7 @@ vi.mock("../components/calendar/hooks/useCalendarModals", () => ({
     setIsUploadingCardio: vi.fn(),
   }),
 }));
-vi.mock("../components/calendar/CalendarHeader", () => ({
+vi.mock("../features/calendar/components/CalendarHeader", () => ({
   default: ({
     onSync,
     isSyncing,
@@ -56,22 +56,22 @@ vi.mock("../components/calendar/CalendarHeader", () => ({
     </button>
   ),
 }));
-vi.mock("../components/calendar/CalendarGrid", () => ({
+vi.mock("../features/calendar/components/CalendarGrid", () => ({
   default: () => <div />,
 }));
-vi.mock("../components/calendar/CalendarLegend", () => ({
+vi.mock("../features/calendar/components/CalendarLegend", () => ({
   default: () => <div />,
 }));
-vi.mock("../components/calendar/CreateEventModal", () => ({
+vi.mock("../features/calendar/components/CreateEventModal", () => ({
   default: () => <div />,
 }));
-vi.mock("../components/calendar/CardioUploadModal", () => ({
+vi.mock("../features/calendar/components/CardioUploadModal", () => ({
   default: () => <div />,
 }));
 vi.mock("../components/ui/ErrorState", () => ({
   default: () => <div>error state</div>,
 }));
-vi.mock("../components/calendar/DayDetailModal", () => ({
+vi.mock("../features/calendar/components/DayDetailModal", () => ({
   default: ({
     selectedDay,
     onDelete,
@@ -176,6 +176,33 @@ describe("Calendar sync orchestration", () => {
     ];
     expect(new Set(correlationIds).size).toBe(1);
     expect(addToast).toHaveBeenCalledTimes(1);
+  });
+
+  it("builds the success toast from the counts, not the backend text, and logs nothing", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.mocked(workoutService.syncHealthBulk).mockImplementation(async (id) => ({
+      synced: 2,
+      not_found: 1,
+      total: 3,
+      failed: 0,
+      outcome: "success",
+      correlation_id: id,
+      issues: [],
+      message: "BACKEND TEXT",
+    }));
+    render(<Calendar />);
+    await waitFor(() =>
+      expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
+    );
+    fireEvent.click(screen.getByTestId("sync"));
+
+    await waitFor(() => expect(addToast).toHaveBeenCalled());
+    expect(addToast).toHaveBeenCalledWith(
+      "Sincronización de salud: 2 emparejado(s), 1 sin coincidencia.",
+      "success",
+    );
+    expect(log).not.toHaveBeenCalled();
+    log.mockRestore();
   });
 
   it("treats partial 200 responses as stage-aware diagnostics", async () => {

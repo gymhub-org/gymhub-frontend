@@ -50,6 +50,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "pending.summary": "{muscle} · {sets} sets · {users} users",
   "calendar.noGroup": "No group",
   "calendar.timeUpdated": "Time updated",
+  "calendar.timeUpdateError": "Could not save the time",
+  "calendar.timeInvalidRange": "The end time must be after the start time",
   "health.page.synced": "Data synced successfully",
   "analytics.frequency.other": "Other",
   "pending.noMuscle": "No group",

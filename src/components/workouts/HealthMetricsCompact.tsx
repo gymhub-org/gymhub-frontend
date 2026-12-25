@@ -1,7 +1,7 @@
 import React from "react";
 import { Flame, Heart, Timer } from "lucide-react";
 import { Workout } from "../../services/workout";
-import { fmtDuration } from "../calendar/helpers";
+import { fmtDuration } from "../../features/calendar/domain/time";
 
 type HealthActivityData = NonNullable<Workout["health_data"]>;
 

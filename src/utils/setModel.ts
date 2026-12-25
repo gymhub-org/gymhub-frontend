@@ -197,30 +197,6 @@ export function buildSetFields(
   return missing.length > 0 ? { ok: false, missing } : { ok: true, fields };
 }
 
-/**
- * Payload of an already stored set: its set-model fields when it has them,
- * otherwise the legacy pair (the API accepts one shape, never both).
- */
-export function payloadFromStoredSet(
-  set: SetValues &
-    LegacySetValues & { exercise_id: string; is_completed: boolean },
-) {
-  const base = { exercise_id: set.exercise_id, is_completed: set.is_completed };
-  if (!hasSetFields(set)) {
-    return {
-      ...base,
-      value: set.value ?? "0",
-      measurement: set.measurement ?? "kg",
-    };
-  }
-  const fields: SetPayloadFields = {};
-  for (const f of SET_FIELDS) {
-    const n = set[f];
-    if (has(n)) fields[f] = n;
-  }
-  return { ...base, ...fields };
-}
-
 /* ── Display ── */
 
 const num = (n: number): string => String(Math.round(n * 100) / 100);

@@ -5,7 +5,6 @@ import {
   formatExerciseSets,
   inferTrackingType,
   inputsFromSet,
-  payloadFromStoredSet,
   resolveTrackingType,
 } from "./setModel";
 
@@ -89,23 +88,6 @@ describe("legacy rows", () => {
     expect(inputsFromSet({ value: "45", measurement: "kg" }).weight_kg).toBe(
       "45",
     );
-  });
-
-  it("resends the legacy pair for rows without set fields, the fields otherwise", () => {
-    const base = { exercise_id: "e1", is_completed: true };
-    expect(
-      payloadFromStoredSet({ ...base, value: "45", measurement: "kg" }),
-    ).toEqual({ ...base, value: "45", measurement: "kg" });
-    expect(
-      payloadFromStoredSet({
-        ...base,
-        value: "40",
-        measurement: "kg",
-        weight_kg: 40,
-        reps: 10,
-        duration_s: null,
-      }),
-    ).toEqual({ ...base, weight_kg: 40, reps: 10 });
   });
 });
 

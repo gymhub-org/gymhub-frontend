@@ -665,6 +665,18 @@ describe("workoutService contract", () => {
       url: "/workouts/w1",
       body: workoutCreate,
     });
+    const times = {
+      start_time: workoutCreate.start_time,
+      end_time: workoutCreate.end_time,
+    };
+    r = await run(workout, () =>
+      workoutService.updateWorkoutTimes("w1", times),
+    );
+    expect(sent(r.req)).toMatchObject({
+      method: "patch",
+      url: "/workouts/w1",
+      body: times,
+    });
     r = await run({ message: "deleted" }, () =>
       workoutService.deleteWorkout("w1"),
     );
@@ -682,12 +694,12 @@ describe("workoutService contract", () => {
     });
   });
 
-  it("syncAllFromCalendar is a GET and forwards X-Correlation-ID only when given", async () => {
+  it("syncAllFromCalendar is a POST and forwards X-Correlation-ID only when given", async () => {
     let r = await run({ message: "ok" }, () =>
       workoutService.syncAllFromCalendar(),
     );
     expect(sent(r.req)).toMatchObject({
-      method: "get",
+      method: "post",
       url: "/workouts/sync-all",
     });
     expect(r.req.correlationId).toBeUndefined();

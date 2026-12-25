@@ -154,6 +154,8 @@ export interface ExerciseSet {
   };
 }
 
+export type WorkoutKind = "planned" | "strength" | "cardio";
+
 export interface Workout {
   id: string;
   user_id: string;
@@ -161,6 +163,8 @@ export interface Workout {
   end_time: string;
   title: string;
   google_event_id?: string;
+  /** Set by the backend; see `classifyWorkout`. */
+  kind?: WorkoutKind;
   exercise_sets: ExerciseSet[];
   health_data?: {
     health_log_id?: string | null;
@@ -247,6 +251,14 @@ const rawWorkoutService = {
     const response = await api.put<Workout>(`/workouts/${id}`, workout);
     return response.data;
   },
+  /** Moves a workout in time; its title and sets stay as they are. */
+  updateWorkoutTimes: async (
+    id: string,
+    times: { start_time: string; end_time: string },
+  ): Promise<Workout> => {
+    const response = await api.patch<Workout>(`/workouts/${id}`, times);
+    return response.data;
+  },
   deleteWorkout: async (id: string): Promise<{ message: string }> => {
     const response = await api.delete<{ message: string }>(`/workouts/${id}`);
     return response.data;
@@ -258,8 +270,9 @@ const rawWorkoutService = {
   syncAllFromCalendar: async (
     correlationId?: string,
   ): Promise<CalendarImportResponse> => {
-    const response = await api.get<CalendarImportResponse>(
+    const response = await api.post<CalendarImportResponse>(
       "/workouts/sync-all",
+      undefined,
       {
         headers: correlationId
           ? { "X-Correlation-ID": correlationId }
@@ -355,6 +368,10 @@ export const workoutService = {
   ),
   updateWorkout: invalidating(
     rawWorkoutService.updateWorkout,
+    ...writesWorkouts,
+  ),
+  updateWorkoutTimes: invalidating(
+    rawWorkoutService.updateWorkoutTimes,
     ...writesWorkouts,
   ),
   deleteWorkout: invalidating(

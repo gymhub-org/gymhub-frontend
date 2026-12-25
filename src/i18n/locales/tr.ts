@@ -54,6 +54,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "pending.summary": "{muscle} · {sets} set · {users} kullanıcı",
   "calendar.noGroup": "Grupsuz",
   "calendar.timeUpdated": "Saat güncellendi",
+  "calendar.timeUpdateError": "Saat kaydedilemedi",
+  "calendar.timeInvalidRange": "Bitiş saati başlangıç saatinden sonra olmalı",
   "health.page.synced": "Veriler başarıyla senkronize edildi",
   "analytics.frequency.other": "Diğer",
   "pending.noMuscle": "Grupsuz",
