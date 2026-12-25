@@ -4,7 +4,7 @@ import { isToday, isTomorrow } from "date-fns";
 import type { Translate } from "../../i18n";
 import { parseWorkoutTime } from "../../utils/dateUtils";
 import { Workout } from "../../services/workout";
-import { classifyWorkout } from "../calendar/classifyWorkout";
+import { classifyWorkout } from "../../features/calendar/domain/classifyWorkout";
 import WorkoutCardIcon from "./WorkoutCardIcon";
 import { useT } from "../../i18n/I18nContext";
 
