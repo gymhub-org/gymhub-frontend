@@ -154,6 +154,8 @@ export interface ExerciseSet {
   };
 }
 
+export type WorkoutKind = "planned" | "strength" | "cardio";
+
 export interface Workout {
   id: string;
   user_id: string;
@@ -161,6 +163,8 @@ export interface Workout {
   end_time: string;
   title: string;
   google_event_id?: string;
+  /** Set by the backend; see `classifyWorkout`. */
+  kind?: WorkoutKind;
   exercise_sets: ExerciseSet[];
   health_data?: {
     health_log_id?: string | null;

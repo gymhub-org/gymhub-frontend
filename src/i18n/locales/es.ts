@@ -54,6 +54,9 @@ const messages = {
   "pending.summary": "{muscle} · {sets} sets · {users} usuarios",
   "calendar.noGroup": "Sin grupo",
   "calendar.timeUpdated": "Horario actualizado",
+  "calendar.timeUpdateError": "No se pudo guardar el horario",
+  "calendar.timeInvalidRange":
+    "La hora de fin debe ser posterior a la de inicio",
   "health.page.synced": "Datos sincronizados correctamente",
   "analytics.frequency.other": "Otro",
   "pending.noMuscle": "Sin grupo",

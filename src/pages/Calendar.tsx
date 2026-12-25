@@ -1,31 +1,25 @@
 import React, { useCallback, useMemo, useState } from "react";
-import {
-  startOfMonth,
-  endOfMonth,
-  eachDayOfInterval,
-  addMonths,
-  subMonths,
-  startOfWeek,
-  endOfWeek,
-  isSameDay,
-} from "date-fns";
-import { parseWorkoutTime } from "../utils/dateUtils";
+import { addMonths, subMonths } from "date-fns";
 import { workoutService, WorkoutCreate } from "../services/workout";
 import { useToast } from "../context/ToastContext";
-import CalendarHeader from "../components/calendar/CalendarHeader";
-import CalendarGrid from "../components/calendar/CalendarGrid";
-import CalendarLegend from "../components/calendar/CalendarLegend";
+import CalendarHeader from "../features/calendar/components/CalendarHeader";
+import CalendarGrid from "../features/calendar/components/CalendarGrid";
+import CalendarLegend from "../features/calendar/components/CalendarLegend";
 import CreateEventModal, {
   EventPayload,
-} from "../components/calendar/CreateEventModal";
-import DayDetailModal from "../components/calendar/DayDetailModal";
-import CardioUploadModal from "../components/calendar/CardioUploadModal";
-import { useCalendarSync } from "../components/calendar/hooks/useCalendarSync";
-import { useCalendarWorkouts } from "../components/calendar/hooks/useCalendarWorkouts";
+} from "../features/calendar/components/CreateEventModal";
+import DayDetailModal from "../features/calendar/components/DayDetailModal";
+import CardioUploadModal from "../features/calendar/components/CardioUploadModal";
+import { useCalendarSync } from "../features/calendar/api/useCalendarSync";
+import { useCalendarWorkouts } from "../features/calendar/api/useCalendarWorkouts";
 import { payloadFromStoredSet } from "../utils/setModel";
-import { useWorkoutEdit } from "../components/calendar/hooks/useWorkoutEdit";
-import { useCalendarModals } from "../components/calendar/hooks/useCalendarModals";
-import { MS_PER_DAY, CALENDAR_GRID_SIZE } from "../components/calendar/helpers";
+import { useWorkoutEdit } from "../features/calendar/api/useWorkoutEdit";
+import { useCalendarModals } from "../features/calendar/hooks/useCalendarModals";
+import {
+  buildMonthGrid,
+  dayKey,
+  groupByDay,
+} from "../features/calendar/domain/monthGrid";
 import ErrorState from "../components/ui/ErrorState";
 import { useT } from "../i18n/I18nContext";
 
@@ -45,18 +39,18 @@ const Calendar: React.FC = () => {
     setIsUploadingCardio,
   } = useCalendarModals();
 
+  const workoutsByDay = useMemo(() => groupByDay(workouts), [workouts]);
+
   // The open day-modal is derived from the live workout list, so any refresh
   // (calendar pull, health sync, edit, delete) flows into it automatically.
   // A day left with no workouts collapses to null, which closes the modal.
   const selectedDayWorkouts = useMemo(() => {
     if (!selectedDayDate) return null;
-    const dayWorkouts = workouts.filter((w) =>
-      isSameDay(parseWorkoutTime(w.start_time), selectedDayDate),
-    );
-    return dayWorkouts.length > 0
+    const dayWorkouts = workoutsByDay.get(dayKey(selectedDayDate));
+    return dayWorkouts
       ? { date: selectedDayDate, workouts: dayWorkouts }
       : null;
-  }, [workouts, selectedDayDate]);
+  }, [workoutsByDay, selectedDayDate]);
 
   // Refresh the workout list; the derived day-modal above updates on its own.
   const refreshAll = useCallback(async () => {
@@ -65,19 +59,7 @@ const Calendar: React.FC = () => {
 
   const workoutEdit = useWorkoutEdit(refreshAll);
 
-  const daysInGrid = useMemo(() => {
-    const monthStart = startOfMonth(currentDate);
-    const monthEnd = endOfMonth(currentDate);
-    const calendarStart = startOfWeek(monthStart, { weekStartsOn: 1 });
-    const calendarEnd = endOfWeek(monthEnd, { weekStartsOn: 1 });
-    const days = eachDayOfInterval({ start: calendarStart, end: calendarEnd });
-    const result = [...days];
-    // Pad to a fixed 6×7 grid
-    while (result.length < CALENDAR_GRID_SIZE) {
-      result.push(new Date(result[result.length - 1].getTime() + MS_PER_DAY));
-    }
-    return result;
-  }, [currentDate]);
+  const daysInGrid = useMemo(() => buildMonthGrid(currentDate), [currentDate]);
 
   const handleDeleteWorkout = async (workoutId: string) => {
     try {
@@ -119,12 +101,23 @@ const Calendar: React.FC = () => {
   ) => {
     const workout = workouts.find((w) => w.id === workoutId);
     if (!workout) return;
-    await workoutService.updateWorkout(workoutId, {
-      start_time: startTime,
-      end_time: endTime,
-      title: workout.title,
-      exercise_sets: workout.exercise_sets.map(payloadFromStoredSet),
-    });
+    // Both are UTC ISO strings in the same format, so they compare as text.
+    // Throwing tells the time editor to stay open.
+    if (endTime <= startTime) {
+      addToast(t("calendar.timeInvalidRange"), "error");
+      throw new RangeError();
+    }
+    try {
+      await workoutService.updateWorkout(workoutId, {
+        start_time: startTime,
+        end_time: endTime,
+        title: workout.title,
+        exercise_sets: workout.exercise_sets.map(payloadFromStoredSet),
+      });
+    } catch (error) {
+      addToast(t("calendar.timeUpdateError"), "error");
+      throw error;
+    }
     await refreshAll();
     addToast(t("calendar.timeUpdated"), "success");
   };
@@ -158,7 +151,7 @@ const Calendar: React.FC = () => {
         <CalendarGrid
           daysInGrid={daysInGrid}
           currentDate={currentDate}
-          workouts={workouts}
+          workoutsByDay={workoutsByDay}
           loading={loading}
           onDayClick={(day) => setSelectedDayDate(day)}
         />

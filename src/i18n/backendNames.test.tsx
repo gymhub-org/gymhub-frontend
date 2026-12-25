@@ -10,7 +10,7 @@ import { MemoryRouter } from "react-router-dom";
 import { installFakeHttp, type RecordedRequest } from "../test/fakeHttp";
 import type { User } from "../services/auth";
 import { displayName, localizedName } from "../services/exercise";
-import { groupWorkoutSets } from "../components/calendar/helpers";
+import { groupWorkoutSets } from "../features/calendar/domain/groupSets";
 import {
   aggregateByExercise,
   aggregateByMuscle,
