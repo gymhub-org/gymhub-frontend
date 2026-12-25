@@ -270,8 +270,9 @@ const rawWorkoutService = {
   syncAllFromCalendar: async (
     correlationId?: string,
   ): Promise<CalendarImportResponse> => {
-    const response = await api.get<CalendarImportResponse>(
+    const response = await api.post<CalendarImportResponse>(
       "/workouts/sync-all",
+      undefined,
       {
         headers: correlationId
           ? { "X-Correlation-ID": correlationId }

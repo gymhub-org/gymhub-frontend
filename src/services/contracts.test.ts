@@ -694,12 +694,12 @@ describe("workoutService contract", () => {
     });
   });
 
-  it("syncAllFromCalendar is a GET and forwards X-Correlation-ID only when given", async () => {
+  it("syncAllFromCalendar is a POST and forwards X-Correlation-ID only when given", async () => {
     let r = await run({ message: "ok" }, () =>
       workoutService.syncAllFromCalendar(),
     );
     expect(sent(r.req)).toMatchObject({
-      method: "get",
+      method: "post",
       url: "/workouts/sync-all",
     });
     expect(r.req.correlationId).toBeUndefined();
