@@ -251,6 +251,14 @@ const rawWorkoutService = {
     const response = await api.put<Workout>(`/workouts/${id}`, workout);
     return response.data;
   },
+  /** Moves a workout in time; its title and sets stay as they are. */
+  updateWorkoutTimes: async (
+    id: string,
+    times: { start_time: string; end_time: string },
+  ): Promise<Workout> => {
+    const response = await api.patch<Workout>(`/workouts/${id}`, times);
+    return response.data;
+  },
   deleteWorkout: async (id: string): Promise<{ message: string }> => {
     const response = await api.delete<{ message: string }>(`/workouts/${id}`);
     return response.data;
@@ -359,6 +367,10 @@ export const workoutService = {
   ),
   updateWorkout: invalidating(
     rawWorkoutService.updateWorkout,
+    ...writesWorkouts,
+  ),
+  updateWorkoutTimes: invalidating(
+    rawWorkoutService.updateWorkoutTimes,
     ...writesWorkouts,
   ),
   deleteWorkout: invalidating(
