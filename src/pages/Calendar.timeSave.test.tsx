@@ -9,7 +9,7 @@ vi.mock("../context/ToastContext", () => ({ useToast: vi.fn() }));
 vi.mock("../services/workout", () => ({
   workoutService: { getWorkouts: vi.fn(), updateWorkout: vi.fn() },
 }));
-vi.mock("../components/calendar/hooks/useCalendarModals", () => ({
+vi.mock("../features/calendar/hooks/useCalendarModals", () => ({
   useCalendarModals: () => ({
     selectedDayDate: new Date(2999, 0, 1, 12),
     setSelectedDayDate: vi.fn(),
@@ -19,16 +19,16 @@ vi.mock("../components/calendar/hooks/useCalendarModals", () => ({
     setIsUploadingCardio: vi.fn(),
   }),
 }));
-vi.mock("../components/calendar/CalendarHeader", () => ({
+vi.mock("../features/calendar/components/CalendarHeader", () => ({
   default: () => <div />,
 }));
-vi.mock("../components/calendar/CalendarGrid", () => ({
+vi.mock("../features/calendar/components/CalendarGrid", () => ({
   default: () => <div />,
 }));
-vi.mock("../components/calendar/CreateEventModal", () => ({
+vi.mock("../features/calendar/components/CreateEventModal", () => ({
   default: () => <div />,
 }));
-vi.mock("../components/calendar/CardioUploadModal", () => ({
+vi.mock("../features/calendar/components/CardioUploadModal", () => ({
   default: () => <div />,
 }));
 

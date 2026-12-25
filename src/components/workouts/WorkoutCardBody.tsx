@@ -2,8 +2,8 @@ import { capitalizeFirst } from "../../services/exercise";
 import React from "react";
 import { Zap } from "lucide-react";
 import { Workout } from "../../services/workout";
-import { groupWorkoutSets } from "../calendar/helpers";
-import { classifyWorkout } from "../calendar/classifyWorkout";
+import { groupWorkoutSets } from "../../features/calendar/domain/groupSets";
+import { classifyWorkout } from "../../features/calendar/domain/classifyWorkout";
 import { formatExerciseSets } from "../../utils/setModel";
 import { useExerciseModal } from "../../context/ExerciseModalContext";
 import HealthMetricsCompact from "./HealthMetricsCompact";
@@ -23,14 +23,18 @@ const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
   if (groups.length === 0) return null;
 
   const exercises = groups.flatMap((mg) =>
-    mg.exercises.map((eg) => ({ name: eg.name, sets: eg.sets.length })),
+    mg.exercises.map((eg) => ({
+      id: eg.id,
+      name: eg.name,
+      sets: eg.sets.length,
+    })),
   );
 
   return (
     <div className="mt-3 flex flex-wrap gap-1.5">
       {exercises.map((chip) => (
         <span
-          key={chip.name}
+          key={chip.id}
           className="px-2 py-1 rounded-md bg-white/[0.04] border border-white/8 text-xs text-slate-500 inline-block"
         >
           {capitalizeFirst(chip.name)}
@@ -73,7 +77,7 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
     <div className="mt-4 space-y-3">
       {visibleGroups.map((mg, gi) => (
         <div
-          key={mg.name}
+          key={mg.id}
           className={gi > 0 ? "pt-3 border-t border-white/5" : ""}
         >
           <p className="text-xs font-bold text-slate-600 tracking-wide mb-2">
@@ -83,10 +87,7 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
             {mg.exercises.map((eg) => {
               const chips = formatExerciseSets(eg.completedSets);
               return (
-                <div
-                  key={eg.name}
-                  className="flex items-center gap-3 flex-wrap"
-                >
+                <div key={eg.id} className="flex items-center gap-3 flex-wrap">
                   <button
                     onClick={() =>
                       openExerciseModal({

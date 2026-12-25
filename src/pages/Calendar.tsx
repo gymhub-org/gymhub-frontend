@@ -2,24 +2,24 @@ import React, { useCallback, useMemo, useState } from "react";
 import { addMonths, subMonths } from "date-fns";
 import { workoutService, WorkoutCreate } from "../services/workout";
 import { useToast } from "../context/ToastContext";
-import CalendarHeader from "../components/calendar/CalendarHeader";
-import CalendarGrid from "../components/calendar/CalendarGrid";
-import CalendarLegend from "../components/calendar/CalendarLegend";
+import CalendarHeader from "../features/calendar/components/CalendarHeader";
+import CalendarGrid from "../features/calendar/components/CalendarGrid";
+import CalendarLegend from "../features/calendar/components/CalendarLegend";
 import CreateEventModal, {
   EventPayload,
-} from "../components/calendar/CreateEventModal";
-import DayDetailModal from "../components/calendar/DayDetailModal";
-import CardioUploadModal from "../components/calendar/CardioUploadModal";
-import { useCalendarSync } from "../components/calendar/hooks/useCalendarSync";
-import { useCalendarWorkouts } from "../components/calendar/hooks/useCalendarWorkouts";
+} from "../features/calendar/components/CreateEventModal";
+import DayDetailModal from "../features/calendar/components/DayDetailModal";
+import CardioUploadModal from "../features/calendar/components/CardioUploadModal";
+import { useCalendarSync } from "../features/calendar/api/useCalendarSync";
+import { useCalendarWorkouts } from "../features/calendar/api/useCalendarWorkouts";
 import { payloadFromStoredSet } from "../utils/setModel";
-import { useWorkoutEdit } from "../components/calendar/hooks/useWorkoutEdit";
-import { useCalendarModals } from "../components/calendar/hooks/useCalendarModals";
+import { useWorkoutEdit } from "../features/calendar/api/useWorkoutEdit";
+import { useCalendarModals } from "../features/calendar/hooks/useCalendarModals";
 import {
   buildMonthGrid,
   dayKey,
   groupByDay,
-} from "../components/calendar/monthGrid";
+} from "../features/calendar/domain/monthGrid";
 import ErrorState from "../components/ui/ErrorState";
 import { useT } from "../i18n/I18nContext";
 
