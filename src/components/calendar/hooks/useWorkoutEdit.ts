@@ -72,11 +72,17 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
         ...new Set(draft.map((s) => s.muscle_id).filter(Boolean)),
       ];
       const cache: Record<string, Exercise[]> = { ...muscleExercises };
-      await Promise.all(
-        muscleIds.map(async (mid) => {
-          if (!cache[mid]) cache[mid] = await exerciseService.getExercises(mid);
-        }),
-      );
+      try {
+        await Promise.all(
+          muscleIds.map(async (mid) => {
+            if (!cache[mid])
+              cache[mid] = await exerciseService.getExercises(mid);
+          }),
+        );
+      } catch {
+        addToast(t("calendar.edit.loadError"), "error");
+        return;
+      }
       setMuscleExercises(cache);
 
       // The exercise list is the authority on the tracking type once the API
@@ -115,7 +121,7 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
       setDraftSets(draft);
       setEditingWorkoutId(workout.id);
     },
-    [muscleExercises],
+    [muscleExercises, addToast, t],
   );
 
   const cancelEdit = useCallback(() => {

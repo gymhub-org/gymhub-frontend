@@ -25,13 +25,17 @@ export function useTimeEdit() {
     setTimeEdit(null);
   };
 
+  /**
+   * Resolves to false when nothing was saved. `onUpdateTime` reports its own
+   * errors; the editor then stays open so the times can be corrected.
+   */
   const save = async (
     workouts: Workout[],
     onUpdateTime: (id: string, start: string, end: string) => Promise<void>,
-  ): Promise<void> => {
-    if (!timeEditId || !timeEdit) return;
+  ): Promise<boolean> => {
+    if (!timeEditId || !timeEdit) return false;
     const w = workouts.find((x) => x.id === timeEditId);
-    if (!w) return;
+    if (!w) return false;
 
     // Use local date parts from the correctly-parsed (UTC-aware) base date.
     // Then build a new Date in local space so toISOString() gives the right UTC.
@@ -57,6 +61,9 @@ export function useTimeEdit() {
         makeISO(timeEdit.endH, timeEdit.endM),
       );
       clear();
+      return true;
+    } catch {
+      return false;
     } finally {
       setIsSavingTime(false);
     }

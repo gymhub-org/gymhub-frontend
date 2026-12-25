@@ -54,6 +54,9 @@ const messages = {
   "pending.summary": "{muscle} · {sets} sets · {users} usuarios",
   "calendar.noGroup": "Sin grupo",
   "calendar.timeUpdated": "Horario actualizado",
+  "calendar.timeUpdateError": "No se pudo guardar el horario",
+  "calendar.timeInvalidRange":
+    "La hora de fin debe ser posterior a la de inicio",
   "health.page.synced": "Datos sincronizados correctamente",
   "analytics.frequency.other": "Otro",
   "pending.noMuscle": "Sin grupo",
@@ -514,6 +517,7 @@ const messages = {
   "calendar.edit.fillIn": "Completa los datos de {name}",
   "calendar.edit.updated": "Sesión actualizada",
   "calendar.edit.error": "Error al guardar los cambios",
+  "calendar.edit.loadError": "No se pudieron cargar los ejercicios",
   "calendar.route.none": "Sin ruta GPS para esta actividad",
   "calendar.route.error": "No se pudo cargar la ruta",
   "calendar.route.loading": "Cargando ruta…",

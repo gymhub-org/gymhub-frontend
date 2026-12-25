@@ -85,8 +85,7 @@ const DayDetailModal: React.FC<Props> = ({
 
   const handleSaveTime = async () => {
     if (!selectedDay) return;
-    await saveTime(selectedDay.workouts, onUpdateTime);
-    handleClose();
+    if (await saveTime(selectedDay.workouts, onUpdateTime)) handleClose();
   };
 
   return (
