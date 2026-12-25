@@ -850,7 +850,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.error.unknown": "Bilinmeyen hata",
   "chat.error.assistant": "Yapay zekâ asistanına bağlanılamadı.",
   "chat.card.fallbackTitle": "İçerik",
-  "chat.card.unsupported": "Bu içeriği görmek için uygulamanın güncellenmesi gerekiyor.",
+  "chat.card.unsupported":
+    "Bu içeriği görmek için uygulamanın güncellenmesi gerekiyor.",
   "chat.status.reading_data": "Verilerine bakılıyor…",
   "chat.status.building_chart": "Grafik hazırlanıyor…",
   "chat.status.building_plan": "Plan hazırlanıyor…",
