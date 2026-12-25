@@ -1,5 +1,5 @@
 import React, { useId } from "react";
-import { format, isFuture } from "date-fns";
+import { format } from "date-fns";
 import { parseWorkoutTime } from "../../utils/dateUtils";
 import { AnimatePresence } from "framer-motion";
 import {
@@ -22,7 +22,8 @@ import {
 import Modal from "../ui/Modal";
 import EditBody from "./EditBody";
 import WheelPicker from "./WheelPicker";
-import { groupWorkoutSets, isCardioWorkout, HOURS, MINUTES } from "./helpers";
+import { groupWorkoutSets, HOURS, MINUTES } from "./helpers";
+import { classifyWorkout } from "./classifyWorkout";
 import { useTimeEdit } from "./hooks/useTimeEdit";
 import { useDeleteConfirmation } from "./hooks/useDeleteConfirmation";
 import ModalFooter from "./components/ModalFooter";
@@ -150,8 +151,9 @@ const DayDetailModal: React.FC<Props> = ({
           {/* Workout bodies */}
           <div className="flex-1 overflow-y-auto p-6 space-y-8">
             {selectedDay.workouts.map((workout) => {
-              const future = isFuture(parseWorkoutTime(workout.start_time));
-              const cardio = isCardioWorkout(workout);
+              const kind = classifyWorkout(workout);
+              const future = kind === "planned";
+              const cardio = kind === "cardio";
               const isEditing = editingWorkoutId === workout.id;
               const isTimeEditing = isInTimeEdit(workout.id);
               const notEditing = !isEditing && !isTimeEditing;

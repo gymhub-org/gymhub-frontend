@@ -4,7 +4,7 @@ import { isToday, isTomorrow } from "date-fns";
 import type { Translate } from "../../i18n";
 import { parseWorkoutTime } from "../../utils/dateUtils";
 import { Workout } from "../../services/workout";
-import { isCardioWorkout } from "../calendar/helpers";
+import { classifyWorkout } from "../calendar/classifyWorkout";
 import WorkoutCardIcon from "./WorkoutCardIcon";
 import { useT } from "../../i18n/I18nContext";
 
@@ -29,7 +29,7 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
   isUpcoming,
 }) => {
   const { t, date, relative } = useT();
-  const cardio = isCardioWorkout(workout);
+  const cardio = classifyWorkout(workout) === "cardio";
 
   return (
     <div className="flex items-start gap-4 relative z-10">
