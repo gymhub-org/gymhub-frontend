@@ -510,7 +510,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.edit.fillIn": "{name} için bilgileri doldur",
   "calendar.edit.updated": "Seans güncellendi",
   "calendar.edit.error": "Değişiklikler kaydedilirken hata oluştu",
-  "calendar.edit.loadError": "Egzersizler yüklenemedi",
   "calendar.route.none": "Bu aktivite için GPS rotası yok",
   "calendar.route.error": "Rota yüklenemedi",
   "calendar.route.loading": "Rota yükleniyor…",

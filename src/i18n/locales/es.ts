@@ -517,7 +517,6 @@ const messages = {
   "calendar.edit.fillIn": "Completa los datos de {name}",
   "calendar.edit.updated": "Sesión actualizada",
   "calendar.edit.error": "Error al guardar los cambios",
-  "calendar.edit.loadError": "No se pudieron cargar los ejercicios",
   "calendar.route.none": "Sin ruta GPS para esta actividad",
   "calendar.route.error": "No se pudo cargar la ruta",
   "calendar.route.loading": "Cargando ruta…",
