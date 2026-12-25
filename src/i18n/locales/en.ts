@@ -504,7 +504,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.edit.fillIn": "Fill in the details for {name}",
   "calendar.edit.updated": "Session updated",
   "calendar.edit.error": "Could not save the changes",
-  "calendar.edit.loadError": "Could not load the exercises",
   "calendar.route.none": "No GPS route for this activity",
   "calendar.route.error": "Could not load the route",
   "calendar.route.loading": "Loading route…",
