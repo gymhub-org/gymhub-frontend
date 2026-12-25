@@ -8,7 +8,9 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "coverage": "vitest run --coverage --coverage.all --coverage.include='src/**' --exclude '.claude/**' --exclude 'node_modules/**'"
+    "coverage": "vitest run --coverage --coverage.all --coverage.include='src/**' --exclude '.claude/**' --exclude 'node_modules/**'",
+    "format": "prettier --write src vite.config.ts",
+    "format:check": "prettier --check src vite.config.ts"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.2",
@@ -19,6 +21,7 @@
     "autoprefixer": "^10.5.0",
     "jsdom": "^29.1.1",
     "postcss": "^8.5.14",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.12",
