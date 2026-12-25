@@ -2,7 +2,7 @@ import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook } from "@testing-library/react";
 import { useWorkoutEdit } from "./useWorkoutEdit";
-import { ToastProvider } from "../../../context/ToastContext";
+import { ToastProvider, useToast } from "../../../context/ToastContext";
 import { installFakeHttp, type RecordedRequest } from "../../../test/fakeHttp";
 import type { ExerciseSet, Workout } from "../../../services/workout";
 import type { TrackingType } from "../../../utils/setModel";
@@ -155,5 +155,25 @@ describe("useWorkoutEdit payload", () => {
     ]);
     await act(() => hook.result.current.enterEditMode(workout));
     expect(hook.result.current.draftSets[0].tracking_type).toBe("duration");
+  });
+});
+
+describe("useWorkoutEdit load failure", () => {
+  it("reports the error and stays out of edit mode when exercises fail to load", async () => {
+    const http = installFakeHttp(() => ({ status: 500, data: {} }));
+    restore = http.restore;
+    const hook = renderHook(
+      () => ({ edit: useWorkoutEdit(vi.fn()), toast: useToast() }),
+      { wrapper },
+    );
+
+    await act(() =>
+      hook.result.current.edit.enterEditMode(workoutWith([{ id: "s1" }])),
+    );
+
+    expect(hook.result.current.edit.editingWorkoutId).toBeNull();
+    expect(hook.result.current.toast.toasts.map((t) => t.message)).toEqual([
+      "No se pudieron cargar los ejercicios",
+    ]);
   });
 });

@@ -119,12 +119,23 @@ const Calendar: React.FC = () => {
   ) => {
     const workout = workouts.find((w) => w.id === workoutId);
     if (!workout) return;
-    await workoutService.updateWorkout(workoutId, {
-      start_time: startTime,
-      end_time: endTime,
-      title: workout.title,
-      exercise_sets: workout.exercise_sets.map(payloadFromStoredSet),
-    });
+    // Both are UTC ISO strings in the same format, so they compare as text.
+    // Throwing tells the time editor to stay open.
+    if (endTime <= startTime) {
+      addToast(t("calendar.timeInvalidRange"), "error");
+      throw new RangeError();
+    }
+    try {
+      await workoutService.updateWorkout(workoutId, {
+        start_time: startTime,
+        end_time: endTime,
+        title: workout.title,
+        exercise_sets: workout.exercise_sets.map(payloadFromStoredSet),
+      });
+    } catch (error) {
+      addToast(t("calendar.timeUpdateError"), "error");
+      throw error;
+    }
     await refreshAll();
     addToast(t("calendar.timeUpdated"), "success");
   };
