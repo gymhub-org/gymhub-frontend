@@ -2,6 +2,12 @@ import { getToken } from "./tokenStore";
 import { config } from "../config";
 import type { MessageKey } from "../i18n";
 import { getApiLocale } from "./localeStore";
+import {
+  MAX_CARDS_PER_MESSAGE,
+  parseCard,
+  parseCards,
+  type ChatCard,
+} from "../components/chat/cards/cardSchema";
 
 const AI_URL = config.aiUrl;
 
@@ -10,13 +16,20 @@ export type ChatRole = "user" | "assistant";
 export interface ChatMessage {
   role: ChatRole;
   content: string;
+  /** Cards shown with an assistant message (already validated). */
+  cards?: ChatCard[];
 }
 
-export type ChatEventType = "text" | "thinking" | "done" | "error";
+export type ChatEventType =
+  "text" | "thinking" | "status" | "card" | "done" | "error";
 
 export interface ChatEvent {
   type: ChatEventType;
   text?: string;
+  /** `status` events: what the server is doing (the UI maps it to a label). */
+  code?: string;
+  /** `card` events: one validated card. */
+  card?: ChatCard;
   message?: string;
   /** Bundle key of an error raised by the client itself (the UI translates it). */
   messageKey?: MessageKey;
@@ -110,7 +123,14 @@ export async function getHistory(): Promise<ChatMessage[]> {
       headers: baseHeaders(token),
     });
     if (!res.ok) return [];
-    return (await res.json()) as ChatMessage[];
+    const items = (await res.json()) as ChatMessage[];
+    // Cards are untrusted: keep the valid ones, leave messages without cards as they came.
+    return items.map((m) => {
+      if (m.cards === undefined) return m;
+      const cards = parseCards(m.cards);
+      const { cards: _raw, ...rest } = m;
+      return cards.length > 0 ? { ...rest, cards } : rest;
+    });
   } catch {
     return [];
   }
@@ -239,6 +259,7 @@ export async function* streamChat(
   const decoder = new TextDecoder();
   let buffer = "";
   let receivedTerminal = false;
+  let cardsInTurn = 0;
 
   try {
     while (true) {
@@ -253,6 +274,14 @@ export async function* streamChat(
         if (!line.startsWith("data: ")) continue;
         try {
           const event: ChatEvent = JSON.parse(line.slice(6));
+          if (event.type === "card") {
+            // An invalid card (or a fifth one) is skipped, never thrown.
+            const card = parseCard(event.card);
+            if (!card || cardsInTurn >= MAX_CARDS_PER_MESSAGE) continue;
+            cardsInTurn += 1;
+            yield { type: "card", card };
+            continue;
+          }
           yield event;
           if (event.type === "done" || event.type === "error") {
             receivedTerminal = true;
