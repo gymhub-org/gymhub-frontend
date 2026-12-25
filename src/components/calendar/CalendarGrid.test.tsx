@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { StaticI18nProvider } from "../../i18n/I18nContext";
 import type { Workout } from "../../services/workout";
 import CalendarGrid from "./CalendarGrid";
+import { groupByDay } from "./monthGrid";
 
 const days = [new Date(2026, 2, 1), new Date(2026, 2, 2), new Date(2026, 2, 3)];
 const workout = {
@@ -22,7 +23,7 @@ describe("CalendarGrid keyboard access", () => {
         <CalendarGrid
           daysInGrid={days}
           currentDate={new Date(2026, 2, 10)}
-          workouts={[workout]}
+          workoutsByDay={groupByDay([workout])}
           loading={false}
           onDayClick={onDayClick}
         />

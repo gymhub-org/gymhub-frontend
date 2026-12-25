@@ -8,9 +8,6 @@ import type {
   WeeklyAssignment,
 } from "./types";
 
-export const MS_PER_DAY = 86400000;
-export const CALENDAR_GRID_SIZE = 42;
-
 export const HOURS = Array.from({ length: 24 }, (_, i) =>
   String(i).padStart(2, "0"),
 );

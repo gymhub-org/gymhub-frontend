@@ -1,17 +1,17 @@
 import React from "react";
-import { format, isToday, isSameDay } from "date-fns";
-import { parseWorkoutTime } from "../../utils/dateUtils";
+import { format, isToday } from "date-fns";
 import { motion } from "framer-motion";
 import { SkeletonBlock } from "../ui/Skeleton";
 import type { Workout } from "../../services/workout";
 import WorkoutIndicator from "./WorkoutIndicator";
+import { CALENDAR_GRID_SIZE, dayKey } from "./monthGrid";
 import { WEEKDAY_KEYS } from "./types";
 import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   daysInGrid: Date[];
   currentDate: Date;
-  workouts: Workout[];
+  workoutsByDay: Map<string, Workout[]>;
   loading: boolean;
   onDayClick: (day: Date, workouts: Workout[]) => void;
 }
@@ -19,7 +19,7 @@ interface Props {
 const CalendarGrid: React.FC<Props> = ({
   daysInGrid,
   currentDate,
-  workouts,
+  workoutsByDay,
   loading,
   onDayClick,
 }) => {
@@ -38,13 +38,11 @@ const CalendarGrid: React.FC<Props> = ({
       </div>
       <div className="grid grid-cols-7 gap-1 md:gap-2 flex-1 py-2">
         {loading
-          ? Array.from({ length: 42 }).map((_, i) => (
+          ? Array.from({ length: CALENDAR_GRID_SIZE }).map((_, i) => (
               <SkeletonBlock key={i} className="min-h-[30px] rounded-md" />
             ))
           : daysInGrid.map((day, i) => {
-              const dayWorkouts = workouts.filter((w) =>
-                isSameDay(parseWorkoutTime(w.start_time), day),
-              );
+              const dayWorkouts = workoutsByDay.get(dayKey(day)) ?? [];
               const outside = day.getMonth() !== currentDate.getMonth();
               const interactive = !outside && dayWorkouts.length > 0;
               const Cell = interactive ? motion.button : motion.div;
