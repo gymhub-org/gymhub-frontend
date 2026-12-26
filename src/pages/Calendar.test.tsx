@@ -10,6 +10,10 @@ import {
 } from "../services/syncDiagnostics";
 import Calendar from "./Calendar";
 
+const auth = vi.hoisted(() => ({ user: { has_calendar: true } }));
+vi.mock("../context/AuthContext", () => ({
+  useAuth: () => ({ user: auth.user }),
+}));
 vi.mock("../context/ToastContext", () => ({ useToast: vi.fn() }));
 vi.mock("../services/workout", () => ({
   workoutService: {
@@ -233,6 +237,26 @@ describe("Calendar sync orchestration", () => {
     expect(addToast.mock.calls[0][1]).toBe("error");
     expect(addToast.mock.calls[0][2]).toBe(10000);
     expect(addToast.mock.calls[0][0]).not.toBe("Sincronización completada");
+  });
+
+  it.each([
+    [false, "does not report a missing Calendar to a user without one", false],
+    [true, "reports a missing Calendar to a user who had one", true],
+  ])("has_calendar=%s: %s", async (hasCalendar, _name, reported) => {
+    auth.user = { has_calendar: hasCalendar };
+    vi.mocked(workoutService.syncAllFromCalendar).mockRejectedValue(
+      new SyncDiagnosticError({
+        stage: "google_calendar",
+        code: "GOOGLE_CALENDAR_REAUTH_REQUIRED",
+        retryable: false,
+        correlationId: "50debc2b-c826-46d0-9b6e-bf2a4dd9257f",
+      }),
+    );
+    render(<Calendar />);
+    fireEvent.click(screen.getByTestId("sync"));
+    await waitFor(() => expect(addToast).toHaveBeenCalled());
+    expect(addToast.mock.calls[0][1]).toBe(reported ? "error" : "success");
+    auth.user = { has_calendar: true };
   });
 
   it("shows a safe thrown stage and releases the spinner", async () => {

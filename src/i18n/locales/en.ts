@@ -37,6 +37,12 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.calendar.syncHistory": "Sync history",
   "settings.calendar.syncDone": "Sync completed",
   "settings.calendar.syncError": "Sync failed.",
+  "settings.calendar.connect": "Connect Google Calendar",
+  "settings.calendar.accessMissing":
+    "Calendar permissions are missing. Connect again and accept all of them.",
+  "settings.calendar.wrongAccount":
+    "You chose a different Google account, so your session was closed. Sign in again.",
+  "settings.calendar.connectError": "Could not connect Google Calendar",
 
   "language.label": "Language",
   "language.choose": "Choose language",
@@ -680,6 +686,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "login.authError":
     "Could not authenticate with Google. Check your connection.",
   "login.googleError": "Google sign-in failed. Try again.",
+  "login.popupBlocked":
+    "Your browser blocked the Google window. Press the button again.",
   "login.feature.sync": "Google Calendar sync",
   "login.feature.analytics": "Real-time analytics",
   "login.feature.health": "Google Health integration",

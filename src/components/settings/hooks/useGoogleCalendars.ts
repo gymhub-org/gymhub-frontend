@@ -3,6 +3,12 @@ import { CALENDAR_CACHE_KEY } from "../../../App";
 import { useAuth } from "../../../context/AuthContext";
 import { useToast } from "../../../context/ToastContext";
 import { useT } from "../../../i18n/I18nContext";
+import { authService } from "../../../services/auth";
+import {
+  CALENDAR_SCOPES,
+  GoogleAuthError,
+  requestGoogleCode,
+} from "../../../services/googleOAuth";
 import { workoutService, type GoogleCalendar } from "../../../services/workout";
 
 /**
@@ -10,7 +16,7 @@ import { workoutService, type GoogleCalendar } from "../../../services/workout";
  * the locally remembered calendar when the server has none selected.
  */
 export function useGoogleCalendars() {
-  const { refreshUser } = useAuth();
+  const { user, login, logout, refreshUser } = useAuth();
   const { addToast } = useToast();
   const { t } = useT();
   const [calendars, setCalendars] = useState<GoogleCalendar[]>([]);
@@ -19,9 +25,13 @@ export function useGoogleCalendars() {
   // follows a language switch instead of freezing the old translation).
   const [error, setError] = useState<{ detail: string | null } | null>(null);
 
+  /** The user has not granted Calendar (or Google withdrew it). */
+  const [needsAccess, setNeedsAccess] = useState(false);
+
   const reload = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setNeedsAccess(false);
     try {
       const data = await workoutService.getCalendars();
       setCalendars(data);
@@ -35,7 +45,9 @@ export function useGoogleCalendars() {
         }
       }
     } catch (err: any) {
-      setError({ detail: err.response?.data?.detail || null });
+      // The API answers 401 when it has no usable Calendar grant.
+      if (err.response?.status === 401) setNeedsAccess(true);
+      else setError({ detail: err.response?.data?.detail || null });
     } finally {
       setLoading(false);
     }
@@ -69,7 +81,45 @@ export function useGoogleCalendars() {
     addToast(t("settings.calendar.created"), "success");
   };
 
+  /**
+   * Asks Google for the Calendar scopes and hands the code to the API. The code exchange
+   * is the sign-in endpoint, so an answer for another account ends the session.
+   */
+  const connect = () => {
+    if (!user) return;
+    // Nothing is awaited before requestGoogleCode: the popup needs the click.
+    requestGoogleCode({ scope: CALENDAR_SCOPES, loginHint: user.email })
+      .then(async ({ code, scope }) => {
+        const granted = scope.split(" ");
+        if (!CALENDAR_SCOPES.split(" ").every((s) => granted.includes(s))) {
+          addToast(t("settings.calendar.accessMissing"), "error");
+          return;
+        }
+        const session = await authService.loginWithGoogle(code);
+        if (session.user.email !== user.email) {
+          addToast(t("settings.calendar.wrongAccount"), "error", 10000);
+          await logout();
+          return;
+        }
+        login(session.access_token, session.user);
+        await reload();
+      })
+      .catch((err) => {
+        if (err instanceof GoogleAuthError && err.dismissed) return;
+        addToast(
+          t(
+            err instanceof GoogleAuthError && err.popupBlocked
+              ? "login.popupBlocked"
+              : "settings.calendar.connectError",
+          ),
+          "error",
+        );
+      });
+  };
+
   return {
+    needsAccess,
+    connect,
     calendars,
     selectedCalendar: calendars.find((c) => c.selected),
     loading,

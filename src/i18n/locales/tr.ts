@@ -41,6 +41,12 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.calendar.syncHistory": "Geçmişi senkronize et",
   "settings.calendar.syncDone": "Senkronizasyon tamamlandı",
   "settings.calendar.syncError": "Senkronizasyon hatası.",
+  "settings.calendar.connect": "Google Takvim’i bağla",
+  "settings.calendar.accessMissing":
+    "Takvim izinleri eksik. Tekrar bağlanın ve hepsini kabul edin.",
+  "settings.calendar.wrongAccount":
+    "Farklı bir Google hesabı seçtiğiniz için oturumunuz kapatıldı. Tekrar giriş yapın.",
+  "settings.calendar.connectError": "Google Takvim bağlanamadı",
 
   "language.label": "Dil",
   "language.choose": "Dil seç",
@@ -687,6 +693,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "login.authError":
     "Google ile kimlik doğrulama hatası. Bağlantını kontrol et.",
   "login.googleError": "Google ile giriş hatası. Tekrar dene.",
+  "login.popupBlocked":
+    "Tarayıcınız Google penceresini engelledi. Düğmeye tekrar basın.",
   "login.feature.sync": "Google Takvim senkronizasyonu",
   "login.feature.analytics": "Gerçek zamanlı analizler",
   "login.feature.health": "Google Health entegrasyonu",

@@ -2,6 +2,7 @@ import { healthSyncSummary } from "../../../utils/syncSummary";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "../../../context/ToastContext";
 import { useT } from "../../../i18n/I18nContext";
+import { useAuth } from "../../../context/AuthContext";
 import { workoutService, type Workout } from "../../../services/workout";
 import {
   createCorrelationId,
@@ -49,6 +50,7 @@ export function useCalendarSync(
 ) {
   const { t } = useT();
   const { addToast } = useToast();
+  const { user } = useAuth();
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncPhase, setSyncPhase] = useState("");
   const syncInFlight = useRef(false);
@@ -81,7 +83,13 @@ export function useCalendarSync(
       try {
         await workoutService.syncAllFromCalendar(correlationId);
       } catch (syncError) {
-        diagnostics.push(normalizeSyncError(syncError, correlationId));
+        const diagnostic = normalizeSyncError(syncError, correlationId);
+        // Calendar is optional: without one, "not connected" is not a failure.
+        const notConnected =
+          !user?.has_calendar &&
+          (diagnostic.code === "GOOGLE_CALENDAR_NOT_CONNECTED" ||
+            diagnostic.code === "GOOGLE_CALENDAR_REAUTH_REQUIRED");
+        if (!notConnected) diagnostics.push(diagnostic);
       }
       // Step 2: attach health data to existing gym workouts
       setSyncPhase(t("calendar.phase.health"));
