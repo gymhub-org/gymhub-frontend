@@ -15,6 +15,12 @@ interface Props {
   workoutId: string;
 }
 
+// The OpenStreetMap tile usage policy asks for this exact host (no {s} subdomains) and
+// for a visible, linked credit on every map.
+const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const OSM_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>';
+
 type Status = "loading" | "ok" | "empty" | "error";
 
 /** Shown when the activity has no GPS route (distinct from a failed load). */
@@ -65,14 +71,12 @@ const RouteMap: React.FC<Props> = ({ workoutId }) => {
 
       const latlngs: L.LatLngTuple[] = points.map((p) => [p.lat, p.lon]);
 
-      const map = L.map(containerRef.current, {
-        zoomControl: true,
-        attributionControl: false,
-      });
+      const map = L.map(containerRef.current, { zoomControl: true });
       mapRef.current = map;
 
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      L.tileLayer(TILE_URL, {
         maxZoom: 18,
+        attribution: OSM_ATTRIBUTION,
       }).addTo(map);
 
       const polyline = L.polyline(latlngs, {
