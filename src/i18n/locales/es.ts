@@ -158,7 +158,7 @@ const messages = {
   "period.all": "Todo",
   "wakeup.title": "Iniciando servidor…",
   "wakeup.message":
-    "El servidor está en reposo. El arranque puede tardar hasta 60 segundos en Render (plan gratuito).",
+    "El servidor todavía no responde. GymHub sigue intentando conectarse.",
 
   // Analytics: frequency
   "analytics.frequency.title": "Análisis de Frecuencia",
@@ -889,7 +889,7 @@ const messages = {
     "GymChat no responde tras {seconds}s. El servicio puede estar caído o reiniciándose. Inténtalo de nuevo en unos segundos.",
   "chat.starting": "Iniciando asistente…",
   "chat.startingBody":
-    "El servidor está en reposo. El arranque puede tardar hasta 60 segundos en Render (plan gratuito).",
+    "El servidor del asistente todavía no responde. GymChat sigue intentando conectarse.",
   "chat.emptyHint": "Pregúntame sobre tus entrenamientos, récords o salud.",
   "chat.limitReached": "Límite alcanzado",
   "chat.limitUsed": "Has usado {used}/{limit} consultas.",
@@ -974,7 +974,7 @@ export type MessageKey = keyof typeof messages;
 const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Política de privacidad",
-    updated: "Última actualización: 22 de mayo de 2026",
+    updated: "Última actualización: 26 de diciembre de 2026",
     translationNote: "Esta es una traducción; prevalece la versión en inglés.",
     sections: [
       {
@@ -1015,7 +1015,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. Almacenamiento y seguridad de los datos",
         blocks: [
           {
-            p: "Tus datos se almacenan en una base de datos protegida alojada en Render (render.com). Los tokens de OAuth se guardan cifrados y solo se usan para obtener tus datos de Google (Calendar y Google Health) en tu nombre. Aplicamos prácticas de seguridad estándar del sector para proteger tu información.",
+            p: "Tus datos se almacenan en una base de datos PostgreSQL en un servidor virtual de Oracle Cloud gestionado por el proyecto. Los tokens de OAuth se guardan cifrados y solo se usan para obtener tus datos de Google (Calendar y Google Health) en tu nombre. Aplicamos prácticas de seguridad estándar del sector para proteger tu información.",
           },
         ],
       },

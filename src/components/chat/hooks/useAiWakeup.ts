@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { config } from "../../../config";
 
 const AI_HEALTH_URL = `${config.aiUrl}/health`;
-// How often to poll the ai-server while it wakes up (Render cold-start).
+// Upper bound of the delay between ai-server health checks.
 const HEALTH_POLL_INTERVAL_MS = 3000;
 // Don't flash the "waking up" state for a fast response.
 const WAKEUP_SHOW_DELAY_MS = 1500;
@@ -20,8 +20,8 @@ export interface AiWakeup {
 }
 
 /**
- * Polls the ai-server health endpoint while the chat is open, because a cold
- * start on Render can take up to a minute. Closing the panel resets it.
+ * Polls the ai-server health endpoint while the chat is open, so the panel can
+ * report that it is not responding yet. Closing the panel resets it.
  */
 export function useAiWakeup(open: boolean): AiWakeup {
   const [aiReady, setAiReady] = useState(false);
