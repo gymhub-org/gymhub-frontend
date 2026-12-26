@@ -155,7 +155,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "period.all": "Tümü",
   "wakeup.title": "Sunucu başlatılıyor…",
   "wakeup.message":
-    "Sunucu uyku modunda. Render'da (ücretsiz plan) açılış 60 saniyeye kadar sürebilir.",
+    "Sunucu henüz yanıt vermiyor. GymHub bağlanmayı denemeyi sürdürüyor.",
 
   // Analytics: frequency
   "analytics.frequency.title": "Sıklık analizi",
@@ -879,7 +879,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "GymChat {seconds} sn sonra hâlâ yanıt vermiyor. Hizmet kapalı olabilir veya yeniden başlıyor olabilir. Birkaç saniye sonra tekrar dene.",
   "chat.starting": "Asistan başlatılıyor…",
   "chat.startingBody":
-    "Sunucu uyku modunda. Render'da (ücretsiz plan) açılış 60 saniyeye kadar sürebilir.",
+    "Asistan sunucusu henüz yanıt vermiyor. GymChat bağlanmayı denemeyi sürdürüyor.",
   "chat.emptyHint":
     "Bana antrenmanların, rekorların veya sağlığın hakkında sor.",
   "chat.limitReached": "Sınıra ulaşıldı",
@@ -962,7 +962,7 @@ const messages: Partial<Record<MessageKey, string>> = {
 const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Gizlilik Politikası",
-    updated: "Son güncelleme: 22 Mayıs 2026",
+    updated: "Son güncelleme: 26 Aralık 2026",
     translationNote:
       "Bu metin makine çevirisidir; çeviri ile İngilizce metin arasında fark olması durumunda İngilizce sürüm geçerlidir.",
     sections: [
@@ -1004,7 +1004,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. Veri Saklama ve Güvenlik",
         blocks: [
           {
-            p: "Verilerin Render (render.com) üzerinde barındırılan güvenli bir veritabanında saklanır. OAuth belirteçleri şifreli olarak saklanır ve yalnızca senin adına Google'dan (Takvim ve Google Health) veri almak için kullanılır. Bilgilerini korumak için sektör standardı güvenlik uygulamalarını kullanırız.",
+            p: "Verilerin, proje tarafından yönetilen bir Oracle Cloud sanal sunucusundaki PostgreSQL veritabanında saklanır. OAuth belirteçleri şifreli olarak saklanır ve yalnızca senin adına Google'dan (Takvim ve Google Health) veri almak için kullanılır. Bilgilerini korumak için sektör standardı güvenlik uygulamalarını kullanırız.",
           },
         ],
       },

@@ -467,7 +467,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   </button>
                 </div>
               ) : isEmpty && aiWaking && !aiReady ? (
-                /* Wakeup state — ai-server cold start on Render */
+                /* Wakeup state — ai-server not healthy yet */
                 <div className="flex flex-col items-center justify-center h-full gap-4">
                   <Loader2 size={28} className="text-primary animate-spin" />
                   <div className="text-center">

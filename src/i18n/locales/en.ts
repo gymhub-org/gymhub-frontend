@@ -151,7 +151,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "period.all": "All",
   "wakeup.title": "Starting server…",
   "wakeup.message":
-    "The server is asleep. Starting up can take up to 60 seconds on Render (free plan).",
+    "The server is not responding yet. GymHub keeps trying to connect.",
 
   // Analytics: frequency
   "analytics.frequency.title": "Frequency Analysis",
@@ -870,7 +870,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "GymChat has not responded after {seconds}s. The service may be down or restarting. Try again in a few seconds.",
   "chat.starting": "Starting the assistant…",
   "chat.startingBody":
-    "The server is idle. Starting up can take up to 60 seconds on Render (free plan).",
+    "The assistant server is not responding yet. GymChat keeps trying to connect.",
   "chat.emptyHint": "Ask me about your workouts, records or health.",
   "chat.limitReached": "Limit reached",
   "chat.limitUsed": "You have used {used}/{limit} queries.",
@@ -949,7 +949,7 @@ const messages: Partial<Record<MessageKey, string>> = {
 const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: May 22, 2026",
+    updated: "Last updated: December 26, 2026",
     sections: [
       {
         heading: "1. Introduction",
@@ -989,7 +989,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. Data Storage and Security",
         blocks: [
           {
-            p: "Your data is stored in a secured database hosted on Render (render.com). OAuth tokens are stored encrypted and are only used to fetch your data from Google (Calendar and Google Health) on your behalf. We apply industry-standard security practices to protect your information.",
+            p: "Your data is stored in a PostgreSQL database on a virtual server on Oracle Cloud managed by the project. OAuth tokens are stored encrypted and are only used to fetch your data from Google (Calendar and Google Health) on your behalf. We apply industry-standard security practices to protect your information.",
           },
         ],
       },
