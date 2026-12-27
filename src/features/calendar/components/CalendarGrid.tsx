@@ -107,7 +107,7 @@ const CalendarGrid: React.FC<Props> = ({
                   >
                     {format(day, "d")}
                   </span>
-                  <div className="flex flex-wrap md:flex-col gap-0.5 md:gap-1 mt-auto w-full">
+                  <div className="flex flex-wrap md:flex-col md:flex-nowrap gap-0.5 md:gap-1 mt-auto w-full">
                     {dayWorkouts.map((w, idx) => (
                       <span
                         key={idx}
