@@ -9,6 +9,15 @@ const messages: Partial<Record<MessageKey, string>> = {
   "common.noResults": "No results",
   "common.retry": "Retry",
   "common.musclesLoadError": "Could not load muscles",
+  "consent.welcome.title": "Before you start",
+  "consent.welcome.intro":
+    "Everything is optional and you can change it in Settings.",
+  "consent.welcome.continue": "Continue",
+  "consent.videos.name": "YouTube videos",
+  "consent.videos.body":
+    "Exercise videos load when you open them and YouTube receives your IP address. Without this, they load only when you press play.",
+  "consent.videos.allow": "Allow videos",
+  "consent.videos.withdraw": "Stop loading videos",
   "consent.section": "Privacy and permissions",
   "consent.accept": "Allow",
   "consent.decline": "Not now",

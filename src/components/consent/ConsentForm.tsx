@@ -3,6 +3,7 @@ import { useT } from "../../i18n/I18nContext";
 import { useToast } from "../../context/ToastContext";
 import type { MessageKey } from "../../i18n";
 import { consentService, type ConsentPurpose } from "../../services/consents";
+import Checkbox from "./Checkbox";
 
 const TITLE: Record<ConsentPurpose, MessageKey> = {
   health_sync: "consent.health_sync.title",
@@ -31,22 +32,6 @@ interface ConsentFormProps {
   onDone: () => void;
   onDecline: () => void;
 }
-
-const Checkbox: React.FC<{
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-  children: React.ReactNode;
-}> = ({ checked, onChange, children }) => (
-  <label className="flex items-start gap-3 text-sm text-slate-200 cursor-pointer">
-    <input
-      type="checkbox"
-      className="mt-1 accent-primary shrink-0"
-      checked={checked}
-      onChange={(e) => onChange(e.target.checked)}
-    />
-    <span>{children}</span>
-  </label>
-);
 
 /**
  * What a purpose does, in plain words, and the explicit yes or no. Nothing is

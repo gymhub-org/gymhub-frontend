@@ -14,7 +14,7 @@ const ConsentDialog: React.FC<{
     <Modal
       onClose={onClose}
       labelledBy={titleId}
-      panelClassName="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto p-6"
+      panelClassName="w-full max-w-md max-h-[90vh] overflow-y-auto p-6 bg-background border border-white/10 rounded-lg"
     >
       <ConsentForm
         purpose={purpose}

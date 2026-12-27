@@ -12,6 +12,15 @@ const messages: Partial<Record<MessageKey, string>> = {
   "common.noResults": "Sonuç yok",
   "common.retry": "Tekrar dene",
   "common.musclesLoadError": "Kaslar yüklenemedi",
+  "consent.welcome.title": "Başlamadan önce",
+  "consent.welcome.intro":
+    "Hepsi isteğe bağlıdır ve Ayarlar'dan değiştirebilirsin.",
+  "consent.welcome.continue": "Devam et",
+  "consent.videos.name": "YouTube videoları",
+  "consent.videos.body":
+    "Egzersiz videoları açtığında yüklenir ve YouTube IP adresini alır. Bu izin olmadan yalnızca oynat'a bastığında yüklenir.",
+  "consent.videos.allow": "Videolara izin ver",
+  "consent.videos.withdraw": "Video iznini geri al",
   "consent.section": "Gizlilik ve izinler",
   "consent.accept": "İzin ver",
   "consent.decline": "Şimdi değil",

@@ -7,6 +7,10 @@ import {
   consentService,
   type ConsentPurpose,
 } from "../../services/consents";
+import {
+  setVideoAutoload,
+  useVideoAutoload,
+} from "../../services/videoPreference";
 import { useConsents } from "../consent/useConsents";
 import ConsentDialog from "../consent/ConsentDialog";
 import ConfirmButton from "../ui/ConfirmButton";
@@ -36,6 +40,7 @@ const ConsentsSection: React.FC = () => {
   const { t, date } = useT();
   const { addToast } = useToast();
   const { load, reload } = useConsents();
+  const videos = useVideoAutoload();
   const [asking, setAsking] = useState<ConsentPurpose | null>(null);
 
   const withdraw = async (purpose: ConsentPurpose) => {
@@ -109,6 +114,23 @@ const ConsentsSection: React.FC = () => {
           })}
         </ul>
       )}
+
+      {/* This one lives in the browser, so it works without the server. */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-3">
+        <div>
+          <p className="text-sm text-white">{t("consent.videos.name")}</p>
+          <p className="text-xs text-slate-400">{t("consent.videos.body")}</p>
+        </div>
+        <button
+          onClick={() => setVideoAutoload(!videos)}
+          aria-label={t(
+            videos ? "consent.videos.withdraw" : "consent.videos.allow",
+          )}
+          className="px-3 py-2 rounded-md bg-white/5 text-slate-300 text-xs font-bold hover:bg-white/10"
+        >
+          {t(videos ? "consent.withdraw" : "consent.accept")}
+        </button>
+      </div>
 
       {asking && (
         <ConsentDialog
