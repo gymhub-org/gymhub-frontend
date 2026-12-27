@@ -728,6 +728,9 @@ const messages = {
   "nav.workouts": "Entrenamientos",
   "workouts.subtitle":
     "Historial de sesiones — sincronizado desde Google Calendar",
+  "workouts.from": "Desde",
+  "workouts.to": "Hasta",
+  "workouts.invalidRange": "La fecha final es anterior a la inicial",
   "workouts.filters": "Filtros",
   "workouts.clear": "Limpiar",
   "workouts.byMuscle": "Por músculo",

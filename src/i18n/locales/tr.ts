@@ -714,6 +714,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   // Workouts page
   "nav.workouts": "Antrenmanlar",
   "workouts.subtitle": "Seans geçmişi — Google Takvim'den senkronize edildi",
+  "workouts.from": "Başlangıç",
+  "workouts.to": "Bitiş",
+  "workouts.invalidRange": "Bitiş tarihi başlangıçtan önce",
   "workouts.filters": "Filtreler",
   "workouts.clear": "Temizle",
   "workouts.byMuscle": "Kasa göre",

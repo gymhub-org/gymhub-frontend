@@ -3,6 +3,7 @@ import {
   INITIAL_WINDOW_DAYS,
   OLDER_STEP_DAYS,
   useMusclesQuery,
+  useWorkoutRangeQuery,
   useWorkoutWindowQuery,
   type WorkoutWindow,
 } from "../../../hooks/useCachedQueries";
@@ -29,11 +30,27 @@ export function useWorkoutHistory() {
   const lastGood = useRef<WorkoutWindow | undefined>(undefined);
   if (query.data && !query.isPlaceholderData) lastGood.current = query.data;
   const shown = query.data ?? lastGood.current;
-  const workouts = useMemo(() => shown?.workouts ?? [], [shown]);
+  const windowed = useMemo(() => shown?.workouts ?? [], [shown]);
+
+  // A chosen period is asked to the server: it may reach further than the window.
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const hasRange = !!(from || to);
+  const invalidRange = !!from && !!to && to < from;
+  const range = useWorkoutRangeQuery(from, to, hasRange && !invalidRange);
+  const ranged = hasRange && !invalidRange;
+  const workouts = useMemo(
+    () => (ranged ? (range.data ?? []) : windowed),
+    [ranged, range.data, windowed],
+  );
 
   const widening = windowDays > INITIAL_WINDOW_DAYS;
-  const loading = shown === undefined && query.isFetching;
-  const loadError = query.isError && !widening && shown === undefined;
+  const loading = ranged
+    ? range.data === undefined && range.isFetching
+    : shown === undefined && query.isFetching;
+  const loadError = ranged
+    ? range.isError && range.data === undefined
+    : query.isError && !widening && shown === undefined;
   const loadingOlder = widening && query.isFetching;
   const olderError = widening && query.isError;
   const exhausted =
@@ -42,22 +59,27 @@ export function useWorkoutHistory() {
       !query.isPlaceholderData &&
       !query.isFetching &&
       !query.isError &&
-      workouts.length <= countWhenExtended);
+      windowed.length <= countWhenExtended);
 
   const { refetch } = query;
+  const { refetch: refetchRange } = range;
   const fetchWorkouts = useCallback(() => {
+    if (ranged) {
+      void refetchRange();
+      return;
+    }
     setCountWhenExtended(null);
     if (windowDays === INITIAL_WINDOW_DAYS) void refetch();
     else setWindowDays(INITIAL_WINDOW_DAYS);
-  }, [refetch, windowDays]);
+  }, [ranged, refetch, refetchRange, windowDays]);
   const loadOlder = useCallback(() => {
     if (query.isError) {
       void refetch();
       return;
     }
-    setCountWhenExtended(workouts.length);
+    setCountWhenExtended(windowed.length);
     setWindowDays((d) => d + OLDER_STEP_DAYS);
-  }, [query.isError, refetch, workouts.length]);
+  }, [query.isError, refetch, windowed.length]);
   const [currentPage, setCurrentPage] = useState(1);
   const [healthDataOnly, setHealthDataOnly] = useState(false);
   const [selectedMuscles, setSelectedMuscles] = useState<string[]>([]);
@@ -65,7 +87,7 @@ export function useWorkoutHistory() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [healthDataOnly, selectedMuscles, muscleFilterMode]);
+  }, [healthDataOnly, selectedMuscles, muscleFilterMode, from, to]);
 
   const { upcoming, history } = useMemo(
     () =>
@@ -87,7 +109,13 @@ export function useWorkoutHistory() {
     loading,
     loadError,
     reload: fetchWorkouts,
-    hasOlder: !exhausted,
+    hasOlder: !ranged && !exhausted,
+    from,
+    setFrom,
+    to,
+    setTo,
+    hasRange,
+    invalidRange,
     loadingOlder,
     olderError,
     loadOlder,

@@ -709,6 +709,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   // Workouts page
   "nav.workouts": "Workouts",
   "workouts.subtitle": "Session history — synced from Google Calendar",
+  "workouts.from": "From",
+  "workouts.to": "To",
+  "workouts.invalidRange": "The end date is before the start date",
   "workouts.filters": "Filters",
   "workouts.clear": "Clear",
   "workouts.byMuscle": "By muscle",
