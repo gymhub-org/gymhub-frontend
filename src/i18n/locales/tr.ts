@@ -482,7 +482,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   // Calendar day detail
   "calendar.grid.openDay": "{date} gününü aç: {count} seans",
   "calendar.day.session": "Seans",
-  "calendar.day.sourceDb": "Veritabanı",
   "calendar.day.sourceCalendar": "Takvim",
   "calendar.day.sourceHealth": "Sağlık",
   "calendar.day.editExercises": "Egzersizleri düzenle",

@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import DayDetailModal from "./DayDetailModal";
 import { StaticI18nProvider } from "../../../i18n/I18nContext";
 import type { Workout } from "../../../services/workout";
@@ -103,8 +109,7 @@ describe("DayDetailModal", () => {
     const { onDelete } = show();
     fireEvent.click(screen.getByTitle("Eliminar"));
     expect(onDelete).not.toHaveBeenCalled();
-    const confirmButtons = screen.getAllByRole("button", { name: "Eliminar" });
-    fireEvent.click(confirmButtons[confirmButtons.length - 1]);
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
     await waitFor(() => expect(onDelete).toHaveBeenCalledWith("w1"));
   });
 
@@ -118,8 +123,7 @@ describe("DayDetailModal", () => {
   it("lets a future workout be deleted without leaving a time editor open", async () => {
     const { onDelete, onClose } = show(makeEdit(), {}, [future]);
     fireEvent.click(screen.getByTitle("Eliminar"));
-    const confirmButtons = screen.getAllByRole("button", { name: "Eliminar" });
-    fireEvent.click(confirmButtons[confirmButtons.length - 1]);
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
     await waitFor(() => expect(onDelete).toHaveBeenCalledWith("w2"));
     expect(onClose).not.toHaveBeenCalled();
   });
@@ -142,11 +146,20 @@ describe("DayDetailModal", () => {
 
     fireEvent.click(trashes[1]);
     // One confirm step, tied to the second workout only.
-    expect(screen.getAllByText("¿Eliminar esta sesión?")).toHaveLength(1);
+    expect(screen.getAllByRole("alertdialog")).toHaveLength(1);
     expect(onDelete).not.toHaveBeenCalled();
-    const confirmButtons = screen.getAllByRole("button", { name: "Eliminar" });
-    fireEvent.click(confirmButtons[confirmButtons.length - 1]);
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
     await waitFor(() => expect(onDelete).toHaveBeenCalledTimes(1));
     expect(onDelete).toHaveBeenCalledWith("w3");
+  });
+
+  it("gives each session of a day its own heading and actions", () => {
+    show(makeEdit(), {}, [past, second]);
+    expect(screen.getByRole("dialog", { name: /marzo/ })).toBeTruthy();
+    for (const name of [/Pecho/, /Espalda/]) {
+      const session = screen.getByRole("region", { name });
+      expect(within(session).getByTitle("Eliminar")).toBeTruthy();
+    }
+    expect(screen.queryByText("BD")).toBeNull();
   });
 });

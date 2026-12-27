@@ -489,7 +489,6 @@ const messages = {
   // Calendar day detail
   "calendar.grid.openDay": "Abrir el {date}: {count} sesiones",
   "calendar.day.session": "Sesión",
-  "calendar.day.sourceDb": "BD",
   "calendar.day.sourceCalendar": "Calendario",
   "calendar.day.sourceHealth": "Salud",
   "calendar.day.editExercises": "Editar ejercicios",

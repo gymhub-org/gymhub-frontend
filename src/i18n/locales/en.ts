@@ -476,7 +476,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   // Calendar day detail
   "calendar.grid.openDay": "Open {date}: {count} sessions",
   "calendar.day.session": "Session",
-  "calendar.day.sourceDb": "DB",
   "calendar.day.sourceCalendar": "Calendar",
   "calendar.day.sourceHealth": "Health",
   "calendar.day.editExercises": "Edit exercises",
