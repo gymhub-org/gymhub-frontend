@@ -38,6 +38,9 @@ const Calendar: React.FC = () => {
     setIsUploadingCardio,
   } = useCalendarModals();
 
+  // Set when the create dialog was opened from a day of the grid.
+  const [createDate, setCreateDate] = useState<string>();
+
   const workoutsByDay = useMemo(() => groupByDay(workouts), [workouts]);
 
   // The open day-modal is derived from the live workout list, so any refresh
@@ -132,7 +135,10 @@ const Calendar: React.FC = () => {
         onNext={() => setCurrentDate(addMonths(currentDate, 1))}
         onToday={() => setCurrentDate(new Date())}
         onSync={handleSync}
-        onCreateEvent={() => setIsCreatingEvent(true)}
+        onCreateEvent={() => {
+          setCreateDate(undefined);
+          setIsCreatingEvent(true);
+        }}
         onUploadCardio={() => setIsUploadingCardio(true)}
       />
 
@@ -149,6 +155,10 @@ const Calendar: React.FC = () => {
           workoutsByDay={workoutsByDay}
           loading={loading}
           onDayClick={(day) => setSelectedDayDate(day)}
+          onEmptyDayClick={(day) => {
+            setCreateDate(dayKey(day));
+            setIsCreatingEvent(true);
+          }}
         />
       )}
 
@@ -156,6 +166,7 @@ const Calendar: React.FC = () => {
 
       <CreateEventModal
         isOpen={isCreatingEvent}
+        initialDate={createDate}
         onClose={() => setIsCreatingEvent(false)}
         onSubmit={handleCreateEvent}
       />

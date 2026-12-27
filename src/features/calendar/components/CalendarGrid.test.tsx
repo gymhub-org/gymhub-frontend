@@ -30,9 +30,41 @@ describe("CalendarGrid keyboard access", () => {
       </StaticI18nProvider>,
     );
     const buttons = screen.getAllByRole("button");
+    // Without a handler for empty days, only the day with a session acts.
     expect(buttons).toHaveLength(1);
     expect(buttons[0].getAttribute("aria-label")).toMatch(/1 sesiones?/);
     fireEvent.click(buttons[0]);
     expect(onDayClick).toHaveBeenCalledWith(days[1], [workout]);
+  });
+});
+
+describe("CalendarGrid cells", () => {
+  const show = (onEmptyDayClick = vi.fn()) => {
+    render(
+      <StaticI18nProvider locale="es">
+        <CalendarGrid
+          daysInGrid={days}
+          currentDate={new Date(2026, 2, 10)}
+          workoutsByDay={groupByDay([workout])}
+          loading={false}
+          onDayClick={vi.fn()}
+          onEmptyDayClick={onEmptyDayClick}
+        />
+      </StaticI18nProvider>,
+    );
+    return onEmptyDayClick;
+  };
+
+  it("lets an empty day be planned", () => {
+    const onEmptyDayClick = show();
+    fireEvent.click(
+      screen.getByRole("button", { name: /Planificar.*1 de marzo/ }),
+    );
+    expect(onEmptyDayClick).toHaveBeenCalledWith(days[0]);
+  });
+
+  it("names the session inside its day", () => {
+    show();
+    screen.getByText("Pecho");
   });
 });

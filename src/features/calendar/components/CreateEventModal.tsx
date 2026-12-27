@@ -27,11 +27,18 @@ export type { EventPayload } from "../domain/eventPlan";
 
 interface Props {
   isOpen: boolean;
+  /** Day the single session is prefilled with (`yyyy-MM-dd`). */
+  initialDate?: string;
   onClose: () => void;
   onSubmit: (events: EventPayload[]) => Promise<void>;
 }
 
-const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
+const CreateEventModal: React.FC<Props> = ({
+  isOpen,
+  initialDate,
+  onClose,
+  onSubmit,
+}) => {
   const { t } = useT();
   const titleId = useId();
   const [mode, setMode] = useState<Mode>("single");
@@ -63,6 +70,10 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
       })
       .catch(() => setMusclesState("error"));
   }, []);
+
+  useEffect(() => {
+    if (isOpen && initialDate) setSingleDate(initialDate);
+  }, [isOpen, initialDate]);
 
   useEffect(() => {
     if (isOpen) loadMuscles();

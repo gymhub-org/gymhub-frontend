@@ -487,6 +487,7 @@ const messages = {
   "calendar.cardio.uploadSelected": "Subir seleccionadas",
 
   // Calendar day detail
+  "calendar.grid.planDay": "Planificar una sesión el {date}",
   "calendar.grid.openDay": "Abrir el {date}: {count} sesiones",
   "calendar.day.session": "Sesión",
   "calendar.day.sourceCalendar": "Calendario",

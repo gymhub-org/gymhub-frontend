@@ -480,6 +480,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Seçilenleri yükle",
 
   // Calendar day detail
+  "calendar.grid.planDay": "{date} için antrenman planla",
   "calendar.grid.openDay": "{date} gününü aç: {count} seans",
   "calendar.day.session": "Seans",
   "calendar.day.sourceCalendar": "Takvim",

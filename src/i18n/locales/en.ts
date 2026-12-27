@@ -474,6 +474,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Upload selected",
 
   // Calendar day detail
+  "calendar.grid.planDay": "Plan a session on {date}",
   "calendar.grid.openDay": "Open {date}: {count} sessions",
   "calendar.day.session": "Session",
   "calendar.day.sourceCalendar": "Calendar",
