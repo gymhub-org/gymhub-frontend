@@ -49,6 +49,15 @@ const next = () => screen.getByRole("button", { name: "Continuar" });
 const video = <VideoPreview videoId="abc" number={1} title="Video" />;
 
 describe("WelcomeConsent", () => {
+  it("holds back what comes after until the screen is closed", async () => {
+    backend();
+    wrap(<WelcomeConsent after={<p>tutorial</p>} />);
+    await screen.findByRole("button", { name: "Continuar" });
+    expect(screen.queryByText("tutorial")).toBeNull();
+    fireEvent.click(next());
+    expect(await screen.findByText("tutorial")).toBeTruthy();
+  });
+
   it("asks everything once, nothing ticked, and accepts nothing by default", async () => {
     const { puts } = backend();
     const view = wrap(<WelcomeConsent />);

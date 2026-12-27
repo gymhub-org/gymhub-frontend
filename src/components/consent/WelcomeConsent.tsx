@@ -109,7 +109,8 @@ const Screen: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   );
 };
 
-const WelcomeConsent: React.FC = () => {
+/** `after` is what may only appear once this screen is out of the way. */
+const WelcomeConsent: React.FC<{ after?: React.ReactNode }> = ({ after }) => {
   const { user } = useAuth();
   const userId = user?.id ?? "";
   const [seen, setSeen] = useState(
@@ -122,7 +123,8 @@ const WelcomeConsent: React.FC = () => {
   const undecided =
     load.state === "ready" &&
     load.consents.every((c) => !c.granted_at && !c.withdrawn_at);
-  if (seen || !undecided) return null;
+  if (!seen && load.state === "loading") return null;
+  if (seen || !undecided) return <>{after}</>;
 
   return (
     <Screen

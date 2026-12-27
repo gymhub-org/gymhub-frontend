@@ -8,7 +8,6 @@ import { NavLink } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import ToastContainer from "./ui/ToastContainer";
 import ExerciseModal from "./ExerciseModal";
-import OnboardingTutorial from "./OnboardingTutorial";
 import ChatPanel from "./chat/ChatPanel";
 import { ExerciseModalProvider } from "../context/ExerciseModalContext";
 import { motion } from "framer-motion";
@@ -110,7 +109,6 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
         <ToastContainer />
         <ExerciseModal />
-        <OnboardingTutorial />
 
         {/* AI Chat FAB — hidden on settings page and when ai-server is unreachable */}
         {aiHealthy && location.pathname !== "/settings" && (
