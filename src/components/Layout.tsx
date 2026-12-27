@@ -1,3 +1,5 @@
+import WelcomeConsent from "./consent/WelcomeConsent";
+import OnboardingTutorial from "./OnboardingTutorial";
 import CalendarWriteWarning from "./CalendarWriteWarning";
 import React, { useState, useEffect } from "react";
 import { DURATION, EASE_OUT } from "../constants/motion";
@@ -109,6 +111,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
         <ToastContainer />
         <ExerciseModal />
+        <WelcomeConsent after={<OnboardingTutorial />} />
 
         {/* AI Chat FAB — hidden on settings page and when ai-server is unreachable */}
         {aiHealthy && location.pathname !== "/settings" && (

@@ -9,8 +9,6 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
 import { I18nProvider } from "./i18n/I18nContext";
 import Layout from "./components/Layout";
-import WelcomeConsent from "./components/consent/WelcomeConsent";
-import OnboardingTutorial from "./components/OnboardingTutorial";
 import BackendWakeup from "./components/BackendWakeup";
 import Login from "./pages/Login";
 import { config } from "./config";
@@ -72,7 +70,6 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
   return (
     <Layout>
       <Suspense fallback={<RouteFallback />}>{children}</Suspense>
-      <WelcomeConsent after={<OnboardingTutorial />} />
     </Layout>
   );
 };
