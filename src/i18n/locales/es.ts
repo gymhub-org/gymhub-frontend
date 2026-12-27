@@ -309,6 +309,8 @@ const messages = {
   "analytics.kpi.time": "Tiempo de trabajo",
   "analytics.noPrevious": "No hay datos del periodo anterior para comparar",
   "analytics.noPreviousShort": "Sin datos previos",
+  "analytics.distribution.title": "Distribución por ejercicio",
+  "analytics.distribution.empty": "Sin ejercicios en este periodo",
   "analytics.kpi.workouts": "Entrenamientos",
   "analytics.kpi.volume": "Volumen Total",
   "analytics.kpi.duration": "Duración Media",

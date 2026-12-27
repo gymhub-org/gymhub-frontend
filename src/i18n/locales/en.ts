@@ -296,6 +296,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.kpi.time": "Time under work",
   "analytics.noPrevious": "No data from the previous period to compare with",
   "analytics.noPreviousShort": "No previous data",
+  "analytics.distribution.title": "Sets by exercise",
+  "analytics.distribution.empty": "No exercises in this period",
   "analytics.kpi.workouts": "Workouts",
   "analytics.kpi.volume": "Total Volume",
   "analytics.kpi.duration": "Average Duration",

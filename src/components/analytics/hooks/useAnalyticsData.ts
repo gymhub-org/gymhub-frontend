@@ -9,6 +9,7 @@ import {
   SessionDuration,
   VolumeKind,
   MaxLift,
+  ExerciseFrequency,
 } from "../../../services/analytics";
 import { useT } from "../../../i18n/I18nContext";
 
@@ -20,7 +21,13 @@ interface VolumeTrendDataPoint {
 }
 
 export type AnalyticsSection =
-  "exercises" | "summary" | "frequency" | "volume" | "muscles" | "durations";
+  | "exercises"
+  | "summary"
+  | "frequency"
+  | "volume"
+  | "muscles"
+  | "durations"
+  | "distribution";
 
 /** One card's data: each section loads, fails and retries on its own. */
 interface SectionState<T> {
@@ -91,6 +98,7 @@ interface AnalyticsData {
   volumeData: VolumeTrendDataPoint[];
   muscleBalance: MuscleBalancePoint[];
   sessionDurations: SessionDuration[];
+  distribution: ExerciseFrequency[];
   /** Any section is still loading (the retry button's busy state). */
   loading: boolean;
   /** Per section: a card shows its skeleton only while its own request runs. */
@@ -139,6 +147,12 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
     byPeriod,
   );
 
+  const distribution = useSection(
+    () => analyticsService.getExerciseFrequency(undefined, days),
+    [] as ExerciseFrequency[],
+    byPeriod,
+  );
+
   const exercises = useMemo(
     () => maxLiftsToExercises(lifts.data),
     [lifts.data],
@@ -159,6 +173,7 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
     ["volume", volume],
     ["muscles", muscles],
     ["durations", durations],
+    ["distribution", distribution],
   ];
   const loadingSections = new Set(
     sections.filter(([, s]) => s.loading).map(([name]) => name),
@@ -179,6 +194,7 @@ export function useAnalyticsData(globalDays: string): AnalyticsData {
     volumeData,
     muscleBalance: muscles.data,
     sessionDurations: durations.data,
+    distribution: distribution.data,
     loading: loadingSections.size > 0,
     loadingSections,
     error,

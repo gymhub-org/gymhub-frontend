@@ -301,6 +301,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.kpi.time": "Çalışma süresi",
   "analytics.noPrevious": "Karşılaştırılacak önceki dönem verisi yok",
   "analytics.noPreviousShort": "Önceki veri yok",
+  "analytics.distribution.title": "Egzersize göre dağılım",
+  "analytics.distribution.empty": "Bu dönemde egzersiz yok",
   "analytics.kpi.workouts": "Antrenmanlar",
   "analytics.kpi.volume": "Toplam hacim",
   "analytics.kpi.duration": "Ortalama süre",
