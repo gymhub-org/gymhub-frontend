@@ -32,6 +32,25 @@ docker run -p 8080:8080 \
   ghcr.io/gymhub-org/gymhub-frontend:latest
 ```
 
+## Security headers
+
+`docker/policy-headers.sh` builds two headers at container start, because the API and AI hosts are
+only known then. These variables exist in the container only (not in `npm run dev`).
+
+| Variable | Description | Default |
+|---|---|---|
+| `CSP_MODE` | `report-only` logs violations in the browser console; `enforce` blocks them | `report-only` |
+| `HSTS_MAX_AGE` | `max-age` of `Strict-Transport-Security`, in seconds; `0` sends no header | `300` |
+
+The policy allows: this origin, the origins of `BACKEND_URL` and `AI_URL`, Google Identity Services
+(`accounts.google.com/gsi/`), YouTube embeds, and images from any `https` host (profile pictures,
+exercise images and map tiles). `unsafe-inline` is allowed for styles only; `unsafe-eval` never.
+**A new third-party resource must be added to the script, or it is blocked once enforced.**
+
+To enforce: exercise sign-in, chat, map and video with the console open, confirm there are no
+violations, then set `CSP_MODE=enforce`. Before raising `HSTS_MAX_AGE`, check that the reverse proxy
+does not already send the header.
+
 ## Version / health
 
 `GET /health` returns `{"status":"ok","service":"gymhub-frontend","version":"<X.Y.Z>","commit":"<sha7>"}`
