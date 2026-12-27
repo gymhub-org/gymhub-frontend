@@ -2,6 +2,7 @@ import React from "react";
 import {
   ChevronLeft,
   ChevronRight,
+  Download,
   Plus,
   RefreshCw,
   Upload,
@@ -17,6 +18,7 @@ interface Props {
   onNext: () => void;
   onToday: () => void;
   onSync: () => void;
+  onImport: () => void;
   onCreateEvent: () => void;
   onUploadCardio: () => void;
 }
@@ -29,6 +31,7 @@ const CalendarHeader: React.FC<Props> = ({
   onNext,
   onToday,
   onSync,
+  onImport,
   onCreateEvent,
   onUploadCardio,
 }) => {
@@ -61,6 +64,14 @@ const CalendarHeader: React.FC<Props> = ({
           className="p-2 hover:bg-primary/10 rounded-md transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20"
         >
           <Upload size={15} />
+        </button>
+        <button
+          onClick={onImport}
+          title={t("calendar.pending.title")}
+          aria-label={t("calendar.pending.title")}
+          className="p-2 hover:bg-primary/10 rounded-md transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20"
+        >
+          <Download size={15} />
         </button>
         <button
           onClick={onCreateEvent}
