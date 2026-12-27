@@ -1,6 +1,6 @@
 import { capitalizeFirst } from "../../../services/exercise";
 import ProgressBar from "../../../components/ui/ProgressBar";
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { format } from "date-fns";
 import { parseWorkoutTime } from "../../../utils/dateUtils";
 import {
@@ -11,6 +11,7 @@ import {
   Clock,
   MapPin,
   MoveUpRight,
+  Check,
 } from "lucide-react";
 import type { Workout } from "../../../services/workout";
 import { formatExerciseSets } from "../../../utils/setModel";
@@ -320,6 +321,93 @@ export const FutureBody: React.FC<{ workout: Workout }> = ({ workout }) => {
             ))}
           </div>
         ))
+      )}
+    </div>
+  );
+};
+
+/**
+ * A session with sets still to do: every exercise, with a box to tick once the
+ * day has come. Saving keeps the sets that were not ticked.
+ */
+export const ChecklistBody: React.FC<{
+  workout: Workout;
+  canTick: boolean;
+  onSave: (sets: Workout["exercise_sets"]) => Promise<boolean>;
+}> = ({ workout, canTick, onSave }) => {
+  const { t } = useT();
+  const [changed, setChanged] = useState<Record<string, boolean>>({});
+  const [isSaving, setIsSaving] = useState(false);
+  const groups = useMemo(
+    () => groupWorkoutSets(workout.exercise_sets, t),
+    [workout.exercise_sets, t],
+  );
+
+  const save = async () => {
+    setIsSaving(true);
+    const sets = workout.exercise_sets.map((set) =>
+      set.exercise_id in changed
+        ? { ...set, is_completed: changed[set.exercise_id] }
+        : set,
+    );
+    if (await onSave(sets)) setChanged({});
+    setIsSaving(false);
+  };
+
+  return (
+    <div className="space-y-4">
+      {workout.health_data && <HealthStats data={workout.health_data} small />}
+      {groups.map((mg) => (
+        <div key={mg.id} className="space-y-1.5">
+          <MuscleLabel name={mg.name} />
+          {mg.exercises.map((eg) => {
+            const done = changed[eg.id] ?? eg.sets.every((s) => s.is_completed);
+            return (
+              <div
+                key={eg.id}
+                className="flex items-center gap-2 pr-3 min-h-11 rounded-md border border-white/10"
+              >
+                {canTick ? (
+                  <button
+                    type="button"
+                    aria-pressed={done}
+                    aria-label={t("calendar.tick.done", { name: eg.name })}
+                    onClick={() =>
+                      setChanged((c) => ({ ...c, [eg.id]: !done }))
+                    }
+                    className="w-11 h-11 shrink-0 flex items-center justify-center"
+                  >
+                    <span
+                      className={`w-5 h-5 rounded border flex items-center justify-center ${done ? "bg-primary-strong border-primary" : "border-slate-400"}`}
+                    >
+                      {done && <Check size={14} className="text-white" />}
+                    </span>
+                  </button>
+                ) : (
+                  <span className="w-1 ml-2" />
+                )}
+                <ExerciseLink
+                  group={eg}
+                  muscleName={mg.name}
+                  className="text-sm font-bold text-white text-left min-w-0 break-words py-2"
+                />
+                <span className="ml-auto text-xs font-bold text-slate-400 tabular-nums text-right">
+                  {formatExerciseSets(eg.sets).join(", ")}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+      {Object.keys(changed).length > 0 && (
+        <button
+          type="button"
+          onClick={save}
+          disabled={isSaving}
+          className="w-full min-h-11 rounded-md bg-primary-strong text-white font-bold disabled:opacity-50"
+        >
+          {t("common.save")}
+        </button>
       )}
     </div>
   );

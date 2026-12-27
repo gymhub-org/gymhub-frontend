@@ -183,6 +183,7 @@ export interface Workout {
   start_time: string;
   end_time: string;
   title: string;
+  notes?: string | null;
   google_event_id?: string;
   /** Set by the backend; see `classifyWorkout`. */
   kind?: WorkoutKind;
@@ -221,7 +222,16 @@ export interface WorkoutCreate {
   start_time: string;
   end_time: string;
   title: string;
+  /** Left out keeps the stored notes; null clears them. */
+  notes?: string | null;
   exercise_sets: ExerciseSetPayload[];
+}
+
+export interface PlanResult {
+  card_id: string;
+  replayed: boolean;
+  workouts: Workout[];
+  calendar: { synced: number; failed: number; connected: boolean };
 }
 
 export interface CardioPendingWorkout {
@@ -287,6 +297,17 @@ const rawWorkoutService = {
   ): Promise<Workout> => {
     const response = await api.put<Workout>(`/workouts/${id}`, workout);
     return watchCalendar(response.data);
+  },
+  /** Creates the sessions of a chat plan card; safe to repeat for the same card. */
+  applyPlan: async (
+    cardId: string,
+    workouts: WorkoutCreate[],
+  ): Promise<PlanResult> => {
+    const response = await api.post<PlanResult>("/workouts/plans", {
+      card_id: cardId,
+      workouts,
+    });
+    return response.data;
   },
   /** Moves a workout in time; its title and sets stay as they are. */
   updateWorkoutTimes: async (
@@ -412,6 +433,7 @@ export const workoutService = {
     rawWorkoutService.createWorkout,
     ...writesWorkouts,
   ),
+  applyPlan: invalidating(rawWorkoutService.applyPlan, ...writesWorkouts),
   updateWorkout: invalidating(
     rawWorkoutService.updateWorkout,
     ...writesWorkouts,

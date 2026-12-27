@@ -11,7 +11,13 @@ import { useTimeEdit } from "../hooks/useTimeEdit";
 import EditBody from "./EditBody";
 import ModalActions from "../../../components/ui/ModalActions";
 import TimeEditView from "./TimeEditView";
-import { CardioBody, FutureBody, WeightsBody } from "./WorkoutBodies";
+import {
+  CardioBody,
+  ChecklistBody,
+  FutureBody,
+  WeightsBody,
+} from "./WorkoutBodies";
+import SessionNotes from "./SessionNotes";
 
 interface Props {
   workout: Workout;
@@ -46,6 +52,11 @@ const SessionCard: React.FC<Props> = ({
   const planned = kind === "planned";
   const isEditing = edit.editingWorkoutId === workout.id;
   const isTimeEditing = time.isActive(workout.id);
+  const hasPending =
+    kind !== "cardio" && workout.exercise_sets.some((s) => !s.is_completed);
+  const canTick =
+    format(parseWorkoutTime(workout.start_time), "yyyy-MM-dd") <=
+    format(new Date(), "yyyy-MM-dd");
   const title = workout.title || t("calendar.day.session");
 
   const remove = async () => {
@@ -68,7 +79,7 @@ const SessionCard: React.FC<Props> = ({
         </h4>
         {!isEditing && !isTimeEditing && (
           <div className="flex items-center gap-1">
-            {kind === "strength" && (
+            {(kind === "strength" || hasPending) && (
               <button
                 onClick={() => edit.enterEditMode(workout)}
                 className={action}
@@ -113,13 +124,30 @@ const SessionCard: React.FC<Props> = ({
           onChange={time.setTimeEdit}
         />
       ) : isEditing ? (
-        <EditBody draftSets={edit.draftSets} onChange={edit.setDraftSets} />
+        <EditBody
+          draftSets={edit.draftSets}
+          onChange={edit.setDraftSets}
+          canTick={canTick}
+        />
+      ) : hasPending ? (
+        <ChecklistBody
+          workout={workout}
+          canTick={canTick}
+          onSave={(sets) => edit.saveSession(workout, { sets })}
+        />
       ) : planned ? (
         <FutureBody workout={workout} />
       ) : kind === "cardio" ? (
         <CardioBody workout={workout} />
       ) : (
         <WeightsBody workout={workout} />
+      )}
+
+      {!isEditing && !isTimeEditing && (
+        <SessionNotes
+          notes={workout.notes}
+          onSave={(notes) => edit.saveSession(workout, { notes })}
+        />
       )}
 
       {(isTimeEditing || isEditing) && (

@@ -22,22 +22,25 @@ const DraftSetRow: React.FC<{
   set: DraftSet;
   onUpdate: (patch: Partial<DraftSet>) => void;
   onRemove: () => void;
-}> = ({ set, onUpdate, onRemove }) => {
+  canTick: boolean;
+}> = ({ set, onUpdate, onRemove, canTick }) => {
   const { t } = useT();
   return (
-    <div className="flex items-center gap-1.5 bg-black/20 rounded-md px-2 py-1.5">
-      <button
-        onClick={() => onUpdate({ is_completed: !set.is_completed })}
-        aria-label={t("calendar.edit.completed")}
-        aria-pressed={set.is_completed}
-        className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
-          set.is_completed
-            ? "bg-primary border-primary"
-            : "border-slate-700 hover:border-slate-500"
-        }`}
-      >
-        {set.is_completed && <Check size={10} className="text-white" />}
-      </button>
+    <div className="flex flex-wrap items-center gap-1.5 bg-black/20 rounded-md px-2 py-1.5">
+      {canTick && (
+        <button
+          onClick={() => onUpdate({ is_completed: !set.is_completed })}
+          aria-label={t("calendar.edit.completed")}
+          aria-pressed={set.is_completed}
+          className="w-11 h-11 flex items-center justify-center shrink-0"
+        >
+          <span
+            className={`w-5 h-5 rounded border flex items-center justify-center ${set.is_completed ? "bg-primary-strong border-primary" : "border-slate-400"}`}
+          >
+            {set.is_completed && <Check size={14} className="text-white" />}
+          </span>
+        </button>
+      )}
       {FIELDS_BY_TYPE[set.tracking_type].map(({ field, required }) => (
         <label key={field} className="flex items-center gap-1">
           <input
@@ -73,7 +76,9 @@ const DraftSetRow: React.FC<{
 const EditBody: React.FC<{
   draftSets: DraftSet[];
   onChange: (sets: DraftSet[]) => void;
-}> = ({ draftSets, onChange }) => {
+  /** False before the day of the session: nothing can be done yet. */
+  canTick?: boolean;
+}> = ({ draftSets, onChange, canTick = true }) => {
   const { t } = useT();
   const [searching, setSearching] = useState(false);
   const groups = useMemo(() => groupDraftSets(draftSets), [draftSets]);
@@ -148,6 +153,7 @@ const EditBody: React.FC<{
                       <DraftSetRow
                         key={gIdx}
                         set={draftSets[gIdx]}
+                        canTick={canTick}
                         onUpdate={(patch) => updateSet(gIdx, patch)}
                         onRemove={() => removeSet(gIdx)}
                       />

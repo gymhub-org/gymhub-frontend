@@ -4,6 +4,7 @@ import ChartCard from "./ChartCard";
 import PrCard from "./PrCard";
 import QuickReplies from "./QuickReplies";
 import WorkoutSummaryCard from "./WorkoutSummaryCard";
+import WeeklyPlanCard from "./WeeklyPlanCard";
 import { CARD_KINDS, type CardKinds, type ChatCard } from "./cardSchema";
 
 export type CardView = ComponentType<{ card: ChatCard }>;
@@ -14,6 +15,7 @@ export const CARD_VIEWS: Record<string, CardView> = {
   pr: PrCard,
   workout_summary: WorkoutSummaryCard,
   quick_replies: QuickReplies,
+  weekly_plan: WeeklyPlanCard,
 };
 
 interface CardRendererProps {

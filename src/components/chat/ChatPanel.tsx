@@ -277,7 +277,22 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
             />
 
             {allowed ? (
-              <ChatActions.Provider value={{ send: sendText, close: onClose }}>
+              <ChatActions.Provider
+                value={{
+                  send: sendText,
+                  close: onClose,
+                  prefill: (text) => {
+                    setInput(text);
+                    textareaRef.current?.focus();
+                  },
+                  latestPlanId: [
+                    ...messages.flatMap((m) => m.cards ?? []),
+                    ...streamCards,
+                  ]
+                    .filter((c) => c.kind === "weekly_plan")
+                    .pop()?.id,
+                }}
+              >
                 <MessageList
                   messages={messages}
                   loadingHistory={loadingHistory}

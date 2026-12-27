@@ -252,3 +252,28 @@ export function formatExerciseSets(
   }
   return chips.map((c) => (c.count > 1 ? `${c.count}x${c.text}` : c.text));
 }
+
+/** A stored set as the update endpoint takes it, with nothing lost or added. */
+export function storedSetPayload(set: {
+  exercise_id: string;
+  is_completed: boolean;
+  value?: string;
+  measurement?: string;
+  reps?: number | null;
+  weight_kg?: number | null;
+  duration_s?: number | null;
+  distance_m?: number | null;
+}) {
+  const fields: SetPayloadFields = {};
+  for (const f of SET_FIELDS) {
+    const n = set[f];
+    if (has(n)) fields[f] = n;
+  }
+  return {
+    exercise_id: set.exercise_id,
+    is_completed: set.is_completed,
+    ...(hasSetFields(set)
+      ? fields
+      : { value: set.value, measurement: set.measurement }),
+  };
+}

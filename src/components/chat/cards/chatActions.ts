@@ -4,4 +4,8 @@ import { createContext } from "react";
 export const ChatActions = createContext<{
   send: (message: string) => void;
   close: () => void;
-}>({ send: () => {}, close: () => {} });
+  /** Puts text in the message box for the user to finish. */
+  prefill: (text: string) => void;
+  /** The newest plan card; older ones are replaced by it. */
+  latestPlanId?: string;
+}>({ send: () => {}, close: () => {}, prefill: () => {} });

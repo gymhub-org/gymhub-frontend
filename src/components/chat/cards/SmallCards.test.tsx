@@ -12,7 +12,7 @@ const card = (kind: string, data: unknown) =>
 const show = (kind: string, data: unknown, send = vi.fn(), close = vi.fn()) => {
   render(
     <MemoryRouter>
-      <ChatActions.Provider value={{ send, close }}>
+      <ChatActions.Provider value={{ send, close, prefill: () => {} }}>
         <CardRenderer card={card(kind, data)!} />
       </ChatActions.Provider>
     </MemoryRouter>,

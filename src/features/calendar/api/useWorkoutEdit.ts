@@ -13,6 +13,7 @@ import {
   inputsFromSet,
   isBlank,
   resolveTrackingType,
+  storedSetPayload,
 } from "../../../utils/setModel";
 import { useT } from "../../../i18n/I18nContext";
 
@@ -26,6 +27,7 @@ export type WorkoutEditControls = Pick<
   | "cancelEdit"
   | "saveEdit"
   | "setDraftSets"
+  | "saveSession"
 >;
 
 export function useWorkoutEdit(refresh: () => Promise<void>) {
@@ -105,7 +107,34 @@ export function useWorkoutEdit(refresh: () => Promise<void>) {
     [draftSets, refresh, addToast, t],
   );
 
+  /** Stores a change that needs no editor: ticked sets or the notes. */
+  const saveSession = useCallback(
+    async (
+      workout: Workout,
+      change: { sets?: ExerciseSet[]; notes?: string | null },
+    ) => {
+      try {
+        await workoutService.updateWorkout(workout.id, {
+          start_time: workout.start_time,
+          end_time: workout.end_time,
+          title: workout.title,
+          exercise_sets: (change.sets ?? workout.exercise_sets).map(
+            storedSetPayload,
+          ),
+          ...("notes" in change ? { notes: change.notes } : {}),
+        });
+        await refresh();
+        return true;
+      } catch {
+        addToast(t("calendar.tick.error"), "error");
+        return false;
+      }
+    },
+    [refresh, addToast, t],
+  );
+
   return {
+    saveSession,
     editingWorkoutId,
     draftSets,
     isSaving,

@@ -48,6 +48,7 @@ const makeEdit = (over: Partial<WorkoutEditControls> = {}) =>
     cancelEdit: vi.fn(),
     saveEdit: vi.fn(),
     setDraftSets: vi.fn(),
+    saveSession: vi.fn(),
     ...over,
   }) as WorkoutEditControls;
 
