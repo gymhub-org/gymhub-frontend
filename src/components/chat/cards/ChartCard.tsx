@@ -105,9 +105,12 @@ const SupportedChart: React.FC<{
                   {data.points.map((p, i) => (
                     <tr key={i}>
                       {columns.map((c) => {
-                        const v =
+                        const raw =
                           p[c.key] ??
                           (c.key === "muscle_display_name" ? p.muscle : "");
+                        // Some endpoints date a point with a time of day.
+                        const v =
+                          c.key === "date" ? String(raw).slice(0, 10) : raw;
                         return (
                           <td
                             key={c.key}

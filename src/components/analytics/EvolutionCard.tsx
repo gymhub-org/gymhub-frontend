@@ -2,8 +2,6 @@ import React, { useMemo, useState } from "react";
 import {
   BarChart,
   Bar,
-  LineChart,
-  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -14,6 +12,7 @@ import { AlertCircle, TrendingUp } from "lucide-react";
 import { motion } from "framer-motion";
 import SearchableSelect, { SelectOption } from "../ui/SearchableSelect";
 import ChartHeader from "./ChartHeader";
+import WeightProgressChart from "./WeightProgressChart";
 import DeltaBadge from "./DeltaBadge";
 import RecordDate from "../RecordDate";
 import { SkeletonChartArea } from "../ui/Skeleton";
@@ -243,9 +242,9 @@ const EvolutionCard: React.FC<Props> = ({
               · <RecordDate date={record.date} />
             </p>
           )}
-          <div className={`${CHART_HEIGHTS.LARGE} w-full`}>
-            <ResponsiveContainer width="100%" height="100%">
-              {kind === "muscle" ? (
+          {kind === "muscle" ? (
+            <div className={`${CHART_HEIGHTS.LARGE} w-full`}>
+              <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={muscleWeeks}>
                   <CartesianGrid
                     strokeDasharray="5 5"
@@ -287,54 +286,14 @@ const EvolutionCard: React.FC<Props> = ({
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>
-              ) : (
-                <LineChart data={weight.weightData}>
-                  <CartesianGrid
-                    strokeDasharray="5 5"
-                    stroke="rgba(255,255,255,0.04)"
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="formattedDate"
-                    stroke={AXIS_TICK_STYLE.fill}
-                    fontSize={AXIS_TICK_STYLE.fontSize}
-                    fontWeight={AXIS_TICK_STYLE.fontWeight}
-                    axisLine={false}
-                    tickLine={false}
-                    interval={xInterval(weight.weightData.length)}
-                  />
-                  <YAxis
-                    stroke={AXIS_TICK_STYLE.fill}
-                    fontSize={AXIS_TICK_STYLE.fontSize}
-                    fontWeight={AXIS_TICK_STYLE.fontWeight}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip {...CHART_TOOLTIP_CONFIG} />
-                  <Line
-                    {...chartAnimation}
-                    type="monotone"
-                    dataKey="value"
-                    stroke="#f97316"
-                    strokeWidth={3}
-                    dot={({ key, cx, cy, payload }) => (
-                      // The record stands out: larger and ringed in white.
-                      <circle
-                        key={key}
-                        cx={cx}
-                        cy={cy}
-                        r={payload.date === record?.date ? 7 : 4}
-                        fill="#f97316"
-                        stroke="#fff"
-                        strokeWidth={payload.date === record?.date ? 2 : 0}
-                      />
-                    )}
-                    activeDot={{ r: 7, fill: "#f97316", stroke: "#fff" }}
-                  />
-                </LineChart>
-              )}
-            </ResponsiveContainer>
-          </div>
+              </ResponsiveContainer>
+            </div>
+          ) : (
+            <WeightProgressChart
+              data={weight.weightData}
+              recordDate={record?.date}
+            />
+          )}
         </>
       )}
     </motion.div>
