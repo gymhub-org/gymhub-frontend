@@ -1,9 +1,16 @@
 import { isConsentRequired } from "../../../services/consents";
-import { healthSyncSummary } from "../../../utils/syncSummary";
+import {
+  calendarImportSummary,
+  healthSyncSummary,
+} from "../../../utils/syncSummary";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "../../../context/ToastContext";
 import { useT } from "../../../i18n/I18nContext";
-import { workoutService, type Workout } from "../../../services/workout";
+import {
+  workoutService,
+  type Workout,
+  type UnreadLine,
+} from "../../../services/workout";
 import {
   createCorrelationId,
   normalizeSyncError,
@@ -52,6 +59,7 @@ export function useCalendarSync(
   const { addToast } = useToast();
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncPhase, setSyncPhase] = useState("");
+  const [unreadLines, setUnreadLines] = useState<UnreadLine[]>([]);
   const syncInFlight = useRef(false);
   const syncSequence = useRef(0);
   const mounted = useRef(true);
@@ -81,12 +89,15 @@ export function useCalendarSync(
     let createResult: Awaited<
       ReturnType<typeof workoutService.syncHealthCreate>
     > | null = null;
+    let importResult: Awaited<
+      ReturnType<typeof workoutService.syncAllFromCalendar>
+    > | null = null;
     setIsSyncing(true);
     try {
       // Step 1: pull calendar events into DB
       setSyncPhase(t("calendar.phase.calendar"));
       try {
-        await workoutService.syncAllFromCalendar(correlationId);
+        importResult = await workoutService.syncAllFromCalendar(correlationId);
       } catch (syncError) {
         diagnostics.push(normalizeSyncError(syncError, correlationId));
       }
@@ -117,14 +128,22 @@ export function useCalendarSync(
       }
 
       if (!mounted.current || syncSequence.current !== operationId) return;
+      setUnreadLines(importResult?.unread_lines ?? []);
       const primaryDiagnostic = prioritizeDiagnostics(diagnostics);
+      // What the import brought in, when the server counted it.
+      const imported =
+        importResult?.processed === undefined
+          ? ""
+          : calendarImportSummary(importResult, t);
       if (primaryDiagnostic) {
         addToast(syncDiagnosticMessage(primaryDiagnostic, t), "error", 10000);
+        if (imported) addToast(imported, "info", 10000);
       } else {
         // Built from the counts, in the UI language (not the backend's text).
         const displayMsg =
-          healthSyncSummary(bulkResult, createResult, t) ||
-          t("calendar.syncDone");
+          [imported, healthSyncSummary(bulkResult, createResult, t)]
+            .filter(Boolean)
+            .join(" ") || t("calendar.syncDone");
         addToast(displayMsg, "success");
         if (needsConsent)
           addToast(t("consent.health_sync.paused"), "info", 8000);
@@ -145,5 +164,13 @@ export function useCalendarSync(
     }
   };
 
-  return { isSyncing, syncPhase, handleSync };
+  const dismissUnreadLines = () => setUnreadLines([]);
+
+  return {
+    isSyncing,
+    syncPhase,
+    handleSync,
+    unreadLines,
+    dismissUnreadLines,
+  };
 }

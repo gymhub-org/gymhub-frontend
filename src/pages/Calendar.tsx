@@ -9,6 +9,7 @@ import CreateEventModal, {
   EventPayload,
 } from "../features/calendar/components/CreateEventModal";
 import DayDetailModal from "../features/calendar/components/DayDetailModal";
+import UnreadLines from "../features/calendar/components/UnreadLines";
 import CardioUploadModal from "../features/calendar/components/CardioUploadModal";
 import { useCalendarSync } from "../features/calendar/api/useCalendarSync";
 import { useCalendarWorkouts } from "../features/calendar/api/useCalendarWorkouts";
@@ -32,7 +33,8 @@ const Calendar: React.FC = () => {
   const [currentDate, setCurrentDate] = useState(() => linkedDay ?? new Date());
   const { workouts, loading, error, fetchWorkouts } =
     useCalendarWorkouts(currentDate);
-  const { isSyncing, syncPhase, handleSync } = useCalendarSync(fetchWorkouts);
+  const { isSyncing, syncPhase, handleSync, unreadLines, dismissUnreadLines } =
+    useCalendarSync(fetchWorkouts);
   const {
     selectedDayDate,
     setSelectedDayDate,
@@ -163,6 +165,8 @@ const Calendar: React.FC = () => {
         onClose={() => setIsCreatingEvent(false)}
         onSubmit={handleCreateEvent}
       />
+
+      <UnreadLines lines={unreadLines} onClose={dismissUnreadLines} />
 
       <CardioUploadModal
         isOpen={isUploadingCardio}

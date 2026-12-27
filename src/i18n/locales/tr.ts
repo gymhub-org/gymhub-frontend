@@ -566,6 +566,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.emptyTitle": "Yüklenmeyi bekleyen kardiyo aktivitesi yok",
   "calendar.cardio.emptyBody":
     "Tüm sağlık aktivitelerinin Google Takvim'de zaten bir etkinliği var veya kayıtlı kardiyo aktiviten yok.",
+  "calendar.unread.title": "{n} satır okunamadı",
+  "calendar.unread.body":
+    "İçe aktarılmadı. Etkinliği Google Takvim'de düzeltip tekrar eşitleyin.",
   "calendar.syncDone": "Senkronizasyon tamamlandı",
   "calendar.cardio.uploaded": "Yüklenen",
   "calendar.cardio.failed": "Başarısız",

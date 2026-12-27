@@ -576,6 +576,9 @@ const messages = {
     "No hay actividades de cardio pendientes de subir",
   "calendar.cardio.emptyBody":
     "Todas tus actividades de salud ya tienen evento en Google Calendar, o no tienes actividades de cardio registradas.",
+  "calendar.unread.title": "{n} línea(s) sin leer",
+  "calendar.unread.body":
+    "No se importaron. Corrige el evento en Google Calendar y vuelve a sincronizar.",
   "calendar.syncDone": "Sincronización completada",
   "calendar.cardio.uploaded": "Subidas",
   "calendar.cardio.failed": "Fallidas",

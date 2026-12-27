@@ -179,6 +179,21 @@ describe("Calendar sync orchestration", () => {
     expect(addToast).toHaveBeenCalledTimes(1);
   });
 
+  it("says what the calendar import brought in and what it left as it was", async () => {
+    vi.mocked(workoutService.syncAllFromCalendar).mockResolvedValue({
+      sync_type: "full",
+      processed: 7,
+      kept_unchanged: 2,
+    });
+    render(<Calendar />);
+    fireEvent.click(screen.getByTestId("sync"));
+    await waitFor(() => expect(addToast).toHaveBeenCalledTimes(1));
+    const [message, kind] = vi.mocked(addToast).mock.calls[0];
+    expect(message).toContain("7");
+    expect(message).toContain("2");
+    expect(kind).toBe("success");
+  });
+
   it("builds the success toast from the counts, not the backend text, and logs nothing", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     vi.mocked(workoutService.syncHealthBulk).mockImplementation(async (id) => ({
