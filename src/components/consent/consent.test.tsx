@@ -7,7 +7,8 @@ import ChatPanel from "../chat/ChatPanel";
 import { ToastProvider } from "../../context/ToastContext";
 import { installFakeHttp, type RecordedRequest } from "../../test/fakeHttp";
 
-vi.mock("../../context/AuthContext", () => ({
+vi.mock("../../context/AuthContext", async (original) => ({
+  ...(await original<typeof import("../../context/AuthContext")>()),
   useAuth: () => ({ refreshUser: vi.fn() }),
 }));
 

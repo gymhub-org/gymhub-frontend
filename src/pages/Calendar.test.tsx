@@ -182,7 +182,7 @@ describe("Calendar sync orchestration", () => {
       processed: 7,
       kept_unchanged: 2,
     });
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     fireEvent.click(screen.getByTestId("sync"));
     await waitFor(() => expect(addToast).toHaveBeenCalledTimes(1));
     const [message, kind] = vi.mocked(addToast).mock.calls[0];
@@ -261,7 +261,7 @@ describe("Calendar sync orchestration", () => {
         correlationId: "50debc2b-c826-46d0-9b6e-bf2a4dd9257f",
       }),
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     fireEvent.click(screen.getByTestId("sync"));
     await waitFor(() => expect(addToast).toHaveBeenCalled());
     expect(addToast.mock.calls[0][1]).toBe(reported ? "error" : "success");
