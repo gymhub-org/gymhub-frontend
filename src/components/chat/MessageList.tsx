@@ -283,17 +283,21 @@ const MessageList: React.FC<Props> = ({
                 </div>
                 <div className="flex-1 min-w-0 space-y-2">
                   {msg.cards
-                    ?.filter(
-                      (card) =>
-                        card.kind !== "quick_replies" ||
-                        (!streaming && i === messages.length - 1),
-                    )
+                    ?.filter((card) => card.kind !== "quick_replies")
                     .map((card) => (
                       <CardRenderer key={card.id} card={card} />
                     ))}
                   {msg.content.trim() && (
                     <AssistantBubble content={msg.content} />
                   )}
+                  {/* Replies answer the whole turn, so they close it */}
+                  {!streaming &&
+                    i === messages.length - 1 &&
+                    msg.cards
+                      ?.filter((card) => card.kind === "quick_replies")
+                      .map((card) => (
+                        <CardRenderer key={card.id} card={card} />
+                      ))}
                 </div>
               </div>
             );
@@ -309,9 +313,11 @@ const MessageList: React.FC<Props> = ({
           )}
 
           {/* Cards of this turn: they come before the text that comments them */}
-          {streamCards.map((card) => (
-            <CardRenderer key={card.id} card={card} />
-          ))}
+          {streamCards
+            .filter((card) => card.kind !== "quick_replies")
+            .map((card) => (
+              <CardRenderer key={card.id} card={card} />
+            ))}
 
           {/* Streaming response */}
           {streaming && streamingContent && (
