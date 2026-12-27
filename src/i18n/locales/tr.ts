@@ -247,6 +247,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.card.plan.discard": "Vazgeç",
   "chat.card.plan.open": "Haftayı takvimde gör",
   "chat.card.plan.added": "Plan eklendi",
+  "chat.card.plan.addedOn": "{date} tarihinde eklendi",
+  "chat.card.plan.synced": "Google Takvim ile eşitlendi",
   "chat.card.plan.count": "{n} egzersiz",
   "chat.card.plan.replaced": "Daha yeni bir planla değiştirildi",
   "chat.card.plan.past": "Bu tarihler geçti",
@@ -1048,7 +1050,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "Asistan sunucusu henüz yanıt vermiyor. GymChat bağlanmayı denemeyi sürdürüyor.",
   "chat.greeting": "Merhaba, {name}",
   "chat.emptyHint":
-    "Bana antrenmanların, rekorların veya sağlığın hakkında sor.",
+    "Antrenmanların, rekorların veya sağlığın hakkında sor ya da bir grafik veya haftalık plan iste.",
   "chat.limitReached": "Sınıra ulaşıldı",
   "chat.limitUsed": "{used}/{limit} sorgu kullandın.",
   "chat.limitAvailable": "{time} sonra kullanılabilir.",

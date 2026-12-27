@@ -253,6 +253,8 @@ const messages = {
   "chat.card.plan.discard": "Descartar",
   "chat.card.plan.open": "Ver la semana en el calendario",
   "chat.card.plan.added": "Plan añadido",
+  "chat.card.plan.addedOn": "Añadido el {date}",
+  "chat.card.plan.synced": "Sincronizado con Google Calendar",
   "chat.card.plan.count": "{n} ejercicios",
   "chat.card.plan.replaced": "Sustituido por un plan más nuevo",
   "chat.card.plan.past": "Estas fechas ya pasaron",
@@ -1060,7 +1062,8 @@ const messages = {
   "chat.startingBody":
     "El servidor del asistente todavía no responde. GymChat sigue intentando conectarse.",
   "chat.greeting": "Hola, {name}",
-  "chat.emptyHint": "Pregúntame sobre tus entrenamientos, récords o salud.",
+  "chat.emptyHint":
+    "Pregúntame por tus entrenamientos, récords o salud, o pídeme un gráfico o un plan semanal.",
   "chat.limitReached": "Límite alcanzado",
   "chat.limitUsed": "Has usado {used}/{limit} consultas.",
   "chat.limitAvailable": "Disponible en {time}.",

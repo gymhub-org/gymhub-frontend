@@ -56,17 +56,21 @@ const show = (
     state,
     latestPlanId,
     failures = 0,
+    detail = "no",
+    calendar = { synced: 0, failed: 1, connected: true },
   }: {
     date?: string;
     state?: unknown;
     latestPlanId?: string;
     failures?: number;
+    detail?: unknown;
+    calendar?: { synced: number; failed: number; connected: boolean };
   } = {},
 ) => {
   let left = failures;
   const http = installFakeHttp((req) => {
     if (req.url === "/exercises") return { status: 200, data: catalog };
-    if (left-- > 0) return { status: 422, data: { detail: "no" } };
+    if (left-- > 0) return { status: 422, data: { detail } };
     return {
       status: 200,
       data: {
@@ -80,7 +84,7 @@ const show = (
             google_event_id: null,
           },
         ],
-        calendar: { synced: 0, failed: 1, connected: true },
+        calendar,
       },
     };
   });
@@ -121,7 +125,7 @@ describe("weekly plan card", () => {
     const { posts } = show(2);
     fireEvent.click(add());
     fireEvent.click(screen.getByRole("button", { name: "Añadiendo…" }));
-    await screen.findByText("Plan añadido");
+    await screen.findByText(/^Añadido el /);
     expect(posts()).toHaveLength(1);
     const body = posts()[0].body as {
       card_id: string;
@@ -145,7 +149,7 @@ describe("weekly plan card", () => {
     const { posts } = show(3, { failures: 1 });
     fireEvent.click(add());
     fireEvent.click(await screen.findByRole("button", { name: "Reintentar" }));
-    await screen.findByText("Plan añadido");
+    await screen.findByText(/^Añadido el /);
     expect(posts().map((r) => (r.body as { card_id: string }).card_id)).toEqual(
       [id(3), id(3)],
     );
@@ -155,6 +159,36 @@ describe("weekly plan card", () => {
     show(4, { state: { applied: true } });
     screen.getByText("Plan añadido");
     expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("says when it was added, from the history", () => {
+    show(7, {
+      state: { applied: true, applied_at: "2026-12-20T10:00:00" },
+    });
+    screen.getByText("Añadido el 20 dic 2026");
+  });
+
+  it("confirms that the sessions reached Google Calendar", async () => {
+    show(8, { calendar: { synced: 1, failed: 0, connected: true } });
+    fireEvent.click(add());
+    await screen.findByText("Sincronizado con Google Calendar");
+  });
+
+  it("says nothing about a calendar that is not connected", async () => {
+    show(9, { calendar: { synced: 0, failed: 0, connected: false } });
+    fireEvent.click(add());
+    await screen.findByText(/^Añadido el /);
+    expect(screen.queryByText(/Google Calendar/)).toBeNull();
+  });
+
+  it.each([
+    [10, "Workout 2: unknown exercise", "Workout 2: unknown exercise"],
+    [11, [{ msg: "reps must be positive" }], "reps must be positive"],
+  ])("shows why the backend refused (%s)", async (n, detail, shown) => {
+    show(n, { failures: 1, detail });
+    fireEvent.click(add());
+    await screen.findByText(new RegExp(shown));
+    screen.getByText(/No se pudo añadir el plan/);
   });
 
   it("cannot add dates that have passed, but can ask for a change", () => {
