@@ -46,6 +46,8 @@ const BANNED = [
   /placeholder(-|:text-)(slate|gray)-(500|600|700)/,
   // Measured under 4.5:1 at 12px on a tinted card.
   /text-blue-400\/70|font-bold[^"]*\btext-accent\b|\btext-accent\b[^"]*font-bold/,
+  // The same, when the size classes come from a variable.
+  /\$\{lbl\} text-accent/,
   // White text needs the `-strong` background.
   /^(?=.*\btext-white\b).*(?<![-:\w])bg-(primary|danger|accent|secondary)(?![-/\w])/,
 ];
