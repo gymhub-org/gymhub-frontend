@@ -1131,10 +1131,10 @@ const legal: Record<LegalKind, LegalDocument> = {
           {
             ul: [
               "**Google account**: your name, email address, profile picture and Google account identifier, obtained when you sign in.",
-              "**What you enter**: your height, language, weight and body fat records, workouts (exercises, sets, repetitions, weights and times), planned sessions, feedback and exercise requests.",
-              "**Google Calendar**: signing in asks for access to your calendars. GymHub lists them, can create one, imports workouts from the events of the selected calendar (your main calendar if you select none), and creates, edits and deletes workout events there. Those events can include health figures of the session, such as calories, average heart rate, duration and active zone minutes.",
+              "**What you enter**: your height, language, weight and body fat records, workouts (exercises, sets, repetitions, weights and times), planned sessions, session notes, feedback and exercise requests.",
+              "**Google Calendar** (optional): access is asked only when you connect it. GymHub lists your calendars, can create one, imports workouts from the events of the selected calendar (your main calendar if you select none), and creates, edits and deletes workout events there. Health figures of a session are written into those events only if you turn that on in Settings.",
               "**Google Health** (optional): exercise sessions, daily activity (steps, floors, distance, calories and active minutes), heart rate and sleep. GPS routes are requested from Google Health to draw the map when you open an activity, and are not stored by GymHub.",
-              '**AI assistant**: your messages and its answers, the facts it saves about you ("memories") and when you sent messages, to apply the usage limit.',
+              "**AI assistant** (optional): your messages and its answers, the facts about you that you confirm it may keep (memories) and when you sent messages, to apply the usage limit.",
               "**Technical data**: a session cookie, preferences kept in your browser and server logs, which can include your email address.",
             ],
           },
@@ -1146,7 +1146,7 @@ const legal: Record<LegalKind, LegalDocument> = {
           {
             ul: [
               "To run your account, your workouts and your analytics: this is needed to provide the service you ask for.",
-              "To connect Google Calendar and Google Health and to answer you in the assistant: your consent, which you give by authorising Google or by writing to the assistant.",
+              "To connect Google Calendar and Google Health and to use the assistant: your consent, which you give by authorising Google and in the app, and can withdraw.",
               "To keep the service secure, limit abuse and fix errors: our legitimate interest.",
               "We do not sell your data or use it for advertising.",
             ],
@@ -1157,10 +1157,10 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. AI Assistant",
         blocks: [
           {
-            p: "The assistant runs on Google Gemini. When you send a message, GymHub sends Google your message, the recent conversation, your name, the saved memories and a summary of your workouts of the last seven days. To answer, the assistant can also look up and send your training history and records, height, weight, body fat, sleep and Google Health data.",
+            p: "The assistant runs on Google Gemini and is for people aged 18 or older. When you send a message, GymHub sends Google your message, the recent conversation, your name and your training data. Your height, weight, body fat, sleep, heart rate, calories, Google Health data and saved memories are sent only if you also allow health data in the assistant.",
           },
           {
-            p: "It can save memories on its own, for example your goals or limitations, and can record data such as workouts or your weight when you ask it to. You can clear the chat history and delete memories from the chat.",
+            p: "It can propose a memory, for example a goal or a limitation: it is saved only if you confirm it. A proposed plan is added to your calendar only when you press the button. You can clear the chat history and delete memories from the chat.",
           },
           {
             p: "Its answers are generated automatically, can be wrong and are not medical advice.",
@@ -1179,7 +1179,7 @@ const legal: Record<LegalKind, LegalDocument> = {
               "**Oracle Cloud**: hosts the server and the database.",
               "**Cloudflare**: the traffic between your browser and the server passes through it.",
               "**Backblaze B2**: stores off-site backups of the database.",
-              "**Content your browser loads directly**, which shows the provider your IP address: Google (sign-in and page resources, your profile picture), YouTube (exercise videos), OpenStreetMap (map tiles of the area of a route) and the hosts of some exercise images.",
+              "**Content your browser loads directly**, which shows the provider your IP address: Google (sign-in and page resources, your profile picture), YouTube (exercise videos, when you press play or if you allow them to load), OpenStreetMap (map tiles of the area of a route) and the hosts of some exercise images.",
             ],
           },
           {
@@ -1208,9 +1208,9 @@ const legal: Record<LegalKind, LegalDocument> = {
         blocks: [
           {
             ul: [
-              "In the app you can delete workouts and weight records, clear the chat history, delete memories and disconnect Google Health in Settings. Disconnecting keeps the data already synced.",
-              "The app cannot yet disconnect Google Calendar: remove GymHub's access in [Google Account Permissions](https://myaccount.google.com/permissions).",
-              "The app cannot yet delete your account or export your data: ask for it at the contact address.",
+              "In the app you can withdraw each permission, delete workouts and weight records, clear the chat history, delete memories and disconnect Google Calendar or Google Health. Disconnecting keeps the data already synced.",
+              "In Settings you can also download your data, delete what was imported from Google Health and sign out on every device.",
+              "In Settings you can delete your account. Events in your Google Calendar stay unless you ask to delete them.",
               "You can ask to access, correct, delete, restrict or receive a copy of your data, object to its use and withdraw your consent. You can also complain to your data protection authority.",
             ],
           },

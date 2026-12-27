@@ -1146,10 +1146,10 @@ const legal: Record<LegalKind, LegalDocument> = {
           {
             ul: [
               "**Google hesabı**: giriş yaptığında alınan adın, e-posta adresin, profil fotoğrafın ve Google hesap kimliğin.",
-              "**Girdiğin bilgiler**: boyun, dilin, kilo ve vücut yağı kayıtların, antrenmanların (egzersizler, setler, tekrarlar, ağırlıklar ve saatler), planlanan seanslar, geri bildirimler ve egzersiz talepleri.",
-              "**Google Takvim**: giriş yaparken takvimlerine erişim istenir. GymHub takvimlerini listeler, yeni bir takvim oluşturabilir, seçtiğin takvimin (seçmezsen ana takvimin) etkinliklerinden antrenmanları içe aktarır ve orada antrenman etkinlikleri oluşturur, düzenler ve siler. Bu etkinlikler kalori, ortalama nabız, süre ve aktif bölge dakikaları gibi seansa ait sağlık verilerini içerebilir.",
+              "**Girdiğin bilgiler**: boyun, dilin, kilo ve vücut yağı kayıtların, antrenmanların (egzersizler, setler, tekrarlar, ağırlıklar ve saatler), planlanan seanslar, seans notları, geri bildirimler ve egzersiz talepleri.",
+              "**Google Takvim** (isteğe bağlı): erişim yalnızca bağladığında istenir. GymHub takvimlerini listeler, yeni bir takvim oluşturabilir, seçtiğin takvimin (seçmezsen ana takvimin) etkinliklerinden antrenmanları içe aktarır ve orada antrenman etkinlikleri oluşturur, düzenler ve siler. Bir seansın sağlık verileri bu etkinliklere yalnızca Ayarlar'da açarsan yazılır.",
               "**Google Health** (isteğe bağlı): egzersiz seansları, günlük aktivite (adım, kat, mesafe, kalori ve aktif dakikalar), nabız ve uyku. GPS rotaları, bir aktiviteyi açtığında haritayı çizmek için Google Health'ten istenir ve GymHub tarafından saklanmaz.",
-              '**Yapay zekâ asistanı**: mesajların ve yanıtları, senin hakkında kaydettiği bilgiler ("anılar") ve kullanım sınırını uygulamak için mesaj gönderme zamanların.',
+              "**Yapay zekâ asistanı** (isteğe bağlı): mesajların ve yanıtları, saklanmasını onayladığın bilgiler (anılar) ve kullanım sınırını uygulamak için mesaj gönderme zamanların.",
               "**Teknik veriler**: bir oturum çerezi, tarayıcında tutulan tercihler ve e-posta adresini içerebilen sunucu kayıtları.",
             ],
           },
@@ -1161,7 +1161,7 @@ const legal: Record<LegalKind, LegalDocument> = {
           {
             ul: [
               "Hesabını, antrenmanlarını ve analizlerini işletmek için: istediğin hizmeti sunmak için gereklidir.",
-              "Google Takvim ve Google Health'i bağlamak ve asistanda yanıt vermek için: Google'a yetki vererek veya asistana yazarak verdiğin açık rızan.",
+              "Google Takvim ve Google Health'i bağlamak ve asistanı kullanmak için: Google'a yetki vererek ve uygulama içinde verdiğin, geri çekebileceğin açık rızan.",
               "Hizmeti güvende tutmak, kötüye kullanımı sınırlamak ve hataları gidermek için: meşru menfaatimiz.",
               "Verilerini satmayız ve reklam için kullanmayız.",
             ],
@@ -1172,10 +1172,10 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. Yapay Zekâ Asistanı",
         blocks: [
           {
-            p: "Asistan Google Gemini ile çalışır. Bir mesaj gönderdiğinde GymHub; mesajını, son konuşmayı, adını, kayıtlı anıları ve son yedi günün antrenman özetini Google'a gönderir. Yanıt vermek için asistan ayrıca antrenman geçmişini ve rekorlarını, boyunu, kilonu, vücut yağını, uykunu ve Google Health verilerini sorgulayıp gönderebilir.",
+            p: "Asistan Google Gemini ile çalışır ve 18 yaşından büyükler içindir. Bir mesaj gönderdiğinde GymHub; mesajını, son konuşmayı, adını ve antrenman verilerini Google'a gönderir. Boyun, kilon, vücut yağın, uykun, nabzın, kalorilerin, Google Health verilerin ve kayıtlı anıların yalnızca asistanda sağlık verilerine de izin verirsen gönderilir.",
           },
           {
-            p: "Hedeflerin veya kısıtların gibi anıları kendiliğinden kaydedebilir ve istediğinde antrenman veya kilo gibi verileri kaydedebilir. Sohbet geçmişini temizleyebilir ve anıları sohbetten silebilirsin.",
+            p: "Bir hedef veya kısıt gibi bir anı önerebilir: yalnızca onaylarsan kaydedilir. Önerilen bir plan takvimine yalnızca düğmeye bastığında eklenir. Sohbet geçmişini temizleyebilir ve anıları sohbetten silebilirsin.",
           },
           {
             p: "Yanıtları otomatik üretilir, yanlış olabilir ve tıbbi tavsiye değildir.",
@@ -1194,7 +1194,7 @@ const legal: Record<LegalKind, LegalDocument> = {
               "**Oracle Cloud**: sunucuyu ve veritabanını barındırır.",
               "**Cloudflare**: tarayıcın ile sunucu arasındaki trafik buradan geçer.",
               "**Backblaze B2**: veritabanının sunucu dışındaki yedeklerini saklar.",
-              "**Tarayıcının doğrudan yüklediği içerik** (sağlayıcı IP adresini görür): Google (giriş ve sayfa kaynakları, profil fotoğrafın), YouTube (egzersiz videoları), OpenStreetMap (rotanın bulunduğu bölgenin harita parçaları) ve bazı egzersiz görsellerini barındıran siteler.",
+              "**Tarayıcının doğrudan yüklediği içerik** (sağlayıcı IP adresini görür): Google (giriş ve sayfa kaynakları, profil fotoğrafın), YouTube (egzersiz videoları; oynat'a bastığında veya yüklenmesine izin verirsen), OpenStreetMap (rotanın bulunduğu bölgenin harita parçaları) ve bazı egzersiz görsellerini barındıran siteler.",
             ],
           },
           {
@@ -1223,9 +1223,9 @@ const legal: Record<LegalKind, LegalDocument> = {
         blocks: [
           {
             ul: [
-              "Uygulamada antrenmanları ve kilo kayıtlarını silebilir, sohbet geçmişini temizleyebilir, anıları silebilir ve Ayarlar'dan Google Health bağlantısını kesebilirsin. Bağlantıyı kesmek, daha önce eşitlenen verileri silmez.",
-              "Uygulama henüz Google Takvim bağlantısını kesemiyor: GymHub'ın erişimini [Google Hesabı İzinleri](https://myaccount.google.com/permissions) sayfasından kaldır.",
-              "Uygulama henüz hesabını silemiyor veya verilerini dışa aktaramıyor: bunu iletişim adresinden iste.",
+              "Uygulamada her izni geri çekebilir, antrenmanları ve kilo kayıtlarını silebilir, sohbet geçmişini temizleyebilir, anıları silebilir ve Google Takvim veya Google Health bağlantısını kesebilirsin. Bağlantıyı kesmek, daha önce eşitlenen verileri silmez.",
+              "Ayarlar'dan ayrıca verilerini indirebilir, Google Health'ten içe aktarılanları silebilir ve tüm cihazlarda oturumu kapatabilirsin.",
+              "Ayarlar'dan hesabını silebilirsin. Google Takvim'indeki etkinlikler, silinmesini istemedikçe kalır.",
               "Verilerine erişmeyi, düzeltilmesini, silinmesini, kullanımının kısıtlanmasını veya bir kopyasını isteyebilir, işlenmesine itiraz edebilir ve rızanı geri çekebilirsin. Veri koruma kurumuna şikâyette de bulunabilirsin.",
             ],
           },
