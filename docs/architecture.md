@@ -45,7 +45,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 
 | Route             | Page                 | Purpose                                                                                                                             |
 | ----------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `/`               | `Analytics.tsx`      | Dashboard: KPIs in pairs, trend charts, evolution picker, training vs health (only with Google Health connected)                                                                                    |
+| `/`               | `Analytics.tsx`      | Dashboard: KPIs in pairs, trend charts, evolution picker, training vs health (only with Google Health connected)                    |
 | `/workouts`       | `Workouts.tsx`       | Workout history with muscle/health-data filters and pagination                                                                      |
 | `/calendar`       | `Calendar.tsx`       | Monthly calendar synced with Google Calendar                                                                                        |
 | `/ejercicios`     | `Exercises.tsx`      | Exercise library with muscle filter pills and media cards                                                                           |
