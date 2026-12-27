@@ -1,6 +1,7 @@
 import { parseISO } from "date-fns";
 import { useT } from "../../../i18n/I18nContext";
 import CardShell from "./CardShell";
+import { capitalizeFirst } from "../../../services/exercise";
 import type { ChatCard } from "./cardSchema";
 import type { PrData } from "./smallData";
 
@@ -9,8 +10,10 @@ const PrCard: React.FC<{ card: ChatCard }> = ({ card }) => {
   const data = card.data as unknown as PrData;
   const day = (iso: string) => date(parseISO(iso), "PP");
   return (
-    <CardShell title={data.name}>
-      <h4 className="text-base font-semibold text-white">{data.name}</h4>
+    <CardShell title={capitalizeFirst(data.name)}>
+      <h4 className="text-base font-semibold text-white break-words">
+        {capitalizeFirst(data.name)}
+      </h4>
       <p className="text-2xl font-bold text-white">
         {`${number(data.value)} ${data.unit}`}
       </p>

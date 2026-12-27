@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { parseISO } from "date-fns";
 import { useT } from "../../../i18n/I18nContext";
 import CardShell from "./CardShell";
+import { capitalizeFirst } from "../../../services/exercise";
 import type { ChatCard } from "./cardSchema";
 import { ChatActions } from "./chatActions";
 import type { WorkoutSummaryData } from "./smallData";
@@ -35,16 +36,21 @@ const WorkoutSummaryCard: React.FC<{ card: ChatCard }> = ({ card }) => {
       </div>
       <ul className="divide-y divide-white/5">
         {data.exercises.map((row, i) => (
-          <li key={i} className="flex justify-between gap-3 py-2">
-            <span className="text-white">
-              {row.name}
+          <li
+            key={i}
+            className="flex flex-wrap justify-between gap-x-3 py-2 break-words"
+          >
+            <span className="text-white min-w-0">
+              {capitalizeFirst(row.name)}
               {row.is_pr && (
                 <span className="ml-2 text-xs font-bold text-primary">
                   {t("chat.card.summary.record")}
                 </span>
               )}
             </span>
-            <span className="text-slate-400 text-right">{row.sets_text}</span>
+            <span className="text-slate-400 ml-auto text-right">
+              {row.sets_text}
+            </span>
           </li>
         ))}
       </ul>

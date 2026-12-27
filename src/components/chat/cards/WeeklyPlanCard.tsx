@@ -114,7 +114,7 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
         type="button"
         onClick={add}
         disabled={past || status === "loading"}
-        className={`${button} flex-1 bg-primary-strong text-white disabled:opacity-50`}
+        className={`${button} basis-full bg-primary-strong text-white disabled:opacity-50`}
       >
         {status === "loading"
           ? t("chat.card.plan.adding")
@@ -125,14 +125,14 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
       <button
         type="button"
         onClick={() => prefill(t("chat.card.plan.editPrefix"))}
-        className={`${button} bg-white/5 text-white`}
+        className={`${button} flex-1 bg-white/5 text-white`}
       >
         {t("chat.card.plan.edit")}
       </button>
       <button
         type="button"
         onClick={() => setDiscarded(true)}
-        className={`${button} text-slate-400`}
+        className={`${button} flex-1 text-slate-400`}
       >
         {t("chat.card.plan.discard")}
       </button>
@@ -140,7 +140,12 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
   );
 
   return (
-    <CardShell title={data.title} busy={status === "loading"} actions={actions}>
+    <CardShell
+      title={data.title}
+      busy={status === "loading"}
+      actions={actions}
+      stickyActions={!isAdded}
+    >
       <div className="break-words">
         <h4 className="text-base font-semibold text-white">{data.title}</h4>
         {data.notes && <p className="text-slate-400">{data.notes}</p>}
