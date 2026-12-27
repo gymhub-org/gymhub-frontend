@@ -949,13 +949,13 @@ const messages: Partial<Record<MessageKey, string>> = {
 const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: December 26, 2026",
+    updated: "Last updated: December 27, 2026",
     sections: [
       {
         heading: "1. Introduction",
         blocks: [
           {
-            p: 'GymHub ("we", "our", or "us") is a personal fitness platform that helps you track workouts, plan routines, and visualise training analytics. This Privacy Policy explains what data we collect, how we use it, and the choices you have.',
+            p: `GymHub is a personal fitness platform to log and plan workouts, see training analytics and chat with an AI assistant. GymHub decides how the data described here is used. Contact: ${EMAIL}`,
           },
         ],
       },
@@ -964,68 +964,103 @@ const legal: Record<LegalKind, LegalDocument> = {
         blocks: [
           {
             ul: [
-              "**Google account information** — your name and email address, obtained via Google Sign-In.",
-              "**Google Calendar data** — events from the calendar you select during setup, used solely to import and display your workout history inside GymHub.",
-              "**Google Health data** (optional) — workouts, steps, heart rate, and sleep metrics if you connect your Google Health account (including data from your wearable device).",
-              "**Workout records** — exercises, sets, reps, and weights you log directly in the app.",
+              "**Google account**: your name, email address, profile picture and Google account identifier, obtained when you sign in.",
+              "**What you enter**: your height, language, weight and body fat records, workouts (exercises, sets, repetitions, weights and times), planned sessions, feedback and exercise requests.",
+              "**Google Calendar**: signing in asks for access to your calendars. GymHub lists them, can create one, imports workouts from the events of the selected calendar (your main calendar if you select none), and creates, edits and deletes workout events there. Those events can include health figures of the session, such as calories, average heart rate, duration and active zone minutes.",
+              "**Google Health** (optional): exercise sessions, daily activity (steps, floors, distance, calories and active minutes), heart rate and sleep. GPS routes are requested from Google Health to draw the map when you open an activity, and are not stored by GymHub.",
+              '**AI assistant**: your messages and its answers, the facts it saves about you ("memories") and when you sent messages, to apply the usage limit.',
+              "**Technical data**: a session cookie, preferences kept in your browser and server logs, which can include your email address.",
             ],
           },
         ],
       },
       {
-        heading: "3. How We Use Your Data",
+        heading: "3. Why We Use It and on What Legal Basis",
         blocks: [
           {
             ul: [
-              "To provide core app features: workout tracking, analytics, and calendar sync.",
-              "To authenticate you securely using Google OAuth 2.0.",
-              "We do not sell, rent, or share your data with third parties for advertising.",
-              "We do not use your Google Calendar or Google Health data for any purpose beyond displaying it to you inside GymHub.",
+              "To run your account, your workouts and your analytics: this is needed to provide the service you ask for.",
+              "To connect Google Calendar and Google Health and to answer you in the assistant: your consent, which you give by authorising Google or by writing to the assistant.",
+              "To keep the service secure, limit abuse and fix errors: our legitimate interest.",
+              "We do not sell your data or use it for advertising.",
             ],
           },
         ],
       },
       {
-        heading: "4. Data Storage and Security",
+        heading: "4. AI Assistant",
         blocks: [
           {
-            p: "Your data is stored in a PostgreSQL database on a virtual server on Oracle Cloud managed by the project. OAuth tokens are stored encrypted and are only used to fetch your data from Google (Calendar and Google Health) on your behalf. We apply industry-standard security practices to protect your information.",
+            p: "The assistant runs on Google Gemini. When you send a message, GymHub sends Google your message, the recent conversation, your name, the saved memories and a summary of your workouts of the last seven days. To answer, the assistant can also look up and send your training history and records, height, weight, body fat, sleep and Google Health data.",
+          },
+          {
+            p: "It can save memories on its own, for example your goals or limitations, and can record data such as workouts or your weight when you ask it to. You can clear the chat history and delete memories from the chat.",
+          },
+          {
+            p: "Its answers are generated automatically, can be wrong and are not medical advice.",
           },
         ],
       },
       {
-        heading: "5. Google API Services User Data Policy",
+        heading: "5. Who Receives Your Data",
         blocks: [
           {
-            p: "GymHub's use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. We only access the Google Calendar data that is strictly necessary to provide the workout-tracking features you requested.",
+            p: "We use these providers, which may process data outside your country, including outside the European Economic Area:",
+          },
+          {
+            ul: [
+              "**Google**: sign-in, Google Calendar, Google Health and the Gemini model of the assistant.",
+              "**Oracle Cloud**: hosts the server and the database.",
+              "**Content your browser loads directly**, which shows the provider your IP address: Google (sign-in and page resources, your profile picture), YouTube (exercise videos), OpenStreetMap (map tiles of the area of a route) and the hosts of some exercise images.",
+            ],
+          },
+          {
+            p: "The administrators of GymHub can read the feedback and exercise requests you send, together with who sent them.",
           },
         ],
       },
       {
-        heading: "6. Your Rights",
+        heading: "6. Storage and Security",
+        blocks: [
+          {
+            p: "Your data is stored in a PostgreSQL database on a virtual server on Oracle Cloud. The Google Health access tokens are stored encrypted. The Google Calendar access tokens are currently stored without that encryption.",
+          },
+        ],
+      },
+      {
+        heading: "7. Google API Services User Data Policy",
+        blocks: [
+          {
+            p: "GymHub's use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
+          },
+        ],
+      },
+      {
+        heading: "8. Your Choices and Rights",
         blocks: [
           {
             ul: [
-              "You can disconnect your Google Calendar or Google Health connection at any time from the Settings page.",
-              "You can request deletion of all your data by contacting us at the email below.",
-              "You can revoke GymHub's access to your Google account at any time via [Google Account Permissions](https://myaccount.google.com/permissions).",
+              "In the app you can delete workouts and weight records, clear the chat history, delete memories and disconnect Google Health in Settings. Disconnecting keeps the data already synced.",
+              "The app cannot yet disconnect Google Calendar: remove GymHub's access in [Google Account Permissions](https://myaccount.google.com/permissions).",
+              "The app cannot yet delete your account or export your data: ask for it at the contact address.",
+              "You can ask to access, correct, delete, restrict or receive a copy of your data, object to its use and withdraw your consent. You can also complain to your data protection authority.",
             ],
           },
         ],
       },
       {
-        heading: "7. Data Retention",
+        heading: "9. Data Retention",
         blocks: [
           {
-            p: "We retain your data for as long as your account is active. If you delete your account, all associated data is removed from our servers within 30 days.",
+            p: "We keep your data until you delete it or ask us to delete it; there is no automatic expiry. The session cookie expires after 30 days. Events written to your Google Calendar stay in your Google account.",
           },
         ],
       },
       {
-        heading: "8. Contact",
+        heading: "10. Contact",
         blocks: [
           {
-            p: `For any privacy-related questions or data deletion requests, contact us at: ${EMAIL}`,
+            p: `For any privacy question or request, contact us at: ${EMAIL}`,
           },
         ],
       },
@@ -1033,7 +1068,7 @@ const legal: Record<LegalKind, LegalDocument> = {
   },
   terms: {
     title: "Terms of Service",
-    updated: "Last updated: May 22, 2026",
+    updated: "Last updated: December 27, 2026",
     sections: [
       {
         heading: "1. Acceptance of Terms",
@@ -1047,7 +1082,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "2. Description of Service",
         blocks: [
           {
-            p: "GymHub is a personal fitness tracking platform that lets you log workouts, view analytics, and optionally sync data with Google Calendar and Google Health. The Service is provided free of charge for personal, non-commercial use.",
+            p: "GymHub is a personal fitness tracking platform that lets you log and plan workouts, view analytics, use an AI assistant, and sync with Google Calendar, where it also writes, and with Google Health. The Service is provided free of charge for personal, non-commercial use.",
           },
         ],
       },
@@ -1066,12 +1101,20 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. Third-Party Integrations",
         blocks: [
           {
-            p: "The Service integrates with Google Calendar and Google Health. Your use of those integrations is also governed by Google's own Terms of Service and Privacy Policies. GymHub is not affiliated with Google LLC.",
+            p: "The Service integrates with Google Calendar, Google Health and Google Gemini. Your use of those integrations is also governed by Google's own Terms of Service and Privacy Policies. GymHub is not affiliated with Google LLC.",
           },
         ],
       },
       {
-        heading: "5. Data and Privacy",
+        heading: "5. AI Assistant",
+        blocks: [
+          {
+            p: "The assistant's answers are generated automatically by Google Gemini. They can be wrong or incomplete and are not medical, nutritional or training advice from a professional. Check them before acting on them, and consult a professional about pain, injuries or health conditions. The number of messages can be limited.",
+          },
+        ],
+      },
+      {
+        heading: "6. Data and Privacy",
         blocks: [
           {
             p: "Your use of the Service is also governed by our [Privacy Policy](/privacy), which is incorporated into these Terms by reference.",
@@ -1079,7 +1122,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         ],
       },
       {
-        heading: "6. Disclaimer of Warranties",
+        heading: "7. Disclaimer of Warranties",
         blocks: [
           {
             p: 'The Service is provided "as is" without warranties of any kind, express or implied. We do not guarantee that the Service will be uninterrupted, error-free, or secure. Fitness data provided by the app is for informational purposes only and is not medical advice.',
@@ -1087,7 +1130,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         ],
       },
       {
-        heading: "7. Limitation of Liability",
+        heading: "8. Limitation of Liability",
         blocks: [
           {
             p: "To the maximum extent permitted by law, GymHub and its developer shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service.",
@@ -1095,7 +1138,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         ],
       },
       {
-        heading: "8. Changes to Terms",
+        heading: "9. Changes to Terms",
         blocks: [
           {
             p: "We may update these Terms from time to time. Continued use of the Service after changes are posted constitutes acceptance of the updated Terms.",
@@ -1103,8 +1146,12 @@ const legal: Record<LegalKind, LegalDocument> = {
         ],
       },
       {
-        heading: "9. Contact",
-        blocks: [{ p: `Questions about these Terms? Contact us at: ${EMAIL}` }],
+        heading: "10. Contact",
+        blocks: [
+          {
+            p: `Questions about these Terms? Contact us at: ${EMAIL}`,
+          },
+        ],
       },
     ],
   },
