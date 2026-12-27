@@ -1,3 +1,4 @@
+import { reportCalendarWriteFailed } from "./calendarWrite";
 import api from "./api";
 import { invalidating, queryKeys } from "./queryClient";
 import type { TrackingType } from "../utils/setModel";
@@ -157,6 +158,8 @@ export interface ExerciseSet {
 export type WorkoutKind = "planned" | "strength" | "cardio";
 
 export interface Workout {
+  /** Set by create, update and reschedule only. */
+  calendar_sync?: "written" | "skipped" | "failed" | null;
   id: string;
   user_id: string;
   start_time: string;
@@ -229,6 +232,22 @@ export interface GoogleCalendar {
   [key: string]: unknown;
 }
 
+/**
+ * Saving a session again is what retries its Calendar event. Moving it to the
+ * times it already has does that without creating a second session.
+ */
+function watchCalendar(saved: Workout): Workout {
+  if (saved.calendar_sync !== "failed") return saved;
+  reportCalendarWriteFailed(async () => {
+    const again = await api.patch<Workout>(`/workouts/${saved.id}`, {
+      start_time: saved.start_time,
+      end_time: saved.end_time,
+    });
+    return again.data.calendar_sync !== "failed";
+  });
+  return saved;
+}
+
 const rawWorkoutService = {
   getWorkouts: async (
     startDate?: string,
@@ -242,14 +261,14 @@ const rawWorkoutService = {
   },
   createWorkout: async (workout: WorkoutCreate): Promise<Workout> => {
     const response = await api.post<Workout>("/workouts", workout);
-    return response.data;
+    return watchCalendar(response.data);
   },
   updateWorkout: async (
     id: string,
     workout: WorkoutCreate,
   ): Promise<Workout> => {
     const response = await api.put<Workout>(`/workouts/${id}`, workout);
-    return response.data;
+    return watchCalendar(response.data);
   },
   /** Moves a workout in time; its title and sets stay as they are. */
   updateWorkoutTimes: async (
@@ -257,7 +276,7 @@ const rawWorkoutService = {
     times: { start_time: string; end_time: string },
   ): Promise<Workout> => {
     const response = await api.patch<Workout>(`/workouts/${id}`, times);
-    return response.data;
+    return watchCalendar(response.data);
   },
   deleteWorkout: async (id: string): Promise<{ message: string }> => {
     const response = await api.delete<{ message: string }>(`/workouts/${id}`);
