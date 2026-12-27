@@ -12,7 +12,8 @@ import {
   ReferenceLine,
 } from "recharts";
 import ChartHeader from "./ChartHeader";
-import { motion } from "framer-motion";
+import ChartFrame from "./ChartFrame";
+import { CHART_HEIGHTS } from "../../constants/dimensions";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import {
   CHART_TOOLTIP_CONFIG,
@@ -32,9 +33,16 @@ interface DataPoint {
 interface Props {
   data: DataPoint[];
   loading: boolean;
+  /** Inside a chat card: no frame, no title (the card has them), shorter. */
+  compact?: boolean;
 }
 
-const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
+const VolumeTrendChart: React.FC<Props> = ({
+  data,
+  loading,
+  compact = false,
+}) => {
+  const h = compact ? CHART_HEIGHTS.COMPACT : "h-[200px]";
   const { t, number, decimal } = useT();
   const chartAnimation = useChartAnimation();
   // Legacy (estimated) and load (reps x kg) volume are different formulas: they
@@ -59,25 +67,22 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
   const xInterval = Math.max(0, Math.ceil(data.length / 8) - 1);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.2 }}
-      className="glass-card p-6 md:p-8"
-    >
-      <ChartHeader
-        title={t("analytics.volume.title")}
-        stat={
-          avg > 0
-            ? {
-                label: t("analytics.average"),
-                value: fmtVolume(avg, decimal),
-                className: "text-primary",
-                delta: halfChange(averaged.map((d) => d.volume)),
-              }
-            : undefined
-        }
-      />
+    <ChartFrame compact={compact} delay={0.2}>
+      {!compact && (
+        <ChartHeader
+          title={t("analytics.volume.title")}
+          stat={
+            avg > 0
+              ? {
+                  label: t("analytics.average"),
+                  value: fmtVolume(avg, decimal),
+                  className: "text-primary",
+                  delta: halfChange(averaged.map((d) => d.volume)),
+                }
+              : undefined
+          }
+        />
+      )}
       {hasLegacy && hasLoad && (
         <p className="text-xs text-slate-600 -mt-4 mb-4">
           {t("analytics.volume.legacyNote")}
@@ -86,13 +91,15 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
 
       <Reveal loading={loading}>
         {loading ? (
-          <SkeletonChartArea height="h-[200px]" />
+          <SkeletonChartArea height={h} />
         ) : data.length === 0 ? (
-          <div className="h-[200px] flex items-center justify-center text-slate-600 text-sm">
+          <div
+            className={`${h} flex items-center justify-center text-slate-600 text-sm`}
+          >
             {t("analytics.volume.empty")}
           </div>
         ) : (
-          <div className="h-[200px] w-full">
+          <div className={`${h} w-full`}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={series}>
                 <defs>
@@ -176,7 +183,7 @@ const VolumeTrendChart: React.FC<Props> = ({ data, loading }) => {
           </div>
         )}
       </Reveal>
-    </motion.div>
+    </ChartFrame>
   );
 };
 

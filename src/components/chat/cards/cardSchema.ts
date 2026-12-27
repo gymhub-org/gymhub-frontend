@@ -7,6 +7,13 @@
  * fallback instead of hiding it.
  */
 
+import { isChartData } from "./chartData";
+import {
+  isPrData,
+  isQuickRepliesData,
+  isWorkoutSummaryData,
+} from "./smallData";
+
 export const MAX_CARDS_PER_MESSAGE = 4;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_KIND_LENGTH = 40;
@@ -29,7 +36,12 @@ export interface CardKindSpec {
 export type CardKinds = Record<string, CardKindSpec>;
 
 /** Kinds this build understands. Each one is added with its component (see CardRenderer). */
-export const CARD_KINDS: CardKinds = {};
+export const CARD_KINDS: CardKinds = {
+  chart: { maxVersion: 1, guard: isChartData },
+  pr: { maxVersion: 1, guard: isPrData },
+  workout_summary: { maxVersion: 1, guard: isWorkoutSummaryData },
+  quick_replies: { maxVersion: 1, guard: isQuickRepliesData },
+};
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
