@@ -262,49 +262,72 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
             <ChatHeader
               usage={usage}
               timeLeft={timeLeft}
-              aiReady={aiReady}
+              aiReady={aiReady && allowed}
               memoryOpen={memoryOpen}
               onToggleMemory={() => setMemoryOpen((v) => !v)}
-              canClear={messages.length > 0}
+              canClear={allowed && messages.length > 0}
               onClear={handleClearHistory}
               onClose={onClose}
             />
 
             <ChatMemoryPanel
-              open={memoryOpen}
+              open={memoryOpen && allowed}
               memories={memories}
               setMemories={setMemories}
             />
 
-            <ChatActions.Provider value={{ send: sendText, close: onClose }}>
-              <MessageList
-                messages={messages}
-                loadingHistory={loadingHistory}
-                aiReady={aiReady}
-                aiWaking={aiWaking}
-                aiFailed={aiFailed}
-                aiElapsed={aiElapsed}
-                onRetryWakeup={handleRetryWakeup}
-                userName={auth?.user?.name}
-                onExample={handleExampleClick}
-                streaming={streaming}
-                thinking={thinking}
-                status={status}
-                streamCards={streamCards}
-                streamingContent={streamingContent}
-                errorMessage={errorMessage}
-                onRetry={
-                  messages[messages.length - 1]?.role === "user"
-                    ? () => void stream(messages)
-                    : undefined
-                }
-                proposals={proposals}
-                onProposalDone={(memory, saved) => {
-                  setProposals((prev) => prev.filter((p) => p !== memory));
-                  if (saved) getMemories().then(setMemories);
-                }}
-              />
-            </ChatActions.Provider>
+            {allowed ? (
+              <ChatActions.Provider value={{ send: sendText, close: onClose }}>
+                <MessageList
+                  messages={messages}
+                  loadingHistory={loadingHistory}
+                  aiReady={aiReady}
+                  aiWaking={aiWaking}
+                  aiFailed={aiFailed}
+                  aiElapsed={aiElapsed}
+                  onRetryWakeup={handleRetryWakeup}
+                  userName={auth?.user?.name}
+                  onExample={handleExampleClick}
+                  streaming={streaming}
+                  thinking={thinking}
+                  status={status}
+                  streamCards={streamCards}
+                  streamingContent={streamingContent}
+                  errorMessage={errorMessage}
+                  onRetry={
+                    messages[messages.length - 1]?.role === "user"
+                      ? () => void stream(messages)
+                      : undefined
+                  }
+                  proposals={proposals}
+                  onProposalDone={(memory, saved) => {
+                    setProposals((prev) => prev.filter((p) => p !== memory));
+                    if (saved) getMemories().then(setMemories);
+                  }}
+                />
+              </ChatActions.Provider>
+            ) : (
+              <div className="flex-1 overflow-y-auto p-4">
+                {consents.load.state === "loading" ? (
+                  <div aria-busy="true" className="flex flex-col gap-3 py-4">
+                    <SkeletonBlock className="h-4 w-2/3" />
+                    <SkeletonBlock className="h-24" />
+                  </div>
+                ) : consents.load.state === "error" ? (
+                  <ErrorState
+                    variant="inline"
+                    title={t("consent.loadError")}
+                    onRetry={consents.reload}
+                  />
+                ) : (
+                  <ConsentForm
+                    purpose="ai_chat"
+                    onDone={() => {}}
+                    onDecline={onClose}
+                  />
+                )}
+              </div>
+            )}
 
             <ChatInput
               ref={textareaRef}

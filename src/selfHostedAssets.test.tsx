@@ -5,7 +5,6 @@ import Login from "./pages/Login";
 import html from "../index.html?raw";
 import googleLogo from "../public/google-g.svg?raw";
 
-vi.mock("@react-oauth/google", () => ({ useGoogleLogin: () => () => {} }));
 vi.mock("./context/AuthContext", () => ({
   useAuth: () => ({ login: () => {} }),
 }));
@@ -17,6 +16,15 @@ describe("first paint loads nothing from third parties", () => {
       (tag) => tag[0].match(/(?:href|src)="(?:https?:)?\/\/[^"]+"/g) ?? [],
     );
     expect(urls).toEqual([]);
+  });
+
+  it("the sign-in page does not load Google's script by itself", () => {
+    render(
+      <MemoryRouter>
+        <Login />
+      </MemoryRouter>,
+    );
+    expect(document.querySelector("script[src*='google']")).toBeNull();
   });
 
   it("the sign-in page serves its images from this origin", () => {

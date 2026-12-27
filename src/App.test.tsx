@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AppRoutes } from "./App";
 import { AuthProvider } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
@@ -53,16 +52,14 @@ const Where = () => {
 
 function renderAt(path: string) {
   return render(
-    <GoogleOAuthProvider clientId="test-client">
-      <AuthProvider>
-        <ToastProvider>
-          <MemoryRouter initialEntries={[path]}>
-            <AppRoutes />
-            <Where />
-          </MemoryRouter>
-        </ToastProvider>
-      </AuthProvider>
-    </GoogleOAuthProvider>,
+    <AuthProvider>
+      <ToastProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <AppRoutes />
+          <Where />
+        </MemoryRouter>
+      </ToastProvider>
+    </AuthProvider>,
   );
 }
 

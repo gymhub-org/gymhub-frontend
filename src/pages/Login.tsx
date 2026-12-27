@@ -1,8 +1,11 @@
 import React, { useState } from "react";
-import { useGoogleLogin } from "@react-oauth/google";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { authService } from "../services/auth";
+import {
+  requestGoogleCode,
+  type GoogleAuthError,
+} from "../services/googleOAuth";
 import { Dumbbell, Loader2, ShieldCheck, Zap, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useT } from "../i18n/I18nContext";
@@ -14,31 +17,34 @@ const Login: React.FC = () => {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const googleLogin = useGoogleLogin({
-    onSuccess: async (codeResponse) => {
-      setIsLoggingIn(true);
-      setError(null);
-      try {
-        const { access_token, user } = await authService.loginWithGoogle(
-          codeResponse.code,
+  const signIn = async (code: string) => {
+    setIsLoggingIn(true);
+    try {
+      const { access_token, user } = await authService.loginWithGoogle(code);
+      login(access_token, user);
+      navigate("/");
+    } catch (err: any) {
+      console.error("Login failed:", err);
+      setError(err.response?.data?.detail || t("login.authError"));
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
+  // Nothing is awaited before requestGoogleCode: the popup needs the click.
+  const handleSignIn = () => {
+    setError(null);
+    requestGoogleCode({ scope: "openid email profile" }).then(
+      ({ code }) => signIn(code),
+      (err: GoogleAuthError) => {
+        if (err.dismissed) return;
+        console.error("Google Login Error:", err);
+        setError(
+          t(err.popupBlocked ? "login.popupBlocked" : "login.googleError"),
         );
-        login(access_token, user);
-        navigate("/");
-      } catch (err: any) {
-        console.error("Login failed:", err);
-        setError(err.response?.data?.detail || t("login.authError"));
-      } finally {
-        setIsLoggingIn(false);
-      }
-    },
-    onError: (error) => {
-      console.error("Google Login Error:", error);
-      setError(t("login.googleError"));
-    },
-    flow: "auth-code",
-    scope: "openid email profile https://www.googleapis.com/auth/calendar",
-    onNonOAuthError: (error) => console.error("Non-OAuth Error:", error),
-  });
+      },
+    );
+  };
 
   const features = [
     { icon: <Zap size={14} />, text: t("login.feature.sync") },
@@ -77,7 +83,7 @@ const Login: React.FC = () => {
 
         <div className="space-y-4">
           <button
-            onClick={() => googleLogin()}
+            onClick={handleSignIn}
             disabled={isLoggingIn}
             className="w-full flex items-center justify-center gap-4 bg-white text-black py-4 px-6 rounded-lg font-bold text-xs tracking-wide hover:bg-slate-200 transition-all active:scale-95 disabled:opacity-50 group"
           >

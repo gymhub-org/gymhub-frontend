@@ -140,6 +140,12 @@ const messages = {
   "settings.calendar.syncHistory": "Sincronizar Histórico",
   "settings.calendar.syncDone": "Sincronización completada",
   "settings.calendar.syncError": "Error en la sincronización.",
+  "settings.calendar.connect": "Conectar Google Calendar",
+  "settings.calendar.accessMissing":
+    "Faltan permisos de Calendar. Vuelve a conectar y acéptalos todos.",
+  "settings.calendar.wrongAccount":
+    "Esa no es la cuenta de Google con la que iniciaste sesión. Conecta con la misma.",
+  "settings.calendar.connectError": "No se pudo conectar Google Calendar",
 
   "language.label": "Idioma",
   "language.choose": "Elegir idioma",
@@ -822,6 +828,8 @@ const messages = {
   "login.authError": "Error al autenticar con Google. Revisa tu conexión.",
   "login.googleError":
     "Error en el inicio de sesión de Google. Inténtalo de nuevo.",
+  "login.popupBlocked":
+    "El navegador bloqueó la ventana de Google. Vuelve a pulsar el botón.",
   "login.feature.sync": "Sync con Google Calendar",
   "login.feature.analytics": "Analíticas en Tiempo Real",
   "login.feature.health": "Integración con Google Health",

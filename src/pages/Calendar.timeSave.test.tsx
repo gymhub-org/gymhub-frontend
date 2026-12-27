@@ -6,6 +6,10 @@ import { useToast } from "../context/ToastContext";
 import { workoutService, type Workout } from "../services/workout";
 import Calendar from "./Calendar";
 
+const auth = vi.hoisted(() => ({ user: { has_calendar: true } }));
+vi.mock("../context/AuthContext", () => ({
+  useAuth: () => ({ user: auth.user }),
+}));
 vi.mock("../context/ToastContext", () => ({ useToast: vi.fn() }));
 vi.mock("../services/workout", () => ({
   workoutService: {

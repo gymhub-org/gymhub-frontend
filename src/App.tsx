@@ -5,7 +5,6 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
 import { I18nProvider } from "./i18n/I18nContext";
@@ -170,15 +169,13 @@ function App() {
 
   return (
     <BackendWakeup>
-      <GoogleOAuthProvider clientId={googleClientId}>
-        <AuthProvider>
-          <I18nProvider>
-            <ToastProvider>
-              <AppContent />
-            </ToastProvider>
-          </I18nProvider>
-        </AuthProvider>
-      </GoogleOAuthProvider>
+      <AuthProvider>
+        <I18nProvider>
+          <ToastProvider>
+            <AppContent />
+          </ToastProvider>
+        </I18nProvider>
+      </AuthProvider>
     </BackendWakeup>
   );
 }
