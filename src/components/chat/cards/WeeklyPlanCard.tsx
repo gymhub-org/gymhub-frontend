@@ -4,17 +4,15 @@ import { addDays, format, parseISO } from "date-fns";
 import { useT } from "../../../i18n/I18nContext";
 import { useExercisesQuery } from "../../../hooks/useCachedQueries";
 import { displayName, capitalizeFirst } from "../../../services/exercise";
-import { workoutService, type PlanResult } from "../../../services/workout";
+import { workoutService } from "../../../services/workout";
 import { toBackendIso } from "../../../features/calendar/domain/time";
 import { formatExerciseSets } from "../../../utils/setModel";
 import { parseWorkoutTime } from "../../../utils/dateUtils";
 import CardShell from "./CardShell";
+import { useCardAction } from "./useCardAction";
 import type { ChatCard } from "./cardSchema";
 import { ChatActions } from "./chatActions";
 import type { PlanDay, PlanExercise, WeeklyPlanData } from "./planData";
-
-/** Plans added in this session: the message list unmounts with the panel. */
-const added = new Map<string, PlanResult>();
 
 const toWorkout = (day: PlanDay) => {
   const next = day.end_time <= day.start_time;
@@ -45,8 +43,15 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
   const { close, prefill, latestPlanId } = useContext(ChatActions);
   const catalog = useExercisesQuery().data;
   const data = card.data as unknown as WeeklyPlanData;
-  const [result, setResult] = useState(() => added.get(card.id));
-  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const {
+    status,
+    outcome,
+    detail,
+    run: add,
+  } = useCardAction(card.id, () =>
+    workoutService.applyPlan(card.id, data.days.map(toWorkout)),
+  );
+  const result = outcome?.result;
   const [discarded, setDiscarded] = useState(false);
 
   const isAdded = !!result || !!card.state?.applied;
@@ -70,22 +75,6 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
     return [...groups];
   };
 
-  const add = async () => {
-    if (status === "loading") return;
-    setStatus("loading");
-    try {
-      const reply = await workoutService.applyPlan(
-        card.id,
-        data.days.map(toWorkout),
-      );
-      added.set(card.id, reply);
-      setResult(reply);
-      setStatus("idle");
-    } catch {
-      setStatus("error");
-    }
-  };
-
   if (replaced) {
     return (
       <CardShell title={data.title}>
@@ -99,6 +88,16 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
     result?.calendar.connected && result.calendar.failed > 0
       ? result.workouts.filter((w) => !w.google_event_id)
       : [];
+
+  const addedAt =
+    outcome?.at ??
+    (card.state?.applied_at
+      ? parseWorkoutTime(card.state.applied_at)
+      : undefined);
+  const synced =
+    result?.calendar.connected &&
+    result.calendar.failed === 0 &&
+    result.calendar.synced > 0;
 
   const actions = isAdded ? (
     <Link
@@ -158,7 +157,9 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
               <span className="block text-slate-400">
                 {date(parseISO(day.date), "EEE d MMM")} · {day.start_time}–
                 {day.end_time} ·{" "}
-                {t("chat.card.plan.count", { n: day.exercises.length })}
+                {day.exercises.length === 1
+                  ? t("chat.card.plan.countOne")
+                  : t("chat.card.plan.count", { n: day.exercises.length })}
               </span>
             </summary>
             <div className="pb-3 space-y-3">
@@ -191,8 +192,15 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
       <div aria-live="polite">
         {isAdded && (
           <p className="text-white font-semibold">
-            {t("chat.card.plan.added")}
+            {addedAt
+              ? t("chat.card.plan.addedOn", {
+                  date: date(addedAt, "d MMM yyyy"),
+                })
+              : t("chat.card.plan.added")}
           </p>
+        )}
+        {synced && (
+          <p className="text-slate-400">{t("chat.card.plan.synced")}</p>
         )}
         {missing.length > 0 && (
           <p className="text-amber-300 break-words">
@@ -207,7 +215,10 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
           </p>
         )}
         {status === "error" && (
-          <p className="text-red-300">{t("chat.card.plan.error")}</p>
+          <p className="text-red-300 break-words">
+            {t("chat.card.plan.error")}
+            {detail && <span className="block">{detail}</span>}
+          </p>
         )}
         {!isAdded && past && (
           <p className="text-slate-400">{t("chat.card.plan.past")}</p>

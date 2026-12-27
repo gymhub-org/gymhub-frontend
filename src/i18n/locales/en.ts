@@ -242,7 +242,10 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.card.plan.discard": "Discard",
   "chat.card.plan.open": "See the week in the calendar",
   "chat.card.plan.added": "Plan added",
+  "chat.card.plan.addedOn": "Added on {date}",
+  "chat.card.plan.synced": "Synced to Google Calendar",
   "chat.card.plan.count": "{n} exercises",
+  "chat.card.plan.countOne": "1 exercise",
   "chat.card.plan.replaced": "Replaced by a newer plan",
   "chat.card.plan.past": "These dates have passed",
   "chat.card.plan.error": "The plan could not be added",
@@ -1040,7 +1043,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.startingBody":
     "The assistant server is not responding yet. GymChat keeps trying to connect.",
   "chat.greeting": "Hi, {name}",
-  "chat.emptyHint": "Ask me about your workouts, records or health.",
+  "chat.emptyHint":
+    "Ask me about your workouts, records or health, or ask for a chart or a weekly plan.",
   "chat.limitReached": "Limit reached",
   "chat.limitUsed": "You have used {used}/{limit} queries.",
   "chat.limitAvailable": "Available in {time}.",

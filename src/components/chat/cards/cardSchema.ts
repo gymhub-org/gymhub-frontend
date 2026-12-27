@@ -26,7 +26,7 @@ export interface ChatCard {
   created_at?: string;
   data: Record<string, unknown>;
   /** Set by the backend on a plan that was already added. */
-  state?: { applied: boolean; workout_ids?: string[] };
+  state?: { applied: boolean; workout_ids?: string[]; applied_at?: string };
 }
 
 export interface CardKindSpec {
@@ -78,7 +78,14 @@ export function parseCard(
     data,
     ...(typeof created_at === "string" ? { created_at } : {}),
     ...(kind === "weekly_plan" && isRecord(state) && state.applied === true
-      ? { state: { applied: true } }
+      ? {
+          state: {
+            applied: true,
+            ...(typeof state.applied_at === "string"
+              ? { applied_at: state.applied_at }
+              : {}),
+          },
+        }
       : {}),
   };
 }
