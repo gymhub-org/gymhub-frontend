@@ -7,6 +7,14 @@
  * fallback instead of hiding it.
  */
 
+import { isChartData } from "./chartData";
+import {
+  isPrData,
+  isQuickRepliesData,
+  isWorkoutSummaryData,
+} from "./smallData";
+import { isWeeklyPlanData } from "./planData";
+
 export const MAX_CARDS_PER_MESSAGE = 4;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_KIND_LENGTH = 40;
@@ -17,6 +25,8 @@ export interface ChatCard {
   version: number;
   created_at?: string;
   data: Record<string, unknown>;
+  /** Set by the backend on a plan that was already added. */
+  state?: { applied: boolean; workout_ids?: string[] };
 }
 
 export interface CardKindSpec {
@@ -29,7 +39,13 @@ export interface CardKindSpec {
 export type CardKinds = Record<string, CardKindSpec>;
 
 /** Kinds this build understands. Each one is added with its component (see CardRenderer). */
-export const CARD_KINDS: CardKinds = {};
+export const CARD_KINDS: CardKinds = {
+  chart: { maxVersion: 1, guard: isChartData },
+  pr: { maxVersion: 1, guard: isPrData },
+  workout_summary: { maxVersion: 1, guard: isWorkoutSummaryData },
+  quick_replies: { maxVersion: 1, guard: isQuickRepliesData },
+  weekly_plan: { maxVersion: 1, guard: isWeeklyPlanData },
+};
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
@@ -40,7 +56,7 @@ export function parseCard(
   kinds: CardKinds = CARD_KINDS,
 ): ChatCard | null {
   if (!isRecord(raw)) return null;
-  const { id, kind, version, created_at, data } = raw;
+  const { id, kind, version, created_at, data, state } = raw;
   if (typeof id !== "string" || !UUID.test(id)) return null;
   if (
     typeof kind !== "string" ||
@@ -61,6 +77,9 @@ export function parseCard(
     version,
     data,
     ...(typeof created_at === "string" ? { created_at } : {}),
+    ...(kind === "weekly_plan" && isRecord(state) && state.applied === true
+      ? { state: { applied: true } }
+      : {}),
   };
 }
 

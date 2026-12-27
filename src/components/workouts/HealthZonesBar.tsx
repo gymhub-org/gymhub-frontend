@@ -15,8 +15,8 @@ const HealthZonesBar: React.FC<{ data: HealthActivityData }> = ({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center gap-1.5 mb-1">
-        <TrendingUp size={11} className="text-slate-500" />
-        <span className="text-xs font-bold text-slate-500 tracking-wide">
+        <TrendingUp size={11} className="text-subtle" />
+        <span className="text-xs font-bold text-subtle tracking-wide">
           {t("workouts.zones", { total: totalAzm })}
         </span>
       </div>

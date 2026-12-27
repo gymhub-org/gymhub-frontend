@@ -9,6 +9,55 @@ const messages: Partial<Record<MessageKey, string>> = {
   "common.noResults": "No results",
   "common.retry": "Retry",
   "common.musclesLoadError": "Could not load muscles",
+  "consent.welcome.title": "Before you start",
+  "consent.welcome.intro":
+    "Everything is optional and you can change it in Settings.",
+  "consent.welcome.continue": "Continue",
+  "consent.videos.name": "YouTube videos",
+  "consent.videos.body":
+    "Exercise videos load when you open them and YouTube receives your IP address. Without this, they load only when you press play.",
+  "consent.videos.allow": "Allow videos",
+  "consent.videos.withdraw": "Stop loading videos",
+  "consent.section": "Privacy and permissions",
+  "consent.accept": "Allow",
+  "consent.decline": "Not now",
+  "consent.withdraw": "Withdraw",
+  "consent.review": "Review the permission",
+  "consent.allowedOn": "Allowed on {date}",
+  "consent.notAllowed": "Not allowed",
+  "consent.loadError": "Could not load your permissions",
+  "consent.saveError": "Could not save the permission",
+  "consent.withdrawError": "Could not withdraw the permission",
+  "consent.privacyLink": "Privacy Policy",
+  "consent.age": "I am 18 or older",
+  "consent.health_sync.name": "Sync Google Health",
+  "consent.health_sync.title": "Allow Google Health sync",
+  "consent.health_sync.imports":
+    "GymHub imports from Google Health your exercise sessions, daily activity (steps, floors, distance, calories and active minutes), heart rate, sleep and, when you open an activity, its GPS route.",
+  "consent.health_sync.use":
+    "It is used to show you your health data and analytics and to complete your workouts.",
+  "consent.health_sync.undo":
+    "You can withdraw this in Settings or disconnect Google Health. What was already imported is kept until you delete it or ask us to.",
+  "consent.health_sync.withdraw":
+    "Stop syncing? What was already imported is kept.",
+  "consent.health_sync.paused": "Health sync is paused until you allow it.",
+  "consent.ai_chat.name": "AI assistant",
+  "consent.ai_chat.title": "Before you use the assistant",
+  "consent.ai_chat.sent":
+    "The assistant runs on Google Gemini. Each message is sent to Google with your earlier messages, your name and your training data.",
+  "consent.ai_chat.advice":
+    "Its answers can be wrong and are not medical advice.",
+  "consent.ai_chat.undo":
+    "You can withdraw this in Settings. The rest of GymHub works without it.",
+  "consent.ai_chat.withdraw": "Withdraw the assistant's permission?",
+  "consent.ai_health_data.name": "Health data in the assistant",
+  "consent.ai_health_data.title": "Let the assistant use your health data",
+  "consent.ai_health_data.optional":
+    "Optional: let the assistant use my health data",
+  "consent.ai_health_data.body":
+    "Google Gemini also receives your weight, body fat, sleep, heart rate, calories and Google Health data, and the assistant can save and use memories about you. Without it, it only works with your training data.",
+  "consent.ai_health_data.withdraw":
+    "Stop sharing health data with the assistant?",
   "common.cancel": "Cancel",
   "common.save": "Save",
 
@@ -19,6 +68,52 @@ const messages: Partial<Record<MessageKey, string>> = {
   "nav.exercises": "Exercises",
   "nav.health": "Health",
 
+  "data.title": "Your data",
+  "data.export.text": "Everything we keep about you, in a JSON file.",
+  "data.export.action": "Download my data",
+  "data.export.error": "Could not download your data",
+  "data.calendar.text":
+    "Stop syncing with Google Calendar. The events stay in your calendar.",
+  "data.calendar.action": "Disconnect Google Calendar",
+  "data.calendar.confirm": "Disconnect Google Calendar?",
+  "data.calendar.done": "Google Calendar disconnected",
+  "data.calendar.error": "Could not disconnect Google Calendar",
+  "data.health.text":
+    "Disconnect Google Health and delete what was imported. Workouts and weight records are kept.",
+  "data.health.action": "Delete Google Health data",
+  "data.health.confirm": "Delete the imported data? This cannot be undone.",
+  "data.health.done": "Google Health data deleted",
+  "data.health.error": "Could not delete the health data",
+  "data.stillListed":
+    "Google may still list the access. You can remove it in your Google account permissions.",
+  "data.sessions.text": "Sign out on every device, including this one.",
+  "data.sessions.action": "Sign out everywhere",
+  "data.sessions.confirm": "Sign out on every device?",
+  "data.sessions.error": "Could not sign out everywhere",
+  "data.delete.text": "Delete your account and your data.",
+  "data.delete.action": "Delete account",
+  "data.delete.title": "Delete your account",
+  "data.delete.goes":
+    "Your account, workouts, weight records, health data, conversations, memories and permissions are deleted, and Google is disconnected. This cannot be undone.",
+  "data.delete.stays":
+    "Events in your Google Calendar stay unless you ask to delete them, the shared exercise catalog does not change, and backups keep the data until they rotate.",
+  "data.delete.exportFirst": "Download my data first",
+  "data.delete.events": "Also delete the events GymHub created in my calendar",
+  "data.delete.word": "DELETE",
+  "data.delete.type": "Type {word} to confirm",
+  "data.delete.confirm": "Delete my account",
+  "data.delete.error": "Could not delete the account",
+  "data.delete.left":
+    "Your account was deleted, but {count} events are still in your calendar. Delete them by hand.",
+  "data.delete.leave": "Leave",
+  "data.calendarHealth.label": "Write my health metrics into Calendar events",
+  "data.calendarHealth.remove": "Remove from past events",
+  "data.calendarHealth.found": "{count} events hold metrics. Remove them?",
+  "data.calendarHealth.none": "No event holds health metrics",
+  "data.calendarHealth.cleaned": "Metrics removed from your events",
+  "data.calendarHealth.failed":
+    "{count} events could not be cleaned. Try again.",
+  "data.calendarHealth.error": "Could not complete the action",
   "settings.title": "Settings",
   "settings.subtitle": "Account and integrations",
   "settings.admin": "Administrator",
@@ -37,6 +132,12 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.calendar.syncHistory": "Sync history",
   "settings.calendar.syncDone": "Sync completed",
   "settings.calendar.syncError": "Sync failed.",
+  "settings.calendar.connect": "Connect Google Calendar",
+  "settings.calendar.accessMissing":
+    "Calendar permissions are missing. Connect again and accept all of them.",
+  "settings.calendar.wrongAccount":
+    "That is not the Google account you signed in with. Connect with the same one.",
+  "settings.calendar.connectError": "Could not connect Google Calendar",
 
   "language.label": "Language",
   "language.choose": "Choose language",
@@ -133,6 +234,25 @@ const messages: Partial<Record<MessageKey, string>> = {
 
   // Shared
   "common.loading": "Loading…",
+  "onboarding.step": "Go to step {n}",
+  "chat.card.plan.add": "Add to my plan",
+  "chat.card.plan.adding": "Adding…",
+  "chat.card.plan.edit": "Change",
+  "chat.card.plan.editPrefix": "Change the plan: ",
+  "chat.card.plan.discard": "Discard",
+  "chat.card.plan.open": "See the week in the calendar",
+  "chat.card.plan.added": "Plan added",
+  "chat.card.plan.count": "{n} exercises",
+  "chat.card.plan.replaced": "Replaced by a newer plan",
+  "chat.card.plan.past": "These dates have passed",
+  "chat.card.plan.error": "The plan could not be added",
+  "chat.card.plan.calendarFailed":
+    "The sessions are saved, but did not reach Google Calendar: {list}",
+  "calendar.tick.done": "Mark {name} as done",
+  "calendar.tick.error": "It could not be saved",
+  "calendar.notes.label": "Notes",
+  "calendar.notes.add": "Add a note",
+  "calendar.notes.edit": "Edit note",
   "common.close": "Close",
   "common.delete": "Delete",
   "common.edit": "Edit",
@@ -174,6 +294,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.evolution.volume": "Volume",
   "analytics.evolution.share": "Share of total volume",
   "analytics.evolution.best": "Best",
+  "analytics.evolution.record": "Best of the period",
   "analytics.evolution.average": "Average",
   "analytics.evolution.change": "First to last",
   "analytics.evolution.sessionsCount": "{count} sessions",
@@ -199,6 +320,10 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.kpi.setsPerSession": "Sets per session",
   "analytics.kpi.volumePerSession": "Volume per session",
   "analytics.kpi.time": "Time under work",
+  "analytics.noPrevious": "No data from the previous period to compare with",
+  "analytics.noPreviousShort": "No previous data",
+  "analytics.distribution.title": "Sets by exercise",
+  "analytics.distribution.empty": "No exercises in this period",
   "analytics.kpi.workouts": "Workouts",
   "analytics.kpi.volume": "Total Volume",
   "analytics.kpi.duration": "Average Duration",
@@ -459,6 +584,20 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.emptyTitle": "No cardio activities pending upload",
   "calendar.cardio.emptyBody":
     "All your health activities already have a Google Calendar event, or you have no cardio activities logged.",
+  "calendar.unread.title": "{n} lines not read",
+  "calendar.unread.body":
+    "They were not imported. Fix the event in Google Calendar and sync again.",
+  "calendar.pending.title": "Import from Google Health",
+  "calendar.pending.period": "Period",
+  "calendar.pending.lastDays": "Last {n} days",
+  "calendar.pending.empty": "No activities to import in this period",
+  "calendar.pending.confirm": "Import {n}",
+  "calendar.pending.done": "{n} activities imported",
+  "calendar.pending.skipped":
+    "{n} were no longer pending and were not imported",
+  "calendar.pending.error": "The activities could not be imported",
+  "calendar.write.failed":
+    "The session was saved, but it did not reach Google Calendar.",
   "calendar.syncDone": "Sync completed",
   "calendar.cardio.uploaded": "Uploaded",
   "calendar.cardio.failed": "Failed",
@@ -474,9 +613,11 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Upload selected",
 
   // Calendar day detail
+  "calendar.grid.planDay": "Plan a session on {date}",
+  "calendar.grid.emptyMonth": "No sessions this month. Tap a day to plan one.",
+  "calendar.header.lastSynced": "Last synced: {date}",
   "calendar.grid.openDay": "Open {date}: {count} sessions",
   "calendar.day.session": "Session",
-  "calendar.day.sourceDb": "DB",
   "calendar.day.sourceCalendar": "Calendar",
   "calendar.day.sourceHealth": "Health",
   "calendar.day.editExercises": "Edit exercises",
@@ -486,6 +627,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.day.deleteBody": "The Google Calendar event will also be deleted.",
   "calendar.day.start": "Start",
   "calendar.day.end": "End",
+  "calendar.day.nextDay": "Ends the next day",
   "calendar.day.muscleGroups": "Muscle groups",
 
   // Calendar workouts
@@ -537,8 +679,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.create.pickMuscle": "Select at least one muscle group",
   "calendar.create.endAfterStart": "The end time must be after the start",
   "calendar.create.splitDays": "{n}-day split",
-  "calendar.create.sessionLength":
-    "Each session lasts <b>1 hour</b> by default. You can adjust the time from the calendar.",
 
   // Calendar: create event
   "calendar.create.planWeek": "Plan week",
@@ -564,6 +704,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "unit.minutes": "min",
 
   // Exercise modal
+  "exercise.modal.playVideo": "Play video {n}",
+  "exercise.modal.playNotice":
+    "When you play it, YouTube receives your IP address.",
   "exercise.modal.videoTitle": "{name} video {n}",
   "exercise.modal.watchOnYoutube": "Watch video {n} on YouTube",
   "exercise.modal.mediaError": "Could not load the media",
@@ -611,6 +754,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   // Workouts page
   "nav.workouts": "Workouts",
   "workouts.subtitle": "Session history — synced from Google Calendar",
+  "workouts.from": "From",
+  "workouts.to": "To",
+  "workouts.invalidRange": "The end date is before the start date",
   "workouts.filters": "Filters",
   "workouts.clear": "Clear",
   "workouts.byMuscle": "By muscle",
@@ -680,6 +826,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "login.authError":
     "Could not authenticate with Google. Check your connection.",
   "login.googleError": "Google sign-in failed. Try again.",
+  "login.popupBlocked":
+    "Your browser blocked the Google window. Press the button again.",
   "login.feature.sync": "Google Calendar sync",
   "login.feature.analytics": "Real-time analytics",
   "login.feature.health": "Google Health integration",
@@ -844,13 +992,30 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.error.unknown": "Unknown error",
   "chat.error.assistant": "Could not connect to the AI assistant.",
   "chat.card.fallbackTitle": "Content",
+  "chat.card.pr.previous": "Previous: {value}, {date}",
+  "chat.card.summary.open": "Open workout",
+  "chat.card.summary.record": "Record",
   "chat.card.unsupported": "This content needs an updated app.",
   "chat.status.reading_data": "Looking at your data…",
   "chat.status.building_chart": "Building the chart…",
   "chat.status.building_plan": "Building the plan…",
+  "chat.card.chart.empty": "No data in this period",
+  "chat.card.chart.error": "The chart could not be loaded.",
+  "chat.card.chart.viewTable": "View as table",
+  "chat.card.chart.hideTable": "Hide table",
+  "chat.card.chart.asOf": "Data as of {date}",
+  "chat.card.chart.col.date": "Date",
+  "chat.card.chart.col.week": "Week",
+  "chat.card.chart.col.volume": "Volume (kg)",
+  "chat.card.chart.col.muscle": "Muscle",
+  "chat.card.chart.col.count": "Workouts",
+  "chat.card.chart.col.duration": "Duration (min)",
   "chat.unlimited": "No limit",
   "chat.subtitle": "Fitness assistant",
   "chat.memory.aria": "Assistant memory",
+  "chat.memory.proposal": "Should I remember this?",
+  "chat.memory.accept": "Remember",
+  "chat.memory.reject": "No",
   "chat.memory.title": "Memory",
   "chat.clearConfirm": "Delete the whole history?",
   "chat.clearError": "Could not delete the history",
@@ -871,6 +1036,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.starting": "Starting the assistant…",
   "chat.startingBody":
     "The assistant server is not responding yet. GymChat keeps trying to connect.",
+  "chat.greeting": "Hi, {name}",
   "chat.emptyHint": "Ask me about your workouts, records or health.",
   "chat.limitReached": "Limit reached",
   "chat.limitUsed": "You have used {used}/{limit} queries.",
@@ -949,13 +1115,13 @@ const messages: Partial<Record<MessageKey, string>> = {
 const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: December 26, 2026",
+    updated: "Last updated: December 27, 2026",
     sections: [
       {
         heading: "1. Introduction",
         blocks: [
           {
-            p: 'GymHub ("we", "our", or "us") is a personal fitness platform that helps you track workouts, plan routines, and visualise training analytics. This Privacy Policy explains what data we collect, how we use it, and the choices you have.',
+            p: `GymHub is a personal fitness platform to log and plan workouts, see training analytics and chat with an AI assistant. GymHub decides how the data described here is used. Contact: ${EMAIL}`,
           },
         ],
       },
@@ -964,68 +1130,105 @@ const legal: Record<LegalKind, LegalDocument> = {
         blocks: [
           {
             ul: [
-              "**Google account information** — your name and email address, obtained via Google Sign-In.",
-              "**Google Calendar data** — events from the calendar you select during setup, used solely to import and display your workout history inside GymHub.",
-              "**Google Health data** (optional) — workouts, steps, heart rate, and sleep metrics if you connect your Google Health account (including data from your wearable device).",
-              "**Workout records** — exercises, sets, reps, and weights you log directly in the app.",
+              "**Google account**: your name, email address, profile picture and Google account identifier, obtained when you sign in.",
+              "**What you enter**: your height, language, weight and body fat records, workouts (exercises, sets, repetitions, weights and times), planned sessions, session notes, feedback and exercise requests.",
+              "**Google Calendar** (optional): access is asked only when you connect it. GymHub lists your calendars, can create one, imports workouts from the events of the selected calendar (your main calendar if you select none), and creates, edits and deletes workout events there. Health figures of a session are written into those events only if you turn that on in Settings.",
+              "**Google Health** (optional): exercise sessions, daily activity (steps, floors, distance, calories and active minutes), heart rate and sleep. GPS routes are requested from Google Health to draw the map when you open an activity, and are not stored by GymHub.",
+              "**AI assistant** (optional): your messages and its answers, the facts about you that you confirm it may keep (memories) and when you sent messages, to apply the usage limit.",
+              "**Technical data**: a session cookie, preferences kept in your browser and server logs, which can include your email address.",
             ],
           },
         ],
       },
       {
-        heading: "3. How We Use Your Data",
+        heading: "3. Why We Use It and on What Legal Basis",
         blocks: [
           {
             ul: [
-              "To provide core app features: workout tracking, analytics, and calendar sync.",
-              "To authenticate you securely using Google OAuth 2.0.",
-              "We do not sell, rent, or share your data with third parties for advertising.",
-              "We do not use your Google Calendar or Google Health data for any purpose beyond displaying it to you inside GymHub.",
+              "To run your account, your workouts and your analytics: this is needed to provide the service you ask for.",
+              "To connect Google Calendar and Google Health and to use the assistant: your consent, which you give by authorising Google and in the app, and can withdraw.",
+              "To keep the service secure, limit abuse and fix errors: our legitimate interest.",
+              "We do not sell your data or use it for advertising.",
             ],
           },
         ],
       },
       {
-        heading: "4. Data Storage and Security",
+        heading: "4. AI Assistant",
         blocks: [
           {
-            p: "Your data is stored in a PostgreSQL database on a virtual server on Oracle Cloud managed by the project. OAuth tokens are stored encrypted and are only used to fetch your data from Google (Calendar and Google Health) on your behalf. We apply industry-standard security practices to protect your information.",
+            p: "The assistant runs on Google Gemini and is for people aged 18 or older. When you send a message, GymHub sends Google your message, the recent conversation, your name and your training data. Your height, weight, body fat, sleep, heart rate, calories, Google Health data and saved memories are sent only if you also allow health data in the assistant.",
+          },
+          {
+            p: "It can propose a memory, for example a goal or a limitation: it is saved only if you confirm it. A proposed plan is added to your calendar only when you press the button. You can clear the chat history and delete memories from the chat.",
+          },
+          {
+            p: "Its answers are generated automatically, can be wrong and are not medical advice.",
           },
         ],
       },
       {
-        heading: "5. Google API Services User Data Policy",
+        heading: "5. Who Receives Your Data",
         blocks: [
           {
-            p: "GymHub's use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. We only access the Google Calendar data that is strictly necessary to provide the workout-tracking features you requested.",
+            p: "We use these providers, which may process data outside your country, including outside the European Economic Area:",
+          },
+          {
+            ul: [
+              "**Google**: sign-in, Google Calendar, Google Health and the Gemini model of the assistant.",
+              "**Oracle Cloud**: hosts the server and the database.",
+              "**Cloudflare**: the traffic between your browser and the server passes through it.",
+              "**Backblaze B2**: stores off-site backups of the database.",
+              "**Content your browser loads directly**, which shows the provider your IP address: Google (sign-in and page resources, your profile picture), YouTube (exercise videos, when you press play or if you allow them to load), OpenStreetMap (map tiles of the area of a route) and the hosts of some exercise images.",
+            ],
+          },
+          {
+            p: "The administrators of GymHub can read the feedback and exercise requests you send, together with who sent them.",
           },
         ],
       },
       {
-        heading: "6. Your Rights",
+        heading: "6. Storage and Security",
+        blocks: [
+          {
+            p: "Your data is stored in a PostgreSQL database on a virtual server on Oracle Cloud. The Google Health and Google Calendar access tokens are stored encrypted.",
+          },
+        ],
+      },
+      {
+        heading: "7. Google API Services User Data Policy",
+        blocks: [
+          {
+            p: "GymHub's use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
+          },
+        ],
+      },
+      {
+        heading: "8. Your Choices and Rights",
         blocks: [
           {
             ul: [
-              "You can disconnect your Google Calendar or Google Health connection at any time from the Settings page.",
-              "You can request deletion of all your data by contacting us at the email below.",
-              "You can revoke GymHub's access to your Google account at any time via [Google Account Permissions](https://myaccount.google.com/permissions).",
+              "In the app you can withdraw each permission, delete workouts and weight records, clear the chat history, delete memories and disconnect Google Calendar or Google Health. Disconnecting keeps the data already synced.",
+              "In Settings you can also download your data, delete what was imported from Google Health and sign out on every device.",
+              "In Settings you can delete your account. Events in your Google Calendar stay unless you ask to delete them.",
+              "You can ask to access, correct, delete, restrict or receive a copy of your data, object to its use and withdraw your consent. You can also complain to your data protection authority.",
             ],
           },
         ],
       },
       {
-        heading: "7. Data Retention",
+        heading: "9. Data Retention",
         blocks: [
           {
-            p: "We retain your data for as long as your account is active. If you delete your account, all associated data is removed from our servers within 30 days.",
+            p: "We keep your data until you delete it or ask us to delete it; there is no automatic expiry. Database backups keep a copy of deleted data until they rotate. The session cookie expires after 30 days. Events written to your Google Calendar stay in your Google account.",
           },
         ],
       },
       {
-        heading: "8. Contact",
+        heading: "10. Contact",
         blocks: [
           {
-            p: `For any privacy-related questions or data deletion requests, contact us at: ${EMAIL}`,
+            p: `For any privacy question or request, contact us at: ${EMAIL}`,
           },
         ],
       },
@@ -1033,7 +1236,7 @@ const legal: Record<LegalKind, LegalDocument> = {
   },
   terms: {
     title: "Terms of Service",
-    updated: "Last updated: May 22, 2026",
+    updated: "Last updated: December 27, 2026",
     sections: [
       {
         heading: "1. Acceptance of Terms",
@@ -1047,7 +1250,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "2. Description of Service",
         blocks: [
           {
-            p: "GymHub is a personal fitness tracking platform that lets you log workouts, view analytics, and optionally sync data with Google Calendar and Google Health. The Service is provided free of charge for personal, non-commercial use.",
+            p: "GymHub is a personal fitness tracking platform that lets you log and plan workouts, view analytics, use an AI assistant, and sync with Google Calendar, where it also writes, and with Google Health. The Service is provided free of charge for personal, non-commercial use.",
           },
         ],
       },
@@ -1066,12 +1269,20 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. Third-Party Integrations",
         blocks: [
           {
-            p: "The Service integrates with Google Calendar and Google Health. Your use of those integrations is also governed by Google's own Terms of Service and Privacy Policies. GymHub is not affiliated with Google LLC.",
+            p: "The Service integrates with Google Calendar, Google Health and Google Gemini. Your use of those integrations is also governed by Google's own Terms of Service and Privacy Policies. GymHub is not affiliated with Google LLC.",
           },
         ],
       },
       {
-        heading: "5. Data and Privacy",
+        heading: "5. AI Assistant",
+        blocks: [
+          {
+            p: "The assistant's answers are generated automatically by Google Gemini. They can be wrong or incomplete and are not medical, nutritional or training advice from a professional. Check them before acting on them, and consult a professional about pain, injuries or health conditions. The number of messages can be limited.",
+          },
+        ],
+      },
+      {
+        heading: "6. Data and Privacy",
         blocks: [
           {
             p: "Your use of the Service is also governed by our [Privacy Policy](/privacy), which is incorporated into these Terms by reference.",
@@ -1079,7 +1290,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         ],
       },
       {
-        heading: "6. Disclaimer of Warranties",
+        heading: "7. Disclaimer of Warranties",
         blocks: [
           {
             p: 'The Service is provided "as is" without warranties of any kind, express or implied. We do not guarantee that the Service will be uninterrupted, error-free, or secure. Fitness data provided by the app is for informational purposes only and is not medical advice.',
@@ -1087,7 +1298,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         ],
       },
       {
-        heading: "7. Limitation of Liability",
+        heading: "8. Limitation of Liability",
         blocks: [
           {
             p: "To the maximum extent permitted by law, GymHub and its developer shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service.",
@@ -1095,7 +1306,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         ],
       },
       {
-        heading: "8. Changes to Terms",
+        heading: "9. Changes to Terms",
         blocks: [
           {
             p: "We may update these Terms from time to time. Continued use of the Service after changes are posted constitutes acceptance of the updated Terms.",
@@ -1103,8 +1314,12 @@ const legal: Record<LegalKind, LegalDocument> = {
         ],
       },
       {
-        heading: "9. Contact",
-        blocks: [{ p: `Questions about these Terms? Contact us at: ${EMAIL}` }],
+        heading: "10. Contact",
+        blocks: [
+          {
+            p: `Questions about these Terms? Contact us at: ${EMAIL}`,
+          },
+        ],
       },
     ],
   },

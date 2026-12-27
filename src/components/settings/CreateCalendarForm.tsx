@@ -41,7 +41,7 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-primary transition-colors tracking-wide"
+        className="flex items-center gap-1 text-xs font-bold text-subtle hover:text-primary transition-colors tracking-wide"
       >
         <Plus size={11} />
         {t("settings.createCalendar.open")}
@@ -71,7 +71,7 @@ const CreateCalendarForm: React.FC<Props> = ({ onCreate }) => {
         <button
           onClick={() => setOpen(false)}
           disabled={busy}
-          className="text-xs font-bold text-slate-500 hover:text-white"
+          className="text-xs font-bold text-subtle hover:text-white"
         >
           {t("common.cancel")}
         </button>

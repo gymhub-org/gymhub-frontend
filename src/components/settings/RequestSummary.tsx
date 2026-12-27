@@ -26,7 +26,7 @@ const RequestSummary: React.FC<RequestSummaryProps> = ({
       <span className="text-xs font-bold text-white truncate">
         {req.exercise_name}
       </span>
-      <span className="text-xs text-slate-500 truncate">
+      <span className="text-xs text-subtle truncate">
         {req.type === "exercise"
           ? (req.muscle?.name ?? "—")
           : t(muscleKey, { name: req.muscle_name ?? "—" })}

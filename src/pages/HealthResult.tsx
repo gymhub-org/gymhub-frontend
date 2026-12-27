@@ -5,7 +5,7 @@ import { healthErrorMessage } from "../utils/healthReasons";
 import { useT } from "../i18n/I18nContext";
 
 const linkClass =
-  "px-5 py-2.5 bg-primary text-white font-bold rounded-md text-sm hover:bg-primary/80 transition-colors";
+  "px-5 py-2.5 bg-primary-strong text-white font-bold rounded-md text-sm hover:bg-primary-strong transition-colors";
 
 /** Landing page after a successful Google Health consent (`/health-success`). */
 export const HealthSuccess: React.FC = () => {
@@ -16,7 +16,7 @@ export const HealthSuccess: React.FC = () => {
       <p className="text-white text-xl font-bold">
         {t("healthResult.connected")}
       </p>
-      <p className="text-slate-500 text-sm max-w-sm">
+      <p className="text-subtle text-sm max-w-sm">
         {t("healthResult.connectedBody")}
       </p>
       <Link to="/salud" className={linkClass}>
@@ -38,7 +38,7 @@ export const HealthError: React.FC = () => {
     >
       <AlertCircle size={40} className="text-danger" />
       <p className="text-white text-xl font-bold">{t("healthResult.failed")}</p>
-      <p className="text-slate-500 text-sm max-w-sm">{message}</p>
+      <p className="text-subtle text-sm max-w-sm">{message}</p>
       <Link to="/settings" className={linkClass}>
         {t("healthResult.backSettings")}
       </Link>

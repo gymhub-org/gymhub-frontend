@@ -35,7 +35,7 @@ const WeightChart: React.FC<{ logs: WeightLogEntry[] }> = ({ logs }) => {
       <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.weight.trend")}
       </h3>
-      <p className="text-xs text-slate-500 mb-5">
+      <p className="text-xs text-subtle mb-5">
         {hasFat
           ? t("health.weight.chartSubtitleFat")
           : t("health.weight.chartSubtitle")}
@@ -64,14 +64,14 @@ const WeightChart: React.FC<{ logs: WeightLogEntry[] }> = ({ logs }) => {
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               interval={xInterval}
             />
             <YAxis
               yAxisId="weight"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               width={36}
               domain={["auto", "auto"]}
               tickFormatter={(v: number) => `${v}`}
@@ -82,7 +82,7 @@ const WeightChart: React.FC<{ logs: WeightLogEntry[] }> = ({ logs }) => {
                 orientation="right"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#475569", fontSize: 10 }}
+                tick={{ fill: "#94a3b8", fontSize: 10 }}
                 width={28}
                 domain={["auto", "auto"]}
                 tickFormatter={(v: number) => `${v}%`}

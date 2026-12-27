@@ -1,3 +1,4 @@
+import { reportCalendarWriteFailed } from "./calendarWrite";
 import api from "./api";
 import { invalidating, queryKeys } from "./queryClient";
 import type { TrackingType } from "../utils/setModel";
@@ -24,6 +25,13 @@ interface SyncResponseBase {
   message?: string;
 }
 
+/** A Calendar line that looks like a set and was not imported. */
+export interface UnreadLine {
+  title?: string | null;
+  date: string;
+  line: string;
+}
+
 /** Result of `/workouts/sync-all`: the counts build the text in the UI language. */
 export interface CalendarImportResponse {
   message?: string;
@@ -32,6 +40,7 @@ export interface CalendarImportResponse {
   processed?: number;
   deleted?: number;
   kept_unchanged?: number;
+  unread_lines?: UnreadLine[];
 }
 
 export interface HealthBulkSyncResponse extends SyncResponseBase {
@@ -52,6 +61,8 @@ export interface CreatedHealthActivity {
 export interface HealthCreateMissingResponse extends SyncResponseBase {
   created: number;
   created_activities: CreatedHealthActivity[];
+  /** Chosen ids that were not pending any more. */
+  skipped_ids?: string[];
 }
 
 const SYNC_OUTCOMES = new Set<SyncOutcome>([
@@ -127,6 +138,14 @@ function validateCreateResponse(
   return value as unknown as HealthCreateMissingResponse;
 }
 
+/** An item of `GET /workouts/health-pending`. */
+export interface PendingActivity {
+  log_id: string;
+  activity_name: string;
+  start_time: string;
+  duration_min: number;
+}
+
 export interface ExerciseSet {
   id?: string;
   exercise_id: string;
@@ -157,11 +176,14 @@ export interface ExerciseSet {
 export type WorkoutKind = "planned" | "strength" | "cardio";
 
 export interface Workout {
+  /** Set by create, update and reschedule only. */
+  calendar_sync?: "written" | "skipped" | "failed" | null;
   id: string;
   user_id: string;
   start_time: string;
   end_time: string;
   title: string;
+  notes?: string | null;
   google_event_id?: string;
   /** Set by the backend; see `classifyWorkout`. */
   kind?: WorkoutKind;
@@ -200,7 +222,16 @@ export interface WorkoutCreate {
   start_time: string;
   end_time: string;
   title: string;
+  /** Left out keeps the stored notes; null clears them. */
+  notes?: string | null;
   exercise_sets: ExerciseSetPayload[];
+}
+
+export interface PlanResult {
+  card_id: string;
+  replayed: boolean;
+  workouts: Workout[];
+  calendar: { synced: number; failed: number; connected: boolean };
 }
 
 export interface CardioPendingWorkout {
@@ -229,6 +260,22 @@ export interface GoogleCalendar {
   [key: string]: unknown;
 }
 
+/**
+ * Saving a session again is what retries its Calendar event. Moving it to the
+ * times it already has does that without creating a second session.
+ */
+function watchCalendar(saved: Workout): Workout {
+  if (saved.calendar_sync !== "failed") return saved;
+  reportCalendarWriteFailed(async () => {
+    const again = await api.patch<Workout>(`/workouts/${saved.id}`, {
+      start_time: saved.start_time,
+      end_time: saved.end_time,
+    });
+    return again.data.calendar_sync !== "failed";
+  });
+  return saved;
+}
+
 const rawWorkoutService = {
   getWorkouts: async (
     startDate?: string,
@@ -242,13 +289,24 @@ const rawWorkoutService = {
   },
   createWorkout: async (workout: WorkoutCreate): Promise<Workout> => {
     const response = await api.post<Workout>("/workouts", workout);
-    return response.data;
+    return watchCalendar(response.data);
   },
   updateWorkout: async (
     id: string,
     workout: WorkoutCreate,
   ): Promise<Workout> => {
     const response = await api.put<Workout>(`/workouts/${id}`, workout);
+    return watchCalendar(response.data);
+  },
+  /** Creates the sessions of a chat plan card; safe to repeat for the same card. */
+  applyPlan: async (
+    cardId: string,
+    workouts: WorkoutCreate[],
+  ): Promise<PlanResult> => {
+    const response = await api.post<PlanResult>("/workouts/plans", {
+      card_id: cardId,
+      workouts,
+    });
     return response.data;
   },
   /** Moves a workout in time; its title and sets stay as they are. */
@@ -257,7 +315,7 @@ const rawWorkoutService = {
     times: { start_time: string; end_time: string },
   ): Promise<Workout> => {
     const response = await api.patch<Workout>(`/workouts/${id}`, times);
-    return response.data;
+    return watchCalendar(response.data);
   },
   deleteWorkout: async (id: string): Promise<{ message: string }> => {
     const response = await api.delete<{ message: string }>(`/workouts/${id}`);
@@ -294,13 +352,22 @@ const rawWorkoutService = {
   syncHealthCreate: async (
     correlationId: string,
     days: number = 30,
+    externalIds?: string[],
   ): Promise<HealthCreateMissingResponse> => {
     const response = await api.post<unknown>(
       `/workouts/sync-health-create-missing?days=${days}`,
-      undefined,
+      externalIds ? { external_ids: externalIds } : undefined,
       { headers: { "X-Correlation-ID": correlationId } },
     );
     return validateCreateResponse(response.data, correlationId);
+  },
+  getHealthPending: async (days: number): Promise<PendingActivity[]> => {
+    const response = await api.get<PendingActivity[]>(
+      "/workouts/health-pending",
+      { params: { days } },
+    );
+    if (!Array.isArray(response.data)) throw new Error();
+    return response.data;
   },
   getRoute: async (
     workoutId: string,
@@ -366,6 +433,7 @@ export const workoutService = {
     rawWorkoutService.createWorkout,
     ...writesWorkouts,
   ),
+  applyPlan: invalidating(rawWorkoutService.applyPlan, ...writesWorkouts),
   updateWorkout: invalidating(
     rawWorkoutService.updateWorkout,
     ...writesWorkouts,

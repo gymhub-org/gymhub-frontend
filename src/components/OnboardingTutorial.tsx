@@ -139,10 +139,11 @@ const OnboardingTutorial: React.FC = () => {
                   <button
                     key={i}
                     onClick={() => setStep(i)}
+                    aria-label={t("onboarding.step", { n: i + 1 })}
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-t-md text-xs font-bold tracking-wide whitespace-nowrap transition-all shrink-0 ${
                       i === step
                         ? "bg-primary/10 text-primary border-b-2 border-primary"
-                        : "text-slate-600 hover:text-slate-400"
+                        : "text-subtle hover:text-slate-400"
                     }`}
                   >
                     {s.icon}
@@ -151,7 +152,8 @@ const OnboardingTutorial: React.FC = () => {
                 ))}
                 <button
                   onClick={dismiss}
-                  className="ml-auto shrink-0 w-7 h-7 flex items-center justify-center rounded-md text-slate-600 hover:text-white hover:bg-white/10 transition-all mr-2 mb-1"
+                  aria-label={t("common.close")}
+                  className="ml-auto shrink-0 w-7 h-7 flex items-center justify-center rounded-md text-subtle hover:text-white hover:bg-white/10 transition-all mr-2 mb-1"
                 >
                   <X size={13} />
                 </button>
@@ -162,12 +164,13 @@ const OnboardingTutorial: React.FC = () => {
                 <div className="w-7 h-7 bg-white/5 rounded-md flex items-center justify-center shrink-0">
                   {current.icon}
                 </div>
-                <span className="text-xs font-bold text-slate-500 tracking-wide flex-1">
+                <span className="text-xs font-bold text-subtle tracking-wide flex-1">
                   {step + 1} / {steps.length} — {t(current.labelKey)}
                 </span>
                 <button
                   onClick={dismiss}
-                  className="w-7 h-7 flex items-center justify-center rounded-md text-slate-600 hover:text-white hover:bg-white/10 transition-all"
+                  aria-label={t("common.close")}
+                  className="w-7 h-7 flex items-center justify-center rounded-md text-subtle hover:text-white hover:bg-white/10 transition-all"
                 >
                   <X size={13} />
                 </button>
@@ -202,6 +205,7 @@ const OnboardingTutorial: React.FC = () => {
                     <button
                       key={i}
                       onClick={() => setStep(i)}
+                      aria-label={t("onboarding.step", { n: i + 1 })}
                       className="h-1.5 rounded-full transition-all duration-300"
                       style={{
                         width: i === step ? "18px" : "6px",

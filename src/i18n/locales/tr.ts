@@ -12,6 +12,57 @@ const messages: Partial<Record<MessageKey, string>> = {
   "common.noResults": "Sonuç yok",
   "common.retry": "Tekrar dene",
   "common.musclesLoadError": "Kaslar yüklenemedi",
+  "consent.welcome.title": "Başlamadan önce",
+  "consent.welcome.intro":
+    "Hepsi isteğe bağlıdır ve Ayarlar'dan değiştirebilirsin.",
+  "consent.welcome.continue": "Devam et",
+  "consent.videos.name": "YouTube videoları",
+  "consent.videos.body":
+    "Egzersiz videoları açtığında yüklenir ve YouTube IP adresini alır. Bu izin olmadan yalnızca oynat'a bastığında yüklenir.",
+  "consent.videos.allow": "Videolara izin ver",
+  "consent.videos.withdraw": "Video iznini geri al",
+  "consent.section": "Gizlilik ve izinler",
+  "consent.accept": "İzin ver",
+  "consent.decline": "Şimdi değil",
+  "consent.withdraw": "Geri çek",
+  "consent.review": "İzni incele",
+  "consent.allowedOn": "{date} tarihinde izin verildi",
+  "consent.notAllowed": "İzin verilmedi",
+  "consent.loadError": "İzinlerin yüklenemedi",
+  "consent.saveError": "İzin kaydedilemedi",
+  "consent.withdrawError": "İzin geri çekilemedi",
+  "consent.privacyLink": "Gizlilik Politikası",
+  "consent.age": "18 yaşında veya daha büyüğüm",
+  "consent.health_sync.name": "Google Health eşitlemesi",
+  "consent.health_sync.title": "Google Health eşitlemesine izin ver",
+  "consent.health_sync.imports":
+    "GymHub, Google Health'ten egzersiz seanslarını, günlük aktiviteni (adım, kat, mesafe, kalori ve aktif dakikalar), nabzını, uykunu ve bir aktiviteyi açtığında GPS rotasını içe aktarır.",
+  "consent.health_sync.use":
+    "Sağlık verilerini ve analizlerini göstermek ve antrenmanlarını tamamlamak için kullanılır.",
+  "consent.health_sync.undo":
+    "Bu izni Ayarlar'dan geri çekebilir veya Google Health bağlantısını kesebilirsin. Daha önce içe aktarılanlar, sen silene veya silmemizi isteyene kadar saklanır.",
+  "consent.health_sync.withdraw":
+    "Eşitleme durdurulsun mu? İçe aktarılanlar saklanır.",
+  "consent.health_sync.paused":
+    "Sağlık eşitlemesi sen izin verene kadar duraklatıldı.",
+  "consent.ai_chat.name": "Yapay zekâ asistanı",
+  "consent.ai_chat.title": "Asistanı kullanmadan önce",
+  "consent.ai_chat.sent":
+    "Asistan Google Gemini ile çalışır. Her mesaj; önceki mesajların, adın ve antrenman verilerinle birlikte Google'a gönderilir.",
+  "consent.ai_chat.advice":
+    "Yanıtları yanlış olabilir ve tıbbi tavsiye değildir.",
+  "consent.ai_chat.undo":
+    "Bu izni Ayarlar'dan geri çekebilirsin. GymHub'ın geri kalanı onsuz da çalışır.",
+  "consent.ai_chat.withdraw": "Asistan izni geri çekilsin mi?",
+  "consent.ai_health_data.name": "Asistanda sağlık verileri",
+  "consent.ai_health_data.title":
+    "Asistanın sağlık verilerini kullanmasına izin ver",
+  "consent.ai_health_data.optional":
+    "İsteğe bağlı: asistan sağlık verilerimi kullansın",
+  "consent.ai_health_data.body":
+    "Google Gemini ayrıca kilonu, vücut yağını, uykunu, nabzını, kalorini ve Google Health verilerini alır; asistan senin hakkında anı kaydedip kullanabilir. Bu izin olmadan yalnızca antrenman verilerinle çalışır.",
+  "consent.ai_health_data.withdraw":
+    "Sağlık verilerinin asistanla paylaşımı durdurulsun mu?",
   "common.cancel": "İptal",
   "common.save": "Kaydet",
 
@@ -22,6 +73,51 @@ const messages: Partial<Record<MessageKey, string>> = {
   "nav.exercises": "Egzersizler",
   "nav.health": "Sağlık",
 
+  "data.title": "Verilerin",
+  "data.export.text": "Hakkında sakladığımız her şey, bir JSON dosyasında.",
+  "data.export.action": "Verilerimi indir",
+  "data.export.error": "Verilerin indirilemedi",
+  "data.calendar.text":
+    "Google Takvim ile eşitlemeyi durdur. Etkinlikler takviminde kalır.",
+  "data.calendar.action": "Google Takvim bağlantısını kes",
+  "data.calendar.confirm": "Google Takvim bağlantısı kesilsin mi?",
+  "data.calendar.done": "Google Takvim bağlantısı kesildi",
+  "data.calendar.error": "Google Takvim bağlantısı kesilemedi",
+  "data.health.text":
+    "Google Health bağlantısını kes ve içe aktarılanları sil. Antrenmanlar ve kilo kayıtları saklanır.",
+  "data.health.action": "Google Health verilerini sil",
+  "data.health.confirm": "İçe aktarılan veriler silinsin mi? Geri alınamaz.",
+  "data.health.done": "Google Health verileri silindi",
+  "data.health.error": "Sağlık verileri silinemedi",
+  "data.stillListed":
+    "Google erişimi hâlâ listeleyebilir. Google hesabı izinlerinden kaldırabilirsin.",
+  "data.sessions.text": "Bu cihaz dahil tüm cihazlarda oturumu kapat.",
+  "data.sessions.action": "Tüm oturumları kapat",
+  "data.sessions.confirm": "Tüm cihazlarda oturum kapatılsın mı?",
+  "data.sessions.error": "Oturumlar kapatılamadı",
+  "data.delete.text": "Hesabını ve verilerini sil.",
+  "data.delete.action": "Hesabı sil",
+  "data.delete.title": "Hesabını sil",
+  "data.delete.goes":
+    "Hesabın, antrenmanların, kilo kayıtların, sağlık verilerin, konuşmaların, anıların ve izinlerin silinir, Google bağlantısı kesilir. Geri alınamaz.",
+  "data.delete.stays":
+    "Google Takvim'indeki etkinlikler silinmesini istemedikçe kalır, ortak egzersiz kataloğu değişmez ve yedekler verileri yenilenene kadar tutar.",
+  "data.delete.exportFirst": "Önce verilerimi indir",
+  "data.delete.events": "GymHub'ın takvimimde oluşturduğu etkinlikleri de sil",
+  "data.delete.word": "SİL",
+  "data.delete.type": "Onaylamak için {word} yaz",
+  "data.delete.confirm": "Hesabımı sil",
+  "data.delete.error": "Hesap silinemedi",
+  "data.delete.left":
+    "Hesabın silindi ancak {count} etkinlik takviminde kaldı. Elle sil.",
+  "data.delete.leave": "Çık",
+  "data.calendarHealth.label": "Sağlık ölçümlerimi Takvim etkinliklerine yaz",
+  "data.calendarHealth.remove": "Eski etkinliklerden kaldır",
+  "data.calendarHealth.found": "{count} etkinlikte ölçüm var. Kaldırılsın mı?",
+  "data.calendarHealth.none": "Hiçbir etkinlikte sağlık ölçümü yok",
+  "data.calendarHealth.cleaned": "Ölçümler etkinliklerinden kaldırıldı",
+  "data.calendarHealth.failed": "{count} etkinlik temizlenemedi. Tekrar dene.",
+  "data.calendarHealth.error": "İşlem tamamlanamadı",
   "settings.title": "Ayarlar",
   "settings.subtitle": "Hesap ve entegrasyon ayarları",
   "settings.admin": "Yönetici",
@@ -41,6 +137,12 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.calendar.syncHistory": "Geçmişi senkronize et",
   "settings.calendar.syncDone": "Senkronizasyon tamamlandı",
   "settings.calendar.syncError": "Senkronizasyon hatası.",
+  "settings.calendar.connect": "Google Takvim’i bağla",
+  "settings.calendar.accessMissing":
+    "Takvim izinleri eksik. Tekrar bağlanın ve hepsini kabul edin.",
+  "settings.calendar.wrongAccount":
+    "Bu, oturum açtığınız Google hesabı değil. Aynı hesapla bağlanın.",
+  "settings.calendar.connectError": "Google Takvim bağlanamadı",
 
   "language.label": "Dil",
   "language.choose": "Dil seç",
@@ -137,6 +239,25 @@ const messages: Partial<Record<MessageKey, string>> = {
 
   // Shared
   "common.loading": "Yükleniyor…",
+  "onboarding.step": "{n}. adıma git",
+  "chat.card.plan.add": "Planıma ekle",
+  "chat.card.plan.adding": "Ekleniyor…",
+  "chat.card.plan.edit": "Değiştir",
+  "chat.card.plan.editPrefix": "Planı değiştir: ",
+  "chat.card.plan.discard": "Vazgeç",
+  "chat.card.plan.open": "Haftayı takvimde gör",
+  "chat.card.plan.added": "Plan eklendi",
+  "chat.card.plan.count": "{n} egzersiz",
+  "chat.card.plan.replaced": "Daha yeni bir planla değiştirildi",
+  "chat.card.plan.past": "Bu tarihler geçti",
+  "chat.card.plan.error": "Plan eklenemedi",
+  "chat.card.plan.calendarFailed":
+    "Seanslar kaydedildi ama Google Takvim'e ulaşmadı: {list}",
+  "calendar.tick.done": "{name} yapıldı olarak işaretle",
+  "calendar.tick.error": "Kaydedilemedi",
+  "calendar.notes.label": "Notlar",
+  "calendar.notes.add": "Not ekle",
+  "calendar.notes.edit": "Notu düzenle",
   "common.close": "Kapat",
   "common.delete": "Sil",
   "common.edit": "Düzenle",
@@ -178,6 +299,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.evolution.volume": "Hacim",
   "analytics.evolution.share": "Toplam hacimdeki pay",
   "analytics.evolution.best": "En iyi",
+  "analytics.evolution.record": "Dönemin rekoru",
   "analytics.evolution.average": "Ortalama",
   "analytics.evolution.change": "İlkten sona",
   "analytics.evolution.sessionsCount": "{count} antrenman",
@@ -203,6 +325,10 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.kpi.setsPerSession": "Antrenman başına set",
   "analytics.kpi.volumePerSession": "Antrenman başına hacim",
   "analytics.kpi.time": "Çalışma süresi",
+  "analytics.noPrevious": "Karşılaştırılacak önceki dönem verisi yok",
+  "analytics.noPreviousShort": "Önceki veri yok",
+  "analytics.distribution.title": "Egzersize göre dağılım",
+  "analytics.distribution.empty": "Bu dönemde egzersiz yok",
   "analytics.kpi.workouts": "Antrenmanlar",
   "analytics.kpi.volume": "Toplam hacim",
   "analytics.kpi.duration": "Ortalama süre",
@@ -465,6 +591,20 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.emptyTitle": "Yüklenmeyi bekleyen kardiyo aktivitesi yok",
   "calendar.cardio.emptyBody":
     "Tüm sağlık aktivitelerinin Google Takvim'de zaten bir etkinliği var veya kayıtlı kardiyo aktiviten yok.",
+  "calendar.unread.title": "{n} satır okunamadı",
+  "calendar.unread.body":
+    "İçe aktarılmadı. Etkinliği Google Takvim'de düzeltip tekrar eşitleyin.",
+  "calendar.pending.title": "Google Health'ten içe aktar",
+  "calendar.pending.period": "Dönem",
+  "calendar.pending.lastDays": "Son {n} gün",
+  "calendar.pending.empty": "Bu dönemde içe aktarılacak aktivite yok",
+  "calendar.pending.confirm": "{n} aktiviteyi içe aktar",
+  "calendar.pending.done": "{n} aktivite içe aktarıldı",
+  "calendar.pending.skipped":
+    "{n} aktivite artık beklemiyordu, içe aktarılmadı",
+  "calendar.pending.error": "Aktiviteler içe aktarılamadı",
+  "calendar.write.failed":
+    "Antrenman kaydedildi ancak Google Takvim'e ulaşmadı.",
   "calendar.syncDone": "Senkronizasyon tamamlandı",
   "calendar.cardio.uploaded": "Yüklenen",
   "calendar.cardio.failed": "Başarısız",
@@ -480,9 +620,12 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Seçilenleri yükle",
 
   // Calendar day detail
+  "calendar.grid.planDay": "{date} için antrenman planla",
+  "calendar.grid.emptyMonth":
+    "Bu ay antrenman yok. Planlamak için bir güne dokun.",
+  "calendar.header.lastSynced": "Son eşitleme: {date}",
   "calendar.grid.openDay": "{date} gününü aç: {count} seans",
   "calendar.day.session": "Seans",
-  "calendar.day.sourceDb": "Veritabanı",
   "calendar.day.sourceCalendar": "Takvim",
   "calendar.day.sourceHealth": "Sağlık",
   "calendar.day.editExercises": "Egzersizleri düzenle",
@@ -492,6 +635,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.day.deleteBody": "Google Takvim etkinliği de silinecek.",
   "calendar.day.start": "Başlangıç",
   "calendar.day.end": "Bitiş",
+  "calendar.day.nextDay": "Ertesi gün biter",
   "calendar.day.muscleGroups": "Kas grupları",
 
   // Calendar workouts
@@ -543,8 +687,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.create.pickMuscle": "En az bir kas grubu seç",
   "calendar.create.endAfterStart": "Bitiş saati başlangıçtan sonra olmalı",
   "calendar.create.splitDays": "{n} günlük split",
-  "calendar.create.sessionLength":
-    "Her seans varsayılan olarak <b>1 saat</b> sürer. Saati takvimden ayarlayabilirsin.",
 
   // Calendar: create event
   "calendar.create.planWeek": "Haftayı planla",
@@ -570,6 +712,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "unit.minutes": "dk",
 
   // Exercise modal
+  "exercise.modal.playVideo": "{n}. videoyu oynat",
+  "exercise.modal.playNotice": "Oynattığında YouTube IP adresini alır.",
   "exercise.modal.videoTitle": "{name} video {n}",
   "exercise.modal.watchOnYoutube": "{n}. videoyu YouTube'da izle",
   "exercise.modal.mediaError": "Medya dosyaları yüklenirken hata oluştu",
@@ -616,6 +760,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   // Workouts page
   "nav.workouts": "Antrenmanlar",
   "workouts.subtitle": "Seans geçmişi — Google Takvim'den senkronize edildi",
+  "workouts.from": "Başlangıç",
+  "workouts.to": "Bitiş",
+  "workouts.invalidRange": "Bitiş tarihi başlangıçtan önce",
   "workouts.filters": "Filtreler",
   "workouts.clear": "Temizle",
   "workouts.byMuscle": "Kasa göre",
@@ -687,6 +834,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "login.authError":
     "Google ile kimlik doğrulama hatası. Bağlantını kontrol et.",
   "login.googleError": "Google ile giriş hatası. Tekrar dene.",
+  "login.popupBlocked":
+    "Tarayıcınız Google penceresini engelledi. Düğmeye tekrar basın.",
   "login.feature.sync": "Google Takvim senkronizasyonu",
   "login.feature.analytics": "Gerçek zamanlı analizler",
   "login.feature.health": "Google Health entegrasyonu",
@@ -852,14 +1001,31 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.error.unknown": "Bilinmeyen hata",
   "chat.error.assistant": "Yapay zekâ asistanına bağlanılamadı.",
   "chat.card.fallbackTitle": "İçerik",
+  "chat.card.pr.previous": "Önceki: {value}, {date}",
+  "chat.card.summary.open": "Antrenmanı aç",
+  "chat.card.summary.record": "Rekor",
   "chat.card.unsupported":
     "Bu içeriği görmek için uygulamanın güncellenmesi gerekiyor.",
   "chat.status.reading_data": "Verilerine bakılıyor…",
   "chat.status.building_chart": "Grafik hazırlanıyor…",
   "chat.status.building_plan": "Plan hazırlanıyor…",
+  "chat.card.chart.empty": "Bu dönemde veri yok",
+  "chat.card.chart.error": "Grafik yüklenemedi.",
+  "chat.card.chart.viewTable": "Tablo olarak göster",
+  "chat.card.chart.hideTable": "Tabloyu gizle",
+  "chat.card.chart.asOf": "{date} tarihli veri",
+  "chat.card.chart.col.date": "Tarih",
+  "chat.card.chart.col.week": "Hafta",
+  "chat.card.chart.col.volume": "Hacim (kg)",
+  "chat.card.chart.col.muscle": "Kas",
+  "chat.card.chart.col.count": "Antrenman",
+  "chat.card.chart.col.duration": "Süre (dk)",
   "chat.unlimited": "Sınırsız",
   "chat.subtitle": "Fitness asistanı",
   "chat.memory.aria": "Asistan belleği",
+  "chat.memory.proposal": "Bunu hatırlayayım mı?",
+  "chat.memory.accept": "Hatırla",
+  "chat.memory.reject": "Hayır",
   "chat.memory.title": "Bellek",
   "chat.clearConfirm": "Tüm geçmiş silinsin mi?",
   "chat.clearError": "Geçmiş silinemedi",
@@ -880,6 +1046,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.starting": "Asistan başlatılıyor…",
   "chat.startingBody":
     "Asistan sunucusu henüz yanıt vermiyor. GymChat bağlanmayı denemeyi sürdürüyor.",
+  "chat.greeting": "Merhaba, {name}",
   "chat.emptyHint":
     "Bana antrenmanların, rekorların veya sağlığın hakkında sor.",
   "chat.limitReached": "Sınıra ulaşıldı",
@@ -962,15 +1129,14 @@ const messages: Partial<Record<MessageKey, string>> = {
 const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Gizlilik Politikası",
-    updated: "Son güncelleme: 26 Aralık 2026",
-    translationNote:
-      "Bu metin makine çevirisidir; çeviri ile İngilizce metin arasında fark olması durumunda İngilizce sürüm geçerlidir.",
+    updated: "Son güncelleme: 27 Aralık 2026",
+    translationNote: "Bu metin İngilizce metnin makine çevirisidir.",
     sections: [
       {
         heading: "1. Giriş",
         blocks: [
           {
-            p: 'GymHub ("biz", "bizim"), antrenmanlarını takip etmene, rutinler planlamana ve antrenman analizlerini görselleştirmene yardımcı olan kişisel bir fitness platformudur. Bu Gizlilik Politikası hangi verileri topladığımızı, bunları nasıl kullandığımızı ve sahip olduğun seçenekleri açıklar.',
+            p: `GymHub, antrenmanları kaydedip planlamak, antrenman analizlerini görmek ve bir yapay zekâ asistanıyla sohbet etmek için kişisel bir fitness platformudur. Burada açıklanan verilerin nasıl kullanılacağına GymHub karar verir. İletişim: ${EMAIL}`,
           },
         ],
       },
@@ -979,84 +1145,120 @@ const legal: Record<LegalKind, LegalDocument> = {
         blocks: [
           {
             ul: [
-              "**Google hesap bilgileri** — Google ile Giriş üzerinden alınan adın ve e-posta adresin.",
-              "**Google Takvim verileri** — kurulum sırasında seçtiğin takvimdeki etkinlikler; yalnızca antrenman geçmişini GymHub içinde içe aktarmak ve göstermek için kullanılır.",
-              "**Google Health verileri** (isteğe bağlı) — Google Health hesabını bağlarsan antrenmanlar, adımlar, kalp atış hızı ve uyku metrikleri (giyilebilir cihazından gelen veriler dahil).",
-              "**Antrenman kayıtları** — doğrudan uygulamada kaydettiğin egzersizler, setler, tekrarlar ve ağırlıklar.",
+              "**Google hesabı**: giriş yaptığında alınan adın, e-posta adresin, profil fotoğrafın ve Google hesap kimliğin.",
+              "**Girdiğin bilgiler**: boyun, dilin, kilo ve vücut yağı kayıtların, antrenmanların (egzersizler, setler, tekrarlar, ağırlıklar ve saatler), planlanan seanslar, seans notları, geri bildirimler ve egzersiz talepleri.",
+              "**Google Takvim** (isteğe bağlı): erişim yalnızca bağladığında istenir. GymHub takvimlerini listeler, yeni bir takvim oluşturabilir, seçtiğin takvimin (seçmezsen ana takvimin) etkinliklerinden antrenmanları içe aktarır ve orada antrenman etkinlikleri oluşturur, düzenler ve siler. Bir seansın sağlık verileri bu etkinliklere yalnızca Ayarlar'da açarsan yazılır.",
+              "**Google Health** (isteğe bağlı): egzersiz seansları, günlük aktivite (adım, kat, mesafe, kalori ve aktif dakikalar), nabız ve uyku. GPS rotaları, bir aktiviteyi açtığında haritayı çizmek için Google Health'ten istenir ve GymHub tarafından saklanmaz.",
+              "**Yapay zekâ asistanı** (isteğe bağlı): mesajların ve yanıtları, saklanmasını onayladığın bilgiler (anılar) ve kullanım sınırını uygulamak için mesaj gönderme zamanların.",
+              "**Teknik veriler**: bir oturum çerezi, tarayıcında tutulan tercihler ve e-posta adresini içerebilen sunucu kayıtları.",
             ],
           },
         ],
       },
       {
-        heading: "3. Verilerini Nasıl Kullanıyoruz",
+        heading: "3. Verileri Neden ve Hangi Hukuki Dayanakla Kullanıyoruz",
         blocks: [
           {
             ul: [
-              "Temel uygulama özelliklerini sağlamak için: antrenman takibi, analizler ve takvim senkronizasyonu.",
-              "Google OAuth 2.0 kullanarak kimliğini güvenli biçimde doğrulamak için.",
-              "Verilerini reklam amacıyla üçüncü taraflara satmayız, kiralamayız veya paylaşmayız.",
-              "Google Takvim veya Google Health verilerini, GymHub içinde sana göstermenin ötesinde hiçbir amaçla kullanmayız.",
+              "Hesabını, antrenmanlarını ve analizlerini işletmek için: istediğin hizmeti sunmak için gereklidir.",
+              "Google Takvim ve Google Health'i bağlamak ve asistanı kullanmak için: Google'a yetki vererek ve uygulama içinde verdiğin, geri çekebileceğin açık rızan.",
+              "Hizmeti güvende tutmak, kötüye kullanımı sınırlamak ve hataları gidermek için: meşru menfaatimiz.",
+              "Verilerini satmayız ve reklam için kullanmayız.",
             ],
           },
         ],
       },
       {
-        heading: "4. Veri Saklama ve Güvenlik",
+        heading: "4. Yapay Zekâ Asistanı",
         blocks: [
           {
-            p: "Verilerin, proje tarafından yönetilen bir Oracle Cloud sanal sunucusundaki PostgreSQL veritabanında saklanır. OAuth belirteçleri şifreli olarak saklanır ve yalnızca senin adına Google'dan (Takvim ve Google Health) veri almak için kullanılır. Bilgilerini korumak için sektör standardı güvenlik uygulamalarını kullanırız.",
+            p: "Asistan Google Gemini ile çalışır ve 18 yaşından büyükler içindir. Bir mesaj gönderdiğinde GymHub; mesajını, son konuşmayı, adını ve antrenman verilerini Google'a gönderir. Boyun, kilon, vücut yağın, uykun, nabzın, kalorilerin, Google Health verilerin ve kayıtlı anıların yalnızca asistanda sağlık verilerine de izin verirsen gönderilir.",
+          },
+          {
+            p: "Bir hedef veya kısıt gibi bir anı önerebilir: yalnızca onaylarsan kaydedilir. Önerilen bir plan takvimine yalnızca düğmeye bastığında eklenir. Sohbet geçmişini temizleyebilir ve anıları sohbetten silebilirsin.",
+          },
+          {
+            p: "Yanıtları otomatik üretilir, yanlış olabilir ve tıbbi tavsiye değildir.",
           },
         ],
       },
       {
-        heading: "5. Google API Hizmetleri Kullanıcı Verileri Politikası",
+        heading: "5. Verilerini Kimler Alır",
         blocks: [
           {
-            p: "GymHub'ın Google API'lerinden alınan bilgileri kullanımı, Sınırlı Kullanım gereklilikleri dahil olmak üzere [Google API Hizmetleri Kullanıcı Verileri Politikası](https://developers.google.com/terms/api-services-user-data-policy)'na uygundur. Yalnızca talep ettiğin antrenman takibi özelliklerini sağlamak için kesinlikle gerekli olan Google Takvim verilerine erişiriz.",
+            p: "Aşağıdaki sağlayıcıları kullanıyoruz; bunlar verileri ülkenin dışında, Avrupa Ekonomik Alanı dışında da işleyebilir:",
+          },
+          {
+            ul: [
+              "**Google**: giriş, Google Takvim, Google Health ve asistanın Gemini modeli.",
+              "**Oracle Cloud**: sunucuyu ve veritabanını barındırır.",
+              "**Cloudflare**: tarayıcın ile sunucu arasındaki trafik buradan geçer.",
+              "**Backblaze B2**: veritabanının sunucu dışındaki yedeklerini saklar.",
+              "**Tarayıcının doğrudan yüklediği içerik** (sağlayıcı IP adresini görür): Google (giriş ve sayfa kaynakları, profil fotoğrafın), YouTube (egzersiz videoları; oynat'a bastığında veya yüklenmesine izin verirsen), OpenStreetMap (rotanın bulunduğu bölgenin harita parçaları) ve bazı egzersiz görsellerini barındıran siteler.",
+            ],
+          },
+          {
+            p: "GymHub yöneticileri gönderdiğin geri bildirimleri ve egzersiz taleplerini, gönderen bilgisiyle birlikte okuyabilir.",
           },
         ],
       },
       {
-        heading: "6. Hakların",
+        heading: "6. Saklama ve Güvenlik",
+        blocks: [
+          {
+            p: "Verilerin Oracle Cloud üzerindeki bir sanal sunucuda bulunan PostgreSQL veritabanında saklanır. Google Health ve Google Takvim erişim belirteçleri şifreli saklanır.",
+          },
+        ],
+      },
+      {
+        heading: "7. Google API Hizmetleri Kullanıcı Verileri Politikası",
+        blocks: [
+          {
+            p: "GymHub'ın Google API'lerinden aldığı bilgileri kullanımı, Sınırlı Kullanım şartları dâhil [Google API Hizmetleri Kullanıcı Verileri Politikası](https://developers.google.com/terms/api-services-user-data-policy)'na uygundur.",
+          },
+        ],
+      },
+      {
+        heading: "8. Seçeneklerin ve Hakların",
         blocks: [
           {
             ul: [
-              "Google Takvim veya Google Health bağlantını istediğin zaman Ayarlar sayfasından kesebilirsin.",
-              "Aşağıdaki e-posta adresinden bize ulaşarak tüm verilerinin silinmesini talep edebilirsin.",
-              "GymHub'ın Google hesabına erişimini istediğin zaman [Google Hesabı İzinleri](https://myaccount.google.com/permissions) üzerinden iptal edebilirsin.",
+              "Uygulamada her izni geri çekebilir, antrenmanları ve kilo kayıtlarını silebilir, sohbet geçmişini temizleyebilir, anıları silebilir ve Google Takvim veya Google Health bağlantısını kesebilirsin. Bağlantıyı kesmek, daha önce eşitlenen verileri silmez.",
+              "Ayarlar'dan ayrıca verilerini indirebilir, Google Health'ten içe aktarılanları silebilir ve tüm cihazlarda oturumu kapatabilirsin.",
+              "Ayarlar'dan hesabını silebilirsin. Google Takvim'indeki etkinlikler, silinmesini istemedikçe kalır.",
+              "Verilerine erişmeyi, düzeltilmesini, silinmesini, kullanımının kısıtlanmasını veya bir kopyasını isteyebilir, işlenmesine itiraz edebilir ve rızanı geri çekebilirsin. Veri koruma kurumuna şikâyette de bulunabilirsin.",
             ],
           },
         ],
       },
       {
-        heading: "7. Veri Saklama Süresi",
+        heading: "9. Veri Saklama Süresi",
         blocks: [
           {
-            p: "Verilerini hesabın etkin olduğu sürece saklarız. Hesabını silersen, ilgili tüm veriler 30 gün içinde sunucularımızdan kaldırılır.",
+            p: "Verilerini sen silene veya silmemizi isteyene kadar saklarız; otomatik bir sona erme yoktur. Yedekler, silinen verilerin bir kopyasını yenilenene kadar tutar. Oturum çerezinin süresi 30 gün sonra dolar. Google Takvim'ine yazılan etkinlikler Google hesabında kalır.",
           },
         ],
       },
       {
-        heading: "8. İletişim",
+        heading: "10. İletişim",
         blocks: [
           {
-            p: `Gizlilikle ilgili sorular veya veri silme talepleri için bize şu adresten ulaşabilirsin: ${EMAIL}`,
+            p: `Gizlilikle ilgili her soru veya talep için bize ulaş: ${EMAIL}`,
           },
         ],
       },
     ],
   },
   terms: {
-    title: "Hizmet Şartları",
-    updated: "Son güncelleme: 22 Mayıs 2026",
-    translationNote:
-      "Bu metin makine çevirisidir; çeviri ile İngilizce metin arasında fark olması durumunda İngilizce sürüm geçerlidir.",
+    title: "Kullanım Şartları",
+    updated: "Son güncelleme: 27 Aralık 2026",
+    translationNote: "Bu metin İngilizce metnin makine çevirisidir.",
     sections: [
       {
         heading: "1. Şartların Kabulü",
         blocks: [
           {
-            p: "GymHub'a (\"Hizmet\") erişerek veya kullanarak bu Hizmet Şartları'na bağlı olmayı kabul edersin. Kabul etmiyorsan Hizmet'i kullanma.",
+            p: "GymHub'a (\"Hizmet\") erişerek veya onu kullanarak bu Kullanım Şartları'nı kabul edersin. Kabul etmiyorsan Hizmeti kullanma.",
           },
         ],
       },
@@ -1064,7 +1266,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "2. Hizmetin Tanımı",
         blocks: [
           {
-            p: "GymHub; antrenmanlarını kaydetmene, analizleri görüntülemene ve isteğe bağlı olarak verileri Google Takvim ve Google Health ile senkronize etmene olanak tanıyan kişisel bir fitness takip platformudur. Hizmet, kişisel ve ticari olmayan kullanım için ücretsiz sunulur.",
+            p: "GymHub; antrenmanları kaydedip planlamanı, analizleri görmeni, bir yapay zekâ asistanı kullanmanı ve aynı zamanda yazdığı Google Takvim ile Google Health ile eşitlemeni sağlayan kişisel bir fitness takip platformudur. Hizmet kişisel ve ticari olmayan kullanım için ücretsizdir.",
           },
         ],
       },
@@ -1074,7 +1276,7 @@ const legal: Record<LegalKind, LegalDocument> = {
           {
             ul: [
               "Geçerli bir Google hesabıyla giriş yapmalısın. Hesabının güvenliğinden sen sorumlusun.",
-              "Hizmet'i yasa dışı bir amaçla veya başkalarına zarar verebilecek biçimde kullanmamayı kabul edersin.",
+              "Hizmeti hukuka aykırı amaçlarla veya başkalarına zarar verebilecek şekilde kullanmamayı kabul edersin.",
             ],
           },
         ],
@@ -1083,47 +1285,55 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. Üçüncü Taraf Entegrasyonları",
         blocks: [
           {
-            p: "Hizmet, Google Takvim ve Google Health ile entegre çalışır. Bu entegrasyonları kullanımın ayrıca Google'ın kendi Hizmet Şartları ve Gizlilik Politikaları'na tabidir. GymHub, Google LLC ile bağlantılı değildir.",
+            p: "Hizmet; Google Takvim, Google Health ve Google Gemini ile bütünleşir. Bu entegrasyonların kullanımı ayrıca Google'ın Kullanım Şartları ve Gizlilik Politikalarına tabidir. GymHub, Google LLC ile bağlantılı değildir.",
           },
         ],
       },
       {
-        heading: "5. Veri ve Gizlilik",
+        heading: "5. Yapay Zekâ Asistanı",
         blocks: [
           {
-            p: "Hizmet'i kullanımın ayrıca bu Şartlar'a atıfla dahil edilen [Gizlilik Politikamız](/privacy) kapsamındadır.",
+            p: "Asistanın yanıtları Google Gemini tarafından otomatik üretilir. Yanlış veya eksik olabilir ve bir uzmanın tıbbi, beslenme ya da antrenman tavsiyesi yerine geçmez. Uygulamadan önce kontrol et; ağrı, sakatlık veya sağlık sorunlarında bir uzmana danış. Mesaj sayısı sınırlandırılabilir.",
           },
         ],
       },
       {
-        heading: "6. Garanti Reddi",
+        heading: "6. Veri ve Gizlilik",
         blocks: [
           {
-            p: 'Hizmet, açık veya zımni hiçbir garanti verilmeksizin "olduğu gibi" sunulur. Hizmet\'in kesintisiz, hatasız veya güvenli olacağını garanti etmeyiz. Uygulamanın sunduğu fitness verileri yalnızca bilgilendirme amaçlıdır ve tıbbi tavsiye değildir.',
+            p: "Hizmeti kullanımın ayrıca, bu Şartlara atıf yoluyla dâhil edilen [Gizlilik Politikası](/privacy)'na tabidir.",
           },
         ],
       },
       {
-        heading: "7. Sorumluluğun Sınırlandırılması",
+        heading: "7. Garanti Reddi",
         blocks: [
           {
-            p: "Yasaların izin verdiği azami ölçüde, GymHub ve geliştiricisi, Hizmet'i kullanımından doğan dolaylı, arızi veya sonuçsal zararlardan sorumlu olmayacaktır.",
+            p: 'Hizmet, açık veya zımni hiçbir garanti olmaksızın "olduğu gibi" sunulur. Kesintisiz, hatasız veya güvenli olacağını garanti etmeyiz. Uygulamadaki fitness verileri yalnızca bilgilendirme amaçlıdır ve tıbbi tavsiye değildir.',
           },
         ],
       },
       {
-        heading: "8. Şartlarda Değişiklikler",
+        heading: "8. Sorumluluğun Sınırlandırılması",
         blocks: [
           {
-            p: "Bu Şartlar'ı zaman zaman güncelleyebiliriz. Değişiklikler yayımlandıktan sonra Hizmet'i kullanmaya devam etmek, güncellenmiş Şartlar'ı kabul ettiğin anlamına gelir.",
+            p: "Yasaların izin verdiği en geniş ölçüde GymHub ve geliştiricisi, Hizmeti kullanmandan doğan dolaylı, arızi veya sonuç olarak ortaya çıkan zararlardan sorumlu değildir.",
           },
         ],
       },
       {
-        heading: "9. İletişim",
+        heading: "9. Şartlarda Değişiklikler",
         blocks: [
           {
-            p: `Bu Şartlar hakkında sorular için bize şu adresten ulaşabilirsin: ${EMAIL}`,
+            p: "Bu Şartları zaman zaman güncelleyebiliriz. Değişiklikler yayımlandıktan sonra Hizmeti kullanmaya devam etmen, onları kabul ettiğin anlamına gelir.",
+          },
+        ],
+      },
+      {
+        heading: "10. İletişim",
+        blocks: [
+          {
+            p: `Bu Şartlarla ilgili soruların mı var? Bize ulaş: ${EMAIL}`,
           },
         ],
       },

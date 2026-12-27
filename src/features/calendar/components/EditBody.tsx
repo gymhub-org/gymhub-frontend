@@ -22,22 +22,25 @@ const DraftSetRow: React.FC<{
   set: DraftSet;
   onUpdate: (patch: Partial<DraftSet>) => void;
   onRemove: () => void;
-}> = ({ set, onUpdate, onRemove }) => {
+  canTick: boolean;
+}> = ({ set, onUpdate, onRemove, canTick }) => {
   const { t } = useT();
   return (
-    <div className="flex items-center gap-1.5 bg-black/20 rounded-md px-2 py-1.5">
-      <button
-        onClick={() => onUpdate({ is_completed: !set.is_completed })}
-        aria-label={t("calendar.edit.completed")}
-        aria-pressed={set.is_completed}
-        className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
-          set.is_completed
-            ? "bg-primary border-primary"
-            : "border-slate-700 hover:border-slate-500"
-        }`}
-      >
-        {set.is_completed && <Check size={10} className="text-white" />}
-      </button>
+    <div className="flex flex-wrap items-center gap-1.5 bg-black/20 rounded-md px-2 py-1.5">
+      {canTick && (
+        <button
+          onClick={() => onUpdate({ is_completed: !set.is_completed })}
+          aria-label={t("calendar.edit.completed")}
+          aria-pressed={set.is_completed}
+          className="w-11 h-11 flex items-center justify-center shrink-0"
+        >
+          <span
+            className={`w-5 h-5 rounded border flex items-center justify-center ${set.is_completed ? "bg-primary-strong border-primary" : "border-slate-400"}`}
+          >
+            {set.is_completed && <Check size={14} className="text-white" />}
+          </span>
+        </button>
+      )}
       {FIELDS_BY_TYPE[set.tracking_type].map(({ field, required }) => (
         <label key={field} className="flex items-center gap-1">
           <input
@@ -52,9 +55,9 @@ const DraftSetRow: React.FC<{
             aria-label={t(FIELD_LABELS[field].labelKey)}
             aria-required={required}
             placeholder="0"
-            className="w-16 bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs font-bold text-white placeholder:text-slate-700 focus:outline-none focus:border-primary/50 text-center tabular-nums"
+            className="w-16 bg-white/5 border border-white/10 rounded-md px-2 py-1 text-xs font-bold text-white placeholder:text-subtle focus:outline-none focus:border-primary/50 text-center tabular-nums"
           />
-          <span className="text-xs font-bold text-slate-500">
+          <span className="text-xs font-bold text-subtle">
             {FIELD_LABELS[field].unit}
           </span>
         </label>
@@ -62,7 +65,7 @@ const DraftSetRow: React.FC<{
       <button
         onClick={onRemove}
         aria-label={t("calendar.edit.removeSet")}
-        className="ml-auto text-slate-700 hover:text-red-400 transition-colors"
+        className="ml-auto text-subtle hover:text-red-400 transition-colors"
       >
         <X size={13} />
       </button>
@@ -73,7 +76,9 @@ const DraftSetRow: React.FC<{
 const EditBody: React.FC<{
   draftSets: DraftSet[];
   onChange: (sets: DraftSet[]) => void;
-}> = ({ draftSets, onChange }) => {
+  /** False before the day of the session: nothing can be done yet. */
+  canTick?: boolean;
+}> = ({ draftSets, onChange, canTick = true }) => {
   const { t } = useT();
   const [searching, setSearching] = useState(false);
   const groups = useMemo(() => groupDraftSets(draftSets), [draftSets]);
@@ -148,6 +153,7 @@ const EditBody: React.FC<{
                       <DraftSetRow
                         key={gIdx}
                         set={draftSets[gIdx]}
+                        canTick={canTick}
                         onUpdate={(patch) => updateSet(gIdx, patch)}
                         onRemove={() => removeSet(gIdx)}
                       />
@@ -162,7 +168,7 @@ const EditBody: React.FC<{
                           sets[0].tracking_type,
                         )
                       }
-                      className="flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-primary transition-colors px-1 pt-0.5"
+                      className="flex items-center gap-1 text-xs font-bold text-subtle hover:text-primary transition-colors px-1 pt-0.5"
                     >
                       <Plus size={11} />
                       {t("calendar.edit.addSet")}
@@ -177,14 +183,14 @@ const EditBody: React.FC<{
       {searching ? (
         <div className="bg-white/[0.02] border border-white/5 rounded-md p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold text-slate-500 tracking-wide">
+            <p className="text-xs font-bold text-subtle tracking-wide">
               {t("exercises.search.add")}
             </p>
             <button
               type="button"
               onClick={() => setSearching(false)}
               aria-label={t("common.cancel")}
-              className="text-slate-600 hover:text-white transition-colors"
+              className="text-subtle hover:text-white transition-colors"
             >
               <X size={13} />
             </button>
@@ -195,7 +201,7 @@ const EditBody: React.FC<{
         <button
           type="button"
           onClick={() => setSearching(true)}
-          className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-primary transition-colors tracking-wide"
+          className="flex items-center gap-1.5 text-xs font-bold text-subtle hover:text-primary transition-colors tracking-wide"
         >
           <Plus size={12} />
           {t("exercises.search.add")}

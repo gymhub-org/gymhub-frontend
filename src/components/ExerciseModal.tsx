@@ -4,6 +4,8 @@ import { AnimatePresence } from "framer-motion";
 import { AlertCircle, Dumbbell, Play, Trophy, Video, X } from "lucide-react";
 import { useExerciseModal } from "../context/ExerciseModalContext";
 import Modal from "./ui/Modal";
+import VideoPreview from "./VideoPreview";
+import RecordDate from "./RecordDate";
 import ExerciseDetail from "./exercises/ExerciseDetail";
 import { SkeletonBlock } from "./ui/Skeleton";
 import { safeHttpsUrl, safeImageUrl, youtubeEmbedId } from "../utils/url";
@@ -45,7 +47,7 @@ const ExerciseModal: React.FC = () => {
                   {modalInfo.name}
                 </p>
                 {modalInfo.muscleName && (
-                  <p className="text-xs text-slate-500 first-letter:uppercase mt-0.5">
+                  <p className="text-xs text-subtle first-letter:uppercase mt-0.5">
                     {modalInfo.muscleName}
                   </p>
                 )}
@@ -58,6 +60,12 @@ const ExerciseModal: React.FC = () => {
                     <span className="text-xs text-slate-400 font-semibold ml-0.5">
                       {measurementLabel(modalInfo.pr.measurement, t)}
                     </span>
+                  </span>
+                  <span className="text-xs">
+                    <RecordDate
+                      date={modalInfo.pr.date}
+                      onFollow={closeModal}
+                    />
                   </span>
                 </div>
               )}
@@ -85,7 +93,7 @@ const ExerciseModal: React.FC = () => {
               ) : mediaState === "error" ? (
                 <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
                   <AlertCircle size={28} className="text-red-500/60" />
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-subtle">
                     {t("exercise.modal.mediaError")}
                   </p>
                   <button
@@ -97,8 +105,8 @@ const ExerciseModal: React.FC = () => {
                 </div>
               ) : mediaState === "empty" ? (
                 <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
-                  <Video size={28} className="text-slate-700" />
-                  <p className="text-sm text-slate-500">
+                  <Video size={28} className="text-subtle" />
+                  <p className="text-sm text-subtle">
                     {t("exercise.modal.noMedia")}
                   </p>
                 </div>
@@ -136,21 +144,15 @@ const ExerciseModal: React.FC = () => {
                       const videoId = youtubeEmbedId(url);
                       const linkUrl = safeHttpsUrl(url);
                       return videoId ? (
-                        <div
-                          key={vi}
-                          className="sm:flex-1 rounded-lg overflow-hidden border border-white/8"
-                        >
-                          <iframe
-                            src={`https://www.youtube.com/embed/${videoId}`}
-                            title={t("exercise.modal.videoTitle", {
-                              name: modalInfo.name,
-                              n: vi + 1,
-                            })}
-                            className="w-full h-44 sm:h-full"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                          />
-                        </div>
+                        <VideoPreview
+                          key={`${modalInfo.id}-${videoId}`}
+                          videoId={videoId}
+                          number={vi + 1}
+                          title={t("exercise.modal.videoTitle", {
+                            name: modalInfo.name,
+                            n: vi + 1,
+                          })}
+                        />
                       ) : linkUrl ? (
                         <a
                           key={vi}

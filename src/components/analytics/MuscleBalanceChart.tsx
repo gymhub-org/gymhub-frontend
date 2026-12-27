@@ -12,7 +12,8 @@ import {
   Legend,
 } from "recharts";
 import ChartHeader from "./ChartHeader";
-import { motion } from "framer-motion";
+import ChartFrame from "./ChartFrame";
+import { CHART_HEIGHTS } from "../../constants/dimensions";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { MuscleBalancePoint } from "../../services/analytics";
 import {
@@ -37,9 +38,16 @@ const FALLBACK_COLORS = [
 interface Props {
   data: MuscleBalancePoint[];
   loading: boolean;
+  /** Inside a chat card: no frame, no title (the card has them), shorter. */
+  compact?: boolean;
 }
 
-const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
+const MuscleBalanceChart: React.FC<Props> = ({
+  data,
+  loading,
+  compact = false,
+}) => {
+  const h = compact ? CHART_HEIGHTS.COMPACT : "h-[220px]";
   const { t, decimal } = useT();
   const chartAnimation = useChartAnimation();
   const { pivotData, muscles, storedByLabel } = useMemo(() => {
@@ -70,23 +78,20 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
     FALLBACK_COLORS[i % FALLBACK_COLORS.length];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.1 }}
-      className="glass-card p-6 md:p-8"
-    >
-      <ChartHeader title={t("analytics.balance.title")} />
+    <ChartFrame compact={compact} delay={0.1}>
+      {!compact && <ChartHeader title={t("analytics.balance.title")} />}
 
       <Reveal loading={loading}>
         {loading ? (
-          <SkeletonChartArea height="h-[220px]" />
+          <SkeletonChartArea height={h} />
         ) : pivotData.length === 0 ? (
-          <div className="h-[220px] flex items-center justify-center text-slate-600 text-sm">
+          <div
+            className={`${h} flex items-center justify-center text-subtle text-sm`}
+          >
             {t("analytics.balance.empty")}
           </div>
         ) : (
-          <div className="h-[220px] w-full">
+          <div className={`${h} w-full`}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={pivotData}>
                 <CartesianGrid
@@ -151,7 +156,7 @@ const MuscleBalanceChart: React.FC<Props> = ({ data, loading }) => {
           </div>
         )}
       </Reveal>
-    </motion.div>
+    </ChartFrame>
   );
 };
 

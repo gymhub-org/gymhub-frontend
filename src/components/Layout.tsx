@@ -1,3 +1,6 @@
+import WelcomeConsent from "./consent/WelcomeConsent";
+import OnboardingTutorial from "./OnboardingTutorial";
+import CalendarWriteWarning from "./CalendarWriteWarning";
 import React, { useState, useEffect } from "react";
 import { DURATION, EASE_OUT } from "../constants/motion";
 import { useReducedMotion } from "../hooks/useMotion";
@@ -7,7 +10,6 @@ import { NavLink } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import ToastContainer from "./ui/ToastContainer";
 import ExerciseModal from "./ExerciseModal";
-import OnboardingTutorial from "./OnboardingTutorial";
 import ChatPanel from "./chat/ChatPanel";
 import { ExerciseModalProvider } from "../context/ExerciseModalContext";
 import { motion } from "framer-motion";
@@ -53,6 +55,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   return (
     <ExerciseModalProvider>
+      <CalendarWriteWarning />
       <div className="flex min-h-screen bg-background dot-pattern selection:bg-primary/30 selection:text-white">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -82,7 +85,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                     className="w-8 h-8 rounded-md border border-white/10"
                   />
                 ) : (
-                  <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center font-bold text-sm">
+                  <div className="w-8 h-8 bg-primary-strong rounded-md flex items-center justify-center font-bold text-sm">
                     {user?.name?.charAt(0) || "U"}
                   </div>
                 )}
@@ -108,13 +111,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
         <ToastContainer />
         <ExerciseModal />
-        <OnboardingTutorial />
+        <WelcomeConsent after={<OnboardingTutorial />} />
 
         {/* AI Chat FAB — hidden on settings page and when ai-server is unreachable */}
         {aiHealthy && location.pathname !== "/settings" && (
           <button
             onClick={() => setChatOpen(true)}
-            className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-primary rounded-lg shadow-lg flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform md:bottom-8 md:right-8"
+            className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-primary-strong rounded-lg shadow-lg flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform md:bottom-8 md:right-8"
             aria-label={t("layout.openAssistant")}
           >
             <MessageCircle size={20} />

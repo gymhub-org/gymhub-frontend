@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -10,6 +11,10 @@ import {
 } from "../services/syncDiagnostics";
 import Calendar from "./Calendar";
 
+const auth = vi.hoisted(() => ({ user: { has_calendar: true } }));
+vi.mock("../context/AuthContext", () => ({
+  useAuth: () => ({ user: auth.user }),
+}));
 vi.mock("../context/ToastContext", () => ({ useToast: vi.fn() }));
 vi.mock("../services/workout", () => ({
   workoutService: {
@@ -17,6 +22,7 @@ vi.mock("../services/workout", () => ({
     syncAllFromCalendar: vi.fn(),
     syncHealthBulk: vi.fn(),
     syncHealthCreate: vi.fn(),
+    getHealthPending: vi.fn(),
     deleteWorkout: vi.fn(),
     createWorkout: vi.fn(),
     updateWorkout: vi.fn(),
@@ -139,16 +145,7 @@ describe("Calendar sync orchestration", () => {
       correlation_id: id,
       issues: [],
     }));
-    vi.mocked(workoutService.syncHealthCreate).mockImplementation(
-      async (id) => ({
-        created: 0,
-        created_activities: [],
-        failed: 0,
-        outcome: "no_data",
-        correlation_id: id,
-        issues: [],
-      }),
-    );
+    vi.mocked(workoutService.getHealthPending).mockResolvedValue([]);
   });
 
   it("shares one correlation ID, preserves step order, and ignores duplicate clicks", async () => {
@@ -156,7 +153,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.syncAllFromCalendar).mockReturnValue(
       firstStep.promise,
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -167,15 +164,31 @@ describe("Calendar sync orchestration", () => {
     firstStep.resolve({ message: "ok" });
 
     await waitFor(() =>
-      expect(workoutService.syncHealthCreate).toHaveBeenCalledTimes(1),
+      expect(workoutService.getHealthPending).toHaveBeenCalledTimes(1),
     );
     const correlationIds = [
       vi.mocked(workoutService.syncAllFromCalendar).mock.calls[0][0],
       vi.mocked(workoutService.syncHealthBulk).mock.calls[0][0],
-      vi.mocked(workoutService.syncHealthCreate).mock.calls[0][0],
     ];
     expect(new Set(correlationIds).size).toBe(1);
     expect(addToast).toHaveBeenCalledTimes(1);
+    // New activities are offered to choose from, never created by the sync.
+    expect(workoutService.syncHealthCreate).not.toHaveBeenCalled();
+  });
+
+  it("says what the calendar import brought in and what it left as it was", async () => {
+    vi.mocked(workoutService.syncAllFromCalendar).mockResolvedValue({
+      sync_type: "full",
+      processed: 7,
+      kept_unchanged: 2,
+    });
+    render(<Calendar />, { wrapper: MemoryRouter });
+    fireEvent.click(screen.getByTestId("sync"));
+    await waitFor(() => expect(addToast).toHaveBeenCalledTimes(1));
+    const [message, kind] = vi.mocked(addToast).mock.calls[0];
+    expect(message).toContain("7");
+    expect(message).toContain("2");
+    expect(kind).toBe("success");
   });
 
   it("builds the success toast from the counts, not the backend text, and logs nothing", async () => {
@@ -190,7 +203,7 @@ describe("Calendar sync orchestration", () => {
       issues: [],
       message: "BACKEND TEXT",
     }));
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -222,7 +235,7 @@ describe("Calendar sync orchestration", () => {
         },
       ],
     }));
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -235,6 +248,26 @@ describe("Calendar sync orchestration", () => {
     expect(addToast.mock.calls[0][0]).not.toBe("Sincronización completada");
   });
 
+  it.each([
+    [false, "does not report a missing Calendar to a user without one", false],
+    [true, "reports a missing Calendar to a user who had one", true],
+  ])("has_calendar=%s: %s", async (hasCalendar, _name, reported) => {
+    auth.user = { has_calendar: hasCalendar };
+    vi.mocked(workoutService.syncAllFromCalendar).mockRejectedValue(
+      new SyncDiagnosticError({
+        stage: "google_calendar",
+        code: "GOOGLE_CALENDAR_REAUTH_REQUIRED",
+        retryable: false,
+        correlationId: "50debc2b-c826-46d0-9b6e-bf2a4dd9257f",
+      }),
+    );
+    render(<Calendar />, { wrapper: MemoryRouter });
+    fireEvent.click(screen.getByTestId("sync"));
+    await waitFor(() => expect(addToast).toHaveBeenCalled());
+    expect(addToast.mock.calls[0][1]).toBe(reported ? "error" : "success");
+    auth.user = { has_calendar: true };
+  });
+
   it("shows a safe thrown stage and releases the spinner", async () => {
     const correlationId = "50debc2b-c826-46d0-9b6e-bf2a4dd9257f";
     vi.mocked(workoutService.syncHealthBulk).mockRejectedValue(
@@ -245,7 +278,7 @@ describe("Calendar sync orchestration", () => {
         correlationId,
       }),
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -269,6 +302,7 @@ describe("Calendar sync orchestration", () => {
       <StrictMode>
         <Calendar />
       </StrictMode>,
+      { wrapper: MemoryRouter },
     );
     // The query cache dedupes StrictMode's replayed mount into one request.
     await waitFor(() =>
@@ -293,7 +327,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.syncHealthBulk).mockRejectedValue(
       invalidSyncResponse(correlationId),
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -313,7 +347,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.getWorkouts).mockImplementation(async () =>
       ++calls === 4 ? [refreshedWorkout] : [],
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -335,7 +369,7 @@ describe("Calendar sync orchestration", () => {
       if (calls <= 3) return [];
       throw invalidSyncResponse("50debc2b-c826-46d0-9b6e-bf2a4dd9257f");
     });
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(screen.getByTestId("modal-calories").textContent).toBe("420"),
     );
@@ -353,7 +387,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.deleteWorkout).mockResolvedValue({
       message: "ok",
     });
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -370,7 +404,7 @@ describe("Calendar sync orchestration", () => {
 
   it("shows an error toast and does not refresh when the delete fails", async () => {
     vi.mocked(workoutService.deleteWorkout).mockRejectedValue(new Error("x"));
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -381,5 +415,26 @@ describe("Calendar sync orchestration", () => {
     );
     expect(addToast).not.toHaveBeenCalledWith(expect.any(String), "success");
     expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3);
+  });
+
+  it("asks about new activities only after the unread lines are closed", async () => {
+    vi.mocked(workoutService.syncAllFromCalendar).mockResolvedValue({
+      message: "ok",
+      unread_lines: [{ date: "2026-07-16", line: "Press ??" }],
+    });
+    vi.mocked(workoutService.getHealthPending).mockResolvedValue([
+      {
+        log_id: "a",
+        activity_name: "Run",
+        start_time: "2026-07-16T09:00:00",
+        duration_min: 30,
+      },
+    ]);
+    render(<Calendar />, { wrapper: MemoryRouter });
+    fireEvent.click(screen.getByTestId("sync"));
+    await screen.findByText("Press ??");
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    await screen.findByText("Importar de Google Health");
   });
 });

@@ -18,7 +18,7 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({
   options,
   value,
   onChange,
-  activeClass = "bg-primary shadow-xl ",
+  activeClass = "bg-primary-strong shadow-xl ",
 }) => {
   const { t } = useT();
   return (
@@ -30,7 +30,7 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({
           className={`px-3 py-1.5 rounded-md text-xs font-bold tracking-wide transition-all ${
             value === opt.value
               ? `${activeClass} text-white`
-              : "text-slate-500 hover:text-white"
+              : "text-subtle hover:text-white"
           }`}
         >
           {t(opt.labelKey)}

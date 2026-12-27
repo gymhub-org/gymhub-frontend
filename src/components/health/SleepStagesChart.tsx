@@ -46,9 +46,7 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
       <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.stages.title")}
       </h3>
-      <p className="text-xs text-slate-500 mb-5">
-        {t("health.stages.subtitle")}
-      </p>
+      <p className="text-xs text-subtle mb-5">{t("health.stages.subtitle")}</p>
       <div className="h-[230px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={stagesData} barCategoryGap="6%">
@@ -61,13 +59,13 @@ const SleepStagesChart: React.FC<Props> = ({ data }) => {
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               interval={xInterval}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               tickFormatter={(v: number) => `${v}m`}
               width={34}
             />

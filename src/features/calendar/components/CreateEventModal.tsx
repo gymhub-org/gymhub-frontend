@@ -19,7 +19,7 @@ import {
   makeDefaultSplit,
 } from "../domain/eventPlan";
 import { DEFAULT_EVENT_TIME } from "../domain/time";
-import Modal from "../../../components/ui/Modal";
+import Modal, { MODAL_PANEL } from "../../../components/ui/Modal";
 import SingleEventPanel, { type MusclesState } from "./SingleEventPanel";
 import WeeklySplitPanel from "./WeeklySplitPanel";
 
@@ -27,11 +27,18 @@ export type { EventPayload } from "../domain/eventPlan";
 
 interface Props {
   isOpen: boolean;
+  /** Day the single session is prefilled with (`yyyy-MM-dd`). */
+  initialDate?: string;
   onClose: () => void;
   onSubmit: (events: EventPayload[]) => Promise<void>;
 }
 
-const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
+const CreateEventModal: React.FC<Props> = ({
+  isOpen,
+  initialDate,
+  onClose,
+  onSubmit,
+}) => {
   const { t } = useT();
   const titleId = useId();
   const [mode, setMode] = useState<Mode>("single");
@@ -63,6 +70,10 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
       })
       .catch(() => setMusclesState("error"));
   }, []);
+
+  useEffect(() => {
+    if (isOpen && initialDate) setSingleDate(initialDate);
+  }, [isOpen, initialDate]);
 
   useEffect(() => {
     if (isOpen) loadMuscles();
@@ -101,7 +112,11 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
       const title = buildSingleEventTitle(muscles, selectedMuscles);
       events = [buildSingleEvent(title, singleDate, singleStart, singleEnd)];
     } else {
-      events = buildWeeklyEvents(splitType, assignments, t);
+      if (Object.values(assignments).some((a) => a.end && a.end <= a.time)) {
+        setErrorKey("calendar.create.endAfterStart");
+        return;
+      }
+      events = buildWeeklyEvents(splitType, assignments, t, muscles);
     }
 
     setIsSubmitting(true);
@@ -131,7 +146,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
         <Modal
           onClose={handleClose}
           labelledBy={titleId}
-          panelClassName="bg-surface rounded-t-lg sm:rounded-lg border border-white/10 shadow-lg w-full sm:max-w-lg max-h-[90vh] overflow-y-auto"
+          panelClassName={`${MODAL_PANEL} sm:max-w-lg overflow-y-auto`}
         >
           {/* Header */}
           <div className="px-6 py-5 border-b border-white/5 flex justify-between items-center sticky top-0 bg-surface z-10">
@@ -149,7 +164,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
             <button
               onClick={handleClose}
               aria-label={t("common.close")}
-              className="p-2 hover:bg-white/5 rounded-md text-slate-500 hover:text-white transition-colors"
+              className="p-2 hover:bg-white/5 rounded-md text-subtle hover:text-white transition-colors"
             >
               <X size={18} />
             </button>
@@ -162,8 +177,8 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
                 onClick={() => setModeAndClear("single")}
                 className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-md text-xs font-bold tracking-wide transition-all ${
                   mode === "single"
-                    ? "bg-primary text-white shadow-lg "
-                    : "text-slate-500 hover:text-slate-300"
+                    ? "bg-primary-strong text-white shadow-lg "
+                    : "text-subtle hover:text-slate-300"
                 }`}
               >
                 <CalendarDays size={11} />
@@ -173,8 +188,8 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
                 onClick={() => setModeAndClear("weekly")}
                 className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-md text-xs font-bold tracking-wide transition-all ${
                   mode === "weekly"
-                    ? "bg-primary text-white shadow-lg "
-                    : "text-slate-500 hover:text-slate-300"
+                    ? "bg-primary-strong text-white shadow-lg "
+                    : "text-subtle hover:text-slate-300"
                 }`}
               >
                 <LayoutGrid size={11} />
@@ -226,7 +241,7 @@ const CreateEventModal: React.FC<Props> = ({ isOpen, onClose, onSubmit }) => {
             <button
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="flex-1 py-3 rounded-lg bg-primary text-white font-bold text-xs tracking-wide shadow-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="flex-1 py-3 rounded-lg bg-primary-strong text-white font-bold text-xs tracking-wide shadow-lg hover:bg-primary-strong transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isSubmitting ? (
                 <Loader2 size={13} className="animate-spin" />

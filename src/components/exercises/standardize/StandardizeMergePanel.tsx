@@ -31,7 +31,7 @@ const StandardizeMergePanel: React.FC<{ state: StandardizeState }> = ({
           {selectedIds.size > 0 && (
             <button
               onClick={clearSelection}
-              className="text-slate-600 hover:text-white transition-colors"
+              className="text-subtle hover:text-white transition-colors"
             >
               <X size={13} />
             </button>
@@ -39,7 +39,7 @@ const StandardizeMergePanel: React.FC<{ state: StandardizeState }> = ({
         </div>
 
         {selectedIds.size === 0 ? (
-          <p className="text-slate-600 text-xs text-center py-4 leading-relaxed">
+          <p className="text-subtle text-xs text-center py-4 leading-relaxed">
             {t("standardize.hint")}
           </p>
         ) : (
@@ -50,7 +50,7 @@ const StandardizeMergePanel: React.FC<{ state: StandardizeState }> = ({
                 <span className="flex-1 text-xs text-white first-letter:uppercase truncate">
                   {displayName(ex)}
                 </span>
-                <span className="text-xs text-slate-600 shrink-0">
+                <span className="text-xs text-subtle shrink-0">
                   {localizedName(ex.muscle_name, ex.muscle_display_name)}
                 </span>
                 <button
@@ -58,7 +58,7 @@ const StandardizeMergePanel: React.FC<{ state: StandardizeState }> = ({
                     e.stopPropagation();
                     toggleSelect(ex);
                   }}
-                  className="opacity-0 group-hover:opacity-100 text-slate-600 hover:text-red-400 transition-all shrink-0"
+                  className="opacity-0 group-hover:opacity-100 text-subtle hover:text-red-400 transition-all shrink-0"
                 >
                   <X size={11} />
                 </button>
@@ -90,14 +90,14 @@ const StandardizeMergePanel: React.FC<{ state: StandardizeState }> = ({
               onChange={(e) => setStandardName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleMerge()}
               placeholder={t("standardize.canonicalPlaceholder")}
-              className="w-full bg-white/5 border border-white/10 rounded-md px-3 py-2 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary/50 transition-colors text-sm"
+              className="w-full bg-white/5 border border-white/10 rounded-md px-3 py-2 text-white placeholder:text-subtle focus:outline-none focus:border-primary/50 transition-colors text-sm"
             />
             <button
               onClick={handleMerge}
               disabled={
                 isSubmitting || selectedIds.size < 2 || !standardName.trim()
               }
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-white rounded-md font-bold text-xs tracking-wide hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-strong text-white rounded-md font-bold text-xs tracking-wide hover:bg-primary-strong disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
               {isSubmitting ? (
                 <Loader2 size={13} className="animate-spin" />

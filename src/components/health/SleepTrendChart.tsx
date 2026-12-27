@@ -79,7 +79,7 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
       <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.trend.title")}
       </h3>
-      <p className="text-xs text-slate-500 mb-5">
+      <p className="text-xs text-subtle mb-5">
         {t("analytics.average")}:{" "}
         <span className="text-blue-400 font-bold">{decimal(avgHours, 1)}h</span>
         {""}·{" "}
@@ -99,14 +99,14 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               interval={xInterval}
             />
             <YAxis
               yAxisId="horas"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               tickFormatter={(v: number) => `${v}h`}
               domain={["auto", "auto"]}
               width={32}
@@ -116,7 +116,7 @@ const SleepTrendChart: React.FC<Props> = ({ data }) => {
               orientation="right"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               tickFormatter={(v: number) => `${v}%`}
               domain={[50, 100]}
               width={32}

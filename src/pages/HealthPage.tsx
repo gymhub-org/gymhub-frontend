@@ -9,6 +9,9 @@ import ActivityCharts from "../components/health/ActivityCharts";
 import SleepCharts from "../components/health/SleepCharts";
 import WeightSection from "../components/health/WeightSection";
 import { useHealthData } from "../components/health/hooks/useHealthData";
+import { Link } from "react-router-dom";
+import { useConsents } from "../components/consent/useConsents";
+import { isConsentRequired } from "../services/consents";
 import NotConnectedState from "../components/health/components/NotConnectedState";
 import SyncStatusDisplay from "../components/health/components/SyncStatusDisplay";
 import ErrorState from "../components/ui/ErrorState";
@@ -37,13 +40,24 @@ const HealthPage: React.FC = () => {
     syncData,
   } = useHealthData(hasHealthProvider);
 
+  const consents = useConsents(hasHealthProvider);
+  const syncPaused =
+    consents.load.state === "ready" && !consents.isGranted("health_sync");
+
   const handleManualSync = async () => {
     setManualSyncing(true);
     try {
       await syncData();
       addToast(t("health.page.synced"), "success");
-    } catch {
-      addToast(t("health.page.syncError"), "error");
+    } catch (syncError) {
+      addToast(
+        t(
+          isConsentRequired(syncError, "health_sync")
+            ? "consent.health_sync.paused"
+            : "health.page.syncError",
+        ),
+        "error",
+      );
     } finally {
       setManualSyncing(false);
     }
@@ -81,7 +95,7 @@ const HealthPage: React.FC = () => {
           <h2 className="text-4xl font-bold text-white tracking-tight">
             {t("health.page.title")}
           </h2>
-          <p className="text-slate-500 font-bold text-xs tracking-wide mt-2">
+          <p className="text-subtle font-bold text-xs tracking-wide mt-2">
             {t("health.page.subtitle")}
           </p>
           <SyncStatusDisplay
@@ -97,6 +111,15 @@ const HealthPage: React.FC = () => {
           />
         </div>
       </div>
+
+      {syncPaused && (
+        <p className="text-sm text-slate-300">
+          {t("consent.health_sync.paused")}{" "}
+          <Link to="/settings" className="text-primary font-bold underline">
+            {t("consent.review")}
+          </Link>
+        </p>
+      )}
 
       <Reveal loading={loading}>
         {loading ? (
@@ -119,7 +142,7 @@ const HealthPage: React.FC = () => {
             <p className="text-white font-bold text-lg mb-2">
               {t("health.page.empty")}
             </p>
-            <p className="text-slate-500 text-sm mb-6">
+            <p className="text-subtle text-sm mb-6">
               {!syncStatus?.has_data
                 ? t("health.page.importHistory")
                 : t("health.page.widen")}
@@ -128,7 +151,7 @@ const HealthPage: React.FC = () => {
               <button
                 onClick={handleManualSync}
                 disabled={manualSyncing || autoSyncing}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-md font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary-strong hover:bg-primary-strong disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-md font-bold transition-colors"
               >
                 <RefreshCw
                   size={16}

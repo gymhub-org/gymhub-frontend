@@ -43,7 +43,7 @@ const ToastContainer: React.FC = () => {
             <button
               onClick={() => removeToast(toast.id)}
               aria-label={t("common.close")}
-              className="text-slate-500 hover:text-slate-300 transition-colors ml-1"
+              className="text-subtle hover:text-slate-300 transition-colors ml-1"
             >
               <X size={14} />
             </button>

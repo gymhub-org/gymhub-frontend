@@ -1,6 +1,6 @@
 import React from "react";
 import { Loader2 } from "lucide-react";
-import { useT } from "../../../i18n/I18nContext";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   onCancel: () => void;
@@ -11,7 +11,7 @@ interface Props {
   isLoading: boolean;
 }
 
-const ModalFooter: React.FC<Props> = ({
+const ModalActions: React.FC<Props> = ({
   onCancel,
   onConfirm,
   confirmLabel,
@@ -22,8 +22,8 @@ const ModalFooter: React.FC<Props> = ({
   const { t } = useT();
   const confirmCls =
     variant === "danger"
-      ? "flex-1 py-3 rounded-lg bg-danger text-white font-bold text-xs tracking-wide hover:bg-danger/90 transition-all flex items-center justify-center gap-2 disabled:opacity-40"
-      : "flex-1 py-3 rounded-lg bg-primary text-white font-bold text-xs tracking-wide shadow-xl  hover:bg-primary/90 transition-all flex items-center justify-center gap-2 disabled:opacity-40";
+      ? "flex-1 py-3 rounded-lg bg-danger-strong text-white font-bold text-xs tracking-wide hover:bg-danger-strong transition-all flex items-center justify-center gap-2 disabled:opacity-40"
+      : "flex-1 py-3 rounded-lg bg-primary-strong text-white font-bold text-xs tracking-wide shadow-xl  hover:bg-primary-strong transition-all flex items-center justify-center gap-2 disabled:opacity-40";
 
   return (
     <div className="flex gap-2">
@@ -46,4 +46,4 @@ const ModalFooter: React.FC<Props> = ({
   );
 };
 
-export default ModalFooter;
+export default ModalActions;

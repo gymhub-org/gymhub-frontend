@@ -15,6 +15,7 @@ import { motion } from "framer-motion";
 import SearchableSelect, { SelectOption } from "../ui/SearchableSelect";
 import ChartHeader from "./ChartHeader";
 import DeltaBadge from "./DeltaBadge";
+import RecordDate from "../RecordDate";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { MuscleBalancePoint } from "../../services/analytics";
 import { Exercise, displayName, localizedName } from "../../services/exercise";
@@ -43,7 +44,7 @@ const Stat: React.FC<{
   delta?: number | null;
 }> = ({ label, value, delta }) => (
   <div>
-    <p className="text-xs font-semibold text-slate-500">{label}</p>
+    <p className="text-xs font-semibold text-subtle">{label}</p>
     <p className="flex items-baseline gap-2 mt-1">
       <span className="text-2xl font-bold text-white tabular-nums">
         {value}
@@ -136,6 +137,9 @@ const EvolutionCard: React.FC<Props> = ({
         : null,
   };
 
+  // The first day that reached the best value of the period.
+  const record = weight.weightData.find((d) => d.value === exerciseStats.best);
+
   const busy = loading || (kind === "exercise" && weight.loading);
   const empty =
     !value ||
@@ -170,9 +174,7 @@ const EvolutionCard: React.FC<Props> = ({
           className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-lg`}
         >
           <AlertCircle size={28} className="text-red-500/50" />
-          <p className="text-slate-500 text-sm">
-            {t("analytics.weight.error")}
-          </p>
+          <p className="text-subtle text-sm">{t("analytics.weight.error")}</p>
           <button
             onClick={weight.retry}
             className="text-xs text-primary hover:underline font-semibold"
@@ -184,8 +186,8 @@ const EvolutionCard: React.FC<Props> = ({
         <div
           className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-4 text-center border border-dashed border-white/[0.06] rounded-lg`}
         >
-          <TrendingUp size={36} className="text-slate-700" />
-          <p className="text-slate-500 text-sm">
+          <TrendingUp size={36} className="text-subtle" />
+          <p className="text-subtle text-sm">
             {t(
               options.length === 0
                 ? "analytics.weight.noExercises"
@@ -232,6 +234,15 @@ const EvolutionCard: React.FC<Props> = ({
               </>
             )}
           </div>
+          {kind === "exercise" && record && (
+            <p className="text-xs text-slate-400 mb-4">
+              {t("analytics.evolution.record")}:{" "}
+              <span className="text-white font-bold tabular-nums">
+                {decimal(record.value, 1)}
+              </span>{" "}
+              · <RecordDate date={record.date} />
+            </p>
+          )}
           <div className={`${CHART_HEIGHTS.LARGE} w-full`}>
             <ResponsiveContainer width="100%" height="100%">
               {kind === "muscle" ? (
@@ -306,7 +317,18 @@ const EvolutionCard: React.FC<Props> = ({
                     dataKey="value"
                     stroke="#f97316"
                     strokeWidth={3}
-                    dot={{ r: 4, fill: "#f97316", strokeWidth: 0 }}
+                    dot={({ key, cx, cy, payload }) => (
+                      // The record stands out: larger and ringed in white.
+                      <circle
+                        key={key}
+                        cx={cx}
+                        cy={cy}
+                        r={payload.date === record?.date ? 7 : 4}
+                        fill="#f97316"
+                        stroke="#fff"
+                        strokeWidth={payload.date === record?.date ? 2 : 0}
+                      />
+                    )}
                     activeDot={{ r: 7, fill: "#f97316", stroke: "#fff" }}
                   />
                 </LineChart>

@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -5,6 +6,10 @@ import { useToast } from "../context/ToastContext";
 import { workoutService, type Workout } from "../services/workout";
 import Calendar from "./Calendar";
 
+const auth = vi.hoisted(() => ({ user: { has_calendar: true } }));
+vi.mock("../context/AuthContext", () => ({
+  useAuth: () => ({ user: auth.user }),
+}));
 vi.mock("../context/ToastContext", () => ({ useToast: vi.fn() }));
 vi.mock("../services/workout", () => ({
   workoutService: {
@@ -47,12 +52,9 @@ const planned = (end: string): Workout => ({
 
 const addToast = vi.fn();
 
-// jsdom has no scrolling; the time wheels scroll to their value on mount.
-Element.prototype.scrollTo = vi.fn();
-
 async function saveTime(end: string) {
   vi.mocked(workoutService.getWorkouts).mockResolvedValue([planned(end)]);
-  render(<Calendar />);
+  render(<Calendar />, { wrapper: MemoryRouter });
   const [editTime] = await screen.findAllByRole("button", {
     name: "Editar horario",
   });

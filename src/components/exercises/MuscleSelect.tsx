@@ -65,7 +65,7 @@ const MuscleSelect: React.FC<MuscleSelectProps> = ({
             ? displayName(selected)
             : (placeholder ?? t("common.select"))}
         </span>
-        <ChevronDown size={s.chevron} className="text-slate-500" />
+        <ChevronDown size={s.chevron} className="text-subtle" />
       </button>
       <AnimatePresence>
         {open && (

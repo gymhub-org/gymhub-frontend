@@ -5,7 +5,6 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
 import { I18nProvider } from "./i18n/I18nContext";
@@ -42,7 +41,7 @@ const RouteFallback: React.FC = () => {
   return (
     <div
       role="status"
-      className="flex items-center justify-center py-24 text-slate-500 text-sm"
+      className="flex items-center justify-center py-24 text-subtle text-sm"
     >
       {t("common.loading")}
     </div>
@@ -168,15 +167,13 @@ function App() {
 
   return (
     <BackendWakeup>
-      <GoogleOAuthProvider clientId={googleClientId}>
-        <AuthProvider>
-          <I18nProvider>
-            <ToastProvider>
-              <AppContent />
-            </ToastProvider>
-          </I18nProvider>
-        </AuthProvider>
-      </GoogleOAuthProvider>
+      <AuthProvider>
+        <I18nProvider>
+          <ToastProvider>
+            <AppContent />
+          </ToastProvider>
+        </I18nProvider>
+      </AuthProvider>
     </BackendWakeup>
   );
 }

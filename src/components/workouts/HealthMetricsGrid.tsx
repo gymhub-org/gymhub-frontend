@@ -16,7 +16,7 @@ const HealthMetricsGrid: React.FC<{ data: HealthActivityData }> = ({
         <div className="flex items-center gap-2 bg-black/20 rounded-md px-3 py-2">
           <Timer size={13} className="text-slate-400 shrink-0" />
           <div>
-            <p className="text-xs text-slate-500 tracking-wide font-bold">
+            <p className="text-xs text-subtle tracking-wide font-bold">
               {t("workouts.metric.duration")}
             </p>
             <p className="text-sm font-bold text-white tabular-nums">
@@ -29,7 +29,7 @@ const HealthMetricsGrid: React.FC<{ data: HealthActivityData }> = ({
         <div className="flex items-center gap-2 bg-black/20 rounded-md px-3 py-2">
           <Flame size={13} className="text-orange-400 shrink-0" />
           <div>
-            <p className="text-xs text-slate-500 tracking-wide font-bold">
+            <p className="text-xs text-subtle tracking-wide font-bold">
               {t("workouts.metric.calories")}
             </p>
             <p className="text-sm font-bold text-orange-400 tabular-nums">
@@ -42,7 +42,7 @@ const HealthMetricsGrid: React.FC<{ data: HealthActivityData }> = ({
         <div className="flex items-center gap-2 bg-black/20 rounded-md px-3 py-2">
           <Heart size={13} className="text-red-400 shrink-0" />
           <div>
-            <p className="text-xs text-slate-500 tracking-wide font-bold">
+            <p className="text-xs text-subtle tracking-wide font-bold">
               {t("workouts.metric.avgHr")}
             </p>
             <p className="text-sm font-bold text-red-400 tabular-nums">
@@ -55,7 +55,7 @@ const HealthMetricsGrid: React.FC<{ data: HealthActivityData }> = ({
         <div className="flex items-center gap-2 bg-black/20 rounded-md px-3 py-2">
           <MapPin size={13} className="text-blue-400 shrink-0" />
           <div>
-            <p className="text-xs text-slate-500 tracking-wide font-bold">
+            <p className="text-xs text-subtle tracking-wide font-bold">
               {t("workouts.metric.distance")}
             </p>
             <p className="text-sm font-bold text-blue-400 tabular-nums">

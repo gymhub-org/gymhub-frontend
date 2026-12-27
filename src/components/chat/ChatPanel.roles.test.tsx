@@ -5,6 +5,15 @@ import { ToastProvider } from "../../context/ToastContext";
 import ToastContainer from "../ui/ToastContainer";
 import { setToken } from "../../services/tokenStore";
 
+// These cases are about the panel itself: the assistant is already allowed.
+vi.mock("../consent/useConsents", () => ({
+  useConsents: () => ({
+    load: { state: "ready", consents: [] },
+    isGranted: () => true,
+    reload: () => {},
+  }),
+}));
+
 // The AI service is reached with fetch: that is the network boundary.
 const json = (status: number, body: unknown) => ({
   ok: status >= 200 && status < 300,

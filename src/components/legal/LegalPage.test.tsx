@@ -31,7 +31,7 @@ describe("legal pages", () => {
     screen.getByRole("heading", { name: "Política de privacidad" });
     screen.getByRole("heading", { name: "2. Datos que recopilamos" });
     expect(screen.getByRole("note").textContent).toBe(
-      "Esta es una traducción; prevalece la versión en inglés.",
+      "Esta es una traducción del texto en inglés.",
     );
     expect(screen.queryByText(/Data We Collect/)).toBeNull();
   });

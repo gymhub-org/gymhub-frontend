@@ -6,6 +6,10 @@ import { Z } from "../../constants/zIndex";
 const FOCUSABLE =
   'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
+/** The shared look of a calendar dialog; each one adds its width and scroll. */
+export const MODAL_PANEL =
+  "bg-surface rounded-t-lg sm:rounded-lg border border-white/10 shadow-lg w-full max-h-[90vh]";
+
 /** Open modals, oldest first: only the last one reacts to Escape and Tab. */
 const openStack: symbol[] = [];
 

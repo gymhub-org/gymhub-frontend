@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Settings from "./Settings";
@@ -7,6 +7,16 @@ import { ToastProvider, useToast } from "../context/ToastContext";
 import { setToken } from "../services/tokenStore";
 import { installFakeHttp, type RecordedRequest } from "../test/fakeHttp";
 import type { User } from "../services/auth";
+import { CALENDAR_SCOPES } from "../services/googleOAuth";
+
+const google = vi.hoisted(() => ({ requestGoogleCode: vi.fn() }));
+vi.mock("../services/googleOAuth", async (actual) => ({
+  ...(await actual<typeof import("../services/googleOAuth")>()),
+  requestGoogleCode: google.requestGoogleCode,
+}));
+
+const consent = (scope = CALENDAR_SCOPES) =>
+  google.requestGoogleCode.mockResolvedValue({ code: "code-1", scope });
 
 let restore = () => {};
 
@@ -25,6 +35,10 @@ function setup(opts: {
   createFails?: boolean;
   hasCalendar?: boolean;
   listFails?: boolean;
+  /** The user signed in without granting Calendar. */
+  noAccess?: boolean;
+  /** Email of the account the Calendar consent comes back with. */
+  otherAccount?: boolean;
 }) {
   let hasCalendar = opts.hasCalendar ?? false;
   let calendars = [
@@ -40,6 +54,7 @@ function setup(opts: {
     health_connected: false,
     health_reconnect_required: false,
   });
+  let granted = false;
   const http = installFakeHttp((req: RecordedRequest) => {
     switch (req.url.split("?")[0]) {
       case "/auth/refresh":
@@ -47,10 +62,23 @@ function setup(opts: {
           status: 200,
           data: { access_token: "t", token_type: "bearer", user: user() },
         };
+      case "/auth/calendar":
+        if (opts.otherAccount)
+          return {
+            status: 409,
+            data: { code: "GOOGLE_ACCOUNT_MISMATCH", detail: "no" },
+          };
+        granted = true;
+        return { status: 200, data: user() };
+      case "/auth/logout":
+        return { status: 200, data: {} };
       case "/auth/me":
         return { status: 200, data: user() };
+      case "/users/me/consents":
+        return { status: 200, data: { consents: [] } };
       case "/workouts/calendars":
         if (opts.listFails) return { status: 500 };
+        if (opts.noAccess && !granted) return { status: 401 };
         return { status: 200, data: calendars };
       case "/workouts/create-calendar":
         if (opts.createFails) return { status: 500 };
@@ -184,5 +212,56 @@ describe("Settings calendar section", () => {
     expect(
       http.requests.some((r) => r.url.startsWith("/workouts/create-calendar")),
     ).toBe(false);
+  });
+});
+
+describe("Settings calendar section without Calendar access", () => {
+  const connect = () => screen.findByText("Conectar Google Calendar");
+
+  it("offers to connect instead of showing an error", async () => {
+    setup({ noAccess: true, hasCalendar: false });
+    await connect();
+    expect(screen.queryByText(/access denied|Error al cargar/)).toBeNull();
+    expect(screen.queryByText("Crear calendario nuevo")).toBeNull();
+    expect(screen.queryByText("Sincronizar Histórico")).toBeNull();
+  });
+
+  it("asks for the Calendar scopes and then lists the calendars", async () => {
+    consent();
+    const http = setup({ noAccess: true, hasCalendar: false });
+    fireEvent.click(await connect());
+
+    await screen.findByText("Crear calendario nuevo");
+    expect(google.requestGoogleCode).toHaveBeenCalledWith({
+      scope: CALENDAR_SCOPES,
+      loginHint: "ana@example.com",
+    });
+    expect(http.requests.find((r) => r.url === "/auth/calendar")?.body).toEqual(
+      {
+        code: "code-1",
+      },
+    );
+  });
+
+  it("sends nothing when the user leaves a permission unchecked", async () => {
+    consent("openid email");
+    const http = setup({ noAccess: true, hasCalendar: false });
+    fireEvent.click(await connect());
+
+    await screen.findByText(/Faltan permisos de Calendar/);
+    expect(http.requests.some((r) => r.url === "/auth/calendar")).toBe(false);
+  });
+
+  it("keeps the session and says so when another Google account answers", async () => {
+    consent();
+    const http = setup({
+      noAccess: true,
+      hasCalendar: false,
+      otherAccount: true,
+    });
+    fireEvent.click(await connect());
+
+    await screen.findByText(/no es la cuenta de Google/);
+    expect(http.requests.some((r) => r.url === "/auth/logout")).toBe(false);
   });
 });

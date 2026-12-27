@@ -50,7 +50,7 @@ const EfficiencyHistogram: React.FC<Props> = ({ data }) => {
       <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.efficiency.title")}
       </h3>
-      <p className="text-xs text-slate-500 mb-5">
+      <p className="text-xs text-subtle mb-5">
         {t("health.efficiency.subtitle")}
       </p>
       <div className="h-[220px]">
@@ -65,12 +65,12 @@ const EfficiencyHistogram: React.FC<Props> = ({ data }) => {
               dataKey="label"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               allowDecimals={false}
               width={24}
             />

@@ -38,7 +38,7 @@ policy="$policy; font-src 'self'"
 # Profile pictures, exercise images and map tiles come from hosts not known in advance.
 policy="$policy; img-src 'self' data: https:"
 policy="$policy; connect-src 'self'${api_origin:+ $api_origin}${ai_origin:+ $ai_origin} $google"
-policy="$policy; frame-src $google https://www.youtube.com https://www.youtube-nocookie.com"
+policy="$policy; frame-src $google https://www.youtube-nocookie.com"
 
 if [ "${CSP_MODE:-}" != "report-only" ]; then
   # Browsers ignore frame-ancestors in a Report-Only policy.

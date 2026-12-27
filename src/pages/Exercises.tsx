@@ -74,7 +74,7 @@ const Exercises: React.FC = () => {
         <h1 className="text-4xl font-bold text-white tracking-tight">
           {t("nav.exercises")}
         </h1>
-        <p className="text-slate-500 text-xs font-medium mt-2">
+        <p className="text-subtle text-xs font-medium mt-2">
           {t("exercises.subtitle")}
         </p>
         <button
@@ -90,7 +90,7 @@ const Exercises: React.FC = () => {
 
       {searching && (
         <section className="glass-card p-4 space-y-3">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-subtle">
             {t("exercises.search.libraryHint")}
           </p>
           <ExerciseSearch
@@ -146,13 +146,13 @@ const Exercises: React.FC = () => {
           <ErrorState onRetry={reload} />
         ) : grouped.length === 0 ? (
           <div className="glass-card py-20 text-center">
-            <div className="w-16 h-16 bg-white/[0.03] rounded-lg flex items-center justify-center mx-auto mb-6 text-slate-600">
+            <div className="w-16 h-16 bg-white/[0.03] rounded-lg flex items-center justify-center mx-auto mb-6 text-subtle">
               <Dumbbell size={32} />
             </div>
-            <h3 className="text-xl font-bold text-white tracking-tight mb-2">
+            <h2 className="text-xl font-bold text-white tracking-tight mb-2">
               {t("exercises.emptyTitle")}
-            </h3>
-            <p className="text-slate-500 text-sm max-w-xs mx-auto">
+            </h2>
+            <p className="text-subtle text-sm max-w-xs mx-auto">
               {t("exercises.emptyBody")}
             </p>
           </div>
@@ -173,7 +173,7 @@ const Exercises: React.FC = () => {
                     {muscleLabels[muscle.id] ?? displayName(muscle)}
                   </h2>
                   <div className="flex-1 h-px bg-white/5" />
-                  <span className="text-xs font-semibold text-slate-600 tracking-wide">
+                  <span className="text-xs font-semibold text-subtle tracking-wide">
                     {t(
                       groupExs.length === 1
                         ? "exercises.countOne"
@@ -210,7 +210,7 @@ const Exercises: React.FC = () => {
                           }
                           className="glass-card p-4 flex items-center gap-4 cursor-pointer hover:border-white/15 transition-all group w-full text-left"
                         >
-                          <div className="w-9 h-9 bg-white/[0.04] rounded-md flex items-center justify-center text-slate-500 border border-white/8 shrink-0 group-hover:border-white/15 transition-all">
+                          <div className="w-9 h-9 bg-white/[0.04] rounded-md flex items-center justify-center text-subtle border border-white/8 shrink-0 group-hover:border-white/15 transition-all">
                             <Dumbbell size={14} />
                           </div>
                           <div className="flex-1 min-w-0">
@@ -223,13 +223,13 @@ const Exercises: React.FC = () => {
                                   size={9}
                                   className="text-primary shrink-0"
                                 />
-                                <span className="block text-xs text-slate-500">
+                                <span className="block text-xs text-subtle">
                                   {pr.max_value}{" "}
                                   {measurementLabel(pr.measurement, t)}
                                 </span>
                               </div>
                             ) : (
-                              <span className="block text-xs text-slate-600 mt-0.5">
+                              <span className="block text-xs text-subtle mt-0.5">
                                 {t("exercises.noRecord")}
                               </span>
                             )}

@@ -45,7 +45,7 @@ const StandardizeExercises: React.FC = () => {
         <h1 className="text-4xl font-bold text-white tracking-tight">
           {t("standardize.title")}
         </h1>
-        <p className="text-slate-500 font-bold text-xs tracking-wide mt-2">
+        <p className="text-subtle font-bold text-xs tracking-wide mt-2">
           {t("standardize.subtitle")}
         </p>
       </div>

@@ -74,6 +74,24 @@ export function useWorkoutMonthQueries(months: Date[]) {
   );
 }
 
+/** The workouts between two days (`yyyy-MM-dd`); either end may be open. */
+export function useWorkoutRangeQuery(
+  from: string,
+  to: string,
+  enabled: boolean,
+) {
+  const { locale } = useT();
+  return useQuery(
+    {
+      queryKey: [queryKeys.workouts, locale, "range", from, to],
+      queryFn: () =>
+        workoutService.getWorkouts(from || undefined, to || undefined),
+      enabled,
+    },
+    queryClient,
+  );
+}
+
 /** The history opens with the last 90 days; "older" extends it by 180 at a time. */
 export const INITIAL_WINDOW_DAYS = 90;
 export const OLDER_STEP_DAYS = 180;

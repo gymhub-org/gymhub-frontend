@@ -28,8 +28,8 @@ export const NoRouteState: React.FC = () => {
   const { t } = useT();
   return (
     <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-      <MapPinOff size={15} className="text-slate-600 shrink-0" />
-      <p className="text-xs font-bold text-slate-600 tracking-wide">
+      <MapPinOff size={15} className="text-subtle shrink-0" />
+      <p className="text-xs font-bold text-subtle tracking-wide">
         {t("calendar.route.none")}
       </p>
     </div>
@@ -119,13 +119,13 @@ const RouteMap: React.FC<Props> = ({ workoutId }) => {
   if (status === "error") {
     return (
       <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-        <MapPinOff size={15} className="text-slate-600 shrink-0" />
-        <p className="text-xs font-bold text-slate-600 tracking-wide">
+        <MapPinOff size={15} className="text-subtle shrink-0" />
+        <p className="text-xs font-bold text-subtle tracking-wide">
           {t("calendar.route.error")}
         </p>
         <button
           onClick={() => setAttempt((n) => n + 1)}
-          className="ml-auto flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-primary transition-colors"
+          className="ml-auto flex items-center gap-1 text-xs font-bold text-subtle hover:text-primary transition-colors"
         >
           <RotateCw size={11} />
           {t("common.retry")}
@@ -138,7 +138,7 @@ const RouteMap: React.FC<Props> = ({ workoutId }) => {
     <div className="relative rounded-lg overflow-hidden border border-white/10">
       {status === "loading" && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/30 z-10">
-          <p className="text-xs font-bold text-slate-500 tracking-wide animate-pulse">
+          <p className="text-xs font-bold text-subtle tracking-wide animate-pulse">
             {t("calendar.route.loading")}
           </p>
         </div>

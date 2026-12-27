@@ -27,4 +27,6 @@ export const ALLOWED_TEXTS = new Set<string>([
   // Matching keys for backend muscle names, not displayed.
   "constants/colors.ts::glúteo",
   "constants/colors.ts::glúte",
+  // Google Identity Services error type, compared and never shown.
+  "services/googleOAuth.ts::popup_failed_to_open",
 ]);

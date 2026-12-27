@@ -3,6 +3,10 @@ import { useT } from "../../../i18n/I18nContext";
 import type { WeeklyAssignment } from "../types";
 import EventDatePicker from "./EventDatePicker";
 import { SPLITS, type SplitType } from "../domain/eventPlan";
+/** `HH:mm` one hour later, the length a session has until it is changed. */
+const oneHourAfter = (time: string) =>
+  `${String((Number(time.slice(0, 2)) + 1) % 24).padStart(2, "0")}${time.slice(2)}`;
+
 interface WeeklySplitPanelProps {
   splitType: SplitType;
   onSplitChange: (t: SplitType) => void;
@@ -21,7 +25,7 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-xs font-bold text-slate-500 tracking-wide mb-3">
+        <p className="text-xs font-bold text-subtle tracking-wide mb-3">
           {t("calendar.create.splitType")}
         </p>
         <div className="grid grid-cols-2 gap-2">
@@ -60,9 +64,9 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
                   {t(day.labelKey)}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <div className="col-span-2 sm:col-span-1">
+                  <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
                     {t("calendar.create.date")}
                   </p>
                   <EventDatePicker
@@ -74,7 +78,7 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+                  <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
                     {t("calendar.create.startTime")}
                   </p>
                   <input
@@ -86,26 +90,21 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
                     className="w-full bg-black/40 border border-white/10 rounded-md px-2 py-2 text-xs text-white outline-none focus:border-primary/50"
                   />
                 </div>
+                <label className="text-xs font-bold text-slate-400 tracking-wide">
+                  <span className="block mb-1.5">{t("calendar.day.end")}</span>
+                  <input
+                    type="time"
+                    value={asgn.end ?? oneHourAfter(asgn.time)}
+                    onChange={(e) =>
+                      onAssignmentChange(i, { ...asgn, end: e.target.value })
+                    }
+                    className="font-normal w-full bg-black/40 border border-white/10 rounded-md px-2 py-2 text-xs text-white outline-none focus:border-primary/50"
+                  />
+                </label>
               </div>
             </div>
           );
         })}
-      </div>
-
-      <div className="px-3 py-2.5 rounded-md bg-primary/5 border border-primary/15">
-        <p className="text-xs text-slate-400 leading-relaxed">
-          {t("calendar.create.sessionLength")
-            .split(/<\/?b>/)
-            .map((part, i) =>
-              i === 1 ? (
-                <span key={i} className="text-white font-bold">
-                  {part}
-                </span>
-              ) : (
-                part
-              ),
-            )}
-        </p>
       </div>
     </div>
   );

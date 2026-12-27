@@ -63,6 +63,43 @@ describe("eventBuilders", () => {
     expect(buildWeeklyEvents(4, {}, translateEs)).toHaveLength(4);
   });
 
+  it("titles each day with the stored muscle names, so it can be imported back", () => {
+    const catalog = [
+      "pecho",
+      "hombro",
+      "triceps",
+      "biceps",
+      "espalda",
+      "abdomen",
+      "gluteos",
+      "femoral",
+      "cuadriceps",
+      "gemelos",
+      "antebrazo",
+      "aductores",
+      "abductores",
+    ].map((name) => ({ id: name, name })) as never[];
+    const titles = buildWeeklyEvents(3, {}, translateEs, catalog).map(
+      (e) => e.title,
+    );
+    expect(titles[0]).toBe("Espalda - Biceps - Antebrazo");
+    expect(titles[2]).toContain("Aductores - Abductores");
+    // Every muscle group is trained in both splits.
+    for (const split of [3, 4] as const)
+      expect(new Set(SPLITS[split].flatMap((d) => d.muscles)).size).toBe(13);
+  });
+
+  it("uses the end the user set", () => {
+    const [first] = buildWeeklyEvents(
+      3,
+      { 0: { date: "2030-01-05", time: "18:00", end: "19:45" } },
+      translateEs,
+    );
+    expect(
+      new Date(first.end).getTime() - new Date(first.start).getTime(),
+    ).toBe(105 * 60_000);
+  });
+
   it("formats days from now as yyyy-MM-dd", () => {
     expect(daysFromNow(2)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });

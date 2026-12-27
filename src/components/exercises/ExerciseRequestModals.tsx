@@ -47,7 +47,7 @@ const RequestModal: React.FC<ModalProps> = ({
         <button
           onClick={onClose}
           aria-label={t("common.close")}
-          className="text-slate-500 hover:text-slate-300 transition-colors"
+          className="text-subtle hover:text-slate-300 transition-colors"
         >
           <X size={16} />
         </button>
@@ -106,7 +106,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
     >
       <div className="flex flex-col gap-3">
         <div>
-          <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+          <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
             {t("exercises.request.muscleGroup")}
           </p>
           <MuscleSelect
@@ -117,7 +117,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
         </div>
 
         <div>
-          <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+          <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
             {t("exercises.request.exerciseName")}
           </p>
           <input
@@ -132,7 +132,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
         <button
           onClick={handleSubmit}
           disabled={!muscleId || !exerciseName.trim() || loading}
-          className="w-full py-2.5 rounded-md bg-primary text-white font-bold text-xs tracking-wide hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-full py-2.5 rounded-md bg-primary-strong text-white font-bold text-xs tracking-wide hover:bg-primary-strong transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
           {loading
             ? t("exercises.request.sending")
@@ -190,7 +190,7 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
     >
       <div className="flex flex-col gap-3">
         <div>
-          <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+          <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
             {t("exercises.request.muscleName")}
           </p>
           <input
@@ -203,7 +203,7 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
         </div>
 
         <div>
-          <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+          <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
             {t("exercises.request.firstExercise")}
           </p>
           <input
@@ -218,7 +218,7 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
         <button
           onClick={handleSubmit}
           disabled={!muscleName.trim() || !exerciseName.trim() || loading}
-          className="w-full py-2.5 rounded-md bg-primary text-white font-bold text-xs tracking-wide hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-full py-2.5 rounded-md bg-primary-strong text-white font-bold text-xs tracking-wide hover:bg-primary-strong transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
           {loading
             ? t("exercises.request.sending")

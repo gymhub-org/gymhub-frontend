@@ -88,7 +88,7 @@ const MuscleFigure: React.FC<Props> = ({
             className={`px-3 py-1 rounded-md text-xs font-bold tracking-wide border transition-colors ${
               view === v
                 ? "bg-primary/20 border-primary/40 text-white"
-                : "bg-white/5 border-white/10 text-slate-500 hover:text-white"
+                : "bg-white/5 border-white/10 text-subtle hover:text-white"
             }`}
           >
             {v === "front" ? t("figure.front") : t("figure.back")}

@@ -9,6 +9,8 @@ import CreateEventModal, {
   EventPayload,
 } from "../features/calendar/components/CreateEventModal";
 import DayDetailModal from "../features/calendar/components/DayDetailModal";
+import UnreadLines from "../features/calendar/components/UnreadLines";
+import ImportActivitiesDialog from "../features/calendar/components/ImportActivitiesDialog";
 import CardioUploadModal from "../features/calendar/components/CardioUploadModal";
 import { useCalendarSync } from "../features/calendar/api/useCalendarSync";
 import { useCalendarWorkouts } from "../features/calendar/api/useCalendarWorkouts";
@@ -21,14 +23,26 @@ import {
 } from "../features/calendar/domain/monthGrid";
 import ErrorState from "../components/ui/ErrorState";
 import { useT } from "../i18n/I18nContext";
+import { useSearchParams } from "react-router-dom";
+import { parseDayParam } from "../features/calendar/domain/dayParam";
 
 const Calendar: React.FC = () => {
   const { t } = useT();
   const { addToast } = useToast();
-  const [currentDate, setCurrentDate] = useState(new Date());
+  const [params] = useSearchParams();
+  const [linkedDay] = useState(() => parseDayParam(params.get("date")));
+  const [currentDate, setCurrentDate] = useState(() => linkedDay ?? new Date());
   const { workouts, loading, error, fetchWorkouts } =
     useCalendarWorkouts(currentDate);
-  const { isSyncing, syncPhase, handleSync } = useCalendarSync(fetchWorkouts);
+  const [isImporting, setIsImporting] = useState(false);
+  const {
+    isSyncing,
+    syncPhase,
+    lastSynced,
+    handleSync,
+    unreadLines,
+    dismissUnreadLines,
+  } = useCalendarSync(fetchWorkouts, () => setIsImporting(true));
   const {
     selectedDayDate,
     setSelectedDayDate,
@@ -36,7 +50,10 @@ const Calendar: React.FC = () => {
     setIsCreatingEvent,
     isUploadingCardio,
     setIsUploadingCardio,
-  } = useCalendarModals();
+  } = useCalendarModals(linkedDay);
+
+  // Set when the create dialog was opened from a day of the grid.
+  const [createDate, setCreateDate] = useState<string>();
 
   const workoutsByDay = useMemo(() => groupByDay(workouts), [workouts]);
 
@@ -128,11 +145,16 @@ const Calendar: React.FC = () => {
         currentDate={currentDate}
         isSyncing={isSyncing}
         syncPhase={syncPhase}
+        lastSynced={lastSynced}
         onPrev={() => setCurrentDate(subMonths(currentDate, 1))}
         onNext={() => setCurrentDate(addMonths(currentDate, 1))}
         onToday={() => setCurrentDate(new Date())}
         onSync={handleSync}
-        onCreateEvent={() => setIsCreatingEvent(true)}
+        onImport={() => setIsImporting(true)}
+        onCreateEvent={() => {
+          setCreateDate(undefined);
+          setIsCreatingEvent(true);
+        }}
         onUploadCardio={() => setIsUploadingCardio(true)}
       />
 
@@ -149,6 +171,10 @@ const Calendar: React.FC = () => {
           workoutsByDay={workoutsByDay}
           loading={loading}
           onDayClick={(day) => setSelectedDayDate(day)}
+          onEmptyDayClick={(day) => {
+            setCreateDate(dayKey(day));
+            setIsCreatingEvent(true);
+          }}
         />
       )}
 
@@ -156,9 +182,22 @@ const Calendar: React.FC = () => {
 
       <CreateEventModal
         isOpen={isCreatingEvent}
+        initialDate={createDate}
         onClose={() => setIsCreatingEvent(false)}
         onSubmit={handleCreateEvent}
       />
+
+      <UnreadLines lines={unreadLines} onClose={dismissUnreadLines} />
+      {/* After the unread lines: two dialogs never open on top of each other. */}
+      {isImporting && unreadLines.length === 0 && (
+        <ImportActivitiesDialog
+          onClose={() => setIsImporting(false)}
+          onImported={() => {
+            setIsImporting(false);
+            void fetchWorkouts();
+          }}
+        />
+      )}
 
       <CardioUploadModal
         isOpen={isUploadingCardio}

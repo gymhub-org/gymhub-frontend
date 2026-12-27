@@ -79,7 +79,7 @@ const BackendWakeup: React.FC<{ children: React.ReactNode }> = ({
         <p className="text-white font-bold text-sm tracking-wide">
           {t("wakeup.title")}
         </p>
-        <p className="text-slate-500 text-xs leading-relaxed">
+        <p className="text-subtle text-xs leading-relaxed">
           {t("wakeup.message")}
         </p>
       </div>
@@ -94,9 +94,7 @@ const BackendWakeup: React.FC<{ children: React.ReactNode }> = ({
             />
           ))}
         </div>
-        <span className="text-slate-600 text-xs font-mono mt-2">
-          {elapsed}s
-        </span>
+        <span className="text-subtle text-xs font-mono mt-2">{elapsed}s</span>
       </div>
     </div>
   );

@@ -49,7 +49,7 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
 
   return (
     <div className="flex flex-col gap-2 pt-1 border-t border-white/[0.05]">
-      <p className="text-xs font-bold text-slate-600 tracking-wide">
+      <p className="text-xs font-bold text-subtle tracking-wide">
         {t("admin.editBeforeApprove")}
       </p>
       <input

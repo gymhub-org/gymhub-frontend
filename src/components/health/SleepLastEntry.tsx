@@ -67,7 +67,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
             <h3 className="font-bold text-white text-sm tracking-tight">
               {t("health.sleep.lastNight")}
             </h3>
-            <p className="text-xs text-slate-500">{last.date}</p>
+            <p className="text-xs text-subtle">{last.date}</p>
           </div>
         </div>
 
@@ -122,14 +122,12 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
                       style={{ background: p.color }}
                     />
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-500 tracking-wide">
+                      <p className="text-xs font-bold text-subtle tracking-wide">
                         {t(p.labelKey)}
                       </p>
                       <p className="text-xs font-bold text-white">
                         {fmtMin(mins)}{" "}
-                        <span className="text-slate-500 font-normal">
-                          {pct}%
-                        </span>
+                        <span className="text-subtle font-normal">{pct}%</span>
                       </p>
                     </div>
                   </div>
@@ -140,7 +138,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
             {/* Summary stats */}
             <div className="border-t border-white/[0.06] pt-3 grid grid-cols-3 gap-2">
               <div>
-                <p className="text-xs font-bold text-slate-500 tracking-wide">
+                <p className="text-xs font-bold text-subtle tracking-wide">
                   {t("health.sleep.total")}
                 </p>
                 <p className="text-sm font-bold text-white">
@@ -148,7 +146,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-500 tracking-wide">
+                <p className="text-xs font-bold text-subtle tracking-wide">
                   {t("health.sleep.efficiency")}
                 </p>
                 <p className="text-sm font-bold text-white">
@@ -156,7 +154,7 @@ const SleepLastEntry: React.FC<Props> = ({ data }) => {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-500 tracking-wide">
+                <p className="text-xs font-bold text-subtle tracking-wide">
                   {t("health.sleep.inBed")}
                 </p>
                 <p className="text-sm font-bold text-white">

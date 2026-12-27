@@ -1,7 +1,7 @@
 import React, { useId } from "react";
 import { AnimatePresence } from "framer-motion";
 import { AlertCircle, Upload, X, Zap } from "lucide-react";
-import Modal from "../../../components/ui/Modal";
+import Modal, { MODAL_PANEL } from "../../../components/ui/Modal";
 import { SkeletonBlock } from "../../../components/ui/Skeleton";
 import type { SyncCardioResult } from "../../../services/workout";
 import { useCardioSync } from "../api/useCardioSync";
@@ -34,8 +34,7 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
         <Modal
           onClose={onClose}
           labelledBy={titleId}
-          backdropClassName="bg-black/75"
-          panelClassName="glass-card w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-b-none sm:rounded-lg"
+          panelClassName={`${MODAL_PANEL} sm:max-w-lg overflow-y-auto`}
         >
           <div>
             {/* Header */}
@@ -50,7 +49,7 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
                 >
                   {t("calendar.cardio.title")}
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-subtle mt-0.5">
                   {t("calendar.cardio.subtitle")}
                 </p>
               </div>
@@ -76,7 +75,7 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
               {state === "error" && (
                 <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
                   <AlertCircle size={28} className="text-red-500/60" />
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-subtle">
                     {t("calendar.cardio.loadError")}
                   </p>
                   <button
@@ -90,11 +89,11 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
 
               {state === "empty" && (
                 <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
-                  <Zap size={28} className="text-slate-700" />
-                  <p className="text-sm text-slate-500">
+                  <Zap size={28} className="text-subtle" />
+                  <p className="text-sm text-subtle">
                     {t("calendar.cardio.emptyTitle")}
                   </p>
-                  <p className="text-xs text-slate-600 max-w-xs">
+                  <p className="text-xs text-subtle max-w-xs">
                     {t("calendar.cardio.emptyBody")}
                   </p>
                 </div>
@@ -142,7 +141,7 @@ const DoneView: React.FC<{ result: SyncCardioResult; onClose: () => void }> = ({
           {result.synced > 0 && (
             <div className="text-center">
               <p className="text-2xl font-bold text-primary">{result.synced}</p>
-              <p className="text-xs text-slate-500 tracking-wide">
+              <p className="text-xs text-subtle tracking-wide">
                 {t("calendar.cardio.uploaded")}
               </p>
             </div>
@@ -150,7 +149,7 @@ const DoneView: React.FC<{ result: SyncCardioResult; onClose: () => void }> = ({
           {result.failed > 0 && (
             <div className="text-center">
               <p className="text-2xl font-bold text-red-400">{result.failed}</p>
-              <p className="text-xs text-slate-500 tracking-wide">
+              <p className="text-xs text-subtle tracking-wide">
                 {t("calendar.cardio.failed")}
               </p>
             </div>
@@ -160,7 +159,7 @@ const DoneView: React.FC<{ result: SyncCardioResult; onClose: () => void }> = ({
               <p className="text-2xl font-bold text-slate-400">
                 {result.already_synced}
               </p>
-              <p className="text-xs text-slate-500 tracking-wide">
+              <p className="text-xs text-subtle tracking-wide">
                 {t("calendar.cardio.alreadyUploaded")}
               </p>
             </div>

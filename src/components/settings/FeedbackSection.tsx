@@ -46,7 +46,7 @@ const FeedbackSection: React.FC = () => {
           <h3 className="text-sm font-bold text-white tracking-tighter">
             {t("settings.feedback.title")}
           </h3>
-          <p className="text-xs text-slate-500 leading-snug mt-0.5">
+          <p className="text-xs text-subtle leading-snug mt-0.5">
             {t("settings.feedback.subtitle")}
           </p>
         </div>
@@ -57,7 +57,7 @@ const FeedbackSection: React.FC = () => {
           <p className="text-white font-bold text-base mb-1">
             {t("settings.feedback.thanks")}
           </p>
-          <p className="text-slate-500 text-sm mb-4">
+          <p className="text-subtle text-sm mb-4">
             {t("settings.feedback.thanksBody")}
           </p>
           <button
@@ -71,7 +71,7 @@ const FeedbackSection: React.FC = () => {
         <>
           {/* Star rating */}
           <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-bold text-slate-500 tracking-wide">
+            <p className="text-xs font-bold text-subtle tracking-wide">
               {t("settings.feedback.rating")}
             </p>
             <div className="flex gap-1.5">
@@ -89,7 +89,7 @@ const FeedbackSection: React.FC = () => {
                     className={
                       n <= (hovered ?? rating ?? 0)
                         ? "fill-amber-400 text-amber-400"
-                        : "text-slate-700"
+                        : "text-subtle"
                     }
                   />
                 </button>
@@ -99,7 +99,7 @@ const FeedbackSection: React.FC = () => {
 
           {/* Message */}
           <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-bold text-slate-500 tracking-wide">
+            <p className="text-xs font-bold text-subtle tracking-wide">
               {t("settings.feedback.message")}
             </p>
             <textarea
@@ -114,7 +114,7 @@ const FeedbackSection: React.FC = () => {
           <button
             onClick={handleSubmit}
             disabled={sending || message.trim().length < 5}
-            className="self-end flex items-center gap-2 px-5 py-2.5 rounded-md bg-secondary text-white text-xs font-bold tracking-wide hover:bg-secondary/90 transition-all disabled:opacity-40"
+            className="self-end flex items-center gap-2 px-5 py-2.5 rounded-md bg-secondary-strong text-white text-xs font-bold tracking-wide hover:bg-secondary-strong transition-all disabled:opacity-40"
           >
             {sending && <Loader2 size={12} className="animate-spin" />}
             {t("settings.feedback.title")}

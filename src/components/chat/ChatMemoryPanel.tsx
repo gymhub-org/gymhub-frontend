@@ -118,7 +118,7 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                     <div className="flex gap-1.5 justify-end">
                       <button
                         onClick={() => setMemFormOpen(false)}
-                        className="text-xs text-slate-500 hover:text-slate-300 px-2 py-1"
+                        className="text-xs text-subtle hover:text-slate-300 px-2 py-1"
                       >
                         {t("common.cancel")}
                       </button>
@@ -167,7 +167,7 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
             </AnimatePresence>
 
             {memories.length === 0 ? (
-              <p className="text-xs text-slate-600 italic">
+              <p className="text-xs text-subtle italic">
                 {t("chat.memory.empty")}
               </p>
             ) : (
@@ -186,7 +186,7 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                         setMemFormValue(mem.value);
                         setMemFormOpen(true);
                       }}
-                      className="ml-0.5 text-slate-600 hover:text-primary transition-colors"
+                      className="ml-0.5 text-subtle hover:text-primary transition-colors"
                       aria-label={t("chat.memory.edit", {
                         key: mem.key,
                       })}
@@ -198,7 +198,7 @@ const ChatMemoryPanel: React.FC<ChatMemoryPanelProps> = ({
                       message={t("chat.memory.deleteConfirm")}
                       onConfirm={() => handleDelete(mem.id)}
                       triggerLabel={t("chat.memory.delete", { key: mem.key })}
-                      triggerClassName="text-slate-600 hover:text-red-400 transition-colors"
+                      triggerClassName="text-subtle hover:text-red-400 transition-colors"
                     >
                       <X size={10} />
                     </ConfirmButton>

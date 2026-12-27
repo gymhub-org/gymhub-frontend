@@ -12,7 +12,8 @@ import {
   ReferenceLine,
 } from "recharts";
 import ChartHeader from "./ChartHeader";
-import { motion } from "framer-motion";
+import ChartFrame from "./ChartFrame";
+import { CHART_HEIGHTS } from "../../constants/dimensions";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { WorkoutFrequencyPoint } from "../../services/analytics";
 import {
@@ -26,9 +27,16 @@ import { useT } from "../../i18n/I18nContext";
 interface Props {
   data: WorkoutFrequencyPoint[];
   loading: boolean;
+  /** Inside a chat card: no frame, no title (the card has them), shorter. */
+  compact?: boolean;
 }
 
-const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
+const WorkoutFrequencyChart: React.FC<Props> = ({
+  data,
+  loading,
+  compact = false,
+}) => {
+  const h = compact ? CHART_HEIGHTS.COMPACT : "h-[200px]";
   const { t, decimal } = useT();
   const chartAnimation = useChartAnimation();
   const avg =
@@ -36,35 +44,34 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
   const xInterval = Math.max(0, Math.ceil(data.length / 8) - 1);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.15 }}
-      className="glass-card p-6 md:p-8"
-    >
-      <ChartHeader
-        title={t("analytics.weekly.title")}
-        stat={
-          avg > 0
-            ? {
-                label: t("analytics.average"),
-                value: decimal(avg, 1),
-                className: "text-accent",
-                delta: halfChange(data.map((d) => d.count)),
-              }
-            : undefined
-        }
-      />
+    <ChartFrame compact={compact} delay={0.15}>
+      {!compact && (
+        <ChartHeader
+          title={t("analytics.weekly.title")}
+          stat={
+            avg > 0
+              ? {
+                  label: t("analytics.average"),
+                  value: decimal(avg, 1),
+                  className: "text-accent",
+                  delta: halfChange(data.map((d) => d.count)),
+                }
+              : undefined
+          }
+        />
+      )}
 
       <Reveal loading={loading}>
         {loading ? (
-          <SkeletonChartArea height="h-[200px]" />
+          <SkeletonChartArea height={h} />
         ) : data.every((d) => d.count === 0) ? (
-          <div className="h-[200px] flex items-center justify-center text-slate-600 text-sm">
+          <div
+            className={`${h} flex items-center justify-center text-subtle text-sm`}
+          >
             {t("analytics.weekly.empty")}
           </div>
         ) : (
-          <div className="h-[200px] w-full">
+          <div className={`${h} w-full`}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={data}>
                 <defs>
@@ -135,7 +142,7 @@ const WorkoutFrequencyChart: React.FC<Props> = ({ data, loading }) => {
           </div>
         )}
       </Reveal>
-    </motion.div>
+    </ChartFrame>
   );
 };
 

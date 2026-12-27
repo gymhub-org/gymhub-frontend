@@ -37,7 +37,7 @@ const DataResetPanel: React.FC = () => {
           <p className="text-xs font-bold text-slate-400 tracking-wide mb-1">
             {t("settings.reset.reformatTitle")}
           </p>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-subtle leading-relaxed">
             {t("settings.reset.reformatBody")}
           </p>
         </div>
