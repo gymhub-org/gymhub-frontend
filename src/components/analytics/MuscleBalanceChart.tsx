@@ -130,7 +130,7 @@ const MuscleBalanceChart: React.FC<Props> = ({
                   formatter={(value) => (
                     <span
                       style={{
-                        color: "#64748b",
+                        color: "#94a3b8",
                         fontWeight: "bold",
                         fontSize: 10,
                       }}

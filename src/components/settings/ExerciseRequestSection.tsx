@@ -198,7 +198,7 @@ const ExerciseRequestSection: React.FC = () => {
                       </span>
                     )}
                   </RequestSummary>
-                  <span className="flex items-center gap-1 text-xs font-bold text-accent tracking-wide shrink-0">
+                  <span className="flex items-center gap-1 text-xs font-bold text-blue-400 tracking-wide shrink-0">
                     <CheckCircle2 size={10} />
                     {t("settings.requests.approvedOne")}
                   </span>

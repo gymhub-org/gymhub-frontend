@@ -131,7 +131,7 @@ const CardioCard: React.FC<{ workout: Workout }> = ({ workout }) => {
     <div className="mt-4 rounded-lg bg-accent/5 border border-accent/15 p-4 space-y-3">
       <div className="flex items-center gap-2">
         <Zap size={13} className="text-accent fill-accent shrink-0" />
-        <span className="text-xs font-bold text-accent tracking-wide">
+        <span className="text-xs font-bold text-blue-400 tracking-wide">
           {f.activity_name}
         </span>
       </div>

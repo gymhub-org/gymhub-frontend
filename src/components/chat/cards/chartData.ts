@@ -6,7 +6,12 @@
 export const MAX_CHART_POINTS = 400;
 
 export type ChartId =
-  "volume_trend" | "muscle_balance" | "workout_frequency" | "session_duration";
+  | "volume_trend"
+  | "muscle_balance"
+  | "workout_frequency"
+  | "session_duration"
+  | "weight_progress"
+  | "sleep";
 
 export interface ChartColumn {
   key: string;
@@ -17,7 +22,10 @@ export interface ChartColumn {
     | "chat.card.chart.col.volume"
     | "chat.card.chart.col.muscle"
     | "chat.card.chart.col.count"
-    | "chat.card.chart.col.duration";
+    | "chat.card.chart.col.duration"
+    | "chat.card.chart.col.value"
+    | "chat.card.chart.col.unit"
+    | "chat.card.chart.col.efficiency";
 }
 
 type Point = Record<string, unknown>;
@@ -60,6 +68,26 @@ export const CHART_SPECS: Record<
     columns: [
       { key: "date", labelKey: "chat.card.chart.col.date" },
       { key: "duration_min", labelKey: "chat.card.chart.col.duration" },
+    ],
+  },
+  weight_progress: {
+    point: (p) =>
+      isStr(p.date) && isNum(p.value) && isStr(p.metric) && isStr(p.unit),
+    columns: [
+      { key: "date", labelKey: "chat.card.chart.col.date" },
+      { key: "value", labelKey: "chat.card.chart.col.value" },
+      { key: "unit", labelKey: "chat.card.chart.col.unit" },
+    ],
+  },
+  sleep: {
+    point: (p) =>
+      isStr(p.date) &&
+      isNum(p.duration_min) &&
+      (p.efficiency == null || isNum(p.efficiency)),
+    columns: [
+      { key: "date", labelKey: "chat.card.chart.col.date" },
+      { key: "duration_min", labelKey: "chat.card.chart.col.duration" },
+      { key: "efficiency", labelKey: "chat.card.chart.col.efficiency" },
     ],
   },
 };
