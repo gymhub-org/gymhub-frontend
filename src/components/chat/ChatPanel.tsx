@@ -29,6 +29,7 @@ import { useT } from "../../i18n/I18nContext";
 import { useToast } from "../../context/ToastContext";
 import ConfirmButton from "../ui/ConfirmButton";
 import ChatMemoryPanel from "./ChatMemoryPanel";
+import MemoryProposal, { type ProposedMemory } from "./MemoryProposal";
 import CardRenderer from "./cards/CardRenderer";
 import type { ChatCard } from "./cards/cardSchema";
 import { statusLabelKey } from "./cards/statusLabel";
@@ -132,6 +133,8 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
   const { usage, setUsage, timeLeft, refreshUsage } = useChatUsage();
   const [memories, setMemories] = useState<ChatMemoryItem[]>([]);
   const [memoryOpen, setMemoryOpen] = useState(false);
+  /** Not kept across reloads: an undecided proposal is simply not stored. */
+  const [proposals, setProposals] = useState<ProposedMemory[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -161,7 +164,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
   // Auto-scroll to bottom whenever messages or streaming content changes
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, streamingContent, thinking]);
+  }, [messages, streamingContent, thinking, proposals]);
 
   // Focus textarea when panel opens
   useEffect(() => {
@@ -201,6 +204,13 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
           setThinking(true);
         } else if (event.type === "status") {
           setStatus(event.code ?? null);
+        } else if (event.type === "memory_pending") {
+          const memory = event.memory;
+          if (memory?.key && memory.value)
+            setProposals((prev) => [
+              ...prev.filter((p) => p.key !== memory.key),
+              memory,
+            ]);
         } else if (event.type === "card") {
           if (event.card) {
             turnCards.push(event.card);
@@ -287,6 +297,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
       return false;
     }
     setMessages([]);
+    setProposals([]);
     setErrorMessage(null);
     setStreamingContent("");
     hasLoadedHistoryRef.current = false;
@@ -570,6 +581,16 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                   )}
                 </>
               )}
+              {proposals.map((memory) => (
+                <MemoryProposal
+                  key={memory.key}
+                  memory={memory}
+                  onDone={(saved) => {
+                    setProposals((prev) => prev.filter((p) => p !== memory));
+                    if (saved) getMemories().then(setMemories);
+                  }}
+                />
+              ))}
               <div ref={messagesEndRef} />
             </div>
 
