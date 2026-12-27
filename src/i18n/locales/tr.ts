@@ -1110,15 +1110,14 @@ const messages: Partial<Record<MessageKey, string>> = {
 const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Gizlilik Politikası",
-    updated: "Son güncelleme: 26 Aralık 2026",
-    translationNote:
-      "Bu metin makine çevirisidir; çeviri ile İngilizce metin arasında fark olması durumunda İngilizce sürüm geçerlidir.",
+    updated: "Son güncelleme: 27 Aralık 2026",
+    translationNote: "Bu metin İngilizce metnin makine çevirisidir.",
     sections: [
       {
         heading: "1. Giriş",
         blocks: [
           {
-            p: 'GymHub ("biz", "bizim"), antrenmanlarını takip etmene, rutinler planlamana ve antrenman analizlerini görselleştirmene yardımcı olan kişisel bir fitness platformudur. Bu Gizlilik Politikası hangi verileri topladığımızı, bunları nasıl kullandığımızı ve sahip olduğun seçenekleri açıklar.',
+            p: `GymHub, antrenmanları kaydedip planlamak, antrenman analizlerini görmek ve bir yapay zekâ asistanıyla sohbet etmek için kişisel bir fitness platformudur. Burada açıklanan verilerin nasıl kullanılacağına GymHub karar verir. İletişim: ${EMAIL}`,
           },
         ],
       },
@@ -1127,84 +1126,120 @@ const legal: Record<LegalKind, LegalDocument> = {
         blocks: [
           {
             ul: [
-              "**Google hesap bilgileri** — Google ile Giriş üzerinden alınan adın ve e-posta adresin.",
-              "**Google Takvim verileri** — kurulum sırasında seçtiğin takvimdeki etkinlikler; yalnızca antrenman geçmişini GymHub içinde içe aktarmak ve göstermek için kullanılır.",
-              "**Google Health verileri** (isteğe bağlı) — Google Health hesabını bağlarsan antrenmanlar, adımlar, kalp atış hızı ve uyku metrikleri (giyilebilir cihazından gelen veriler dahil).",
-              "**Antrenman kayıtları** — doğrudan uygulamada kaydettiğin egzersizler, setler, tekrarlar ve ağırlıklar.",
+              "**Google hesabı**: giriş yaptığında alınan adın, e-posta adresin, profil fotoğrafın ve Google hesap kimliğin.",
+              "**Girdiğin bilgiler**: boyun, dilin, kilo ve vücut yağı kayıtların, antrenmanların (egzersizler, setler, tekrarlar, ağırlıklar ve saatler), planlanan seanslar, geri bildirimler ve egzersiz talepleri.",
+              "**Google Takvim**: giriş yaparken takvimlerine erişim istenir. GymHub takvimlerini listeler, yeni bir takvim oluşturabilir, seçtiğin takvimin (seçmezsen ana takvimin) etkinliklerinden antrenmanları içe aktarır ve orada antrenman etkinlikleri oluşturur, düzenler ve siler. Bu etkinlikler kalori, ortalama nabız, süre ve aktif bölge dakikaları gibi seansa ait sağlık verilerini içerebilir.",
+              "**Google Health** (isteğe bağlı): egzersiz seansları, günlük aktivite (adım, kat, mesafe, kalori ve aktif dakikalar), nabız ve uyku. GPS rotaları, bir aktiviteyi açtığında haritayı çizmek için Google Health'ten istenir ve GymHub tarafından saklanmaz.",
+              '**Yapay zekâ asistanı**: mesajların ve yanıtları, senin hakkında kaydettiği bilgiler ("anılar") ve kullanım sınırını uygulamak için mesaj gönderme zamanların.',
+              "**Teknik veriler**: bir oturum çerezi, tarayıcında tutulan tercihler ve e-posta adresini içerebilen sunucu kayıtları.",
             ],
           },
         ],
       },
       {
-        heading: "3. Verilerini Nasıl Kullanıyoruz",
+        heading: "3. Verileri Neden ve Hangi Hukuki Dayanakla Kullanıyoruz",
         blocks: [
           {
             ul: [
-              "Temel uygulama özelliklerini sağlamak için: antrenman takibi, analizler ve takvim senkronizasyonu.",
-              "Google OAuth 2.0 kullanarak kimliğini güvenli biçimde doğrulamak için.",
-              "Verilerini reklam amacıyla üçüncü taraflara satmayız, kiralamayız veya paylaşmayız.",
-              "Google Takvim veya Google Health verilerini, GymHub içinde sana göstermenin ötesinde hiçbir amaçla kullanmayız.",
+              "Hesabını, antrenmanlarını ve analizlerini işletmek için: istediğin hizmeti sunmak için gereklidir.",
+              "Google Takvim ve Google Health'i bağlamak ve asistanda yanıt vermek için: Google'a yetki vererek veya asistana yazarak verdiğin açık rızan.",
+              "Hizmeti güvende tutmak, kötüye kullanımı sınırlamak ve hataları gidermek için: meşru menfaatimiz.",
+              "Verilerini satmayız ve reklam için kullanmayız.",
             ],
           },
         ],
       },
       {
-        heading: "4. Veri Saklama ve Güvenlik",
+        heading: "4. Yapay Zekâ Asistanı",
         blocks: [
           {
-            p: "Verilerin, proje tarafından yönetilen bir Oracle Cloud sanal sunucusundaki PostgreSQL veritabanında saklanır. OAuth belirteçleri şifreli olarak saklanır ve yalnızca senin adına Google'dan (Takvim ve Google Health) veri almak için kullanılır. Bilgilerini korumak için sektör standardı güvenlik uygulamalarını kullanırız.",
+            p: "Asistan Google Gemini ile çalışır. Bir mesaj gönderdiğinde GymHub; mesajını, son konuşmayı, adını, kayıtlı anıları ve son yedi günün antrenman özetini Google'a gönderir. Yanıt vermek için asistan ayrıca antrenman geçmişini ve rekorlarını, boyunu, kilonu, vücut yağını, uykunu ve Google Health verilerini sorgulayıp gönderebilir.",
+          },
+          {
+            p: "Hedeflerin veya kısıtların gibi anıları kendiliğinden kaydedebilir ve istediğinde antrenman veya kilo gibi verileri kaydedebilir. Sohbet geçmişini temizleyebilir ve anıları sohbetten silebilirsin.",
+          },
+          {
+            p: "Yanıtları otomatik üretilir, yanlış olabilir ve tıbbi tavsiye değildir.",
           },
         ],
       },
       {
-        heading: "5. Google API Hizmetleri Kullanıcı Verileri Politikası",
+        heading: "5. Verilerini Kimler Alır",
         blocks: [
           {
-            p: "GymHub'ın Google API'lerinden alınan bilgileri kullanımı, Sınırlı Kullanım gereklilikleri dahil olmak üzere [Google API Hizmetleri Kullanıcı Verileri Politikası](https://developers.google.com/terms/api-services-user-data-policy)'na uygundur. Yalnızca talep ettiğin antrenman takibi özelliklerini sağlamak için kesinlikle gerekli olan Google Takvim verilerine erişiriz.",
+            p: "Aşağıdaki sağlayıcıları kullanıyoruz; bunlar verileri ülkenin dışında, Avrupa Ekonomik Alanı dışında da işleyebilir:",
+          },
+          {
+            ul: [
+              "**Google**: giriş, Google Takvim, Google Health ve asistanın Gemini modeli.",
+              "**Oracle Cloud**: sunucuyu ve veritabanını barındırır.",
+              "**Cloudflare**: tarayıcın ile sunucu arasındaki trafik buradan geçer.",
+              "**Backblaze B2**: veritabanının sunucu dışındaki yedeklerini saklar.",
+              "**Tarayıcının doğrudan yüklediği içerik** (sağlayıcı IP adresini görür): Google (giriş ve sayfa kaynakları, profil fotoğrafın), YouTube (egzersiz videoları), OpenStreetMap (rotanın bulunduğu bölgenin harita parçaları) ve bazı egzersiz görsellerini barındıran siteler.",
+            ],
+          },
+          {
+            p: "GymHub yöneticileri gönderdiğin geri bildirimleri ve egzersiz taleplerini, gönderen bilgisiyle birlikte okuyabilir.",
           },
         ],
       },
       {
-        heading: "6. Hakların",
+        heading: "6. Saklama ve Güvenlik",
+        blocks: [
+          {
+            p: "Verilerin Oracle Cloud üzerindeki bir sanal sunucuda bulunan PostgreSQL veritabanında saklanır. Google Health ve Google Takvim erişim belirteçleri şifreli saklanır.",
+          },
+        ],
+      },
+      {
+        heading: "7. Google API Hizmetleri Kullanıcı Verileri Politikası",
+        blocks: [
+          {
+            p: "GymHub'ın Google API'lerinden aldığı bilgileri kullanımı, Sınırlı Kullanım şartları dâhil [Google API Hizmetleri Kullanıcı Verileri Politikası](https://developers.google.com/terms/api-services-user-data-policy)'na uygundur.",
+          },
+        ],
+      },
+      {
+        heading: "8. Seçeneklerin ve Hakların",
         blocks: [
           {
             ul: [
-              "Google Takvim veya Google Health bağlantını istediğin zaman Ayarlar sayfasından kesebilirsin.",
-              "Aşağıdaki e-posta adresinden bize ulaşarak tüm verilerinin silinmesini talep edebilirsin.",
-              "GymHub'ın Google hesabına erişimini istediğin zaman [Google Hesabı İzinleri](https://myaccount.google.com/permissions) üzerinden iptal edebilirsin.",
+              "Uygulamada antrenmanları ve kilo kayıtlarını silebilir, sohbet geçmişini temizleyebilir, anıları silebilir ve Ayarlar'dan Google Health bağlantısını kesebilirsin. Bağlantıyı kesmek, daha önce eşitlenen verileri silmez.",
+              "Uygulama henüz Google Takvim bağlantısını kesemiyor: GymHub'ın erişimini [Google Hesabı İzinleri](https://myaccount.google.com/permissions) sayfasından kaldır.",
+              "Uygulama henüz hesabını silemiyor veya verilerini dışa aktaramıyor: bunu iletişim adresinden iste.",
+              "Verilerine erişmeyi, düzeltilmesini, silinmesini, kullanımının kısıtlanmasını veya bir kopyasını isteyebilir, işlenmesine itiraz edebilir ve rızanı geri çekebilirsin. Veri koruma kurumuna şikâyette de bulunabilirsin.",
             ],
           },
         ],
       },
       {
-        heading: "7. Veri Saklama Süresi",
+        heading: "9. Veri Saklama Süresi",
         blocks: [
           {
-            p: "Verilerini hesabın etkin olduğu sürece saklarız. Hesabını silersen, ilgili tüm veriler 30 gün içinde sunucularımızdan kaldırılır.",
+            p: "Verilerini sen silene veya silmemizi isteyene kadar saklarız; otomatik bir sona erme yoktur. Yedekler, silinen verilerin bir kopyasını yenilenene kadar tutar. Oturum çerezinin süresi 30 gün sonra dolar. Google Takvim'ine yazılan etkinlikler Google hesabında kalır.",
           },
         ],
       },
       {
-        heading: "8. İletişim",
+        heading: "10. İletişim",
         blocks: [
           {
-            p: `Gizlilikle ilgili sorular veya veri silme talepleri için bize şu adresten ulaşabilirsin: ${EMAIL}`,
+            p: `Gizlilikle ilgili her soru veya talep için bize ulaş: ${EMAIL}`,
           },
         ],
       },
     ],
   },
   terms: {
-    title: "Hizmet Şartları",
-    updated: "Son güncelleme: 22 Mayıs 2026",
-    translationNote:
-      "Bu metin makine çevirisidir; çeviri ile İngilizce metin arasında fark olması durumunda İngilizce sürüm geçerlidir.",
+    title: "Kullanım Şartları",
+    updated: "Son güncelleme: 27 Aralık 2026",
+    translationNote: "Bu metin İngilizce metnin makine çevirisidir.",
     sections: [
       {
         heading: "1. Şartların Kabulü",
         blocks: [
           {
-            p: "GymHub'a (\"Hizmet\") erişerek veya kullanarak bu Hizmet Şartları'na bağlı olmayı kabul edersin. Kabul etmiyorsan Hizmet'i kullanma.",
+            p: "GymHub'a (\"Hizmet\") erişerek veya onu kullanarak bu Kullanım Şartları'nı kabul edersin. Kabul etmiyorsan Hizmeti kullanma.",
           },
         ],
       },
@@ -1212,7 +1247,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "2. Hizmetin Tanımı",
         blocks: [
           {
-            p: "GymHub; antrenmanlarını kaydetmene, analizleri görüntülemene ve isteğe bağlı olarak verileri Google Takvim ve Google Health ile senkronize etmene olanak tanıyan kişisel bir fitness takip platformudur. Hizmet, kişisel ve ticari olmayan kullanım için ücretsiz sunulur.",
+            p: "GymHub; antrenmanları kaydedip planlamanı, analizleri görmeni, bir yapay zekâ asistanı kullanmanı ve aynı zamanda yazdığı Google Takvim ile Google Health ile eşitlemeni sağlayan kişisel bir fitness takip platformudur. Hizmet kişisel ve ticari olmayan kullanım için ücretsizdir.",
           },
         ],
       },
@@ -1222,7 +1257,7 @@ const legal: Record<LegalKind, LegalDocument> = {
           {
             ul: [
               "Geçerli bir Google hesabıyla giriş yapmalısın. Hesabının güvenliğinden sen sorumlusun.",
-              "Hizmet'i yasa dışı bir amaçla veya başkalarına zarar verebilecek biçimde kullanmamayı kabul edersin.",
+              "Hizmeti hukuka aykırı amaçlarla veya başkalarına zarar verebilecek şekilde kullanmamayı kabul edersin.",
             ],
           },
         ],
@@ -1231,47 +1266,55 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "4. Üçüncü Taraf Entegrasyonları",
         blocks: [
           {
-            p: "Hizmet, Google Takvim ve Google Health ile entegre çalışır. Bu entegrasyonları kullanımın ayrıca Google'ın kendi Hizmet Şartları ve Gizlilik Politikaları'na tabidir. GymHub, Google LLC ile bağlantılı değildir.",
+            p: "Hizmet; Google Takvim, Google Health ve Google Gemini ile bütünleşir. Bu entegrasyonların kullanımı ayrıca Google'ın Kullanım Şartları ve Gizlilik Politikalarına tabidir. GymHub, Google LLC ile bağlantılı değildir.",
           },
         ],
       },
       {
-        heading: "5. Veri ve Gizlilik",
+        heading: "5. Yapay Zekâ Asistanı",
         blocks: [
           {
-            p: "Hizmet'i kullanımın ayrıca bu Şartlar'a atıfla dahil edilen [Gizlilik Politikamız](/privacy) kapsamındadır.",
+            p: "Asistanın yanıtları Google Gemini tarafından otomatik üretilir. Yanlış veya eksik olabilir ve bir uzmanın tıbbi, beslenme ya da antrenman tavsiyesi yerine geçmez. Uygulamadan önce kontrol et; ağrı, sakatlık veya sağlık sorunlarında bir uzmana danış. Mesaj sayısı sınırlandırılabilir.",
           },
         ],
       },
       {
-        heading: "6. Garanti Reddi",
+        heading: "6. Veri ve Gizlilik",
         blocks: [
           {
-            p: 'Hizmet, açık veya zımni hiçbir garanti verilmeksizin "olduğu gibi" sunulur. Hizmet\'in kesintisiz, hatasız veya güvenli olacağını garanti etmeyiz. Uygulamanın sunduğu fitness verileri yalnızca bilgilendirme amaçlıdır ve tıbbi tavsiye değildir.',
+            p: "Hizmeti kullanımın ayrıca, bu Şartlara atıf yoluyla dâhil edilen [Gizlilik Politikası](/privacy)'na tabidir.",
           },
         ],
       },
       {
-        heading: "7. Sorumluluğun Sınırlandırılması",
+        heading: "7. Garanti Reddi",
         blocks: [
           {
-            p: "Yasaların izin verdiği azami ölçüde, GymHub ve geliştiricisi, Hizmet'i kullanımından doğan dolaylı, arızi veya sonuçsal zararlardan sorumlu olmayacaktır.",
+            p: 'Hizmet, açık veya zımni hiçbir garanti olmaksızın "olduğu gibi" sunulur. Kesintisiz, hatasız veya güvenli olacağını garanti etmeyiz. Uygulamadaki fitness verileri yalnızca bilgilendirme amaçlıdır ve tıbbi tavsiye değildir.',
           },
         ],
       },
       {
-        heading: "8. Şartlarda Değişiklikler",
+        heading: "8. Sorumluluğun Sınırlandırılması",
         blocks: [
           {
-            p: "Bu Şartlar'ı zaman zaman güncelleyebiliriz. Değişiklikler yayımlandıktan sonra Hizmet'i kullanmaya devam etmek, güncellenmiş Şartlar'ı kabul ettiğin anlamına gelir.",
+            p: "Yasaların izin verdiği en geniş ölçüde GymHub ve geliştiricisi, Hizmeti kullanmandan doğan dolaylı, arızi veya sonuç olarak ortaya çıkan zararlardan sorumlu değildir.",
           },
         ],
       },
       {
-        heading: "9. İletişim",
+        heading: "9. Şartlarda Değişiklikler",
         blocks: [
           {
-            p: `Bu Şartlar hakkında sorular için bize şu adresten ulaşabilirsin: ${EMAIL}`,
+            p: "Bu Şartları zaman zaman güncelleyebiliriz. Değişiklikler yayımlandıktan sonra Hizmeti kullanmaya devam etmen, onları kabul ettiğin anlamına gelir.",
+          },
+        ],
+      },
+      {
+        heading: "10. İletişim",
+        blocks: [
+          {
+            p: `Bu Şartlarla ilgili soruların mı var? Bize ulaş: ${EMAIL}`,
           },
         ],
       },
