@@ -13,6 +13,7 @@ import {
 import type { DailyHealth } from "../../services/health";
 import { CHART_TOOLTIP, fmtDate, xTickInterval } from "./chartUtils";
 import ChartCard from "./components/ChartCard";
+import { toPercentages } from "../../utils/percentages";
 import { useT } from "../../i18n/I18nContext";
 
 interface Props {
@@ -29,26 +30,19 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
 
   const activityData = useMemo(() => {
     return sorted.map((d) => {
-      const total =
-        d.minutes_sedentary +
-        d.minutes_lightly_active +
-        d.minutes_fairly_active +
-        d.minutes_very_active;
-      if (!total)
-        return {
-          date: fmtDate(d.date, shortDate),
-          sedentario: 0,
-          ligero: 0,
-          moderado: 0,
-          intenso: 0,
-        };
-      const pct = (v: number): number => Math.round((v / total) * 100);
+      // A day without data gets four zeros, so it shows no bar.
+      const [sedentario, ligero, moderado, intenso] = toPercentages([
+        d.minutes_sedentary,
+        d.minutes_lightly_active,
+        d.minutes_fairly_active,
+        d.minutes_very_active,
+      ]);
       return {
         date: fmtDate(d.date, shortDate),
-        sedentario: pct(d.minutes_sedentary),
-        ligero: pct(d.minutes_lightly_active),
-        moderado: pct(d.minutes_fairly_active),
-        intenso: pct(d.minutes_very_active),
+        sedentario,
+        ligero,
+        moderado,
+        intenso,
       };
     });
   }, [sorted, locale]);
