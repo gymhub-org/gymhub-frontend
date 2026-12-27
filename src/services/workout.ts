@@ -24,6 +24,13 @@ interface SyncResponseBase {
   message?: string;
 }
 
+/** A Calendar line that looks like a set and was not imported. */
+export interface UnreadLine {
+  title?: string | null;
+  date: string;
+  line: string;
+}
+
 /** Result of `/workouts/sync-all`: the counts build the text in the UI language. */
 export interface CalendarImportResponse {
   message?: string;
@@ -32,6 +39,7 @@ export interface CalendarImportResponse {
   processed?: number;
   deleted?: number;
   kept_unchanged?: number;
+  unread_lines?: UnreadLine[];
 }
 
 export interface HealthBulkSyncResponse extends SyncResponseBase {

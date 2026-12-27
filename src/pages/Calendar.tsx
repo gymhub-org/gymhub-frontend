@@ -10,6 +10,7 @@ import CreateEventModal, {
 } from "../features/calendar/components/CreateEventModal";
 import DayDetailModal from "../features/calendar/components/DayDetailModal";
 import ImportActivitiesDialog from "../features/calendar/components/ImportActivitiesDialog";
+import UnreadLines from "../features/calendar/components/UnreadLines";
 import CardioUploadModal from "../features/calendar/components/CardioUploadModal";
 import { useCalendarSync } from "../features/calendar/api/useCalendarSync";
 import { useCalendarWorkouts } from "../features/calendar/api/useCalendarWorkouts";
@@ -30,10 +31,8 @@ const Calendar: React.FC = () => {
   const { workouts, loading, error, fetchWorkouts } =
     useCalendarWorkouts(currentDate);
   const [isImporting, setIsImporting] = useState(false);
-  const { isSyncing, syncPhase, handleSync } = useCalendarSync(
-    fetchWorkouts,
-    () => setIsImporting(true),
-  );
+  const { isSyncing, syncPhase, handleSync, unreadLines, dismissUnreadLines } =
+    useCalendarSync(fetchWorkouts, () => setIsImporting(true));
   const {
     selectedDayDate,
     setSelectedDayDate,
@@ -166,7 +165,8 @@ const Calendar: React.FC = () => {
         onSubmit={handleCreateEvent}
       />
 
-      {isImporting && (
+      {/* After the unread lines: two dialogs never open on top of each other. */}
+      {isImporting && unreadLines.length === 0 && (
         <ImportActivitiesDialog
           onClose={() => setIsImporting(false)}
           onImported={() => {
@@ -175,6 +175,7 @@ const Calendar: React.FC = () => {
           }}
         />
       )}
+      <UnreadLines lines={unreadLines} onClose={dismissUnreadLines} />
 
       <CardioUploadModal
         isOpen={isUploadingCardio}

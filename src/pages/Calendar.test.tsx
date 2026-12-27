@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -169,6 +170,21 @@ describe("Calendar sync orchestration", () => {
     expect(addToast).toHaveBeenCalledTimes(1);
     // New activities are offered to choose from, never created by the sync.
     expect(workoutService.syncHealthCreate).not.toHaveBeenCalled();
+  });
+
+  it("says what the calendar import brought in and what it left as it was", async () => {
+    vi.mocked(workoutService.syncAllFromCalendar).mockResolvedValue({
+      sync_type: "full",
+      processed: 7,
+      kept_unchanged: 2,
+    });
+    render(<Calendar />);
+    fireEvent.click(screen.getByTestId("sync"));
+    await waitFor(() => expect(addToast).toHaveBeenCalledTimes(1));
+    const [message, kind] = vi.mocked(addToast).mock.calls[0];
+    expect(message).toContain("7");
+    expect(message).toContain("2");
+    expect(kind).toBe("success");
   });
 
   it("builds the success toast from the counts, not the backend text, and logs nothing", async () => {
@@ -374,5 +390,26 @@ describe("Calendar sync orchestration", () => {
     );
     expect(addToast).not.toHaveBeenCalledWith(expect.any(String), "success");
     expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3);
+  });
+
+  it("asks about new activities only after the unread lines are closed", async () => {
+    vi.mocked(workoutService.syncAllFromCalendar).mockResolvedValue({
+      message: "ok",
+      unread_lines: [{ date: "2026-07-16", line: "Press ??" }],
+    });
+    vi.mocked(workoutService.getHealthPending).mockResolvedValue([
+      {
+        log_id: "a",
+        activity_name: "Run",
+        start_time: "2026-07-16T09:00:00",
+        duration_min: 30,
+      },
+    ]);
+    render(<Calendar />, { wrapper: MemoryRouter });
+    fireEvent.click(screen.getByTestId("sync"));
+    await screen.findByText("Press ??");
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    await screen.findByText("Importar de Google Health");
   });
 });

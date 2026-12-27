@@ -468,6 +468,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.pending.skipped":
     "{n} were no longer pending and were not imported",
   "calendar.pending.error": "The activities could not be imported",
+  "calendar.unread.title": "{n} lines not read",
+  "calendar.unread.body":
+    "They were not imported. Fix the event in Google Calendar and sync again.",
   "calendar.syncDone": "Sync completed",
   "calendar.cardio.uploaded": "Uploaded",
   "calendar.cardio.failed": "Failed",
