@@ -66,8 +66,8 @@ const DayDetailModal: React.FC<Props> = ({
                 )}
                 {selectedDay.workouts.some((w) => w.health_data) && (
                   <span className="flex items-center gap-1">
-                    <Activity size={9} className="text-blue-400/70" />
-                    <span className="text-xs font-bold text-blue-400/70 tracking-wide">
+                    <Activity size={9} className="text-blue-400" />
+                    <span className="text-xs font-bold text-blue-400 tracking-wide">
                       {t("calendar.day.sourceHealth")}
                     </span>
                   </span>

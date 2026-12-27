@@ -42,6 +42,10 @@ const BANNED = [
   /text-(slate|gray|zinc|neutral)-(500|600|700|800)/,
   // The same greys as chart label colours.
   /fill: "#(475569|64748b|334155)"/,
+  // Placeholders are text too.
+  /placeholder(-|:text-)(slate|gray)-(500|600|700)/,
+  // Measured under 4.5:1 at 12px on a tinted card.
+  /text-blue-400\/70|font-bold[^"]*\btext-accent\b|\btext-accent\b[^"]*font-bold/,
   // White text needs the `-strong` background.
   /^(?=.*\btext-white\b).*(?<![-:\w])bg-(primary|danger|accent|secondary)(?![-/\w])/,
 ];
@@ -60,6 +64,13 @@ describe("text contrast", () => {
       );
     },
   );
+
+  // Recharts paints a legend label in its series colour, which may be a dark fill.
+  it("writes chart legends in a readable colour", () => {
+    expect(css).toMatch(
+      /\.recharts-legend-item-text \{\s*color: var\(--color-subtle\) !important;/,
+    );
+  });
 
   it("no file uses the colours that do not pass", () => {
     const found = Object.entries(SOURCES)
