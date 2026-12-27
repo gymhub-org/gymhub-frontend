@@ -604,6 +604,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "unit.minutes": "min",
 
   // Exercise modal
+  "exercise.modal.playVideo": "Play video {n}",
+  "exercise.modal.playNotice":
+    "When you play it, YouTube receives your IP address.",
   "exercise.modal.videoTitle": "{name} video {n}",
   "exercise.modal.watchOnYoutube": "Watch video {n} on YouTube",
   "exercise.modal.mediaError": "Could not load the media",

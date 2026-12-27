@@ -620,6 +620,9 @@ const messages = {
   "unit.minutes": "min",
 
   // Exercise modal
+  "exercise.modal.playVideo": "Reproducir video {n}",
+  "exercise.modal.playNotice":
+    "Al reproducirlo, YouTube recibe tu dirección IP.",
   "exercise.modal.videoTitle": "{name} vídeo {n}",
   "exercise.modal.watchOnYoutube": "Ver video {n} en YouTube",
   "exercise.modal.mediaError": "Error al cargar los recursos multimedia",

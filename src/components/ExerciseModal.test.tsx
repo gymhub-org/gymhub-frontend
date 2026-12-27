@@ -75,17 +75,23 @@ describe("ExerciseModal external media", () => {
     await openWithMedia({
       video_url_1: `https://www.youtube.com/watch?v=${ID}&t=1`,
     });
+    await act(async () => {
+      screen.getByRole("button", { name: /Reproducir video 1/ }).click();
+    });
     const frame = await screen.findByTitle("Press banca vídeo 1");
     expect(frame.getAttribute("src")).toBe(
-      `https://www.youtube.com/embed/${ID}`,
+      `https://www.youtube-nocookie.com/embed/${ID}?autoplay=1`,
     );
   });
 
   it("embeds a youtu.be short link", async () => {
     await openWithMedia({ video_url_1: `https://youtu.be/${ID}` });
+    await act(async () => {
+      screen.getByRole("button", { name: /Reproducir video 1/ }).click();
+    });
     const frame = await screen.findByTitle("Press banca vídeo 1");
     expect(frame.getAttribute("src")).toBe(
-      `https://www.youtube.com/embed/${ID}`,
+      `https://www.youtube-nocookie.com/embed/${ID}?autoplay=1`,
     );
   });
 
@@ -154,5 +160,25 @@ describe("ExerciseModal without media", () => {
       screen.getByText("No hay media disponible para este ejercicio"),
     ).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/API_KEY/);
+  });
+});
+
+describe("ExerciseModal video preview", () => {
+  const media = { video_url_1: `https://www.youtube.com/watch?v=${ID}` };
+
+  it("requests nothing from YouTube before the click", async () => {
+    await openWithMedia(media);
+    expect(document.querySelector("iframe")).toBeNull();
+    expect(document.body.innerHTML).not.toMatch(/youtube\.com\/|ytimg/);
+  });
+
+  it("loads the cookie-less player after the click", async () => {
+    await openWithMedia(media);
+    await act(async () => {
+      screen.getByRole("button", { name: /Reproducir video 1/ }).click();
+    });
+    expect(document.querySelector("iframe")?.getAttribute("src")).toBe(
+      `https://www.youtube-nocookie.com/embed/${ID}?autoplay=1`,
+    );
   });
 });

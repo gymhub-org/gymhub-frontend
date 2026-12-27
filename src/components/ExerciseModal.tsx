@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { AlertCircle, Dumbbell, Play, Trophy, Video, X } from "lucide-react";
 import { useExerciseModal } from "../context/ExerciseModalContext";
 import Modal from "./ui/Modal";
+import VideoPreview from "./VideoPreview";
 import ExerciseDetail from "./exercises/ExerciseDetail";
 import { SkeletonBlock } from "./ui/Skeleton";
 import { safeHttpsUrl, safeImageUrl, youtubeEmbedId } from "../utils/url";
@@ -136,21 +137,15 @@ const ExerciseModal: React.FC = () => {
                       const videoId = youtubeEmbedId(url);
                       const linkUrl = safeHttpsUrl(url);
                       return videoId ? (
-                        <div
-                          key={vi}
-                          className="sm:flex-1 rounded-lg overflow-hidden border border-white/8"
-                        >
-                          <iframe
-                            src={`https://www.youtube.com/embed/${videoId}`}
-                            title={t("exercise.modal.videoTitle", {
-                              name: modalInfo.name,
-                              n: vi + 1,
-                            })}
-                            className="w-full h-44 sm:h-full"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                          />
-                        </div>
+                        <VideoPreview
+                          key={`${modalInfo.id}-${videoId}`}
+                          videoId={videoId}
+                          number={vi + 1}
+                          title={t("exercise.modal.videoTitle", {
+                            name: modalInfo.name,
+                            n: vi + 1,
+                          })}
+                        />
                       ) : linkUrl ? (
                         <a
                           key={vi}
