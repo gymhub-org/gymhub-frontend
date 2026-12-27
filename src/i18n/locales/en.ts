@@ -874,6 +874,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.starting": "Starting the assistant…",
   "chat.startingBody":
     "The assistant server is not responding yet. GymChat keeps trying to connect.",
+  "chat.greeting": "Hi, {name}",
   "chat.emptyHint": "Ask me about your workouts, records or health.",
   "chat.limitReached": "Limit reached",
   "chat.limitUsed": "You have used {used}/{limit} queries.",

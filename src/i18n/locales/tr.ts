@@ -883,6 +883,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "chat.starting": "Asistan başlatılıyor…",
   "chat.startingBody":
     "Asistan sunucusu henüz yanıt vermiyor. GymChat bağlanmayı denemeyi sürdürüyor.",
+  "chat.greeting": "Merhaba, {name}",
   "chat.emptyHint":
     "Bana antrenmanların, rekorların veya sağlığın hakkında sor.",
   "chat.limitReached": "Sınıra ulaşıldı",

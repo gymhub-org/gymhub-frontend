@@ -893,6 +893,7 @@ const messages = {
   "chat.starting": "Iniciando asistente…",
   "chat.startingBody":
     "El servidor del asistente todavía no responde. GymChat sigue intentando conectarse.",
+  "chat.greeting": "Hola, {name}",
   "chat.emptyHint": "Pregúntame sobre tus entrenamientos, récords o salud.",
   "chat.limitReached": "Límite alcanzado",
   "chat.limitUsed": "Has usado {used}/{limit} consultas.",
