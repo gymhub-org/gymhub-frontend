@@ -64,8 +64,8 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
                   {t(day.labelKey)}
                 </p>
               </div>
-              <div className="grid grid-cols-3 gap-2">
-                <div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <div className="col-span-2 sm:col-span-1">
                   <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
                     {t("calendar.create.date")}
                   </p>
@@ -98,7 +98,7 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
                     onChange={(e) =>
                       onAssignmentChange(i, { ...asgn, end: e.target.value })
                     }
-                    className="w-full bg-black/40 border border-white/10 rounded-md px-2 py-2 text-xs text-white outline-none focus:border-primary/50"
+                    className="font-normal w-full bg-black/40 border border-white/10 rounded-md px-2 py-2 text-xs text-white outline-none focus:border-primary/50"
                   />
                 </label>
               </div>
