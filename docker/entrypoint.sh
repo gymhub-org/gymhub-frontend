@@ -25,4 +25,7 @@ cat > "$HEALTH_FILE" <<JSON
 {"status":"ok","service":"gymhub-frontend","version":"$(json_escape "${APP_VERSION:-dev}")","commit":"$(json_escape "$(printf '%s' "$COMMIT_FULL" | cut -c1-7)")"}
 JSON
 
+# CSP and HSTS: the allowed hosts are only known now (see policy-headers.sh).
+sh /policy-headers.sh > /etc/nginx/runtime/policy-headers.conf
+
 exec nginx -g 'daemon off;'
