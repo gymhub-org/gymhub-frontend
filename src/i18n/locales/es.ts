@@ -975,7 +975,7 @@ const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Política de privacidad",
     updated: "Última actualización: 27 de diciembre de 2026",
-    translationNote: "Esta es una traducción; prevalece la versión en inglés.",
+    translationNote: "Esta es una traducción del texto en inglés.",
     sections: [
       {
         heading: "1. Introducción",
@@ -1037,6 +1037,8 @@ const legal: Record<LegalKind, LegalDocument> = {
             ul: [
               "**Google**: inicio de sesión, Google Calendar, Google Health y el modelo Gemini del asistente.",
               "**Oracle Cloud**: aloja el servidor y la base de datos.",
+              "**Cloudflare**: el tráfico entre tu navegador y el servidor pasa por él.",
+              "**Backblaze B2**: guarda copias de seguridad de la base de datos fuera del servidor.",
               "**Contenido que tu navegador carga directamente**, con lo que el proveedor ve tu dirección IP: Google (inicio de sesión y recursos de la página, tu foto de perfil), YouTube (videos de ejercicios), OpenStreetMap (teselas del mapa de la zona de una ruta) y los alojamientos de algunas imágenes de ejercicios.",
             ],
           },
@@ -1049,7 +1051,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "6. Almacenamiento y seguridad",
         blocks: [
           {
-            p: "Tus datos se guardan en una base de datos PostgreSQL en un servidor virtual de Oracle Cloud. Los tokens de acceso a Google Health se guardan cifrados. Los de Google Calendar se guardan actualmente sin ese cifrado.",
+            p: "Tus datos se guardan en una base de datos PostgreSQL en un servidor virtual de Oracle Cloud. Los tokens de acceso a Google Health y Google Calendar se guardan cifrados.",
           },
         ],
       },
@@ -1079,7 +1081,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "9. Conservación de los datos",
         blocks: [
           {
-            p: "Conservamos tus datos hasta que los eliminas o nos pides eliminarlos; no caducan automáticamente. La cookie de sesión caduca a los 30 días. Los eventos escritos en tu Google Calendar permanecen en tu cuenta de Google.",
+            p: "Conservamos tus datos hasta que los eliminas o nos pides eliminarlos; no caducan automáticamente. Las copias de seguridad conservan los datos eliminados hasta que rotan. La cookie de sesión caduca a los 30 días. Los eventos escritos en tu Google Calendar permanecen en tu cuenta de Google.",
           },
         ],
       },
@@ -1096,7 +1098,7 @@ const legal: Record<LegalKind, LegalDocument> = {
   terms: {
     title: "Términos del servicio",
     updated: "Última actualización: 27 de diciembre de 2026",
-    translationNote: "Esta es una traducción; prevalece la versión en inglés.",
+    translationNote: "Esta es una traducción del texto en inglés.",
     sections: [
       {
         heading: "1. Aceptación de los términos",

@@ -963,8 +963,7 @@ const legal: Record<LegalKind, LegalDocument> = {
   privacy: {
     title: "Gizlilik Politikası",
     updated: "Son güncelleme: 27 Aralık 2026",
-    translationNote:
-      "Bu metin makine çevirisidir; çeviri ile İngilizce metin arasında fark olması durumunda İngilizce sürüm geçerlidir.",
+    translationNote: "Bu metin İngilizce metnin makine çevirisidir.",
     sections: [
       {
         heading: "1. Giriş",
@@ -1026,6 +1025,8 @@ const legal: Record<LegalKind, LegalDocument> = {
             ul: [
               "**Google**: giriş, Google Takvim, Google Health ve asistanın Gemini modeli.",
               "**Oracle Cloud**: sunucuyu ve veritabanını barındırır.",
+              "**Cloudflare**: tarayıcın ile sunucu arasındaki trafik buradan geçer.",
+              "**Backblaze B2**: veritabanının sunucu dışındaki yedeklerini saklar.",
               "**Tarayıcının doğrudan yüklediği içerik** (sağlayıcı IP adresini görür): Google (giriş ve sayfa kaynakları, profil fotoğrafın), YouTube (egzersiz videoları), OpenStreetMap (rotanın bulunduğu bölgenin harita parçaları) ve bazı egzersiz görsellerini barındıran siteler.",
             ],
           },
@@ -1038,7 +1039,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "6. Saklama ve Güvenlik",
         blocks: [
           {
-            p: "Verilerin Oracle Cloud üzerindeki bir sanal sunucuda bulunan PostgreSQL veritabanında saklanır. Google Health erişim belirteçleri şifreli saklanır. Google Takvim erişim belirteçleri şu anda bu şifreleme olmadan saklanmaktadır.",
+            p: "Verilerin Oracle Cloud üzerindeki bir sanal sunucuda bulunan PostgreSQL veritabanında saklanır. Google Health ve Google Takvim erişim belirteçleri şifreli saklanır.",
           },
         ],
       },
@@ -1067,7 +1068,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "9. Veri Saklama Süresi",
         blocks: [
           {
-            p: "Verilerini sen silene veya silmemizi isteyene kadar saklarız; otomatik bir sona erme yoktur. Oturum çerezinin süresi 30 gün sonra dolar. Google Takvim'ine yazılan etkinlikler Google hesabında kalır.",
+            p: "Verilerini sen silene veya silmemizi isteyene kadar saklarız; otomatik bir sona erme yoktur. Yedekler, silinen verilerin bir kopyasını yenilenene kadar tutar. Oturum çerezinin süresi 30 gün sonra dolar. Google Takvim'ine yazılan etkinlikler Google hesabında kalır.",
           },
         ],
       },
@@ -1084,8 +1085,7 @@ const legal: Record<LegalKind, LegalDocument> = {
   terms: {
     title: "Kullanım Şartları",
     updated: "Son güncelleme: 27 Aralık 2026",
-    translationNote:
-      "Bu metin makine çevirisidir; çeviri ile İngilizce metin arasında fark olması durumunda İngilizce sürüm geçerlidir.",
+    translationNote: "Bu metin İngilizce metnin makine çevirisidir.",
     sections: [
       {
         heading: "1. Şartların Kabulü",

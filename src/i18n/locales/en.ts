@@ -1011,6 +1011,8 @@ const legal: Record<LegalKind, LegalDocument> = {
             ul: [
               "**Google**: sign-in, Google Calendar, Google Health and the Gemini model of the assistant.",
               "**Oracle Cloud**: hosts the server and the database.",
+              "**Cloudflare**: the traffic between your browser and the server passes through it.",
+              "**Backblaze B2**: stores off-site backups of the database.",
               "**Content your browser loads directly**, which shows the provider your IP address: Google (sign-in and page resources, your profile picture), YouTube (exercise videos), OpenStreetMap (map tiles of the area of a route) and the hosts of some exercise images.",
             ],
           },
@@ -1023,7 +1025,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "6. Storage and Security",
         blocks: [
           {
-            p: "Your data is stored in a PostgreSQL database on a virtual server on Oracle Cloud. The Google Health access tokens are stored encrypted. The Google Calendar access tokens are currently stored without that encryption.",
+            p: "Your data is stored in a PostgreSQL database on a virtual server on Oracle Cloud. The Google Health and Google Calendar access tokens are stored encrypted.",
           },
         ],
       },
@@ -1052,7 +1054,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "9. Data Retention",
         blocks: [
           {
-            p: "We keep your data until you delete it or ask us to delete it; there is no automatic expiry. The session cookie expires after 30 days. Events written to your Google Calendar stay in your Google account.",
+            p: "We keep your data until you delete it or ask us to delete it; there is no automatic expiry. Database backups keep a copy of deleted data until they rotate. The session cookie expires after 30 days. Events written to your Google Calendar stay in your Google account.",
           },
         ],
       },

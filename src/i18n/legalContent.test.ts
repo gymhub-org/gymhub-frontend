@@ -23,5 +23,17 @@ describe.each(LOCALE_DEFINITIONS.map((d) => d.code))(
       "tell in the %s that the assistant is Google Gemini",
       (kind) => expect(text(locale, kind)).toContain("Gemini"),
     );
+
+    it.each(["Cloudflare", "Backblaze B2"])("list %s as a recipient", (name) =>
+      expect(text(locale, "privacy")).toContain(name),
+    );
+
+    it("state no prevailing language", () => {
+      for (const kind of ["privacy", "terms"] as const) {
+        expect(JSON.stringify(legalDocument(locale, kind))).not.toMatch(
+          /prevails|prevalece|geçerlidir/i,
+        );
+      }
+    });
   },
 );
