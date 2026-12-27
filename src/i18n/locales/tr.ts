@@ -595,9 +595,12 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Seçilenleri yükle",
 
   // Calendar day detail
+  "calendar.grid.planDay": "{date} için antrenman planla",
+  "calendar.grid.emptyMonth":
+    "Bu ay antrenman yok. Planlamak için bir güne dokun.",
+  "calendar.header.lastSynced": "Son eşitleme: {date}",
   "calendar.grid.openDay": "{date} gününü aç: {count} seans",
   "calendar.day.session": "Seans",
-  "calendar.day.sourceDb": "Veritabanı",
   "calendar.day.sourceCalendar": "Takvim",
   "calendar.day.sourceHealth": "Sağlık",
   "calendar.day.editExercises": "Egzersizleri düzenle",
@@ -607,6 +610,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.day.deleteBody": "Google Takvim etkinliği de silinecek.",
   "calendar.day.start": "Başlangıç",
   "calendar.day.end": "Bitiş",
+  "calendar.day.nextDay": "Ertesi gün biter",
   "calendar.day.muscleGroups": "Kas grupları",
 
   // Calendar workouts
@@ -658,8 +662,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.create.pickMuscle": "En az bir kas grubu seç",
   "calendar.create.endAfterStart": "Bitiş saati başlangıçtan sonra olmalı",
   "calendar.create.splitDays": "{n} günlük split",
-  "calendar.create.sessionLength":
-    "Her seans varsayılan olarak <b>1 saat</b> sürer. Saati takvimden ayarlayabilirsin.",
 
   // Calendar: create event
   "calendar.create.planWeek": "Haftayı planla",

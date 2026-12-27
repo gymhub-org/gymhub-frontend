@@ -588,9 +588,11 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.uploadSelected": "Upload selected",
 
   // Calendar day detail
+  "calendar.grid.planDay": "Plan a session on {date}",
+  "calendar.grid.emptyMonth": "No sessions this month. Tap a day to plan one.",
+  "calendar.header.lastSynced": "Last synced: {date}",
   "calendar.grid.openDay": "Open {date}: {count} sessions",
   "calendar.day.session": "Session",
-  "calendar.day.sourceDb": "DB",
   "calendar.day.sourceCalendar": "Calendar",
   "calendar.day.sourceHealth": "Health",
   "calendar.day.editExercises": "Edit exercises",
@@ -600,6 +602,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.day.deleteBody": "The Google Calendar event will also be deleted.",
   "calendar.day.start": "Start",
   "calendar.day.end": "End",
+  "calendar.day.nextDay": "Ends the next day",
   "calendar.day.muscleGroups": "Muscle groups",
 
   // Calendar workouts
@@ -651,8 +654,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.create.pickMuscle": "Select at least one muscle group",
   "calendar.create.endAfterStart": "The end time must be after the start",
   "calendar.create.splitDays": "{n}-day split",
-  "calendar.create.sessionLength":
-    "Each session lasts <b>1 hour</b> by default. You can adjust the time from the calendar.",
 
   // Calendar: create event
   "calendar.create.planWeek": "Plan week",

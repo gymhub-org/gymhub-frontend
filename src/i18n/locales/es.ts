@@ -604,9 +604,12 @@ const messages = {
   "calendar.cardio.uploadSelected": "Subir seleccionadas",
 
   // Calendar day detail
+  "calendar.grid.planDay": "Planificar una sesión el {date}",
+  "calendar.grid.emptyMonth":
+    "Sin sesiones este mes. Toca un día para planificar una.",
+  "calendar.header.lastSynced": "Última sincronización: {date}",
   "calendar.grid.openDay": "Abrir el {date}: {count} sesiones",
   "calendar.day.session": "Sesión",
-  "calendar.day.sourceDb": "BD",
   "calendar.day.sourceCalendar": "Calendario",
   "calendar.day.sourceHealth": "Salud",
   "calendar.day.editExercises": "Editar ejercicios",
@@ -616,6 +619,7 @@ const messages = {
   "calendar.day.deleteBody": "También se borrará el evento de Google Calendar.",
   "calendar.day.start": "Inicio",
   "calendar.day.end": "Fin",
+  "calendar.day.nextDay": "Termina al día siguiente",
   "calendar.day.muscleGroups": "Grupos musculares",
 
   // Calendar workouts
@@ -668,8 +672,6 @@ const messages = {
   "calendar.create.endAfterStart":
     "La hora de fin debe ser posterior al inicio",
   "calendar.create.splitDays": "Split {n} días",
-  "calendar.create.sessionLength":
-    "Cada sesión durará <b>1 hora</b> por defecto. Puedes ajustar el horario desde el calendario.",
 
   // Calendar: create event
   "calendar.create.planWeek": "Planificar semana",

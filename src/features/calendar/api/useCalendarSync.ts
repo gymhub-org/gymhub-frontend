@@ -21,6 +21,13 @@ import {
 
 type SyncResult = Awaited<ReturnType<typeof workoutService.syncHealthBulk>>;
 
+const LAST_SYNCED_KEY = "gymhub.calendar.lastSynced";
+
+const readLastSynced = (): Date | null => {
+  const stored = localStorage.getItem(LAST_SYNCED_KEY);
+  return stored ? new Date(stored) : null;
+};
+
 /** The issues of a partial health sync as diagnostics (a generic one when it lists none). */
 function partialDiagnostics(result: SyncResult): SyncDiagnostic[] {
   const issues =
@@ -58,6 +65,7 @@ export function useCalendarSync(
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncPhase, setSyncPhase] = useState("");
   const [unreadLines, setUnreadLines] = useState<UnreadLine[]>([]);
+  const [lastSynced, setLastSynced] = useState(readLastSynced);
   const syncInFlight = useRef(false);
   const syncSequence = useRef(0);
   const mounted = useRef(true);
@@ -133,6 +141,9 @@ export function useCalendarSync(
         addToast(syncDiagnosticMessage(primaryDiagnostic, t), "error", 10000);
         if (imported) addToast(imported, "info", 10000);
       } else {
+        const now = new Date();
+        localStorage.setItem(LAST_SYNCED_KEY, now.toISOString());
+        setLastSynced(now);
         // Built from the counts, in the UI language (not the backend's text).
         const displayMsg =
           [imported, healthSyncSummary(bulkResult, null, t)]
@@ -164,6 +175,7 @@ export function useCalendarSync(
   return {
     isSyncing,
     syncPhase,
+    lastSynced,
     handleSync,
     unreadLines,
     dismissUnreadLines,

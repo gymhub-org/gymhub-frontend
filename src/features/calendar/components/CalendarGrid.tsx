@@ -14,6 +14,8 @@ interface Props {
   workoutsByDay: Map<string, Workout[]>;
   loading: boolean;
   onDayClick: (day: Date, workouts: Workout[]) => void;
+  /** Plans a session on a day of the month that has none. */
+  onEmptyDayClick?: (day: Date) => void;
 }
 
 const CalendarGrid: React.FC<Props> = ({
@@ -22,15 +24,32 @@ const CalendarGrid: React.FC<Props> = ({
   workoutsByDay,
   loading,
   onDayClick,
+  onEmptyDayClick,
 }) => {
   const { t, date } = useT();
+  // Judged on the month shown, not on the neighbouring days of the grid.
+  const emptyMonth =
+    !loading &&
+    !daysInGrid.some(
+      (day) =>
+        day.getMonth() === currentDate.getMonth() &&
+        workoutsByDay.has(dayKey(day)),
+    );
   return (
-    <div className="glass-card p-4 md:p-6 flex-1 flex flex-col min-h-[350px] md:min-h-[500px]">
+    <div
+      aria-busy={loading}
+      className="glass-card p-4 md:p-6 flex-1 flex flex-col min-h-[350px] md:min-h-[500px]"
+    >
+      {emptyMonth && (
+        <p className="text-sm text-slate-400 text-center mb-2">
+          {t("calendar.grid.emptyMonth")}
+        </p>
+      )}
       <div className="grid grid-cols-7 mb-1 border-b border-white/5">
         {WEEKDAY_KEYS.map((day) => (
           <div
             key={day}
-            className="text-center text-xs font-bold text-slate-600 tracking-[0.1em] py-2"
+            className="text-center text-xs font-bold text-slate-400 tracking-[0.1em] py-2"
           >
             {t(day)}
           </div>
@@ -39,47 +58,66 @@ const CalendarGrid: React.FC<Props> = ({
       <div className="grid grid-cols-7 gap-1 md:gap-2 flex-1 py-2">
         {loading
           ? Array.from({ length: CALENDAR_GRID_SIZE }).map((_, i) => (
-              <SkeletonBlock key={i} className="min-h-[30px] rounded-md" />
+              <SkeletonBlock
+                key={i}
+                className="min-h-11 md:min-h-20 rounded-md"
+              />
             ))
           : daysInGrid.map((day, i) => {
               const dayWorkouts = workoutsByDay.get(dayKey(day)) ?? [];
               const outside = day.getMonth() !== currentDate.getMonth();
-              const interactive = !outside && dayWorkouts.length > 0;
+              const booked = !outside && dayWorkouts.length > 0;
+              const plannable =
+                !outside && !dayWorkouts.length && !!onEmptyDayClick;
+              const interactive = booked || plannable;
               const Cell = interactive ? motion.button : motion.div;
               return (
                 <Cell
                   key={i}
                   type={interactive ? "button" : undefined}
-                  whileHover={{ scale: outside ? 1 : 1.05 }}
                   onClick={
-                    interactive ? () => onDayClick(day, dayWorkouts) : undefined
+                    booked
+                      ? () => onDayClick(day, dayWorkouts)
+                      : plannable
+                        ? () => onEmptyDayClick(day)
+                        : undefined
                   }
                   aria-label={
-                    interactive
+                    booked
                       ? t("calendar.grid.openDay", {
                           date: date(day, "PPP"),
                           count: dayWorkouts.length,
                         })
-                      : undefined
+                      : plannable
+                        ? t("calendar.grid.planDay", { date: date(day, "PPP") })
+                        : undefined
                   }
-                  className={`relative rounded-md md:rounded-lg border transition-all flex flex-col p-1 md:p-2 min-h-[30px] group text-left ${
+                  className={`relative min-w-0 rounded-md md:rounded-lg border transition-colors flex flex-col p-1 md:p-2 min-h-11 md:min-h-20 group text-left ${
                     isToday(day)
-                      ? "bg-primary/15 border-primary/50 ring-2 ring-primary/20 z-10 shadow-lg "
+                      ? "bg-primary/15 border-primary/50"
                       : outside
-                        ? "opacity-10 pointer-events-none border-transparent"
-                        : dayWorkouts.length > 0
+                        ? "opacity-40 border-transparent"
+                        : booked
                           ? "bg-white/[0.03] border-white/10 hover:border-white/20 hover:bg-white/[0.06] cursor-pointer"
-                          : "bg-white/[0.01] border-white/[0.04] cursor-default"
+                          : "bg-white/[0.01] border-white/[0.04] hover:border-white/20"
                   }`}
                 >
                   <span
-                    className={`text-xs md:text-xs font-bold self-start mb-1 ${isToday(day) ? "text-primary" : "text-slate-400 group-hover:text-white"}`}
+                    className={`text-xs font-bold self-start mb-1 ${isToday(day) ? "text-primary" : "text-slate-300"}`}
                   >
                     {format(day, "d")}
                   </span>
-                  <div className="flex flex-wrap gap-0.5 md:gap-1.5 mt-auto">
+                  <div className="flex flex-wrap md:flex-col gap-0.5 md:gap-1 mt-auto w-full">
                     {dayWorkouts.map((w, idx) => (
-                      <WorkoutIndicator key={idx} workout={w} />
+                      <span
+                        key={idx}
+                        className="flex items-center gap-1 min-w-0"
+                      >
+                        <WorkoutIndicator workout={w} />
+                        <span className="hidden md:block truncate text-xs text-slate-300">
+                          {w.title}
+                        </span>
+                      </span>
                     ))}
                   </div>
                 </Cell>

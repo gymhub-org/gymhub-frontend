@@ -15,17 +15,54 @@ export interface EventPayload {
 export type Mode = "single" | "weekly";
 export type SplitType = 3 | 4;
 
-export const SPLITS: Record<SplitType, { labelKey: MessageKey }[]> = {
+/** The muscles of each day are the names the backend stores and reads back. */
+export const SPLITS: Record<
+  SplitType,
+  { labelKey: MessageKey; muscles: string[] }[]
+> = {
   3: [
-    { labelKey: "calendar.split.backBiceps" },
-    { labelKey: "calendar.split.chestShouldersTriceps" },
-    { labelKey: "calendar.split.legsAbs" },
+    {
+      labelKey: "calendar.split.backBiceps",
+      muscles: ["espalda", "biceps", "antebrazo"],
+    },
+    {
+      labelKey: "calendar.split.chestShouldersTriceps",
+      muscles: ["pecho", "hombro", "triceps"],
+    },
+    {
+      labelKey: "calendar.split.legsAbs",
+      muscles: [
+        "cuadriceps",
+        "femoral",
+        "gluteos",
+        "gemelos",
+        "aductores",
+        "abductores",
+        "abdomen",
+      ],
+    },
   ],
   4: [
-    { labelKey: "calendar.split.backBiceps" },
-    { labelKey: "calendar.split.shouldersTriceps" },
-    { labelKey: "calendar.split.chestAbs" },
-    { labelKey: "calendar.split.legs" },
+    {
+      labelKey: "calendar.split.backBiceps",
+      muscles: ["espalda", "biceps", "antebrazo"],
+    },
+    {
+      labelKey: "calendar.split.shouldersTriceps",
+      muscles: ["hombro", "triceps"],
+    },
+    { labelKey: "calendar.split.chestAbs", muscles: ["pecho", "abdomen"] },
+    {
+      labelKey: "calendar.split.legs",
+      muscles: [
+        "cuadriceps",
+        "femoral",
+        "gluteos",
+        "gemelos",
+        "aductores",
+        "abductores",
+      ],
+    },
   ],
 };
 
@@ -100,14 +137,22 @@ export function buildWeeklyEvents(
   splitType: SplitType,
   assignments: Record<number, WeeklyAssignment>,
   t: Translate,
+  muscles: Muscle[] = [],
 ): EventPayload[] {
-  return SPLITS[splitType].map((day, i) => ({
-    title: t(day.labelKey),
-    ...buildEventTimes(
-      assignments[i]?.date ?? daysFromNow(i + 1),
-      assignments[i]?.time ?? DEFAULT_EVENT_TIME,
-    ),
-  }));
+  return SPLITS[splitType].map((day, i) => {
+    const date = assignments[i]?.date ?? daysFromNow(i + 1);
+    const time = assignments[i]?.time ?? DEFAULT_EVENT_TIME;
+    const ids = day.muscles
+      .map((name) => muscles.find((m) => m.name.toLowerCase() === name)?.id)
+      .filter((id): id is string => !!id);
+    const end = assignments[i]?.end;
+    return {
+      // Without the catalog the translated label is all there is.
+      title: buildSingleEventTitle(muscles, ids) || t(day.labelKey),
+      ...buildEventTimes(date, time),
+      ...(end ? { end: toBackendIso(date, end) } : {}),
+    };
+  });
 }
 
 // ── Date picker ─────────────────────────────────────────────────────────────

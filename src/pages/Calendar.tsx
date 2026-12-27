@@ -35,8 +35,14 @@ const Calendar: React.FC = () => {
   const { workouts, loading, error, fetchWorkouts } =
     useCalendarWorkouts(currentDate);
   const [isImporting, setIsImporting] = useState(false);
-  const { isSyncing, syncPhase, handleSync, unreadLines, dismissUnreadLines } =
-    useCalendarSync(fetchWorkouts, () => setIsImporting(true));
+  const {
+    isSyncing,
+    syncPhase,
+    lastSynced,
+    handleSync,
+    unreadLines,
+    dismissUnreadLines,
+  } = useCalendarSync(fetchWorkouts, () => setIsImporting(true));
   const {
     selectedDayDate,
     setSelectedDayDate,
@@ -45,6 +51,9 @@ const Calendar: React.FC = () => {
     isUploadingCardio,
     setIsUploadingCardio,
   } = useCalendarModals(linkedDay);
+
+  // Set when the create dialog was opened from a day of the grid.
+  const [createDate, setCreateDate] = useState<string>();
 
   const workoutsByDay = useMemo(() => groupByDay(workouts), [workouts]);
 
@@ -136,12 +145,16 @@ const Calendar: React.FC = () => {
         currentDate={currentDate}
         isSyncing={isSyncing}
         syncPhase={syncPhase}
+        lastSynced={lastSynced}
         onPrev={() => setCurrentDate(subMonths(currentDate, 1))}
         onNext={() => setCurrentDate(addMonths(currentDate, 1))}
         onToday={() => setCurrentDate(new Date())}
         onSync={handleSync}
         onImport={() => setIsImporting(true)}
-        onCreateEvent={() => setIsCreatingEvent(true)}
+        onCreateEvent={() => {
+          setCreateDate(undefined);
+          setIsCreatingEvent(true);
+        }}
         onUploadCardio={() => setIsUploadingCardio(true)}
       />
 
@@ -158,6 +171,10 @@ const Calendar: React.FC = () => {
           workoutsByDay={workoutsByDay}
           loading={loading}
           onDayClick={(day) => setSelectedDayDate(day)}
+          onEmptyDayClick={(day) => {
+            setCreateDate(dayKey(day));
+            setIsCreatingEvent(true);
+          }}
         />
       )}
 
@@ -165,6 +182,7 @@ const Calendar: React.FC = () => {
 
       <CreateEventModal
         isOpen={isCreatingEvent}
+        initialDate={createDate}
         onClose={() => setIsCreatingEvent(false)}
         onSubmit={handleCreateEvent}
       />
