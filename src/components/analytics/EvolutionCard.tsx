@@ -15,6 +15,7 @@ import { motion } from "framer-motion";
 import SearchableSelect, { SelectOption } from "../ui/SearchableSelect";
 import ChartHeader from "./ChartHeader";
 import DeltaBadge from "./DeltaBadge";
+import RecordDate from "../RecordDate";
 import { SkeletonChartArea } from "../ui/Skeleton";
 import { MuscleBalancePoint } from "../../services/analytics";
 import { Exercise, displayName, localizedName } from "../../services/exercise";
@@ -136,6 +137,9 @@ const EvolutionCard: React.FC<Props> = ({
         : null,
   };
 
+  // The first day that reached the best value of the period.
+  const record = weight.weightData.find((d) => d.value === exerciseStats.best);
+
   const busy = loading || (kind === "exercise" && weight.loading);
   const empty =
     !value ||
@@ -232,6 +236,15 @@ const EvolutionCard: React.FC<Props> = ({
               </>
             )}
           </div>
+          {kind === "exercise" && record && (
+            <p className="text-xs text-slate-400 mb-4">
+              {t("analytics.evolution.record")}:{" "}
+              <span className="text-white font-bold tabular-nums">
+                {decimal(record.value, 1)}
+              </span>{" "}
+              · <RecordDate date={record.date} />
+            </p>
+          )}
           <div className={`${CHART_HEIGHTS.LARGE} w-full`}>
             <ResponsiveContainer width="100%" height="100%">
               {kind === "muscle" ? (
@@ -306,7 +319,18 @@ const EvolutionCard: React.FC<Props> = ({
                     dataKey="value"
                     stroke="#f97316"
                     strokeWidth={3}
-                    dot={{ r: 4, fill: "#f97316", strokeWidth: 0 }}
+                    dot={({ key, cx, cy, payload }) => (
+                      // The record stands out: larger and ringed in white.
+                      <circle
+                        key={key}
+                        cx={cx}
+                        cy={cy}
+                        r={payload.date === record?.date ? 7 : 4}
+                        fill="#f97316"
+                        stroke="#fff"
+                        strokeWidth={payload.date === record?.date ? 2 : 0}
+                      />
+                    )}
                     activeDot={{ r: 7, fill: "#f97316", stroke: "#fff" }}
                   />
                 </LineChart>

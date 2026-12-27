@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -52,7 +53,7 @@ Element.prototype.scrollTo = vi.fn();
 
 async function saveTime(end: string) {
   vi.mocked(workoutService.getWorkouts).mockResolvedValue([planned(end)]);
-  render(<Calendar />);
+  render(<Calendar />, { wrapper: MemoryRouter });
   const [editTime] = await screen.findAllByRole("button", {
     name: "Editar horario",
   });

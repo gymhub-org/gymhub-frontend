@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -156,7 +157,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.syncAllFromCalendar).mockReturnValue(
       firstStep.promise,
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -190,7 +191,7 @@ describe("Calendar sync orchestration", () => {
       issues: [],
       message: "BACKEND TEXT",
     }));
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -222,7 +223,7 @@ describe("Calendar sync orchestration", () => {
         },
       ],
     }));
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -245,7 +246,7 @@ describe("Calendar sync orchestration", () => {
         correlationId,
       }),
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -269,6 +270,7 @@ describe("Calendar sync orchestration", () => {
       <StrictMode>
         <Calendar />
       </StrictMode>,
+      { wrapper: MemoryRouter },
     );
     // The query cache dedupes StrictMode's replayed mount into one request.
     await waitFor(() =>
@@ -293,7 +295,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.syncHealthBulk).mockRejectedValue(
       invalidSyncResponse(correlationId),
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -313,7 +315,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.getWorkouts).mockImplementation(async () =>
       ++calls === 4 ? [refreshedWorkout] : [],
     );
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -335,7 +337,7 @@ describe("Calendar sync orchestration", () => {
       if (calls <= 3) return [];
       throw invalidSyncResponse("50debc2b-c826-46d0-9b6e-bf2a4dd9257f");
     });
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(screen.getByTestId("modal-calories").textContent).toBe("420"),
     );
@@ -353,7 +355,7 @@ describe("Calendar sync orchestration", () => {
     vi.mocked(workoutService.deleteWorkout).mockResolvedValue({
       message: "ok",
     });
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );
@@ -370,7 +372,7 @@ describe("Calendar sync orchestration", () => {
 
   it("shows an error toast and does not refresh when the delete fails", async () => {
     vi.mocked(workoutService.deleteWorkout).mockRejectedValue(new Error("x"));
-    render(<Calendar />);
+    render(<Calendar />, { wrapper: MemoryRouter });
     await waitFor(() =>
       expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3),
     );

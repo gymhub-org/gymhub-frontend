@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { AlertCircle, Dumbbell, Play, Trophy, Video, X } from "lucide-react";
 import { useExerciseModal } from "../context/ExerciseModalContext";
 import Modal from "./ui/Modal";
+import RecordDate from "./RecordDate";
 import ExerciseDetail from "./exercises/ExerciseDetail";
 import { SkeletonBlock } from "./ui/Skeleton";
 import { safeHttpsUrl, safeImageUrl, youtubeEmbedId } from "../utils/url";
@@ -58,6 +59,12 @@ const ExerciseModal: React.FC = () => {
                     <span className="text-xs text-slate-400 font-semibold ml-0.5">
                       {measurementLabel(modalInfo.pr.measurement, t)}
                     </span>
+                  </span>
+                  <span className="text-xs">
+                    <RecordDate
+                      date={modalInfo.pr.date}
+                      onFollow={closeModal}
+                    />
                   </span>
                 </div>
               )}
