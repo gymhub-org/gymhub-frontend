@@ -1258,7 +1258,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "9. Conservación de los datos",
         blocks: [
           {
-            p: "Conservamos tus datos hasta que los eliminas o nos pides eliminarlos; no caducan automáticamente. Las copias de seguridad conservan los datos eliminados hasta que rotan. La cookie de sesión caduca a los 30 días. Los eventos escritos en tu Google Calendar permanecen en tu cuenta de Google.",
+            p: "Los mensajes con el asistente de IA, los tuyos y sus respuestas, se eliminan 12 meses después de enviarse, junto con el registro de cuándo los enviaste. Los demás datos se conservan hasta que los eliminas o nos pides eliminarlos. Las copias de seguridad conservan los datos eliminados hasta que rotan. La cookie de sesión caduca a los 30 días. Los eventos escritos en tu Google Calendar permanecen en tu cuenta de Google.",
           },
         ],
       },

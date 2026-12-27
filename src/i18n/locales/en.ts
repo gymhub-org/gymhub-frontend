@@ -1227,7 +1227,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "9. Data Retention",
         blocks: [
           {
-            p: "We keep your data until you delete it or ask us to delete it; there is no automatic expiry. Database backups keep a copy of deleted data until they rotate. The session cookie expires after 30 days. Events written to your Google Calendar stay in your Google account.",
+            p: "Messages with the AI assistant, yours and its answers, are deleted 12 months after they are sent, together with the record of when you sent them. Other data is kept until you delete it or ask us to delete it. Database backups keep a copy of deleted data until they rotate. The session cookie expires after 30 days. Events written to your Google Calendar stay in your Google account.",
           },
         ],
       },

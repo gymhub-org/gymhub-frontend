@@ -1241,7 +1241,7 @@ const legal: Record<LegalKind, LegalDocument> = {
         heading: "9. Veri Saklama Süresi",
         blocks: [
           {
-            p: "Verilerini sen silene veya silmemizi isteyene kadar saklarız; otomatik bir sona erme yoktur. Yedekler, silinen verilerin bir kopyasını yenilenene kadar tutar. Oturum çerezinin süresi 30 gün sonra dolar. Google Takvim'ine yazılan etkinlikler Google hesabında kalır.",
+            p: "Yapay zekâ asistanıyla olan mesajlar, senin mesajların ve asistanın yanıtları, gönderildikten 12 ay sonra, ne zaman gönderdiğine dair kayıtla birlikte silinir. Diğer veriler, sen silene veya silmemizi isteyene kadar saklanır. Yedekler, silinen verilerin bir kopyasını yenilenene kadar tutar. Oturum çerezinin süresi 30 gün sonra dolar. Google Takvim'ine yazılan etkinlikler Google hesabında kalır.",
           },
         ],
       },
