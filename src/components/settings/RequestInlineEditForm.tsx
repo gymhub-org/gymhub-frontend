@@ -49,7 +49,7 @@ const RequestInlineEditForm: React.FC<RequestInlineEditProps> = ({
         value={exerciseName}
         onChange={(e) => setExerciseName(e.target.value)}
         placeholder={t("exercises.request.exerciseName")}
-        className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/40 transition-colors"
+        className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-400 focus:outline-none focus:border-primary/40 transition-colors"
       />
       <div className="flex gap-1.5">
         <button
