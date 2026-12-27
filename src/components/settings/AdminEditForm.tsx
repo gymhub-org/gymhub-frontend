@@ -56,7 +56,7 @@ const AdminEditForm: React.FC<AdminEditFormProps> = ({
         type="text"
         value={exerciseName}
         onChange={(e) => setExerciseName(e.target.value)}
-        className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/40 transition-colors"
+        className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-400 focus:outline-none focus:border-primary/40 transition-colors"
       />
       {req.type === "exercise" && muscles.length > 0 && (
         <MuscleSelect

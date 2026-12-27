@@ -4,10 +4,13 @@ import VolumeTrendChart from "../../analytics/VolumeTrendChart";
 import MuscleBalanceChart from "../../analytics/MuscleBalanceChart";
 import WorkoutFrequencyChart from "../../analytics/WorkoutFrequencyChart";
 import DurationHistogram from "../../analytics/DurationHistogram";
+import WeightProgressChart from "../../analytics/WeightProgressChart";
+import SleepChart, { type SleepNight } from "../../health/SleepChart";
 import type {
   MuscleBalancePoint,
   SessionDuration,
   VolumeTrendPoint,
+  WeightProgressPoint,
   WorkoutFrequencyPoint,
 } from "../../../services/analytics";
 import { useT } from "../../../i18n/I18nContext";
@@ -24,6 +27,19 @@ const ChartBody: React.FC<{ data: ChartData }> = ({ data }) => {
     () =>
       data.chart_id === "volume_trend"
         ? (data.points as unknown as VolumeTrendPoint[]).map((p) => {
+            const day = parseISO(p.date);
+            return {
+              ...p,
+              formattedDate: isValid(day) ? date(day, "dd MMM") : p.date,
+            };
+          })
+        : [],
+    [data, date],
+  );
+  const lifts = useMemo(
+    () =>
+      data.chart_id === "weight_progress"
+        ? (data.points as unknown as WeightProgressPoint[]).map((p) => {
             const day = parseISO(p.date);
             return {
               ...p,
@@ -61,6 +77,10 @@ const ChartBody: React.FC<{ data: ChartData }> = ({ data }) => {
           compact
         />
       );
+    case "weight_progress":
+      return <WeightProgressChart data={lifts} compact />;
+    case "sleep":
+      return <SleepChart data={data.points as unknown as SleepNight[]} />;
     default:
       return null;
   }

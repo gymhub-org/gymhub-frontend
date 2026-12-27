@@ -34,6 +34,19 @@ describe("the chart card guard", () => {
     ["muscle_balance", [{ week: "2026-12-07", muscle: "chest", volume: 5 }]],
     ["workout_frequency", [{ week: "2026-12-07", count: 3 }]],
     ["session_duration", [{ date: "2026-12-01", duration_min: 55 }]],
+    [
+      "weight_progress",
+      [
+        {
+          date: "2026-12-01T00:00:00",
+          value: 80,
+          metric: "weight_kg",
+          unit: "kg",
+        },
+      ],
+    ],
+    ["sleep", [{ date: "2026-12-01", duration_min: 420 }]],
+    ["sleep", [{ date: "2026-12-01", duration_min: 420, efficiency: 91 }]],
   ])("accepts %s points", (chart_id, points) => {
     expect(parseCard(chart({ chart_id, points }))).not.toBeNull();
   });
@@ -57,6 +70,25 @@ describe("the chart card guard", () => {
 });
 
 describe("ChartCard", () => {
+  it.each([
+    [
+      "weight_progress",
+      { date: "2026-12-01T00:00:00", value: 80, metric: "reps", unit: "reps" },
+      ["2026-12-01", "80", "reps"],
+    ],
+    [
+      "sleep",
+      { date: "2026-12-02", duration_min: 420, efficiency: 91 },
+      ["2026-12-02", "420", "91"],
+    ],
+  ])("shows %s as a table", (chart_id, point, cells) => {
+    show(chart({ chart_id, points: [point] }));
+    fireEvent.click(screen.getByRole("button", { name: "Ver como tabla" }));
+    expect(screen.getAllByRole("cell").map((c) => c.textContent)).toEqual(
+      cells,
+    );
+  });
+
   it("is a named group with the finding as the accessible name of the chart", async () => {
     show(chart({}));
     expect(screen.getByRole("group", { name: "Weekly workouts" })).toBeTruthy();

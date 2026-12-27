@@ -38,7 +38,7 @@ const CalendarGrid: React.FC<Props> = ({
   return (
     <div
       aria-busy={loading}
-      className="glass-card p-4 md:p-6 flex-1 flex flex-col min-h-[350px] md:min-h-[500px]"
+      className="glass-card p-2 md:p-6 flex-1 flex flex-col min-h-[350px] md:min-h-[500px]"
     >
       {emptyMonth && (
         <p className="text-sm text-slate-400 text-center mb-2">

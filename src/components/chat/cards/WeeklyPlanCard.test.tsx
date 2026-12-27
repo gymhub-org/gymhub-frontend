@@ -1,3 +1,4 @@
+import { StaticI18nProvider } from "../../../i18n/I18nContext";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -107,7 +108,7 @@ const show = (
     </MemoryRouter>,
   );
   const posts = () => http.requests.filter((r) => r.method === "post");
-  return { posts, prefill };
+  return { posts, prefill, card };
 };
 
 const add = () => screen.getByRole("button", { name: "Añadir a mi plan" });
@@ -153,6 +154,72 @@ describe("weekly plan card", () => {
     expect(posts().map((r) => (r.body as { card_id: string }).card_id)).toEqual(
       [id(3), id(3)],
     );
+  });
+
+  it("is reached by keyboard in reading order", () => {
+    show(20);
+    const group = screen.getByRole("group", { name: "Semana de pierna" });
+    const order = [
+      ...group.querySelectorAll<HTMLElement>("summary, button, a[href]"),
+    ];
+    expect(order.map((el) => el.tagName)[0]).toBe("SUMMARY");
+    expect(order.slice(1).map((el) => el.textContent)).toEqual([
+      "Añadir a mi plan",
+      "Cambiar",
+      "Descartar",
+    ]);
+    // Native controls in DOM order: nothing reorders or skips them.
+    expect(order.filter((el) => el.hasAttribute("tabindex"))).toEqual([]);
+  });
+
+  it("announces the result politely", async () => {
+    show(21);
+    fireEvent.click(add());
+    const added = await screen.findByText(/añadido/i);
+    expect(added.closest("[aria-live]")?.getAttribute("aria-live")).toBe(
+      "polite",
+    );
+  });
+
+  it("follows the language of the interface", () => {
+    const card = parseCard({
+      id: id(22),
+      kind: "weekly_plan",
+      version: 1,
+      data: plan("2999-03-01"),
+    })!;
+    const ui = (locale: "es" | "en") => (
+      <StaticI18nProvider locale={locale}>
+        <MemoryRouter>
+          <CardRenderer card={card} />
+        </MemoryRouter>
+      </StaticI18nProvider>
+    );
+    const http = installFakeHttp(() => ({ status: 200, data: catalog }));
+    restore = http.restore;
+    const view = render(ui("es"));
+    screen.getByRole("button", { name: "Añadir a mi plan" });
+    view.rerender(ui("en"));
+    screen.getByRole("button", { name: "Add to my plan" });
+  });
+
+  it("counts a single exercise in the singular", () => {
+    const data = plan("2999-03-01");
+    data.days[0].exercises.length = 1;
+    const card = parseCard({
+      id: id(30),
+      kind: "weekly_plan",
+      version: 1,
+      data,
+    })!;
+    const http = installFakeHttp(() => ({ status: 200, data: catalog }));
+    restore = http.restore;
+    render(
+      <MemoryRouter>
+        <CardRenderer card={card} />
+      </MemoryRouter>,
+    );
+    screen.getByText(/· 1 ejercicio$/);
   });
 
   it("stays added after a reload", () => {

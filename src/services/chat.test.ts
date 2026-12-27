@@ -69,3 +69,38 @@ describe("language of the AI requests", () => {
     ]);
   });
 });
+
+describe("streamChat and cards", () => {
+  it("skips a card that does not pass its guard and still ends on done", async () => {
+    const card = (data: unknown) => ({
+      type: "card",
+      card: {
+        id: "6f1c0a52-0000-4000-8000-000000000001",
+        kind: "chart",
+        version: 1,
+        data,
+      },
+    });
+    const bytes = new TextEncoder().encode(
+      [card({ bad: 1 }), { type: "text", text: "hi" }, { type: "done" }]
+        .map((e) => `data: ${JSON.stringify(e)}\n\n`)
+        .join(""),
+    );
+    const read = vi
+      .fn()
+      .mockResolvedValueOnce({ done: false, value: bytes })
+      .mockResolvedValue({ done: true });
+    fetchMock.mockResolvedValue({
+      ok: true,
+      status: 200,
+      body: { getReader: () => ({ read }) },
+    });
+
+    const events = [];
+    for await (const e of streamChat([{ role: "user", content: "hi" }])) {
+      events.push(e);
+    }
+
+    expect(events).toEqual([{ type: "text", text: "hi" }, { type: "done" }]);
+  });
+});

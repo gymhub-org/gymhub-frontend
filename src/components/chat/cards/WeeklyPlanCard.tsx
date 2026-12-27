@@ -157,7 +157,9 @@ const WeeklyPlanCard: React.FC<{ card: ChatCard }> = ({ card }) => {
               <span className="block text-slate-400">
                 {date(parseISO(day.date), "EEE d MMM")} · {day.start_time}–
                 {day.end_time} ·{" "}
-                {t("chat.card.plan.count", { n: day.exercises.length })}
+                {day.exercises.length === 1
+                  ? t("chat.card.plan.countOne")
+                  : t("chat.card.plan.count", { n: day.exercises.length })}
               </span>
             </summary>
             <div className="pb-3 space-y-3">

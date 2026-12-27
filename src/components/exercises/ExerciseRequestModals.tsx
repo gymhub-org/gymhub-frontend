@@ -125,7 +125,7 @@ export const ExerciseRequestModal: React.FC<ExerciseModalProps> = ({
             value={exerciseName}
             onChange={(e) => setExerciseName(e.target.value)}
             placeholder={t("exercises.request.exercisePlaceholder")}
-            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-400 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
 
@@ -198,7 +198,7 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
             value={muscleName}
             onChange={(e) => setMuscleName(e.target.value)}
             placeholder={t("exercises.request.musclePlaceholder")}
-            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-400 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
 
@@ -211,7 +211,7 @@ export const MuscleRequestModal: React.FC<MuscleModalProps> = ({
             value={exerciseName}
             onChange={(e) => setExerciseName(e.target.value)}
             placeholder={t("exercises.request.firstPlaceholder")}
-            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full px-3 py-2.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-400 focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
 

@@ -109,7 +109,7 @@ const HealthConnectionSection: React.FC = () => {
           </p>
         </div>
         {connected && !needsScopes && (
-          <span className="ml-auto flex items-center gap-1.5 text-xs font-bold text-accent tracking-wide shrink-0">
+          <span className="ml-auto flex items-center gap-1.5 text-xs font-bold text-blue-400 tracking-wide shrink-0">
             <CheckCircle2 size={11} />
             {t("settings.healthConn.active")}
           </span>
@@ -181,7 +181,7 @@ const HealthConnectionSection: React.FC = () => {
                   ? t("settings.healthConn.incomplete")
                   : t("settings.healthConn.connected")}
               </p>
-              <p className="text-xs text-accent font-bold tracking-wide">
+              <p className="text-xs text-blue-400 font-bold tracking-wide">
                 {needsScopes
                   ? t("settings.healthConn.missingPerms")
                   : t("settings.healthConn.syncActive")}
@@ -217,7 +217,7 @@ const HealthConnectionSection: React.FC = () => {
               <button
                 onClick={handleConnect}
                 disabled={busy}
-                className="text-accent font-bold underline disabled:opacity-40"
+                className="text-blue-400 font-bold underline disabled:opacity-40"
               >
                 {t("settings.healthConn.grant")}
               </button>

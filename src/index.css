@@ -89,7 +89,7 @@
   }
 
   .input-field {
-    @apply bg-black/30 border border-white/10 rounded-md px-4 py-2 outline-none focus:border-primary/50 transition-colors text-white placeholder-slate-500;
+    @apply bg-black/30 border border-white/10 rounded-md px-4 py-2 outline-none focus:border-primary/50 transition-colors text-white placeholder-slate-400;
   }
 
   .upcoming-card {
@@ -109,4 +109,9 @@
     transparent 1px
   );
   background-size: 28px 28px;
+}
+
+/* Legend labels take the series colour, which may be a dark fill: the swatch keeps it, the text does not. */
+.recharts-legend-item-text {
+  color: var(--color-subtle) !important;
 }
