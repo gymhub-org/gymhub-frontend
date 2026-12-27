@@ -3,7 +3,7 @@
 # Content-Security-Policy and Strict-Transport-Security. entrypoint.sh writes the output to
 # a file that security-headers.conf includes.
 #
-#   CSP_MODE       report-only (default) | enforce
+#   CSP_MODE       enforce (default) | report-only
 #   HSTS_MAX_AGE   seconds (default 300); 0 sends no header, e.g. when the proxy already does
 set -eu
 
@@ -40,7 +40,7 @@ policy="$policy; img-src 'self' data: https:"
 policy="$policy; connect-src 'self'${api_origin:+ $api_origin}${ai_origin:+ $ai_origin} $google"
 policy="$policy; frame-src $google https://www.youtube-nocookie.com"
 
-if [ "${CSP_MODE:-}" = "enforce" ]; then
+if [ "${CSP_MODE:-}" != "report-only" ]; then
   # Browsers ignore frame-ancestors in a Report-Only policy.
   printf 'add_header Content-Security-Policy "%s; frame-ancestors '\''self'\''" always;\n' "$policy"
 else

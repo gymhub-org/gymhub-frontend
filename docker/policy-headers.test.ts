@@ -31,24 +31,30 @@ const PRODUCTION = {
 };
 
 describe("policy-headers.sh", () => {
-  it("sends the policy as Report-Only unless told to enforce it", () => {
+  it("enforces the policy, with framing rules, by default", () => {
     const { headers } = render(PRODUCTION);
-    expect(headers["Content-Security-Policy-Report-Only"]).toBeDefined();
-    expect(headers["Content-Security-Policy"]).toBeUndefined();
+    expect(headers["Content-Security-Policy"]).toContain(
+      "frame-ancestors 'self'",
+    );
+    expect(headers["Content-Security-Policy-Report-Only"]).toBeUndefined();
   });
 
-  it("enforces the same policy, plus framing rules, when CSP_MODE=enforce", () => {
-    const report = render(PRODUCTION).headers;
-    const enforced = render({ ...PRODUCTION, CSP_MODE: "enforce" }).headers;
-    expect(enforced["Content-Security-Policy-Report-Only"]).toBeUndefined();
+  it("only reports the same policy when CSP_MODE=report-only", () => {
+    const enforced = render(PRODUCTION).headers;
+    const report = render({ ...PRODUCTION, CSP_MODE: "report-only" }).headers;
+    expect(report["Content-Security-Policy"]).toBeUndefined();
     expect(enforced["Content-Security-Policy"]).toBe(
       `${report["Content-Security-Policy-Report-Only"]}; frame-ancestors 'self'`,
     );
   });
 
+  it("stays enforced when CSP_MODE is not a known value", () => {
+    const { headers } = render({ ...PRODUCTION, CSP_MODE: "off" });
+    expect(headers["Content-Security-Policy"]).toBeDefined();
+  });
+
   it("allows connections to the origins of the configured API and AI hosts", () => {
-    const policy =
-      render(PRODUCTION).headers["Content-Security-Policy-Report-Only"];
+    const policy = render(PRODUCTION).headers["Content-Security-Policy"];
     expect(directives(policy)["connect-src"]).toEqual([
       "'self'",
       "https://api.gymhub.example",
@@ -59,13 +65,13 @@ describe("policy-headers.sh", () => {
 
   it("reads API_URL when BACKEND_URL is empty, like env.js", () => {
     const policy = render({ API_URL: "https://old.example" }).headers[
-      "Content-Security-Policy-Report-Only"
+      "Content-Security-Policy"
     ];
     expect(directives(policy)["connect-src"]).toContain("https://old.example");
   });
 
   it("falls back to the app's default hosts when none is configured", () => {
-    const policy = render().headers["Content-Security-Policy-Report-Only"];
+    const policy = render().headers["Content-Security-Policy"];
     expect(directives(policy)["connect-src"]).toEqual(
       expect.arrayContaining([
         "http://localhost:8000",
@@ -75,8 +81,7 @@ describe("policy-headers.sh", () => {
   });
 
   it("never allows eval or inline scripts", () => {
-    const policy =
-      render(PRODUCTION).headers["Content-Security-Policy-Report-Only"];
+    const policy = render(PRODUCTION).headers["Content-Security-Policy"];
     expect(policy).not.toContain("unsafe-eval");
     expect(directives(policy)["script-src"]).toEqual([
       "'self'",
