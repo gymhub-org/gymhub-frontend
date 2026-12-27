@@ -2,10 +2,15 @@ import React from "react";
 import type { Workout } from "../../../services/workout";
 import { useT } from "../../../i18n/I18nContext";
 import { groupWorkoutSets } from "../domain/groupSets";
-import { HOURS, MINUTES } from "../domain/time";
 import type { TimeEdit } from "../types";
 import { MuscleLabel } from "./WorkoutBodies";
-import WheelPicker from "./WheelPicker";
+
+const FIELDS = ["start", "end"] as const;
+
+const LABEL = {
+  start: "calendar.day.start",
+  end: "calendar.day.end",
+} as const;
 
 interface TimeEditViewProps {
   workout: Workout;
@@ -24,50 +29,26 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4">
-        <div className="flex flex-col items-center gap-2">
-          <p className="text-xs font-bold text-slate-500 tracking-wide">
-            {t("calendar.day.start")}
-          </p>
-          <div
-            className="flex items-center gap-1 rounded-lg px-2 py-1"
-            style={{ background: "rgba(255,255,255,0.03)" }}
+        {FIELDS.map((field) => (
+          <label
+            key={field}
+            className="flex flex-col gap-1 text-xs font-bold text-slate-400"
           >
-            <WheelPicker
-              items={HOURS}
-              selectedIndex={timeEdit.startH}
-              onChange={(h) => onChange({ ...timeEdit, startH: h })}
+            {t(LABEL[field])}
+            <input
+              type="time"
+              value={timeEdit[field]}
+              onChange={(e) =>
+                onChange({ ...timeEdit, [field]: e.target.value })
+              }
+              className="input-field py-2 px-3 text-lg text-white tabular-nums"
             />
-            <span className="text-2xl font-bold text-slate-600 pb-0.5">:</span>
-            <WheelPicker
-              items={MINUTES}
-              selectedIndex={timeEdit.startM}
-              onChange={(m) => onChange({ ...timeEdit, startM: m })}
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center gap-2">
-          <p className="text-xs font-bold text-slate-500 tracking-wide">
-            {t("calendar.day.end")}
-          </p>
-          <div
-            className="flex items-center gap-1 rounded-lg px-2 py-1"
-            style={{ background: "rgba(255,255,255,0.03)" }}
-          >
-            <WheelPicker
-              items={HOURS}
-              selectedIndex={timeEdit.endH}
-              onChange={(h) => onChange({ ...timeEdit, endH: h })}
-            />
-            <span className="text-2xl font-bold text-slate-600 pb-0.5">:</span>
-            <WheelPicker
-              items={MINUTES}
-              selectedIndex={timeEdit.endM}
-              onChange={(m) => onChange({ ...timeEdit, endM: m })}
-            />
-          </div>
-        </div>
+          </label>
+        ))}
       </div>
+      {timeEdit.end && timeEdit.end < timeEdit.start && (
+        <p className="text-xs text-slate-400">{t("calendar.day.nextDay")}</p>
+      )}
 
       {muscleGroups.length > 0 && (
         <div className="space-y-3">

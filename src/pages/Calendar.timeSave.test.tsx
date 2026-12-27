@@ -47,9 +47,6 @@ const planned = (end: string): Workout => ({
 
 const addToast = vi.fn();
 
-// jsdom has no scrolling; the time wheels scroll to their value on mount.
-Element.prototype.scrollTo = vi.fn();
-
 async function saveTime(end: string) {
   vi.mocked(workoutService.getWorkouts).mockResolvedValue([planned(end)]);
   render(<Calendar />);

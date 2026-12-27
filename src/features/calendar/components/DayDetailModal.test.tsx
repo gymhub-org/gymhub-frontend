@@ -129,8 +129,6 @@ describe("DayDetailModal", () => {
   });
 
   it("cancelling the time editor of a future workout keeps the modal open", () => {
-    // jsdom has no scrollTo; the wheel pickers call it on mount.
-    Element.prototype.scrollTo = vi.fn();
     const { onClose } = show(makeEdit(), {}, [future]);
     fireEvent.click(screen.getByTitle("Editar horario"));
     fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));

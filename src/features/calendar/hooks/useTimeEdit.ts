@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { format } from "date-fns";
-import { HOURS, MINUTES, toBackendIso } from "../domain/time";
+import { addDays, format } from "date-fns";
+import { toBackendIso } from "../domain/time";
 import type { Workout } from "../../../services/workout";
 import type { TimeEdit } from "../types";
 import { parseWorkoutTime } from "../../../utils/dateUtils";
@@ -11,14 +11,8 @@ export function useTimeEdit() {
   const [isSavingTime, setIsSavingTime] = useState(false);
 
   const startTimeEdit = (w: Workout) => {
-    const start = parseWorkoutTime(w.start_time);
-    const end = parseWorkoutTime(w.end_time);
-    setTimeEdit({
-      startH: start.getHours(),
-      startM: start.getMinutes(),
-      endH: end.getHours(),
-      endM: end.getMinutes(),
-    });
+    const at = (utc: string) => format(parseWorkoutTime(utc), "HH:mm");
+    setTimeEdit({ start: at(w.start_time), end: at(w.end_time) });
     setTimeEditId(w.id);
   };
 
@@ -35,21 +29,21 @@ export function useTimeEdit() {
     workouts: Workout[],
     onUpdateTime: (id: string, start: string, end: string) => Promise<void>,
   ): Promise<boolean> => {
-    if (!timeEditId || !timeEdit) return false;
+    if (!timeEditId || !timeEdit?.start || !timeEdit.end) return false;
     const w = workouts.find((x) => x.id === timeEditId);
     if (!w) return false;
 
-    // Both times are on the session's local start date.
-    const day = format(parseWorkoutTime(w.start_time), "yyyy-MM-dd");
-    const at = (h: number, m: number) =>
-      toBackendIso(day, `${HOURS[h]}:${MINUTES[m]}`);
+    const day = parseWorkoutTime(w.start_time);
+    const at = (date: Date, time: string) =>
+      toBackendIso(format(date, "yyyy-MM-dd"), time);
+    const endDay = timeEdit.end < timeEdit.start ? addDays(day, 1) : day;
 
     setIsSavingTime(true);
     try {
       await onUpdateTime(
         timeEditId,
-        at(timeEdit.startH, timeEdit.startM),
-        at(timeEdit.endH, timeEdit.endM),
+        at(day, timeEdit.start),
+        at(endDay, timeEdit.end),
       );
       clear();
       return true;

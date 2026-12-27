@@ -1,11 +1,10 @@
 import type { Workout } from "../../services/workout";
 import type { SetInputs, TrackingType } from "../../utils/setModel";
 
+/** Local `HH:mm`; an end earlier than the start falls on the next day. */
 export interface TimeEdit {
-  startH: number;
-  startM: number;
-  endH: number;
-  endM: number;
+  start: string;
+  end: string;
 }
 
 export interface WeeklyAssignment {

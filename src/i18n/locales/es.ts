@@ -498,6 +498,7 @@ const messages = {
   "calendar.day.deleteBody": "También se borrará el evento de Google Calendar.",
   "calendar.day.start": "Inicio",
   "calendar.day.end": "Fin",
+  "calendar.day.nextDay": "Termina al día siguiente",
   "calendar.day.muscleGroups": "Grupos musculares",
 
   // Calendar workouts

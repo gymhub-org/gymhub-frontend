@@ -491,6 +491,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.day.deleteBody": "Google Takvim etkinliği de silinecek.",
   "calendar.day.start": "Başlangıç",
   "calendar.day.end": "Bitiş",
+  "calendar.day.nextDay": "Ertesi gün biter",
   "calendar.day.muscleGroups": "Kas grupları",
 
   // Calendar workouts

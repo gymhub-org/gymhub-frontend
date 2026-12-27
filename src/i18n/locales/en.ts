@@ -485,6 +485,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.day.deleteBody": "The Google Calendar event will also be deleted.",
   "calendar.day.start": "Start",
   "calendar.day.end": "End",
+  "calendar.day.nextDay": "Ends the next day",
   "calendar.day.muscleGroups": "Muscle groups",
 
   // Calendar workouts
