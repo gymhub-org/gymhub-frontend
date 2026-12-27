@@ -21,13 +21,15 @@ export interface ChatMessage {
 }
 
 export type ChatEventType =
-  "text" | "thinking" | "status" | "card" | "done" | "error";
+  "text" | "thinking" | "status" | "card" | "memory_pending" | "done" | "error";
 
 export interface ChatEvent {
   type: ChatEventType;
   text?: string;
   /** `status` events: what the server is doing (the UI maps it to a label). */
   code?: string;
+  /** `memory_pending` events: a fact the assistant proposes to remember. */
+  memory?: { key: string; value: string };
   /** `card` events: one validated card. */
   card?: ChatCard;
   message?: string;

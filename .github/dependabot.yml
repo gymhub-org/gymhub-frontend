@@ -6,3 +6,12 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # "increase" rewrites package.json with the new exact version, never a range.
+    versioning-strategy: increase
+    commit-message:
+      prefix: chore
+      include: scope

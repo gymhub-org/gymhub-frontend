@@ -16,7 +16,7 @@ afterEach(() => {
 const UUID = "6f1c0a52-0000-4000-8000-000000000001";
 const card = (over: Record<string, unknown> = {}) => ({
   id: UUID,
-  kind: "pr",
+  kind: "demo",
   version: 1,
   created_at: "2026-12-24T10:00:00Z",
   data: { name: "Bench press" },
@@ -75,7 +75,7 @@ describe("streamChat cards and status", () => {
   it("skips a malformed card without throwing and still ends on done", async () => {
     fetchMock.mockResolvedValue(
       sse(
-        { type: "card", card: { kind: "pr" } },
+        { type: "card", card: { kind: "demo" } },
         { type: "card", card: "nope" },
         { type: "text", text: "hola" },
         { type: "done" },
