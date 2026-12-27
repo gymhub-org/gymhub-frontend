@@ -5,7 +5,11 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "../../../context/ToastContext";
 import { useT } from "../../../i18n/I18nContext";
-import { workoutService, type Workout } from "../../../services/workout";
+import {
+  workoutService,
+  type Workout,
+  type UnreadLine,
+} from "../../../services/workout";
 import {
   createCorrelationId,
   normalizeSyncError,
@@ -54,6 +58,7 @@ export function useCalendarSync(
   const { addToast } = useToast();
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncPhase, setSyncPhase] = useState("");
+  const [unreadLines, setUnreadLines] = useState<UnreadLine[]>([]);
   const syncInFlight = useRef(false);
   const syncSequence = useRef(0);
   const mounted = useRef(true);
@@ -116,6 +121,7 @@ export function useCalendarSync(
       }
 
       if (!mounted.current || syncSequence.current !== operationId) return;
+      setUnreadLines(importResult?.unread_lines ?? []);
       const primaryDiagnostic = prioritizeDiagnostics(diagnostics);
       // What the import brought in, when the server counted it.
       const imported =
@@ -149,5 +155,13 @@ export function useCalendarSync(
     }
   };
 
-  return { isSyncing, syncPhase, handleSync };
+  const dismissUnreadLines = () => setUnreadLines([]);
+
+  return {
+    isSyncing,
+    syncPhase,
+    handleSync,
+    unreadLines,
+    dismissUnreadLines,
+  };
 }

@@ -459,6 +459,9 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.emptyTitle": "No cardio activities pending upload",
   "calendar.cardio.emptyBody":
     "All your health activities already have a Google Calendar event, or you have no cardio activities logged.",
+  "calendar.unread.title": "{n} lines not read",
+  "calendar.unread.body":
+    "They were not imported. Fix the event in Google Calendar and sync again.",
   "calendar.syncDone": "Sync completed",
   "calendar.cardio.uploaded": "Uploaded",
   "calendar.cardio.failed": "Failed",
