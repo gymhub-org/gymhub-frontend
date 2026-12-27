@@ -138,4 +138,29 @@ describe("ChatPanel with cards", () => {
       expect(screen.queryByText("Preparando el gráfico…")).toBeNull(),
     );
   });
+
+  it("closes the turn with the quick replies, after the text", async () => {
+    chatReply = () =>
+      sse(
+        { type: "text", text: "Mira esto" },
+        {
+          type: "card",
+          card: {
+            id: UUID,
+            kind: "quick_replies",
+            version: 1,
+            data: { items: [{ label: "Ver el mes", message: "¿Y el mes?" }] },
+          },
+        },
+        { type: "done" },
+      );
+    const box = await open();
+    fireEvent.change(box, { target: { value: "hola" } });
+    fireEvent.click(screen.getByLabelText("Enviar mensaje"));
+    const reply = await screen.findByRole("button", { name: "Ver el mes" });
+    expect(
+      screen.getByText("Mira esto").compareDocumentPosition(reply) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 });
