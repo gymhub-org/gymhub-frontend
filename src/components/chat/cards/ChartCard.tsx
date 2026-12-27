@@ -94,7 +94,7 @@ const SupportedChart: React.FC<{
                       <th
                         key={c.key}
                         scope="col"
-                        className="py-1 pr-4 font-semibold text-slate-300"
+                        className="py-1 pr-2 font-semibold text-slate-300"
                       >
                         {t(c.labelKey)}
                       </th>
@@ -114,7 +114,7 @@ const SupportedChart: React.FC<{
                         return (
                           <td
                             key={c.key}
-                            className={`py-1 pr-4 tabular-nums text-slate-200 ${c.key === "date" ? "whitespace-nowrap" : ""}`}
+                            className={`py-1 pr-2 tabular-nums text-slate-200 ${c.key === "date" ? "whitespace-nowrap" : ""}`}
                           >
                             {typeof v === "number" ? number(v) : String(v)}
                           </td>
