@@ -29,10 +29,13 @@ RUN apk del --no-cache nginx-module-geoip nginx-module-image-filter \
       nginx-module-njs nginx-module-xslt \
  && sed -i -E 's/^nginx=.*/nginx/' /etc/apk/world \
  && apk upgrade --no-cache \
- && mkdir -p /etc/nginx/snippets
+ && mkdir -p /etc/nginx/snippets /etc/nginx/runtime \
+ && touch /etc/nginx/runtime/policy-headers.conf \
+ && chown -R 101:101 /etc/nginx/runtime
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY docker/entrypoint.sh /entrypoint.sh
+COPY docker/policy-headers.sh /policy-headers.sh
 RUN chmod 0755 /entrypoint.sh
 COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
 USER 101
@@ -42,6 +45,10 @@ USER 101
 ENV BACKEND_URL="" \
     AI_URL="" \
     GOOGLE_CLIENT_ID=""
+
+# Security headers (see docker/policy-headers.sh). CSP_MODE: report-only or enforce.
+ENV CSP_MODE="report-only" \
+    HSTS_MAX_AGE="300"
 
 # Deployed version, exposed at GET /health.
 ARG APP_VERSION=dev
