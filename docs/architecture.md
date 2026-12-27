@@ -43,7 +43,7 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 
 | Route             | Page                 | Purpose                                                                                                                             |
 | ----------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `/`               | `Analytics.tsx`      | Dashboard: KPIs in pairs, trend charts, evolution picker, training vs health (only with Google Health connected)                                                                                    |
+| `/`               | `Analytics.tsx`      | Dashboard: KPIs in pairs, trend charts, evolution picker, training vs health (only with Google Health connected)                    |
 | `/workouts`       | `Workouts.tsx`       | Workout history with muscle/health-data filters and pagination                                                                      |
 | `/calendar`       | `Calendar.tsx`       | Monthly calendar synced with Google Calendar                                                                                        |
 | `/ejercicios`     | `Exercises.tsx`      | Exercise library with muscle filter pills and media cards                                                                           |
@@ -83,3 +83,5 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 - **`components/ui/`** — ToastContainer, Skeleton, PeriodSelector, ErrorState (shared error view with a retry CTA, used across Analytics, Salud and Calendar).
 
 Key libraries: TanStack Query (server state), Recharts v3 (charts), Framer Motion (animations), Tailwind CSS v4, Lucide React (icons).
+
+- `components/analytics/ExerciseDistribution.tsx`: most trained exercises of the period (`GET /analytics/frequency`).

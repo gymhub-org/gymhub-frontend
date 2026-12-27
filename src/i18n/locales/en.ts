@@ -199,6 +199,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.kpi.setsPerSession": "Sets per session",
   "analytics.kpi.volumePerSession": "Volume per session",
   "analytics.kpi.time": "Time under work",
+  "analytics.distribution.title": "Sets by exercise",
+  "analytics.distribution.empty": "No exercises in this period",
   "analytics.kpi.workouts": "Workouts",
   "analytics.kpi.volume": "Total Volume",
   "analytics.kpi.duration": "Average Duration",

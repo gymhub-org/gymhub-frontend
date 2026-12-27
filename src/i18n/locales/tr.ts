@@ -203,6 +203,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.kpi.setsPerSession": "Antrenman başına set",
   "analytics.kpi.volumePerSession": "Antrenman başına hacim",
   "analytics.kpi.time": "Çalışma süresi",
+  "analytics.distribution.title": "Egzersize göre dağılım",
+  "analytics.distribution.empty": "Bu dönemde egzersiz yok",
   "analytics.kpi.workouts": "Antrenmanlar",
   "analytics.kpi.volume": "Toplam hacim",
   "analytics.kpi.duration": "Ortalama süre",

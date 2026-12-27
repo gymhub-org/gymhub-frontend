@@ -6,6 +6,7 @@ import WorkoutFrequencyChart from "../components/analytics/WorkoutFrequencyChart
 import VolumeTrendChart from "../components/analytics/VolumeTrendChart";
 import MuscleBalanceChart from "../components/analytics/MuscleBalanceChart";
 import DurationHistogram from "../components/analytics/DurationHistogram";
+import ExerciseDistribution from "../components/analytics/ExerciseDistribution";
 import EvolutionCard from "../components/analytics/EvolutionCard";
 import HealthTrainingCard from "../components/analytics/HealthTrainingCard";
 import ErrorState from "../components/ui/ErrorState";
@@ -44,6 +45,7 @@ const Analytics: React.FC = () => {
     volumeData,
     muscleBalance,
     sessionDurations,
+    distribution,
     loading,
     loadingSections,
     error,
@@ -148,6 +150,15 @@ const Analytics: React.FC = () => {
               />
             )}
           </div>
+
+          {failed.has("distribution") ? (
+            <SectionError onRetry={reload} busy={loading} />
+          ) : (
+            <ExerciseDistribution
+              data={distribution}
+              loading={loadingSections.has("distribution")}
+            />
+          )}
         </>
       )}
     </div>
