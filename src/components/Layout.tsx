@@ -1,3 +1,4 @@
+import CalendarWriteWarning from "./CalendarWriteWarning";
 import React, { useState, useEffect } from "react";
 import { DURATION, EASE_OUT } from "../constants/motion";
 import { useReducedMotion } from "../hooks/useMotion";
@@ -53,6 +54,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   return (
     <ExerciseModalProvider>
+      <CalendarWriteWarning />
       <div className="flex min-h-screen bg-background dot-pattern selection:bg-primary/30 selection:text-white">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 

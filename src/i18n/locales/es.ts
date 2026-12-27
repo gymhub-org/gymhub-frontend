@@ -587,6 +587,8 @@ const messages = {
   "calendar.pending.done": "{n} actividad(es) importada(s)",
   "calendar.pending.skipped": "{n} ya no estaban pendientes y no se importaron",
   "calendar.pending.error": "No se pudieron importar las actividades",
+  "calendar.write.failed":
+    "La sesión se guardó, pero no llegó a Google Calendar.",
   "calendar.syncDone": "Sincronización completada",
   "calendar.cardio.uploaded": "Subidas",
   "calendar.cardio.failed": "Fallidas",

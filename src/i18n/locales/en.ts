@@ -571,6 +571,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.pending.skipped":
     "{n} were no longer pending and were not imported",
   "calendar.pending.error": "The activities could not be imported",
+  "calendar.write.failed":
+    "The session was saved, but it did not reach Google Calendar.",
   "calendar.syncDone": "Sync completed",
   "calendar.cardio.uploaded": "Uploaded",
   "calendar.cardio.failed": "Failed",

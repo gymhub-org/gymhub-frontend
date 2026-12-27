@@ -578,6 +578,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.pending.skipped":
     "{n} aktivite artık beklemiyordu, içe aktarılmadı",
   "calendar.pending.error": "Aktiviteler içe aktarılamadı",
+  "calendar.write.failed":
+    "Antrenman kaydedildi ancak Google Takvim'e ulaşmadı.",
   "calendar.syncDone": "Senkronizasyon tamamlandı",
   "calendar.cardio.uploaded": "Yüklenen",
   "calendar.cardio.failed": "Başarısız",
