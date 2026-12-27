@@ -570,6 +570,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "unit.minutes": "dk",
 
   // Exercise modal
+  "exercise.modal.playVideo": "{n}. videoyu oynat",
+  "exercise.modal.playNotice": "Oynattığında YouTube IP adresini alır.",
   "exercise.modal.videoTitle": "{name} video {n}",
   "exercise.modal.watchOnYoutube": "{n}. videoyu YouTube'da izle",
   "exercise.modal.mediaError": "Medya dosyaları yüklenirken hata oluştu",
