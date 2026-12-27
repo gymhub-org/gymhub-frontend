@@ -33,7 +33,7 @@ interface Props {
 }
 
 const action =
-  "p-2 rounded-md transition-colors text-slate-400 hover:bg-white/5 hover:text-primary";
+  "inline-flex items-center justify-center min-h-11 min-w-11 md:min-h-0 md:min-w-0 p-2 rounded-md transition-colors text-slate-400 hover:bg-white/5 hover:text-primary";
 
 /** One session of the day: its own heading, actions and editors. */
 const SessionCard: React.FC<Props> = ({
@@ -109,7 +109,7 @@ const SessionCard: React.FC<Props> = ({
               onConfirm={remove}
               busy={isDeleting}
               triggerLabel={t("common.delete")}
-              triggerClassName="p-2 rounded-md transition-colors text-slate-400 hover:bg-white/5 hover:text-danger"
+              triggerClassName="inline-flex items-center justify-center min-h-11 min-w-11 md:min-h-0 md:min-w-0 p-2 rounded-md transition-colors text-slate-400 hover:bg-white/5 hover:text-danger"
             >
               <Trash2 size={15} />
             </ConfirmButton>
