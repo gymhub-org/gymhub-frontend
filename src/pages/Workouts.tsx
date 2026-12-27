@@ -55,6 +55,22 @@ const SectionHeader: React.FC<{
   </div>
 );
 
+const DateField: React.FC<{
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+}> = ({ label, value, onChange }) => (
+  <label className="flex flex-col gap-1 text-xs font-bold text-slate-400">
+    {label}
+    <input
+      type="date"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="input-field py-1.5 px-2 text-sm"
+    />
+  </label>
+);
+
 /* ── Main page ────────────────────────────────────────────────── */
 const Workouts: React.FC = () => {
   const { t } = useT();
@@ -83,7 +99,24 @@ const Workouts: React.FC = () => {
     setSelectedMuscles,
     muscleFilterMode,
     setMuscleFilterMode,
+    from,
+    setFrom,
+    to,
+    setTo,
+    hasRange,
+    invalidRange,
   } = useWorkoutHistory();
+
+  const activeFilters =
+    (healthDataOnly ? 1 : 0) + selectedMuscles.length + (hasRange ? 1 : 0);
+  // With a period chosen the filters stay even when it holds nothing.
+  const canFilter = hasRange || (!loading && !loadError && workouts.length > 0);
+  const clearFilters = () => {
+    setHealthDataOnly(false);
+    setSelectedMuscles([]);
+    setFrom("");
+    setTo("");
+  };
 
   return (
     <div className="space-y-8">
@@ -96,30 +129,27 @@ const Workouts: React.FC = () => {
         </p>
       </div>
 
-      {!loading && !loadError && workouts.length > 0 && (
+      {canFilter && (
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowFilters((v) => !v)}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-md border text-xs font-bold tracking-wide transition-all ${
-              showFilters || healthDataOnly || selectedMuscles.length > 0
+              showFilters || activeFilters > 0
                 ? "bg-primary/10 border-primary/30 text-primary"
                 : "bg-white/[0.03] border-white/8 text-slate-500 hover:text-white"
             }`}
           >
             <Filter size={11} />
             {t("workouts.filters")}
-            {(healthDataOnly || selectedMuscles.length > 0) && (
+            {activeFilters > 0 && (
               <span className="px-1.5 py-0.5 rounded-md bg-primary/20 text-primary tabular-nums text-xs font-bold">
-                {(healthDataOnly ? 1 : 0) + selectedMuscles.length}
+                {activeFilters}
               </span>
             )}
           </button>
-          {!showFilters && (healthDataOnly || selectedMuscles.length > 0) && (
+          {!showFilters && activeFilters > 0 && (
             <button
-              onClick={() => {
-                setHealthDataOnly(false);
-                setSelectedMuscles([]);
-              }}
+              onClick={clearFilters}
               className="flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.03] border border-white/8 text-xs text-slate-500 hover:text-white"
             >
               <X size={9} /> {t("workouts.clear")}
@@ -128,8 +158,21 @@ const Workouts: React.FC = () => {
         </div>
       )}
 
-      {showFilters && !loading && !loadError && workouts.length > 0 && (
+      {showFilters && canFilter && (
         <div className="glass-card p-4 space-y-4">
+          <div className="flex flex-wrap items-end gap-3">
+            <DateField
+              label={t("workouts.from")}
+              value={from}
+              onChange={setFrom}
+            />
+            <DateField label={t("workouts.to")} value={to} onChange={setTo} />
+          </div>
+          {invalidRange && (
+            <p role="alert" className="text-danger text-xs">
+              {t("workouts.invalidRange")}
+            </p>
+          )}
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold tracking-wide text-slate-500">
               {t("calendar.legend.withHealth")}
@@ -212,7 +255,7 @@ const Workouts: React.FC = () => {
           </div>
         ) : loadError ? (
           <ErrorState onRetry={fetchWorkouts} />
-        ) : workouts.length === 0 ? (
+        ) : workouts.length === 0 && !hasRange ? (
           <div className="glass-card py-20 text-center">
             <div className="w-16 h-16 bg-white/[0.03] rounded-lg flex items-center justify-center mx-auto mb-6 text-slate-600">
               <Dumbbell size={32} />
@@ -245,10 +288,7 @@ const Workouts: React.FC = () => {
                   {t("workouts.noMatch")}
                 </p>
                 <button
-                  onClick={() => {
-                    setHealthDataOnly(false);
-                    setSelectedMuscles([]);
-                  }}
+                  onClick={clearFilters}
                   className="btn-secondary text-xs px-5 py-2 rounded-md"
                 >
                   {t("workouts.clearFilters")}

@@ -139,3 +139,70 @@ describe("Workouts muscle filter names", () => {
     expect(screen.queryByText("Pecho")).toBeNull();
   });
 });
+
+describe("Workouts by period", () => {
+  const session = (id: string, title: string, day: string) => ({
+    id,
+    user_id: "u",
+    title,
+    start_time: `${day}T10:00:00`,
+    end_time: `${day}T11:00:00`,
+    exercise_sets: [],
+  });
+
+  function backend() {
+    const http = installFakeHttp((req) => {
+      if (req.url !== "/workouts") return { status: 200, data: [] };
+      const params = (req.params ?? {}) as { end_date?: string };
+      return {
+        status: 200,
+        data: params.end_date
+          ? []
+          : [session("w1", "Sesión reciente", "2026-01-10")],
+      };
+    });
+    restore = http.restore;
+    return http;
+  }
+
+  const open = async () => {
+    renderPage();
+    await screen.findByText("Sesión reciente");
+    fireEvent.click(screen.getByRole("button", { name: /Filtros/ }));
+  };
+  const set = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+  it("asks the server for the chosen dates and keeps the filters when nothing matches", async () => {
+    const http = backend();
+    await open();
+    set("Desde", "2024-03-01");
+    set("Hasta", "2024-03-31");
+    await screen.findByText("Sin resultados");
+    expect(http.requests.map((r) => r.params)).toContainEqual({
+      start_date: "2024-03-01",
+      end_date: "2024-03-31",
+    });
+    expect(screen.getByLabelText("Desde")).toBeTruthy();
+    expect(screen.queryByText("Ver sesiones anteriores")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Limpiar filtros" }));
+    await screen.findByText("Sesión reciente");
+  });
+
+  it("does not ask with an end before the start", async () => {
+    const http = backend();
+    await open();
+    set("Desde", "2024-03-31");
+    const before = http.requests.length;
+    set("Hasta", "2024-03-01");
+    expect(
+      screen.getByText("La fecha final es anterior a la inicial"),
+    ).toBeTruthy();
+    expect(
+      http.requests
+        .slice(before)
+        .filter((r) => (r.params as any)?.end_date === "2024-03-01"),
+    ).toEqual([]);
+  });
+});
