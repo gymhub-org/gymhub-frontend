@@ -307,6 +307,8 @@ const messages = {
   "analytics.kpi.setsPerSession": "Series por sesión",
   "analytics.kpi.volumePerSession": "Volumen por sesión",
   "analytics.kpi.time": "Tiempo de trabajo",
+  "analytics.noPrevious": "No hay datos del periodo anterior para comparar",
+  "analytics.noPreviousShort": "Sin datos previos",
   "analytics.kpi.workouts": "Entrenamientos",
   "analytics.kpi.volume": "Volumen Total",
   "analytics.kpi.duration": "Duración Media",
