@@ -46,8 +46,8 @@ ENV BACKEND_URL="" \
     AI_URL="" \
     GOOGLE_CLIENT_ID=""
 
-# Security headers (see docker/policy-headers.sh). CSP_MODE: report-only or enforce.
-ENV CSP_MODE="report-only" \
+# Security headers (see docker/policy-headers.sh). CSP_MODE: enforce or report-only.
+ENV CSP_MODE="enforce" \
     HSTS_MAX_AGE="300"
 
 # Deployed version, exposed at GET /health.
