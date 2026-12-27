@@ -4,6 +4,15 @@ import ChatPanel from "./ChatPanel";
 import { ToastProvider } from "../../context/ToastContext";
 import { setToken } from "../../services/tokenStore";
 
+// These cases are about the panel itself: the assistant is already allowed.
+vi.mock("../consent/useConsents", () => ({
+  useConsents: () => ({
+    load: { state: "ready", consents: [] },
+    isGranted: () => true,
+    reload: () => {},
+  }),
+}));
+
 const UUID = "6f1c0a52-0000-4000-8000-000000000001";
 const json = (body: unknown) => ({
   ok: true,

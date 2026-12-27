@@ -34,6 +34,9 @@ import type { ChatCard } from "./cards/cardSchema";
 import { statusLabelKey } from "./cards/statusLabel";
 import { useAiWakeup } from "./hooks/useAiWakeup";
 import { useChatUsage } from "./hooks/useChatUsage";
+import { useConsents } from "../consent/useConsents";
+import ConsentForm from "../consent/ConsentForm";
+import ErrorState from "../ui/ErrorState";
 
 interface ChatPanelProps {
   open: boolean;
@@ -144,10 +147,13 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     aiFailed,
     retry: handleRetryWakeup,
   } = useAiWakeup(open);
+  // Nothing of the assistant is requested before the person says yes.
+  const consents = useConsents(open);
+  const allowed = consents.isGranted("ai_chat");
 
   // Load history and usage once (on first ready), then never auto-reload
   useEffect(() => {
-    if (!open || !aiReady || hasLoadedHistoryRef.current) return;
+    if (!open || !aiReady || !allowed || hasLoadedHistoryRef.current) return;
     hasLoadedHistoryRef.current = true;
     setLoadingHistory(true);
     getHistory().then((history) => {
@@ -156,7 +162,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     });
     getUsage().then(setUsage);
     getMemories().then(setMemories);
-  }, [open, aiReady]);
+  }, [open, aiReady, allowed]);
 
   // Auto-scroll to bottom whenever messages or streaming content changes
   useEffect(() => {
@@ -306,7 +312,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
     !windowElapsed;
   useEscapeKey(open, onClose);
   const isEmpty = messages.length === 0 && !streaming && !errorMessage;
-  const isInputBlocked = streaming || !aiReady || rateLimitReached;
+  const isInputBlocked = !allowed || streaming || !aiReady || rateLimitReached;
 
   return (
     <AnimatePresence>
@@ -375,7 +381,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                {aiReady && (
+                {aiReady && allowed && (
                   <button
                     onClick={() => setMemoryOpen((v) => !v)}
                     className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors ${
@@ -389,7 +395,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
                     <Brain size={15} />
                   </button>
                 )}
-                {messages.length > 0 && (
+                {allowed && messages.length > 0 && (
                   <ConfirmButton
                     popover
                     message={t("chat.clearConfirm")}
@@ -411,14 +417,31 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ open, onClose }) => {
             </div>
 
             <ChatMemoryPanel
-              open={memoryOpen}
+              open={memoryOpen && allowed}
               memories={memories}
               setMemories={setMemories}
             />
 
             {/* Messages area */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
-              {loadingHistory && isEmpty ? (
+              {consents.load.state === "loading" ? (
+                <div aria-busy="true" className="flex flex-col gap-3 py-4">
+                  <SkeletonBlock className="h-4 w-2/3" />
+                  <SkeletonBlock className="h-24" />
+                </div>
+              ) : consents.load.state === "error" ? (
+                <ErrorState
+                  variant="inline"
+                  title={t("consent.loadError")}
+                  onRetry={consents.reload}
+                />
+              ) : !allowed ? (
+                <ConsentForm
+                  purpose="ai_chat"
+                  onDone={() => {}}
+                  onDecline={onClose}
+                />
+              ) : loadingHistory && isEmpty ? (
                 /* Loading skeleton while history fetches */
                 <div className="flex flex-col gap-3 py-4">
                   {[0, 1, 2].map((i) => (

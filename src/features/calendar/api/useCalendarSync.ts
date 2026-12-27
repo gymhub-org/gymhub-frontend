@@ -1,3 +1,4 @@
+import { isConsentRequired } from "../../../services/consents";
 import { healthSyncSummary } from "../../../utils/syncSummary";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "../../../context/ToastContext";
@@ -68,6 +69,12 @@ export function useCalendarSync(
     const operationId = ++syncSequence.current;
     const correlationId = createCorrelationId();
     const diagnostics: SyncDiagnostic[] = [];
+    // Refused for lack of consent: not a failure, the person has not said yes.
+    let needsConsent = false;
+    const report = (syncError: unknown) => {
+      if (isConsentRequired(syncError, "health_sync")) needsConsent = true;
+      else diagnostics.push(normalizeSyncError(syncError, correlationId));
+    };
     let bulkResult: Awaited<
       ReturnType<typeof workoutService.syncHealthBulk>
     > | null = null;
@@ -91,7 +98,7 @@ export function useCalendarSync(
           diagnostics.push(...partialDiagnostics(bulkResult));
         }
       } catch (syncError) {
-        diagnostics.push(normalizeSyncError(syncError, correlationId));
+        report(syncError);
       }
       // Step 3: create standalone workouts for health activities not yet in DB
       setSyncPhase(t("calendar.phase.newActivities"));
@@ -101,7 +108,7 @@ export function useCalendarSync(
           diagnostics.push(...partialDiagnostics(createResult));
         }
       } catch (syncError) {
-        diagnostics.push(normalizeSyncError(syncError, correlationId));
+        report(syncError);
       }
       try {
         await fetchWorkouts({ propagateError: true });
@@ -119,6 +126,8 @@ export function useCalendarSync(
           healthSyncSummary(bulkResult, createResult, t) ||
           t("calendar.syncDone");
         addToast(displayMsg, "success");
+        if (needsConsent)
+          addToast(t("consent.health_sync.paused"), "info", 8000);
       }
     } catch (uiError) {
       if (mounted.current && syncSequence.current === operationId) {

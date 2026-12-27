@@ -9,6 +9,46 @@ const messages: Partial<Record<MessageKey, string>> = {
   "common.noResults": "No results",
   "common.retry": "Retry",
   "common.musclesLoadError": "Could not load muscles",
+  "consent.section": "Privacy and permissions",
+  "consent.accept": "Allow",
+  "consent.decline": "Not now",
+  "consent.withdraw": "Withdraw",
+  "consent.review": "Review the permission",
+  "consent.allowedOn": "Allowed on {date}",
+  "consent.notAllowed": "Not allowed",
+  "consent.loadError": "Could not load your permissions",
+  "consent.saveError": "Could not save the permission",
+  "consent.withdrawError": "Could not withdraw the permission",
+  "consent.privacyLink": "Privacy Policy",
+  "consent.age": "I am 18 or older",
+  "consent.health_sync.name": "Sync Google Health",
+  "consent.health_sync.title": "Allow Google Health sync",
+  "consent.health_sync.imports":
+    "GymHub imports from Google Health your exercise sessions, daily activity (steps, floors, distance, calories and active minutes), heart rate, sleep and, when you open an activity, its GPS route.",
+  "consent.health_sync.use":
+    "It is used to show you your health data and analytics and to complete your workouts.",
+  "consent.health_sync.undo":
+    "You can withdraw this in Settings or disconnect Google Health. What was already imported is kept until you delete it or ask us to.",
+  "consent.health_sync.withdraw":
+    "Stop syncing? What was already imported is kept.",
+  "consent.health_sync.paused": "Health sync is paused until you allow it.",
+  "consent.ai_chat.name": "AI assistant",
+  "consent.ai_chat.title": "Before you use the assistant",
+  "consent.ai_chat.sent":
+    "The assistant runs on Google Gemini. Each message is sent to Google with your earlier messages, your name and your training data.",
+  "consent.ai_chat.advice":
+    "Its answers can be wrong and are not medical advice.",
+  "consent.ai_chat.undo":
+    "You can withdraw this in Settings. The rest of GymHub works without it.",
+  "consent.ai_chat.withdraw": "Withdraw the assistant's permission?",
+  "consent.ai_health_data.name": "Health data in the assistant",
+  "consent.ai_health_data.title": "Let the assistant use your health data",
+  "consent.ai_health_data.optional":
+    "Optional: let the assistant use my health data",
+  "consent.ai_health_data.body":
+    "Google Gemini also receives your weight, body fat, sleep, heart rate, calories and Google Health data, and the assistant can save and use memories about you. Without it, it only works with your training data.",
+  "consent.ai_health_data.withdraw":
+    "Stop sharing health data with the assistant?",
   "common.cancel": "Cancel",
   "common.save": "Save",
 

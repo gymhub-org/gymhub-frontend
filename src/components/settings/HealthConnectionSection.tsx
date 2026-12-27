@@ -16,6 +16,8 @@ import {
 import ConfirmButton from "../ui/ConfirmButton";
 import { SkeletonBlock } from "../ui/Skeleton";
 import { useT } from "../../i18n/I18nContext";
+import { useConsents } from "../consent/useConsents";
+import ConsentDialog from "../consent/ConsentDialog";
 
 type Load =
   | { state: "loading" }
@@ -31,6 +33,9 @@ const HealthConnectionSection: React.FC = () => {
   const { addToast } = useToast();
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [busy, setBusy] = useState(false);
+  const consents = useConsents();
+  // "connect" continues to Google after the yes; "allow" only records it.
+  const [asking, setAsking] = useState<"connect" | "allow" | null>(null);
 
   const fetchStatus = useCallback(async () => {
     setLoad({ state: "loading" });
@@ -49,7 +54,7 @@ const HealthConnectionSection: React.FC = () => {
   }, [fetchStatus]);
 
   // Connect, reconnect and "grant missing scopes" all start the same consent flow.
-  const handleConnect = async () => {
+  const startGoogleFlow = async () => {
     setBusy(true);
     try {
       const { url } = await healthConnectionService.getAuthUrl();
@@ -58,6 +63,11 @@ const HealthConnectionSection: React.FC = () => {
       addToast(t("settings.healthConn.connectError"), "error");
       setBusy(false);
     }
+  };
+
+  const handleConnect = () => {
+    if (consents.isGranted("health_sync")) startGoogleFlow();
+    else setAsking("connect");
   };
 
   const handleDisconnect = async () => {
@@ -78,6 +88,11 @@ const HealthConnectionSection: React.FC = () => {
   const status = load.state === "ready" ? load.status : null;
   const connected = !!status?.connected;
   const needsScopes = connected && status.missing_scopes.length > 0;
+  // People who connected before consent existed are asked here.
+  const needsConsent =
+    connected &&
+    consents.load.state === "ready" &&
+    !consents.isGranted("health_sync");
 
   return (
     <section className="glass-card p-5 flex flex-col gap-4">
@@ -174,6 +189,17 @@ const HealthConnectionSection: React.FC = () => {
             </div>
           </div>
 
+          {needsConsent && (
+            <>
+              <p className="text-xs text-slate-300 leading-snug">
+                {t("consent.health_sync.paused")}
+              </p>
+              <button onClick={() => setAsking("allow")} className={primaryBtn}>
+                {t("consent.review")}
+              </button>
+            </>
+          )}
+
           {needsScopes && (
             <button
               onClick={handleConnect}
@@ -208,6 +234,17 @@ const HealthConnectionSection: React.FC = () => {
             {t("settings.healthConn.unlink")}
           </ConfirmButton>
         </>
+      )}
+
+      {asking && (
+        <ConsentDialog
+          purpose="health_sync"
+          onClose={() => setAsking(null)}
+          onDone={() => {
+            setAsking(null);
+            if (asking === "connect") startGoogleFlow();
+          }}
+        />
       )}
     </section>
   );

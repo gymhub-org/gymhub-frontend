@@ -49,6 +49,8 @@ function setup(opts: {
         };
       case "/auth/me":
         return { status: 200, data: user() };
+      case "/users/me/consents":
+        return { status: 200, data: { consents: [] } };
       case "/workouts/calendars":
         if (opts.listFails) return { status: 500 };
         return { status: 200, data: calendars };

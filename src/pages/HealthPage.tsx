@@ -9,6 +9,9 @@ import ActivityCharts from "../components/health/ActivityCharts";
 import SleepCharts from "../components/health/SleepCharts";
 import WeightSection from "../components/health/WeightSection";
 import { useHealthData } from "../components/health/hooks/useHealthData";
+import { Link } from "react-router-dom";
+import { useConsents } from "../components/consent/useConsents";
+import { isConsentRequired } from "../services/consents";
 import NotConnectedState from "../components/health/components/NotConnectedState";
 import SyncStatusDisplay from "../components/health/components/SyncStatusDisplay";
 import ErrorState from "../components/ui/ErrorState";
@@ -37,13 +40,24 @@ const HealthPage: React.FC = () => {
     syncData,
   } = useHealthData(hasHealthProvider);
 
+  const consents = useConsents(hasHealthProvider);
+  const syncPaused =
+    consents.load.state === "ready" && !consents.isGranted("health_sync");
+
   const handleManualSync = async () => {
     setManualSyncing(true);
     try {
       await syncData();
       addToast(t("health.page.synced"), "success");
-    } catch {
-      addToast(t("health.page.syncError"), "error");
+    } catch (syncError) {
+      addToast(
+        t(
+          isConsentRequired(syncError, "health_sync")
+            ? "consent.health_sync.paused"
+            : "health.page.syncError",
+        ),
+        "error",
+      );
     } finally {
       setManualSyncing(false);
     }
@@ -97,6 +111,15 @@ const HealthPage: React.FC = () => {
           />
         </div>
       </div>
+
+      {syncPaused && (
+        <p className="text-sm text-slate-300">
+          {t("consent.health_sync.paused")}{" "}
+          <Link to="/settings" className="text-primary font-bold underline">
+            {t("consent.review")}
+          </Link>
+        </p>
+      )}
 
       <Reveal loading={loading}>
         {loading ? (

@@ -48,6 +48,8 @@ function backend(opts: {
         };
       case "/auth/health/status":
         return { status: 200, data: healthStatus(opts.health) };
+      case "/users/me/consents":
+        return { status: 200, data: { consents: [] } };
       case "/workouts/calendars":
         if (opts.data === "loading") return new Promise(() => {}) as never;
         if (opts.data === "error" || opts.calendarsFail?.())
@@ -149,6 +151,11 @@ describe.each(CASES)(
       expect(!!screen.queryByRole("heading", { name: "Enviar feedback" })).toBe(
         !root,
       );
+
+      // Consents are for every role.
+      expect(
+        screen.getByRole("heading", { name: "Privacidad y permisos" }),
+      ).toBeTruthy();
 
       // Health connection card.
       const healthText = {

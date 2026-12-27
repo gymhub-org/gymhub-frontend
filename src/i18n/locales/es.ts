@@ -11,6 +11,48 @@ const messages = {
   "common.noResults": "Sin resultados",
   "common.retry": "Reintentar",
   "common.musclesLoadError": "No se pudieron cargar los músculos",
+  "consent.section": "Privacidad y permisos",
+  "consent.accept": "Permitir",
+  "consent.decline": "Ahora no",
+  "consent.withdraw": "Retirar",
+  "consent.review": "Revisar el permiso",
+  "consent.allowedOn": "Permitido el {date}",
+  "consent.notAllowed": "Sin permitir",
+  "consent.loadError": "No se pudieron cargar tus permisos",
+  "consent.saveError": "No se pudo guardar el permiso",
+  "consent.withdrawError": "No se pudo retirar el permiso",
+  "consent.privacyLink": "Política de privacidad",
+  "consent.age": "Tengo 18 años o más",
+  "consent.health_sync.name": "Sincronizar Google Health",
+  "consent.health_sync.title": "Permitir la sincronización con Google Health",
+  "consent.health_sync.imports":
+    "GymHub importa de Google Health tus sesiones de ejercicio, actividad diaria (pasos, pisos, distancia, calorías y minutos activos), frecuencia cardíaca, sueño y, al abrir una actividad, su ruta GPS.",
+  "consent.health_sync.use":
+    "Se usa para mostrarte tus datos y analíticas de salud y para completar tus entrenamientos.",
+  "consent.health_sync.undo":
+    "Puedes retirar este permiso en Ajustes o desconectar Google Health. Lo ya importado se conserva hasta que lo elimines o nos pidas eliminarlo.",
+  "consent.health_sync.withdraw":
+    "¿Dejar de sincronizar? Lo ya importado se conserva.",
+  "consent.health_sync.paused":
+    "La sincronización de salud está en pausa hasta que la permitas.",
+  "consent.ai_chat.name": "Asistente de IA",
+  "consent.ai_chat.title": "Antes de usar el asistente",
+  "consent.ai_chat.sent":
+    "El asistente funciona con Google Gemini. Cada mensaje se envía a Google junto con tus mensajes anteriores, tu nombre y tus datos de entrenamiento.",
+  "consent.ai_chat.advice":
+    "Sus respuestas pueden ser erróneas y no son consejo médico.",
+  "consent.ai_chat.undo":
+    "Puedes retirar este permiso en Ajustes. El resto de GymHub funciona sin él.",
+  "consent.ai_chat.withdraw": "¿Retirar el permiso del asistente?",
+  "consent.ai_health_data.name": "Datos de salud en el asistente",
+  "consent.ai_health_data.title":
+    "Permitir que el asistente use tus datos de salud",
+  "consent.ai_health_data.optional":
+    "Opcional: que el asistente use mis datos de salud",
+  "consent.ai_health_data.body":
+    "Google Gemini recibe además tu peso, grasa corporal, sueño, frecuencia cardíaca, calorías y datos de Google Health, y el asistente puede guardar y usar memorias sobre ti. Sin este permiso solo trabaja con tus datos de entrenamiento.",
+  "consent.ai_health_data.withdraw":
+    "¿Dejar de compartir datos de salud con el asistente?",
   "common.cancel": "Cancelar",
   "common.save": "Guardar",
 

@@ -12,6 +12,48 @@ const messages: Partial<Record<MessageKey, string>> = {
   "common.noResults": "Sonuç yok",
   "common.retry": "Tekrar dene",
   "common.musclesLoadError": "Kaslar yüklenemedi",
+  "consent.section": "Gizlilik ve izinler",
+  "consent.accept": "İzin ver",
+  "consent.decline": "Şimdi değil",
+  "consent.withdraw": "Geri çek",
+  "consent.review": "İzni incele",
+  "consent.allowedOn": "{date} tarihinde izin verildi",
+  "consent.notAllowed": "İzin verilmedi",
+  "consent.loadError": "İzinlerin yüklenemedi",
+  "consent.saveError": "İzin kaydedilemedi",
+  "consent.withdrawError": "İzin geri çekilemedi",
+  "consent.privacyLink": "Gizlilik Politikası",
+  "consent.age": "18 yaşında veya daha büyüğüm",
+  "consent.health_sync.name": "Google Health eşitlemesi",
+  "consent.health_sync.title": "Google Health eşitlemesine izin ver",
+  "consent.health_sync.imports":
+    "GymHub, Google Health'ten egzersiz seanslarını, günlük aktiviteni (adım, kat, mesafe, kalori ve aktif dakikalar), nabzını, uykunu ve bir aktiviteyi açtığında GPS rotasını içe aktarır.",
+  "consent.health_sync.use":
+    "Sağlık verilerini ve analizlerini göstermek ve antrenmanlarını tamamlamak için kullanılır.",
+  "consent.health_sync.undo":
+    "Bu izni Ayarlar'dan geri çekebilir veya Google Health bağlantısını kesebilirsin. Daha önce içe aktarılanlar, sen silene veya silmemizi isteyene kadar saklanır.",
+  "consent.health_sync.withdraw":
+    "Eşitleme durdurulsun mu? İçe aktarılanlar saklanır.",
+  "consent.health_sync.paused":
+    "Sağlık eşitlemesi sen izin verene kadar duraklatıldı.",
+  "consent.ai_chat.name": "Yapay zekâ asistanı",
+  "consent.ai_chat.title": "Asistanı kullanmadan önce",
+  "consent.ai_chat.sent":
+    "Asistan Google Gemini ile çalışır. Her mesaj; önceki mesajların, adın ve antrenman verilerinle birlikte Google'a gönderilir.",
+  "consent.ai_chat.advice":
+    "Yanıtları yanlış olabilir ve tıbbi tavsiye değildir.",
+  "consent.ai_chat.undo":
+    "Bu izni Ayarlar'dan geri çekebilirsin. GymHub'ın geri kalanı onsuz da çalışır.",
+  "consent.ai_chat.withdraw": "Asistan izni geri çekilsin mi?",
+  "consent.ai_health_data.name": "Asistanda sağlık verileri",
+  "consent.ai_health_data.title":
+    "Asistanın sağlık verilerini kullanmasına izin ver",
+  "consent.ai_health_data.optional":
+    "İsteğe bağlı: asistan sağlık verilerimi kullansın",
+  "consent.ai_health_data.body":
+    "Google Gemini ayrıca kilonu, vücut yağını, uykunu, nabzını, kalorini ve Google Health verilerini alır; asistan senin hakkında anı kaydedip kullanabilir. Bu izin olmadan yalnızca antrenman verilerinle çalışır.",
+  "consent.ai_health_data.withdraw":
+    "Sağlık verilerinin asistanla paylaşımı durdurulsun mu?",
   "common.cancel": "İptal",
   "common.save": "Kaydet",
 

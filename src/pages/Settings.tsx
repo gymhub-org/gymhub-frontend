@@ -8,6 +8,7 @@ import AdminPanel from "../components/settings/AdminPanel";
 import ExerciseRequestSection from "../components/settings/ExerciseRequestSection";
 import FeedbackSection from "../components/settings/FeedbackSection";
 import LanguageSection from "../components/settings/LanguageSection";
+import ConsentsSection from "../components/settings/ConsentsSection";
 
 const Settings: React.FC = () => {
   const { user } = useAuth();
@@ -33,6 +34,8 @@ const Settings: React.FC = () => {
         <GoogleCalendarSection />
         <HealthConnectionSection />
       </div>
+
+      <ConsentsSection />
 
       {/* Exercise requests — non-root only */}
       {user?.is_root !== 1 && <ExerciseRequestSection />}
