@@ -481,6 +481,9 @@ const messages: Partial<Record<MessageKey, string>> = {
 
   // Calendar day detail
   "calendar.grid.planDay": "{date} için antrenman planla",
+  "calendar.grid.emptyMonth":
+    "Bu ay antrenman yok. Planlamak için bir güne dokun.",
+  "calendar.header.lastSynced": "Son eşitleme: {date}",
   "calendar.grid.openDay": "{date} gününü aç: {count} seans",
   "calendar.day.session": "Seans",
   "calendar.day.sourceCalendar": "Takvim",

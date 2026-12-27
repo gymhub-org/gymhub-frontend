@@ -475,6 +475,8 @@ const messages: Partial<Record<MessageKey, string>> = {
 
   // Calendar day detail
   "calendar.grid.planDay": "Plan a session on {date}",
+  "calendar.grid.emptyMonth": "No sessions this month. Tap a day to plan one.",
+  "calendar.header.lastSynced": "Last synced: {date}",
   "calendar.grid.openDay": "Open {date}: {count} sessions",
   "calendar.day.session": "Session",
   "calendar.day.sourceCalendar": "Calendar",

@@ -19,7 +19,7 @@ import {
   makeDefaultSplit,
 } from "../domain/eventPlan";
 import { DEFAULT_EVENT_TIME } from "../domain/time";
-import Modal from "../../../components/ui/Modal";
+import Modal, { MODAL_PANEL } from "../../../components/ui/Modal";
 import SingleEventPanel, { type MusclesState } from "./SingleEventPanel";
 import WeeklySplitPanel from "./WeeklySplitPanel";
 
@@ -142,7 +142,7 @@ const CreateEventModal: React.FC<Props> = ({
         <Modal
           onClose={handleClose}
           labelledBy={titleId}
-          panelClassName="bg-surface rounded-t-lg sm:rounded-lg border border-white/10 shadow-lg w-full sm:max-w-lg max-h-[90vh] overflow-y-auto"
+          panelClassName={`${MODAL_PANEL} sm:max-w-lg overflow-y-auto`}
         >
           {/* Header */}
           <div className="px-6 py-5 border-b border-white/5 flex justify-between items-center sticky top-0 bg-surface z-10">

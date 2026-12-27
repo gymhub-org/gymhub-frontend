@@ -3,7 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import { Activity, Calendar as CalIcon, X } from "lucide-react";
 import type { Workout } from "../../../services/workout";
 import type { WorkoutEditControls } from "../api/useWorkoutEdit";
-import Modal from "../../../components/ui/Modal";
+import Modal, { MODAL_PANEL } from "../../../components/ui/Modal";
 import { useT } from "../../../i18n/I18nContext";
 import SessionCard from "./SessionCard";
 
@@ -37,8 +37,7 @@ const DayDetailModal: React.FC<Props> = ({
         <Modal
           onClose={onClose}
           labelledBy={titleId}
-          backdropClassName="bg-black/95"
-          panelClassName="bg-surface rounded-t-lg sm:rounded-lg border border-white/10 shadow-lg w-full sm:max-w-md max-h-[90vh] flex flex-col"
+          panelClassName={`${MODAL_PANEL} sm:max-w-md flex flex-col`}
         >
           {/* Modal header */}
           <div className="px-6 py-4 border-b border-white/5 flex justify-between items-center bg-white/[0.02] rounded-t-lg">

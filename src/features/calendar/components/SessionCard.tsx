@@ -9,7 +9,7 @@ import type { WorkoutEditControls } from "../api/useWorkoutEdit";
 import { classifyWorkout } from "../domain/classifyWorkout";
 import { useTimeEdit } from "../hooks/useTimeEdit";
 import EditBody from "./EditBody";
-import ModalFooter from "./ModalFooter";
+import ModalActions from "../../../components/ui/ModalActions";
 import TimeEditView from "./TimeEditView";
 import { CardioBody, FutureBody, WeightsBody } from "./WorkoutBodies";
 
@@ -125,7 +125,7 @@ const SessionCard: React.FC<Props> = ({
       {(isTimeEditing || isEditing) && (
         <div className="mt-4">
           {isTimeEditing ? (
-            <ModalFooter
+            <ModalActions
               onCancel={time.clear}
               onConfirm={() => time.save([workout], onUpdateTime)}
               confirmLabel={t("calendar.day.saveTime")}
@@ -133,7 +133,7 @@ const SessionCard: React.FC<Props> = ({
               isLoading={time.isSavingTime}
             />
           ) : (
-            <ModalFooter
+            <ModalActions
               onCancel={edit.cancelEdit}
               onConfirm={() => edit.saveEdit(workout)}
               confirmLabel={t("common.save")}

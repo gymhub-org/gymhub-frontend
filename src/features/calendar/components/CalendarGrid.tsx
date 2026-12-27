@@ -27,8 +27,24 @@ const CalendarGrid: React.FC<Props> = ({
   onEmptyDayClick,
 }) => {
   const { t, date } = useT();
+  // Judged on the month shown, not on the neighbouring days of the grid.
+  const emptyMonth =
+    !loading &&
+    !daysInGrid.some(
+      (day) =>
+        day.getMonth() === currentDate.getMonth() &&
+        workoutsByDay.has(dayKey(day)),
+    );
   return (
-    <div className="glass-card p-4 md:p-6 flex-1 flex flex-col min-h-[350px] md:min-h-[500px]">
+    <div
+      aria-busy={loading}
+      className="glass-card p-4 md:p-6 flex-1 flex flex-col min-h-[350px] md:min-h-[500px]"
+    >
+      {emptyMonth && (
+        <p className="text-sm text-slate-400 text-center mb-2">
+          {t("calendar.grid.emptyMonth")}
+        </p>
+      )}
       <div className="grid grid-cols-7 mb-1 border-b border-white/5">
         {WEEKDAY_KEYS.map((day) => (
           <div
@@ -42,7 +58,10 @@ const CalendarGrid: React.FC<Props> = ({
       <div className="grid grid-cols-7 gap-1 md:gap-2 flex-1 py-2">
         {loading
           ? Array.from({ length: CALENDAR_GRID_SIZE }).map((_, i) => (
-              <SkeletonBlock key={i} className="min-h-11 rounded-md" />
+              <SkeletonBlock
+                key={i}
+                className="min-h-11 md:min-h-20 rounded-md"
+              />
             ))
           : daysInGrid.map((day, i) => {
               const dayWorkouts = workoutsByDay.get(dayKey(day)) ?? [];

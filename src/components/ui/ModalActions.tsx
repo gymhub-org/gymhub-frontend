@@ -1,6 +1,6 @@
 import React from "react";
 import { Loader2 } from "lucide-react";
-import { useT } from "../../../i18n/I18nContext";
+import { useT } from "../../i18n/I18nContext";
 
 interface Props {
   onCancel: () => void;
@@ -11,7 +11,7 @@ interface Props {
   isLoading: boolean;
 }
 
-const ModalFooter: React.FC<Props> = ({
+const ModalActions: React.FC<Props> = ({
   onCancel,
   onConfirm,
   confirmLabel,
@@ -46,4 +46,4 @@ const ModalFooter: React.FC<Props> = ({
   );
 };
 
-export default ModalFooter;
+export default ModalActions;

@@ -28,7 +28,8 @@ const Calendar: React.FC = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const { workouts, loading, error, fetchWorkouts } =
     useCalendarWorkouts(currentDate);
-  const { isSyncing, syncPhase, handleSync } = useCalendarSync(fetchWorkouts);
+  const { isSyncing, syncPhase, lastSynced, handleSync } =
+    useCalendarSync(fetchWorkouts);
   const {
     selectedDayDate,
     setSelectedDayDate,
@@ -131,6 +132,7 @@ const Calendar: React.FC = () => {
         currentDate={currentDate}
         isSyncing={isSyncing}
         syncPhase={syncPhase}
+        lastSynced={lastSynced}
         onPrev={() => setCurrentDate(subMonths(currentDate, 1))}
         onNext={() => setCurrentDate(addMonths(currentDate, 1))}
         onToday={() => setCurrentDate(new Date())}

@@ -1,7 +1,7 @@
 import React, { useId } from "react";
 import { AnimatePresence } from "framer-motion";
 import { AlertCircle, Upload, X, Zap } from "lucide-react";
-import Modal from "../../../components/ui/Modal";
+import Modal, { MODAL_PANEL } from "../../../components/ui/Modal";
 import { SkeletonBlock } from "../../../components/ui/Skeleton";
 import type { SyncCardioResult } from "../../../services/workout";
 import { useCardioSync } from "../api/useCardioSync";
@@ -34,8 +34,7 @@ const CardioUploadModal: React.FC<Props> = ({ isOpen, onClose, onSynced }) => {
         <Modal
           onClose={onClose}
           labelledBy={titleId}
-          backdropClassName="bg-black/75"
-          panelClassName="glass-card w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-b-none sm:rounded-lg"
+          panelClassName={`${MODAL_PANEL} sm:max-w-lg overflow-y-auto`}
         >
           <div>
             {/* Header */}

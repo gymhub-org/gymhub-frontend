@@ -13,6 +13,8 @@ interface Props {
   currentDate: Date;
   isSyncing: boolean;
   syncPhase?: string;
+  /** When the last sync without errors finished, on this browser. */
+  lastSynced?: Date | null;
   onPrev: () => void;
   onNext: () => void;
   onToday: () => void;
@@ -25,6 +27,7 @@ const CalendarHeader: React.FC<Props> = ({
   currentDate,
   isSyncing,
   syncPhase,
+  lastSynced,
   onPrev,
   onNext,
   onToday,
@@ -46,6 +49,13 @@ const CalendarHeader: React.FC<Props> = ({
           <p className="text-xs sm:text-xs font-bold sm:font-semibold text-white sm:text-slate-500 tracking-wide capitalize">
             {date(currentDate, "MMMM yyyy")}
           </p>
+          {!isSyncing && lastSynced && (
+            <p className="text-xs text-slate-400 mt-0.5">
+              {t("calendar.header.lastSynced", {
+                date: date(lastSynced, "d MMM, HH:mm"),
+              })}
+            </p>
+          )}
           {isSyncing && syncPhase && (
             <p className="text-xs font-bold text-primary/80 tracking-[0.12em] mt-0.5 animate-pulse">
               {syncPhase}
@@ -58,6 +68,7 @@ const CalendarHeader: React.FC<Props> = ({
         <button
           onClick={onUploadCardio}
           title={t("calendar.header.uploadCardio")}
+          aria-label={t("calendar.header.uploadCardio")}
           className="p-2 hover:bg-primary/10 rounded-md transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20"
         >
           <Upload size={15} />

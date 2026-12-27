@@ -68,3 +68,33 @@ describe("CalendarGrid cells", () => {
     screen.getByText("Pecho");
   });
 });
+
+describe("CalendarGrid empty and loading states", () => {
+  const grid = (loading: boolean, month: number) =>
+    render(
+      <StaticI18nProvider locale="es">
+        <CalendarGrid
+          daysInGrid={days}
+          currentDate={new Date(2026, month, 10)}
+          workoutsByDay={groupByDay([workout])}
+          loading={loading}
+          onDayClick={vi.fn()}
+          onEmptyDayClick={vi.fn()}
+        />
+      </StaticI18nProvider>,
+    );
+  const EMPTY = /Sin sesiones este mes/;
+
+  it("says a month has no sessions, only when that is so", () => {
+    grid(false, 2).unmount();
+    expect(screen.queryByText(EMPTY)).toBeNull();
+    grid(false, 3);
+    screen.getByText(EMPTY);
+  });
+
+  it("marks the grid busy while loading and does not call it empty", () => {
+    const { container } = grid(true, 3);
+    expect(container.querySelector("[aria-busy='true']")).toBeTruthy();
+    expect(screen.queryByText(EMPTY)).toBeNull();
+  });
+});

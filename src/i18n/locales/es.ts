@@ -488,6 +488,9 @@ const messages = {
 
   // Calendar day detail
   "calendar.grid.planDay": "Planificar una sesión el {date}",
+  "calendar.grid.emptyMonth":
+    "Sin sesiones este mes. Toca un día para planificar una.",
+  "calendar.header.lastSynced": "Última sincronización: {date}",
   "calendar.grid.openDay": "Abrir el {date}: {count} sesiones",
   "calendar.day.session": "Sesión",
   "calendar.day.sourceCalendar": "Calendario",
