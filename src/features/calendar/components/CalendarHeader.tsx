@@ -40,7 +40,7 @@ const CalendarHeader: React.FC<Props> = ({
 }) => {
   const { t, date } = useT();
   return (
-    <div className="flex justify-between items-center bg-white/[0.02] border border-white/[0.06] px-4 py-2 rounded-lg shrink-0">
+    <div className="flex flex-wrap justify-between items-center bg-white/[0.02] border border-white/[0.06] px-4 py-2 rounded-lg shrink-0">
       <div className="flex items-center gap-3">
         <div className="hidden sm:flex w-10 h-10 bg-primary/10 rounded-md items-center justify-center text-primary border border-primary/20 shrink-0">
           <CalIcon size={20} />
@@ -52,13 +52,6 @@ const CalendarHeader: React.FC<Props> = ({
           <p className="text-xs sm:text-xs font-bold sm:font-semibold text-white sm:text-subtle tracking-wide capitalize">
             {date(currentDate, "MMMM yyyy")}
           </p>
-          {!isSyncing && lastSynced && (
-            <p className="text-xs text-slate-400 mt-0.5">
-              {t("calendar.header.lastSynced", {
-                date: date(lastSynced, "d MMM, HH:mm"),
-              })}
-            </p>
-          )}
           {isSyncing && syncPhase && (
             <p className="text-xs font-bold text-primary/80 tracking-[0.12em] mt-0.5 animate-pulse">
               {syncPhase}
@@ -124,6 +117,13 @@ const CalendarHeader: React.FC<Props> = ({
           </button>
         </div>
       </div>
+      {!isSyncing && lastSynced && (
+        <p className="text-xs text-slate-400 w-full">
+          {t("calendar.header.lastSynced", {
+            date: date(lastSynced, "d MMM, HH:mm"),
+          })}
+        </p>
+      )}
     </div>
   );
 };
