@@ -65,6 +65,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "data.calendarHealth.found": "{count} etkinlikte ölçüm var. Kaldırılsın mı?",
   "data.calendarHealth.none": "Hiçbir etkinlikte sağlık ölçümü yok",
   "data.calendarHealth.cleaned": "Ölçümler etkinliklerinden kaldırıldı",
+  "data.calendarHealth.failed": "{count} etkinlik temizlenemedi. Tekrar dene.",
   "data.calendarHealth.error": "İşlem tamamlanamadı",
   "settings.title": "Ayarlar",
   "settings.subtitle": "Hesap ve entegrasyon ayarları",

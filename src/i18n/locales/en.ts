@@ -62,6 +62,8 @@ const messages: Partial<Record<MessageKey, string>> = {
   "data.calendarHealth.found": "{count} events hold metrics. Remove them?",
   "data.calendarHealth.none": "No event holds health metrics",
   "data.calendarHealth.cleaned": "Metrics removed from your events",
+  "data.calendarHealth.failed":
+    "{count} events could not be cleaned. Try again.",
   "data.calendarHealth.error": "Could not complete the action",
   "settings.title": "Settings",
   "settings.subtitle": "Account and integrations",

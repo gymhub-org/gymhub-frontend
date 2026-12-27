@@ -8,12 +8,14 @@ import { accountService } from "../../services/account";
 async function cleanup(dryRun: boolean) {
   let after: unknown = null;
   let found = 0;
+  let failed = 0;
   do {
     const batch = await accountService.cleanCalendarHealth(dryRun, after);
     found += batch.found;
+    failed += batch.failed ?? 0;
     after = batch.next_cursor;
   } while (after);
-  return found;
+  return { found, failed };
 }
 
 /** Writing health figures into Calendar events is off unless chosen. */
@@ -46,16 +48,18 @@ const CalendarHealthMetrics: React.FC = () => {
 
   const count = () =>
     run(async () => {
-      const found = await cleanup(true);
+      const { found } = await cleanup(true);
       if (found === 0) addToast(t("data.calendarHealth.none"), "info");
       setPending(found || null);
     });
 
   const clean = () =>
     run(async () => {
-      await cleanup(false);
+      const { failed } = await cleanup(false);
       setPending(null);
-      addToast(t("data.calendarHealth.cleaned"), "success");
+      if (failed > 0)
+        addToast(t("data.calendarHealth.failed", { count: failed }), "error");
+      else addToast(t("data.calendarHealth.cleaned"), "success");
     });
 
   return (

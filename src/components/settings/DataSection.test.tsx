@@ -214,4 +214,20 @@ describe("Health metrics in Calendar", () => {
     await waitFor(() => expect(http.requests).toHaveLength(2));
     expect((http.requests[1].body as any).dry_run).toBe(false);
   });
+
+  it("does not call it done when some events could not be cleaned", async () => {
+    backend((req) => {
+      const { dry_run } = req.body as { dry_run: boolean };
+      return {
+        status: 200,
+        data: { found: 4, failed: dry_run ? 0 : 2, next_cursor: null },
+      };
+    });
+    wrap(<CalendarHealthMetrics />);
+    click("Quitar de eventos anteriores");
+    await screen.findByText(/4 eventos/);
+    click("Confirmar");
+    await screen.findByText(/No se pudieron limpiar 2 eventos/);
+    expect(screen.queryByText("Métricas quitadas de tus eventos")).toBeNull();
+  });
 });

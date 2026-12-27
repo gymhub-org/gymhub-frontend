@@ -3,6 +3,7 @@ import api from "./api";
 export interface CleanupBatch {
   found: number;
   cleaned: number;
+  failed: number;
   next_cursor: unknown;
 }
 

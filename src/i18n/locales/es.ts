@@ -67,6 +67,8 @@ const messages = {
   "data.calendarHealth.found": "Hay métricas en {count} eventos. ¿Quitarlas?",
   "data.calendarHealth.none": "Ningún evento tiene métricas de salud",
   "data.calendarHealth.cleaned": "Métricas quitadas de tus eventos",
+  "data.calendarHealth.failed":
+    "No se pudieron limpiar {count} eventos. Inténtalo de nuevo.",
   "data.calendarHealth.error": "No se pudo completar la acción",
   "settings.title": "Ajustes",
   "settings.subtitle": "Configuración de cuenta e integraciones",
