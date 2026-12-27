@@ -555,8 +555,6 @@ const messages = {
   "calendar.create.endAfterStart":
     "La hora de fin debe ser posterior al inicio",
   "calendar.create.splitDays": "Split {n} días",
-  "calendar.create.sessionLength":
-    "Cada sesión durará <b>1 hora</b> por defecto. Puedes ajustar el horario desde el calendario.",
 
   // Calendar: create event
   "calendar.create.planWeek": "Planificar semana",

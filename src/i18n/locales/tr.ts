@@ -547,8 +547,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.create.pickMuscle": "En az bir kas grubu seç",
   "calendar.create.endAfterStart": "Bitiş saati başlangıçtan sonra olmalı",
   "calendar.create.splitDays": "{n} günlük split",
-  "calendar.create.sessionLength":
-    "Her seans varsayılan olarak <b>1 saat</b> sürer. Saati takvimden ayarlayabilirsin.",
 
   // Calendar: create event
   "calendar.create.planWeek": "Haftayı planla",

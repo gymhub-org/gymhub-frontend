@@ -540,8 +540,6 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.create.pickMuscle": "Select at least one muscle group",
   "calendar.create.endAfterStart": "The end time must be after the start",
   "calendar.create.splitDays": "{n}-day split",
-  "calendar.create.sessionLength":
-    "Each session lasts <b>1 hour</b> by default. You can adjust the time from the calendar.",
 
   // Calendar: create event
   "calendar.create.planWeek": "Plan week",

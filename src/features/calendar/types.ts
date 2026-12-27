@@ -10,6 +10,8 @@ export interface TimeEdit {
 export interface WeeklyAssignment {
   date: string;
   time: string;
+  /** One hour after the start when not set. */
+  end?: string;
 }
 
 export interface DraftSet {

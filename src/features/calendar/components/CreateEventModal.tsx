@@ -112,7 +112,11 @@ const CreateEventModal: React.FC<Props> = ({
       const title = buildSingleEventTitle(muscles, selectedMuscles);
       events = [buildSingleEvent(title, singleDate, singleStart, singleEnd)];
     } else {
-      events = buildWeeklyEvents(splitType, assignments, t);
+      if (Object.values(assignments).some((a) => a.end && a.end <= a.time)) {
+        setErrorKey("calendar.create.endAfterStart");
+        return;
+      }
+      events = buildWeeklyEvents(splitType, assignments, t, muscles);
     }
 
     setIsSubmitting(true);
