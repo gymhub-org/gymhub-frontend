@@ -108,7 +108,7 @@ const AdminRequestsPanel: React.FC = () => {
             className={`flex-1 py-1.5 rounded-md text-xs font-bold tracking-wide transition-all ${
               filter === id
                 ? "bg-white/10 text-white"
-                : "text-slate-600 hover:text-slate-400"
+                : "text-subtle hover:text-slate-400"
             }`}
           >
             {t(labelKey)}
@@ -135,7 +135,7 @@ const AdminRequestsPanel: React.FC = () => {
           </button>
         </div>
       ) : requests.length === 0 ? (
-        <p className="text-center text-xs font-bold text-slate-600 tracking-wide py-6">
+        <p className="text-center text-xs font-bold text-subtle tracking-wide py-6">
           {t("admin.requests.empty")}
         </p>
       ) : (
@@ -150,7 +150,7 @@ const AdminRequestsPanel: React.FC = () => {
                   <span className="text-xs font-bold text-white truncate">
                     {req.exercise_name}
                   </span>
-                  <span className="text-xs text-slate-500 truncate">
+                  <span className="text-xs text-subtle truncate">
                     {req.type === "exercise"
                       ? t("admin.requests.muscle", {
                           name: req.muscle?.name ?? req.muscle_id ?? "—",
@@ -159,7 +159,7 @@ const AdminRequestsPanel: React.FC = () => {
                           name: req.muscle_name ?? "—",
                         })}
                   </span>
-                  <span className="text-xs text-slate-600 truncate">
+                  <span className="text-xs text-subtle truncate">
                     {req.requested_by.name} · {req.requested_by.email}
                   </span>
                   {req.status === "rejected" && req.rejection_reason && (
@@ -170,7 +170,7 @@ const AdminRequestsPanel: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <span className="text-xs text-slate-600 shrink-0 mt-0.5">
+                <span className="text-xs text-subtle shrink-0 mt-0.5">
                   {shortDate(new Date(req.created_at))}
                 </span>
               </div>
@@ -210,7 +210,7 @@ const AdminRequestsPanel: React.FC = () => {
                         <button
                           disabled={!!actioning}
                           onClick={() => handleReject(req.id)}
-                          className="flex-1 py-1.5 rounded-md bg-danger/10 text-danger border border-danger/20 font-bold text-xs tracking-wide hover:bg-danger hover:text-white transition-all disabled:opacity-30"
+                          className="flex-1 py-1.5 rounded-md bg-danger/10 text-red-300 border border-danger/20 font-bold text-xs tracking-wide hover:bg-danger hover:text-white transition-all disabled:opacity-30"
                         >
                           {t("common.confirm")}
                         </button>
@@ -221,7 +221,7 @@ const AdminRequestsPanel: React.FC = () => {
                       <button
                         disabled={!!actioning}
                         onClick={() => handleApprove(req.id)}
-                        className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-accent/10 text-accent border border-accent/20 font-bold text-xs tracking-wide hover:bg-accent hover:text-white transition-all disabled:opacity-30"
+                        className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-accent/10 text-blue-300 border border-accent/20 font-bold text-xs tracking-wide hover:bg-accent hover:text-white transition-all disabled:opacity-30"
                       >
                         <CheckCircle2 size={10} />
                         {t("admin.approve")}
@@ -229,7 +229,7 @@ const AdminRequestsPanel: React.FC = () => {
                       <button
                         disabled={!!actioning}
                         onClick={() => setRejectingId(req.id)}
-                        className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-danger/10 text-danger border border-danger/20 font-bold text-xs tracking-wide hover:bg-danger hover:text-white transition-all disabled:opacity-30"
+                        className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md bg-danger/10 text-red-300 border border-danger/20 font-bold text-xs tracking-wide hover:bg-danger hover:text-white transition-all disabled:opacity-30"
                       >
                         <XCircle size={10} />
                         {t("admin.reject")}

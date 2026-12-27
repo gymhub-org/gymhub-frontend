@@ -49,7 +49,7 @@ const CalendarHeader: React.FC<Props> = ({
           <h1 className="hidden sm:block text-xl font-bold text-white tracking-tighter">
             {t("calendar.title")}
           </h1>
-          <p className="text-xs sm:text-xs font-bold sm:font-semibold text-white sm:text-slate-500 tracking-wide capitalize">
+          <p className="text-xs sm:text-xs font-bold sm:font-semibold text-white sm:text-subtle tracking-wide capitalize">
             {date(currentDate, "MMMM yyyy")}
           </p>
           {!isSyncing && lastSynced && (
@@ -72,7 +72,7 @@ const CalendarHeader: React.FC<Props> = ({
           onClick={onUploadCardio}
           title={t("calendar.header.uploadCardio")}
           aria-label={t("calendar.header.uploadCardio")}
-          className="p-2 hover:bg-primary/10 rounded-md transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20"
+          className="p-2 hover:bg-primary/10 rounded-md transition-all text-subtle hover:text-primary border border-transparent hover:border-primary/20"
         >
           <Upload size={15} />
         </button>
@@ -80,7 +80,7 @@ const CalendarHeader: React.FC<Props> = ({
           onClick={onImport}
           title={t("calendar.pending.title")}
           aria-label={t("calendar.pending.title")}
-          className="p-2 hover:bg-primary/10 rounded-md transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20"
+          className="p-2 hover:bg-primary/10 rounded-md transition-all text-subtle hover:text-primary border border-transparent hover:border-primary/20"
         >
           <Download size={15} />
         </button>
@@ -88,7 +88,7 @@ const CalendarHeader: React.FC<Props> = ({
           onClick={onCreateEvent}
           title={t("calendar.header.newEvent")}
           aria-label={t("calendar.header.newEvent")}
-          className="p-2 hover:bg-primary/10 rounded-md transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20"
+          className="p-2 hover:bg-primary/10 rounded-md transition-all text-subtle hover:text-primary border border-transparent hover:border-primary/20"
         >
           <Plus size={16} />
         </button>
@@ -97,7 +97,7 @@ const CalendarHeader: React.FC<Props> = ({
           disabled={isSyncing}
           title={t("calendar.header.sync")}
           aria-label={t("calendar.header.sync")}
-          className="p-2 hover:bg-primary/10 rounded-md transition-all text-slate-500 hover:text-primary border border-transparent hover:border-primary/20 disabled:opacity-40"
+          className="p-2 hover:bg-primary/10 rounded-md transition-all text-subtle hover:text-primary border border-transparent hover:border-primary/20 disabled:opacity-40"
         >
           <RefreshCw size={15} className={isSyncing ? "animate-spin" : ""} />
         </button>

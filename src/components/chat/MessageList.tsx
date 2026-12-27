@@ -221,7 +221,7 @@ const MessageList: React.FC<Props> = ({
             <p className="text-white font-semibold text-sm">
               {t("chat.starting")}
             </p>
-            <p className="text-slate-500 text-xs mt-1.5 leading-relaxed max-w-[220px]">
+            <p className="text-subtle text-xs mt-1.5 leading-relaxed max-w-[220px]">
               {t("chat.startingBody")}
             </p>
           </div>
@@ -235,7 +235,7 @@ const MessageList: React.FC<Props> = ({
                 />
               ))}
             </div>
-            <span className="text-slate-600 text-xs font-mono mt-2">
+            <span className="text-subtle text-xs font-mono mt-2">
               {aiElapsed}s
             </span>
           </div>

@@ -54,7 +54,7 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
       <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.distribution.title")}
       </h3>
-      <p className="text-xs text-slate-500 mb-5">
+      <p className="text-xs text-subtle mb-5">
         {t("health.distribution.subtitle")}
       </p>
       <div className="h-[220px]">
@@ -69,13 +69,13 @@ const ActivityDistributionChart: React.FC<Props> = ({ data }) => {
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 9 }}
+              tick={{ fill: "#94a3b8", fontSize: 9 }}
               interval={xInterval}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 9 }}
+              tick={{ fill: "#94a3b8", fontSize: 9 }}
               tickFormatter={(v: number) => `${v}%`}
               domain={[0, 100]}
               width={30}

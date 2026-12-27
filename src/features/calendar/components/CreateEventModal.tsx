@@ -164,7 +164,7 @@ const CreateEventModal: React.FC<Props> = ({
             <button
               onClick={handleClose}
               aria-label={t("common.close")}
-              className="p-2 hover:bg-white/5 rounded-md text-slate-500 hover:text-white transition-colors"
+              className="p-2 hover:bg-white/5 rounded-md text-subtle hover:text-white transition-colors"
             >
               <X size={18} />
             </button>
@@ -177,8 +177,8 @@ const CreateEventModal: React.FC<Props> = ({
                 onClick={() => setModeAndClear("single")}
                 className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-md text-xs font-bold tracking-wide transition-all ${
                   mode === "single"
-                    ? "bg-primary text-white shadow-lg "
-                    : "text-slate-500 hover:text-slate-300"
+                    ? "bg-primary-strong text-white shadow-lg "
+                    : "text-subtle hover:text-slate-300"
                 }`}
               >
                 <CalendarDays size={11} />
@@ -188,8 +188,8 @@ const CreateEventModal: React.FC<Props> = ({
                 onClick={() => setModeAndClear("weekly")}
                 className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-md text-xs font-bold tracking-wide transition-all ${
                   mode === "weekly"
-                    ? "bg-primary text-white shadow-lg "
-                    : "text-slate-500 hover:text-slate-300"
+                    ? "bg-primary-strong text-white shadow-lg "
+                    : "text-subtle hover:text-slate-300"
                 }`}
               >
                 <LayoutGrid size={11} />
@@ -241,7 +241,7 @@ const CreateEventModal: React.FC<Props> = ({
             <button
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="flex-1 py-3 rounded-lg bg-primary text-white font-bold text-xs tracking-wide shadow-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="flex-1 py-3 rounded-lg bg-primary-strong text-white font-bold text-xs tracking-wide shadow-lg hover:bg-primary-strong transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isSubmitting ? (
                 <Loader2 size={13} className="animate-spin" />

@@ -47,7 +47,7 @@ const ExerciseModal: React.FC = () => {
                   {modalInfo.name}
                 </p>
                 {modalInfo.muscleName && (
-                  <p className="text-xs text-slate-500 first-letter:uppercase mt-0.5">
+                  <p className="text-xs text-subtle first-letter:uppercase mt-0.5">
                     {modalInfo.muscleName}
                   </p>
                 )}
@@ -93,7 +93,7 @@ const ExerciseModal: React.FC = () => {
               ) : mediaState === "error" ? (
                 <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
                   <AlertCircle size={28} className="text-red-500/60" />
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-subtle">
                     {t("exercise.modal.mediaError")}
                   </p>
                   <button
@@ -105,8 +105,8 @@ const ExerciseModal: React.FC = () => {
                 </div>
               ) : mediaState === "empty" ? (
                 <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
-                  <Video size={28} className="text-slate-700" />
-                  <p className="text-sm text-slate-500">
+                  <Video size={28} className="text-subtle" />
+                  <p className="text-sm text-subtle">
                     {t("exercise.modal.noMedia")}
                   </p>
                 </div>

@@ -55,11 +55,11 @@ const ProfileSection: React.FC = () => {
               className="w-20 h-20 rounded-lg shadow-lg border-4 border-white/5"
             />
           ) : (
-            <div className="w-20 h-20 bg-primary text-white rounded-lg flex items-center justify-center text-3xl font-bold shadow-lg">
+            <div className="w-20 h-20 bg-primary-strong text-white rounded-lg flex items-center justify-center text-3xl font-bold shadow-lg">
               {user?.name?.charAt(0)}
             </div>
           )}
-          <div className="absolute -bottom-2 -right-2 bg-accent border-4 border-[#0f172a] w-7 h-7 rounded-full flex items-center justify-center text-white shadow-lg">
+          <div className="absolute -bottom-2 -right-2 bg-accent-strong border-4 border-[#0f172a] w-7 h-7 rounded-full flex items-center justify-center text-white shadow-lg">
             <CheckCircle2 size={14} />
           </div>
         </div>
@@ -74,7 +74,7 @@ const ProfileSection: React.FC = () => {
               {user?.email}
             </span>
             {user?.is_root === 1 && (
-              <span className="px-3 py-1 bg-danger/10 text-xs font-bold text-danger rounded-md border border-danger/20 tracking-wide flex items-center gap-2">
+              <span className="px-3 py-1 bg-danger/10 text-xs font-bold text-red-300 rounded-md border border-danger/20 tracking-wide flex items-center gap-2">
                 <Shield size={11} />
                 {t("settings.admin")}
               </span>
@@ -84,7 +84,7 @@ const ProfileSection: React.FC = () => {
           {/* Height field */}
           <div className="flex items-center gap-2 justify-center md:justify-start">
             <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-md px-2 py-1.5">
-              <Ruler size={13} className="text-slate-500 shrink-0" />
+              <Ruler size={13} className="text-subtle shrink-0" />
               <input
                 type="number"
                 min={50}
@@ -92,9 +92,9 @@ const ProfileSection: React.FC = () => {
                 placeholder={t("settings.height.placeholder")}
                 value={heightInput}
                 onChange={(e) => setHeightInput(e.target.value)}
-                className="w-16 bg-transparent text-xs text-white font-bold outline-none placeholder:text-slate-600"
+                className="w-16 bg-transparent text-xs text-white font-bold outline-none placeholder:text-subtle"
               />
-              <span className="text-xs text-slate-500 font-bold">cm</span>
+              <span className="text-xs text-subtle font-bold">cm</span>
             </div>
             <button
               onClick={handleSaveHeight}
@@ -113,7 +113,7 @@ const ProfileSection: React.FC = () => {
 
         <button
           onClick={logout}
-          className="flex items-center gap-2 px-5 py-3 rounded-md bg-danger/10 text-danger border border-danger/20 hover:bg-danger hover:text-white transition-all font-bold text-xs tracking-wide shrink-0"
+          className="flex items-center gap-2 px-5 py-3 rounded-md bg-danger/10 text-red-300 border border-danger/20 hover:bg-danger hover:text-white transition-all font-bold text-xs tracking-wide shrink-0"
         >
           <LogOut size={14} />
           {t("settings.logout")}

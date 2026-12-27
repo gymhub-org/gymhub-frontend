@@ -7,7 +7,7 @@ import {
 import { useT } from "../../i18n/I18nContext";
 
 const Stars: React.FC<{ rating: number | null }> = ({ rating }) => {
-  if (rating == null) return <span className="text-slate-600 text-xs">—</span>;
+  if (rating == null) return <span className="text-subtle text-xs">—</span>;
   return (
     <div className="flex gap-0.5">
       {[1, 2, 3, 4, 5].map((n) => (
@@ -15,7 +15,7 @@ const Stars: React.FC<{ rating: number | null }> = ({ rating }) => {
           key={n}
           size={11}
           className={
-            n <= rating ? "fill-amber-400 text-amber-400" : "text-slate-700"
+            n <= rating ? "fill-amber-400 text-amber-400" : "text-subtle"
           }
         />
       ))}
@@ -43,14 +43,14 @@ const FeedbackPanel: React.FC = () => {
   if (state === "loading") {
     return (
       <div className="flex justify-center py-10">
-        <Loader2 className="animate-spin text-slate-500" size={20} />
+        <Loader2 className="animate-spin text-subtle" size={20} />
       </div>
     );
   }
 
   if (state === "error") {
     return (
-      <p className="text-center text-slate-500 py-10 text-sm">
+      <p className="text-center text-subtle py-10 text-sm">
         {t("admin.feedback.error")}
       </p>
     );
@@ -58,7 +58,7 @@ const FeedbackPanel: React.FC = () => {
 
   if (state === "empty") {
     return (
-      <p className="text-center text-slate-500 py-10 text-sm">
+      <p className="text-center text-subtle py-10 text-sm">
         {t("admin.feedback.empty")}
       </p>
     );
@@ -73,13 +73,13 @@ const FeedbackPanel: React.FC = () => {
               <span className="text-xs font-bold text-white truncate">
                 {item.user_name || t("admin.feedback.noName")}
               </span>
-              <span className="text-xs text-slate-500 truncate hidden sm:block">
+              <span className="text-xs text-subtle truncate hidden sm:block">
                 {item.user_email}
               </span>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <Stars rating={item.rating} />
-              <span className="text-xs text-slate-600 whitespace-nowrap">
+              <span className="text-xs text-subtle whitespace-nowrap">
                 {shortDate(new Date(item.created_at), {
                   day: "2-digit",
                   month: "short",

@@ -83,7 +83,7 @@ const ConsentsSection: React.FC = () => {
               >
                 <div>
                   <p className="text-sm text-white">{t(TEXTS[purpose].name)}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-subtle">
                     {consent.granted && consent.granted_at
                       ? t("consent.allowedOn", {
                           date: date(new Date(consent.granted_at), "PP"),
@@ -104,7 +104,7 @@ const ConsentsSection: React.FC = () => {
                 ) : (
                   <button
                     onClick={() => setAsking(purpose)}
-                    className="px-3 py-2 rounded-md bg-accent text-white text-xs font-bold hover:bg-accent/90"
+                    className="px-3 py-2 rounded-md bg-accent-strong text-white text-xs font-bold hover:bg-accent-strong"
                   >
                     {t("consent.accept")}
                   </button>

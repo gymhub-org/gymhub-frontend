@@ -42,7 +42,7 @@ const RouteFallback: React.FC = () => {
   return (
     <div
       role="status"
-      className="flex items-center justify-center py-24 text-slate-500 text-sm"
+      className="flex items-center justify-center py-24 text-subtle text-sm"
     >
       {t("common.loading")}
     </div>

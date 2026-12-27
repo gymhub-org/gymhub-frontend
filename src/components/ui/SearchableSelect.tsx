@@ -110,7 +110,7 @@ const SearchableSelect: React.FC<Props> = ({
         <span className="truncate">{selected?.label ?? placeholder}</span>
         <ChevronDown
           size={16}
-          className={`text-slate-500 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`text-subtle shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -120,7 +120,7 @@ const SearchableSelect: React.FC<Props> = ({
           style={{ background: "#0d1526" }}
         >
           <div className="flex items-center gap-2 px-3 py-2 border-b border-white/5">
-            <Search size={14} className="text-slate-500 shrink-0" />
+            <Search size={14} className="text-subtle shrink-0" />
             <input
               ref={inputRef}
               type="text"
@@ -134,7 +134,7 @@ const SearchableSelect: React.FC<Props> = ({
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={onKeyDown}
               placeholder={searchPlaceholder}
-              className="w-full bg-transparent text-sm text-white placeholder:text-slate-600 outline-none"
+              className="w-full bg-transparent text-sm text-white placeholder:text-subtle outline-none"
             />
           </div>
           <ul
@@ -144,7 +144,7 @@ const SearchableSelect: React.FC<Props> = ({
             className="max-h-64 overflow-y-auto no-scrollbar py-1"
           >
             {filtered.length === 0 ? (
-              <li className="px-4 py-3 text-sm text-slate-500">{emptyText}</li>
+              <li className="px-4 py-3 text-sm text-subtle">{emptyText}</li>
             ) : (
               filtered.map((o, i) => (
                 <li
@@ -161,7 +161,7 @@ const SearchableSelect: React.FC<Props> = ({
                 >
                   <span className="truncate">{o.label}</span>
                   {o.hint && (
-                    <span className="text-xs text-slate-600 shrink-0">
+                    <span className="text-xs text-subtle shrink-0">
                       {o.hint}
                     </span>
                   )}

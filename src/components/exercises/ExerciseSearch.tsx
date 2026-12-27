@@ -71,7 +71,7 @@ const ExerciseSearch: React.FC<ExerciseSearchProps> = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-md px-3 py-2 focus-within:border-primary/50 transition-colors">
-        <Search size={14} className="text-slate-500 shrink-0" />
+        <Search size={14} className="text-subtle shrink-0" />
         <input
           type="text"
           value={query}
@@ -79,14 +79,14 @@ const ExerciseSearch: React.FC<ExerciseSearchProps> = ({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("exercises.search.placeholder")}
           aria-label={t("exercises.search.label")}
-          className="flex-1 bg-transparent text-white placeholder:text-slate-600 focus:outline-none text-sm"
+          className="flex-1 bg-transparent text-white placeholder:text-subtle focus:outline-none text-sm"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
             aria-label={t("exercises.search.clear")}
-            className="text-slate-600 hover:text-white transition-colors"
+            className="text-subtle hover:text-white transition-colors"
           >
             <X size={13} />
           </button>
@@ -134,7 +134,7 @@ const ExerciseSearch: React.FC<ExerciseSearchProps> = ({
 
       {(search.state === "empty" ||
         (search.state === "success" && items.length === 0)) && (
-        <p className="text-center text-slate-600 text-sm py-8">
+        <p className="text-center text-subtle text-sm py-8">
           {t("exercises.search.empty")}
         </p>
       )}
@@ -152,7 +152,7 @@ const ExerciseSearch: React.FC<ExerciseSearchProps> = ({
               </li>
             ))}
           </ul>
-          <div className="flex items-center justify-between text-xs text-slate-600 font-bold tracking-wide">
+          <div className="flex items-center justify-between text-xs text-subtle font-bold tracking-wide">
             <span>
               {t("exercises.search.count", {
                 shown: search.items.length,
@@ -191,7 +191,7 @@ const MuscleChip: React.FC<{
     className={`px-2.5 py-1 rounded-md border text-xs font-bold tracking-wide transition-all ${
       active
         ? "bg-primary/15 border-primary/40 text-primary"
-        : "bg-white/[0.02] border-white/5 text-slate-500 hover:text-white hover:border-white/15"
+        : "bg-white/[0.02] border-white/5 text-subtle hover:text-white hover:border-white/15"
     }`}
   >
     {typeof children === "string" ? capitalizeFirst(children) : children}
@@ -218,7 +218,7 @@ const ResultRow: React.FC<{
       className="w-full text-left px-3 py-2 rounded-md bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-white/5 transition-all"
     >
       <span className="block text-sm font-bold text-white">{name}</span>
-      <span className="flex flex-wrap gap-x-2 text-xs text-slate-500">
+      <span className="flex flex-wrap gap-x-2 text-xs text-subtle">
         {muscle && (
           <span className="inline-block">{capitalizeFirst(muscle)}</span>
         )}

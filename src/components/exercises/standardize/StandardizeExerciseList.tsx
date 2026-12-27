@@ -22,7 +22,7 @@ const StandardizeExerciseList: React.FC<{ state: StandardizeState }> = ({
     <div className="flex-1 min-w-0">
       <div className="glass-card overflow-hidden">
         <div className="px-4 py-3 border-b border-white/5 flex items-center gap-3">
-          <Search size={15} className="text-slate-500 shrink-0" />
+          <Search size={15} className="text-subtle shrink-0" />
           <input
             type="text"
             value={search}
@@ -30,12 +30,12 @@ const StandardizeExerciseList: React.FC<{ state: StandardizeState }> = ({
             placeholder={t("standardize.search", {
               muscle: activeMuscle ? muscleLabel(activeMuscle) : "",
             })}
-            className="flex-1 bg-transparent text-white placeholder:text-slate-600 focus:outline-none text-sm"
+            className="flex-1 bg-transparent text-white placeholder:text-subtle focus:outline-none text-sm"
           />
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="text-slate-600 hover:text-white transition-colors"
+              className="text-subtle hover:text-white transition-colors"
             >
               <X size={13} />
             </button>
@@ -44,7 +44,7 @@ const StandardizeExerciseList: React.FC<{ state: StandardizeState }> = ({
 
         <div className="divide-y divide-white/[0.04] max-h-[65vh] overflow-y-auto">
           {visibleExercises.length === 0 ? (
-            <div className="py-12 text-center text-slate-600 text-sm">
+            <div className="py-12 text-center text-subtle text-sm">
               {search
                 ? t("standardize.noMatches")
                 : t("standardize.noExercises")}
@@ -79,7 +79,7 @@ const StandardizeExerciseList: React.FC<{ state: StandardizeState }> = ({
                   <span
                     className={`text-xs font-mono px-2 py-0.5 rounded-full tabular-nums ${
                       ex.usage_count > 0
-                        ? "bg-white/5 text-slate-500"
+                        ? "bg-white/5 text-subtle"
                         : "bg-red-500/10 text-red-500/60"
                     }`}
                   >

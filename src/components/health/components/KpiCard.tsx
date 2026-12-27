@@ -22,7 +22,7 @@ const KpiCard: React.FC<KpiCardProps> = ({
   const sign = delta != null ? (delta > 0 ? "+" : "") : "";
   const deltaColor =
     delta == null
-      ? "text-slate-500"
+      ? "text-subtle"
       : delta === 0
         ? "text-slate-400"
         : delta < 0
@@ -36,7 +36,7 @@ const KpiCard: React.FC<KpiCardProps> = ({
       </p>
       <p className="text-3xl font-bold text-white tracking-tight">{value}</p>
       {subtitle && (
-        <p className="text-xs font-bold text-slate-500 tracking-wide">
+        <p className="text-xs font-bold text-subtle tracking-wide">
           {subtitle}
         </p>
       )}

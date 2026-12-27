@@ -37,11 +37,11 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-bold text-slate-500 tracking-wide mb-3">
+        <p className="text-xs font-bold text-subtle tracking-wide mb-3">
           {t("calendar.day.muscleGroups")}
         </p>
         {musclesState === "loading" ? (
-          <p className="text-xs text-slate-600 font-semibold">
+          <p className="text-xs text-subtle font-semibold">
             {t("calendar.create.loadingMuscles")}
           </p>
         ) : musclesState === "error" ? (
@@ -51,7 +51,7 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
             onRetry={onRetryMuscles}
           />
         ) : musclesState === "empty" ? (
-          <p className="text-xs text-slate-600 font-semibold">
+          <p className="text-xs text-subtle font-semibold">
             {t("calendar.create.noMuscles")}
           </p>
         ) : (
@@ -77,7 +77,7 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
       </div>
 
       <div>
-        <p className="text-xs font-bold text-slate-500 tracking-wide mb-2">
+        <p className="text-xs font-bold text-subtle tracking-wide mb-2">
           {t("calendar.create.date")}
         </p>
         <EventDatePicker value={date} onChange={onDateChange} />
@@ -85,7 +85,7 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <p className="text-xs font-bold text-slate-500 tracking-wide mb-2">
+          <p className="text-xs font-bold text-subtle tracking-wide mb-2">
             {t("calendar.day.start")}
           </p>
           <input
@@ -96,7 +96,7 @@ const SingleEventPanel: React.FC<SingleEventPanelProps> = ({
           />
         </div>
         <div>
-          <p className="text-xs font-bold text-slate-500 tracking-wide mb-2">
+          <p className="text-xs font-bold text-subtle tracking-wide mb-2">
             {t("calendar.day.end")}
           </p>
           <input

@@ -11,7 +11,7 @@ export const CHART_TOOLTIP_CONFIG = {
 };
 
 export const AXIS_TICK_STYLE = {
-  fill: "#475569",
+  fill: "#94a3b8",
   fontSize: 10,
   fontWeight: "bold" as const,
 };

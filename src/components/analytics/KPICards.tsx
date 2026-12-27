@@ -156,9 +156,7 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
                   className={`relative min-w-0 ${j === 1 ? "text-right self-end" : ""}`}
                 >
                   {j === 0 && (
-                    <p
-                      className={`text-xs font-semibold truncate text-slate-500`}
-                    >
+                    <p className={`text-xs font-semibold truncate text-subtle`}>
                       {card.label}
                     </p>
                   )}
@@ -176,9 +174,7 @@ const KPICards: React.FC<Props> = ({ summary, loading, days }) => {
                     )}
                   </div>
                   {j === 1 && (
-                    <p
-                      className={`text-xs font-semibold truncate text-slate-500`}
-                    >
+                    <p className={`text-xs font-semibold truncate text-subtle`}>
                       {card.label}
                     </p>
                   )}

@@ -60,7 +60,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, Props>(
             className={`absolute right-16 top-0.5 text-xs tabular-nums ${
               value.length >= CHAT_MESSAGE_MAX_LENGTH
                 ? "text-red-300"
-                : "text-slate-500"
+                : "text-subtle"
             }`}
           >
             {value.length}/{CHAT_MESSAGE_MAX_LENGTH}

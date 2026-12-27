@@ -29,14 +29,14 @@ const NotConnectedState: React.FC<Props> = ({
           ? t("health.notConnected.reconnectTitle")
           : t("health.notConnected.title")}
       </p>
-      <p className="text-slate-500 text-sm">
+      <p className="text-subtle text-sm">
         {reconnectRequired
           ? t("health.notConnected.reconnectBody")
           : t("health.notConnected.body")}
       </p>
       <button
         onClick={handleClick}
-        className="px-5 py-2.5 bg-primary text-white font-bold rounded-md text-sm hover:bg-primary/80 transition-colors"
+        className="px-5 py-2.5 bg-primary-strong text-white font-bold rounded-md text-sm hover:bg-primary-strong transition-colors"
       >
         {reconnectRequired
           ? t("health.notConnected.reconnectCta")

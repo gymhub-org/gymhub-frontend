@@ -97,7 +97,7 @@ const ConfirmButton: React.FC<ConfirmButtonProps> = ({
             if ((await onConfirm()) !== false) setAsking(false);
           }}
           disabled={busy}
-          className="flex-1 py-2 rounded-md bg-danger text-white font-bold text-xs tracking-wide hover:bg-danger/90 transition-all disabled:opacity-40"
+          className="flex-1 py-2 rounded-md bg-danger-strong text-white font-bold text-xs tracking-wide hover:bg-danger-strong transition-all disabled:opacity-40"
         >
           {t("common.confirm")}
         </button>

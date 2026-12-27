@@ -77,7 +77,7 @@ const DurationHistogram: React.FC<Props> = ({
           <SkeletonChartArea height={h} />
         ) : total === 0 ? (
           <div
-            className={`${h} flex items-center justify-center text-slate-600 text-sm`}
+            className={`${h} flex items-center justify-center text-subtle text-sm`}
           >
             {t("analytics.duration.empty")}
           </div>
@@ -137,7 +137,7 @@ const DurationHistogram: React.FC<Props> = ({
                         : "";
                     }}
                     style={{
-                      fill: "#64748b",
+                      fill: "#94a3b8",
                       fontSize: 10,
                       fontWeight: "bold",
                     }}

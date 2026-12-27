@@ -86,7 +86,7 @@ const MuscleBalanceChart: React.FC<Props> = ({
           <SkeletonChartArea height={h} />
         ) : pivotData.length === 0 ? (
           <div
-            className={`${h} flex items-center justify-center text-slate-600 text-sm`}
+            className={`${h} flex items-center justify-center text-subtle text-sm`}
           >
             {t("analytics.balance.empty")}
           </div>

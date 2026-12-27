@@ -95,7 +95,7 @@ const HealthPage: React.FC = () => {
           <h2 className="text-4xl font-bold text-white tracking-tight">
             {t("health.page.title")}
           </h2>
-          <p className="text-slate-500 font-bold text-xs tracking-wide mt-2">
+          <p className="text-subtle font-bold text-xs tracking-wide mt-2">
             {t("health.page.subtitle")}
           </p>
           <SyncStatusDisplay
@@ -142,7 +142,7 @@ const HealthPage: React.FC = () => {
             <p className="text-white font-bold text-lg mb-2">
               {t("health.page.empty")}
             </p>
-            <p className="text-slate-500 text-sm mb-6">
+            <p className="text-subtle text-sm mb-6">
               {!syncStatus?.has_data
                 ? t("health.page.importHistory")
                 : t("health.page.widen")}
@@ -151,7 +151,7 @@ const HealthPage: React.FC = () => {
               <button
                 onClick={handleManualSync}
                 disabled={manualSyncing || autoSyncing}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-md font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary-strong hover:bg-primary-strong disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-md font-bold transition-colors"
               >
                 <RefreshCw
                   size={16}

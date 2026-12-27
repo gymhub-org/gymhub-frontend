@@ -51,7 +51,7 @@ const ExerciseRequestSection: React.FC = () => {
             <h3 className="text-sm font-bold text-white tracking-tighter">
               {t("settings.requests.title")}
             </h3>
-            <p className="text-xs text-slate-500 leading-snug mt-0.5">
+            <p className="text-xs text-subtle leading-snug mt-0.5">
               {t("settings.requests.subtitle")}
             </p>
           </div>
@@ -93,7 +93,7 @@ const ExerciseRequestSection: React.FC = () => {
         {/* Pendientes */}
         {pending.length > 0 && (
           <div className="flex flex-col gap-2">
-            <p className="text-xs font-bold text-slate-600 tracking-wide">
+            <p className="text-xs font-bold text-subtle tracking-wide">
               {t("settings.requests.pendingHeader")}
             </p>
             <div className="flex flex-col gap-1.5">
@@ -116,14 +116,14 @@ const ExerciseRequestSection: React.FC = () => {
                         onClick={() =>
                           setEditingId(editingId === req.id ? null : req.id)
                         }
-                        className="p-1 rounded-md text-slate-500 hover:text-primary hover:bg-primary/10 transition-all"
+                        className="p-1 rounded-md text-subtle hover:text-primary hover:bg-primary/10 transition-all"
                         title={t("settings.requests.editName")}
                       >
                         <Pencil size={11} />
                       </button>
                       <button
                         onClick={() => handleDelete(req.id)}
-                        className="p-1 rounded-md text-slate-500 hover:text-danger hover:bg-danger/10 transition-all"
+                        className="p-1 rounded-md text-subtle hover:text-danger hover:bg-danger/10 transition-all"
                         title={t("common.delete")}
                       >
                         <Trash2 size={11} />
@@ -193,7 +193,7 @@ const ExerciseRequestSection: React.FC = () => {
                     muscleKey="settings.requests.muscle"
                   >
                     {req.reviewed_at && (
-                      <span className="text-xs text-slate-600 truncate">
+                      <span className="text-xs text-subtle truncate">
                         {shortDate(new Date(req.reviewed_at))}
                       </span>
                     )}

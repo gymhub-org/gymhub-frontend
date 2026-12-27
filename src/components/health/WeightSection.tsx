@@ -97,7 +97,7 @@ const WeightSection: React.FC = () => {
             <h3 className="text-xl font-bold text-white tracking-tight">
               {t("health.weight.title")}
             </h3>
-            <p className="text-xs text-slate-500 font-bold tracking-wide mt-0.5">
+            <p className="text-xs text-subtle font-bold tracking-wide mt-0.5">
               {t("health.weight.subtitle", { days })}
             </p>
           </div>
@@ -146,9 +146,7 @@ const WeightSection: React.FC = () => {
           <p className="text-white font-bold text-lg mb-2">
             {t("health.weight.emptyTitle")}
           </p>
-          <p className="text-slate-500 text-sm">
-            {t("health.weight.emptyBody")}
-          </p>
+          <p className="text-subtle text-sm">{t("health.weight.emptyBody")}</p>
         </div>
       )}
 

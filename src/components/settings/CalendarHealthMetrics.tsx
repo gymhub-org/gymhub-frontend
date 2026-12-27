@@ -91,7 +91,7 @@ const CalendarHealthMetrics: React.FC = () => {
           <button
             onClick={clean}
             disabled={busy}
-            className="px-3 py-1.5 rounded-md bg-danger text-white text-xs font-bold disabled:opacity-40"
+            className="px-3 py-1.5 rounded-md bg-danger-strong text-white text-xs font-bold disabled:opacity-40"
           >
             {t("common.confirm")}
           </button>

@@ -55,7 +55,12 @@ const AnimatedNumber: React.FC<Props> = ({
   }, [value, reduced]);
 
   return (
-    <span className={className} aria-label={format(value)} data-value={value}>
+    <span
+      role="img"
+      className={className}
+      aria-label={format(value)}
+      data-value={value}
+    >
       <span aria-hidden="true">{format(shown)}</span>
     </span>
   );

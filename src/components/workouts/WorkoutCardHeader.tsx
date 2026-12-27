@@ -38,7 +38,7 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
           isUpcoming
             ? "bg-primary/5 border-primary/20 text-primary/50"
             : cardio
-              ? "bg-accent/10 border-accent/20 text-accent"
+              ? "bg-accent/10 border-accent/20 text-blue-300"
               : "bg-primary/10 border-primary/20 text-primary"
         }`}
       >
@@ -56,13 +56,13 @@ const WorkoutCardHeader: React.FC<WorkoutCardHeaderProps> = ({
             </span>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-500">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-subtle">
           <span className="flex items-center gap-1.5">
             <Clock size={11} className="text-primary" />
             {date(parseWorkoutTime(workout.start_time), "PPP · HH:mm")}
           </span>
           {!cardio && workout.exercise_sets.length > 0 && (
-            <span className="text-slate-600">
+            <span className="text-subtle">
               {
                 new Set(
                   (isUpcoming

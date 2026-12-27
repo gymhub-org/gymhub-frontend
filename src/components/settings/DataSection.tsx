@@ -11,7 +11,7 @@ import { leaveSession } from "./leaveSession";
 const rowButton =
   "px-3 py-2 rounded-md bg-white/5 text-slate-200 text-xs font-bold hover:bg-white/10 disabled:opacity-40";
 const dangerButton =
-  "px-3 py-2 rounded-md bg-danger/10 text-danger border border-danger/20 text-xs font-bold hover:bg-danger hover:text-white disabled:opacity-40";
+  "px-3 py-2 rounded-md bg-danger/10 text-red-300 border border-danger/20 text-xs font-bold hover:bg-danger hover:text-white disabled:opacity-40";
 
 /** The rights over personal data, usable without writing an email. */
 const DataSection: React.FC = () => {

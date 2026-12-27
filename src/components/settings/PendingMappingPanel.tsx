@@ -60,15 +60,11 @@ const MergeForm: React.FC<{
   };
 
   if (state === "loading")
-    return (
-      <p className="text-xs text-slate-500">{t("pending.targetsLoading")}</p>
-    );
+    return <p className="text-xs text-subtle">{t("pending.targetsLoading")}</p>;
   if (state === "error")
     return <ErrorState title={t("pending.targetsError")} onRetry={load} />;
   if (targets.length === 0)
-    return (
-      <p className="text-xs text-slate-500">{t("pending.targetsEmpty")}</p>
-    );
+    return <p className="text-xs text-subtle">{t("pending.targetsEmpty")}</p>;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -96,7 +92,7 @@ const MergeForm: React.FC<{
       </button>
       <button
         onClick={onCancel}
-        className="text-xs font-bold text-slate-500 hover:text-white"
+        className="text-xs font-bold text-subtle hover:text-white"
       >
         {t("common.cancel")}
       </button>
@@ -145,7 +141,7 @@ const PendingMappingPanel: React.FC = () => {
 
   if (state === "loading")
     return (
-      <div className="flex items-center gap-2 text-slate-500 text-xs">
+      <div className="flex items-center gap-2 text-subtle text-xs">
         <Loader2 size={14} className="animate-spin" />
         {t("pending.loading")}
       </div>
@@ -153,7 +149,7 @@ const PendingMappingPanel: React.FC = () => {
   if (state === "error")
     return <ErrorState title={t("pending.errorTitle")} onRetry={load} />;
   if (items.length === 0)
-    return <p className="text-xs text-slate-500">{t("pending.empty")}</p>;
+    return <p className="text-xs text-subtle">{t("pending.empty")}</p>;
 
   return (
     <ul className="space-y-2">
@@ -167,7 +163,7 @@ const PendingMappingPanel: React.FC = () => {
               <p className="text-sm font-bold text-white truncate">
                 {item.name}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-subtle">
                 {t("pending.summary", {
                   muscle: item.muscle_name ?? t("pending.noMuscle"),
                   sets: item.sets,
@@ -178,7 +174,7 @@ const PendingMappingPanel: React.FC = () => {
             <button
               onClick={() => approve(item)}
               disabled={approving === item.id}
-              className="flex items-center gap-1 px-3 py-1 rounded-md bg-accent/10 text-accent border border-accent/20 text-xs font-bold tracking-wide disabled:opacity-40"
+              className="flex items-center gap-1 px-3 py-1 rounded-md bg-accent/10 text-blue-300 border border-accent/20 text-xs font-bold tracking-wide disabled:opacity-40"
             >
               <Check size={11} />
               {t("pending.approve")}

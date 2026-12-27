@@ -23,7 +23,7 @@ const ChartHeader: React.FC<Props> = ({ title, stat, children }) => (
       {children}
       {stat && (
         <div className="text-right shrink-0">
-          <p className="text-xs font-semibold text-slate-500">{stat.label}</p>
+          <p className="text-xs font-semibold text-subtle">{stat.label}</p>
           <p className="flex items-baseline justify-end gap-2">
             <span
               className={`text-2xl font-bold tabular-nums ${stat.className ?? "text-white"}`}

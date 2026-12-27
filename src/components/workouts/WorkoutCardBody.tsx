@@ -35,11 +35,11 @@ const PlannedExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
       {exercises.map((chip) => (
         <span
           key={chip.id}
-          className="px-2 py-1 rounded-md bg-white/[0.04] border border-white/8 text-xs text-slate-500 inline-block"
+          className="px-2 py-1 rounded-md bg-white/[0.04] border border-white/8 text-xs text-subtle inline-block"
         >
           {capitalizeFirst(chip.name)}
           {chip.sets > 1 && (
-            <span className="ml-1 text-slate-600">×{chip.sets}</span>
+            <span className="ml-1 text-subtle">×{chip.sets}</span>
           )}
         </span>
       ))}
@@ -80,7 +80,7 @@ const ExerciseList: React.FC<{ workout: Workout }> = ({ workout }) => {
           key={mg.id}
           className={gi > 0 ? "pt-3 border-t border-white/5" : ""}
         >
-          <p className="text-xs font-bold text-slate-600 tracking-wide mb-2">
+          <p className="text-xs font-bold text-subtle tracking-wide mb-2">
             {mg.name}
           </p>
           <div className="space-y-1.5">

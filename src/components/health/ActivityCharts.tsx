@@ -15,7 +15,7 @@ const ActivityCharts: React.FC<Props> = ({ data }) => {
   const { t } = useT();
   if (!data.length) {
     return (
-      <p className="text-slate-500 text-sm py-6 text-center">
+      <p className="text-subtle text-sm py-6 text-center">
         {t("health.activity.empty")}
       </p>
     );

@@ -58,8 +58,8 @@ const DayDetailModal: React.FC<Props> = ({
               <div className="flex items-center gap-2 mt-1.5">
                 {selectedDay.workouts.some((w) => w.google_event_id) && (
                   <span className="flex items-center gap-1">
-                    <CalIcon size={9} className="text-slate-500" />
-                    <span className="text-xs font-bold text-slate-500 tracking-wide">
+                    <CalIcon size={9} className="text-subtle" />
+                    <span className="text-xs font-bold text-subtle tracking-wide">
                       {t("calendar.day.sourceCalendar")}
                     </span>
                   </span>
@@ -78,7 +78,7 @@ const DayDetailModal: React.FC<Props> = ({
             <div className="flex items-center gap-1">
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-white/5 rounded-md transition-colors text-slate-500 hover:text-white ml-1"
+                className="p-2 hover:bg-white/5 rounded-md transition-colors text-subtle hover:text-white ml-1"
                 title={t("common.close")}
                 aria-label={t("common.close")}
               >
@@ -105,7 +105,7 @@ const DayDetailModal: React.FC<Props> = ({
           <div className="px-6 py-4 border-t border-white/5 bg-black/20 rounded-b-lg">
             <button
               onClick={onClose}
-              className="w-full py-3 rounded-lg bg-primary text-white font-bold text-xs tracking-wide hover:bg-primary/90 transition-all"
+              className="w-full py-3 rounded-lg bg-primary-strong text-white font-bold text-xs tracking-wide hover:bg-primary-strong transition-all"
             >
               {t("common.close")}
             </button>

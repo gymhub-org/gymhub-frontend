@@ -22,7 +22,7 @@ import { useExerciseModal } from "../../../context/ExerciseModalContext";
 import { useT } from "../../../i18n/I18nContext";
 
 export const MuscleLabel: React.FC<{ name: string }> = ({ name }) => (
-  <p className="text-xs font-bold text-slate-500 tracking-wide px-1">
+  <p className="text-xs font-bold text-subtle tracking-wide px-1">
     {capitalizeFirst(name)}
   </p>
 );
@@ -55,9 +55,7 @@ export const HealthStats: React.FC<{
         <p className={`${num} font-bold text-white`}>
           {fmtDuration(data.duration_ms)}
         </p>
-        <p className={`${lbl} text-slate-500`}>
-          {t("calendar.workout.durShort")}
-        </p>
+        <p className={`${lbl} text-subtle`}>{t("calendar.workout.durShort")}</p>
       </div>
     </div>
   );
@@ -73,7 +71,7 @@ export const AZMBar: React.FC<{
   if (total === 0) return null;
   return (
     <div className="space-y-2">
-      <p className="text-xs font-bold text-slate-500 tracking-wide">
+      <p className="text-xs font-bold text-subtle tracking-wide">
         {t("calendar.workout.zones", { total })}
       </p>
       <div className="flex rounded-full overflow-hidden h-2 gap-px">
@@ -122,7 +120,7 @@ const SetChip: React.FC<{ text: string; completed: boolean }> = ({
     className={`text-xs font-bold tabular-nums rounded-md px-1.5 py-0.5 ${
       completed
         ? "text-white bg-primary/20 border border-primary/30"
-        : "text-slate-500 bg-white/5 border border-white/[0.06]"
+        : "text-subtle bg-white/5 border border-white/[0.06]"
     }`}
   >
     {text}
@@ -188,7 +186,7 @@ const PlannedExerciseRow: React.FC<{
         />
       </div>
       {planned && (
-        <span className="text-xs font-bold text-slate-500 tabular-nums">
+        <span className="text-xs font-bold text-subtle tabular-nums">
           {planned}
         </span>
       )}
@@ -209,7 +207,7 @@ export const CardioBody: React.FC<{ workout: Workout }> = ({ workout }) => {
         </div>
         <div>
           <p className="text-lg font-bold text-white">{f.activity_name}</p>
-          <p className="text-xs font-bold text-slate-500 tracking-wide">
+          <p className="text-xs font-bold text-subtle tracking-wide">
             {format(parseWorkoutTime(workout.start_time), "HH:mm")} ·{" "}
             {fmtDuration(f.duration_ms)}
           </p>
@@ -272,7 +270,7 @@ export const WeightsBody: React.FC<{ workout: Workout }> = ({ workout }) => {
         </div>
       )}
       {muscleGroups.length === 0 ? (
-        <p className="text-center text-slate-600 text-xs py-4 font-bold tracking-wide">
+        <p className="text-center text-subtle text-xs py-4 font-bold tracking-wide">
           {t("calendar.workout.noneDone")}
         </p>
       ) : (
@@ -310,7 +308,7 @@ export const FutureBody: React.FC<{ workout: Workout }> = ({ workout }) => {
         </div>
       </div>
       {muscleGroups.length === 0 ? (
-        <p className="text-center text-slate-600 text-xs py-4 font-bold tracking-wide">
+        <p className="text-center text-subtle text-xs py-4 font-bold tracking-wide">
           {t("calendar.workout.nonePlanned")}
         </p>
       ) : (

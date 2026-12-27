@@ -96,7 +96,7 @@ const CalendarGrid: React.FC<Props> = ({
                     isToday(day)
                       ? "bg-primary/15 border-primary/50"
                       : outside
-                        ? "opacity-40 border-transparent"
+                        ? "text-subtle border-transparent"
                         : booked
                           ? "bg-white/[0.03] border-white/10 hover:border-white/20 hover:bg-white/[0.06] cursor-pointer"
                           : "bg-white/[0.01] border-white/[0.04] hover:border-white/20"

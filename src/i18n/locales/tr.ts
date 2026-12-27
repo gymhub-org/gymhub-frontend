@@ -239,6 +239,7 @@ const messages: Partial<Record<MessageKey, string>> = {
 
   // Shared
   "common.loading": "Yükleniyor…",
+  "onboarding.step": "{n}. adıma git",
   "common.close": "Kapat",
   "common.delete": "Sil",
   "common.edit": "Düzenle",

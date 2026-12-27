@@ -10,6 +10,15 @@
   --color-accent: #3b82f6;
   --color-danger: #ef4444;
 
+  /* Text below the primary white. Both pass WCAG AA on every surface. */
+  --color-muted: #cbd5e1;
+  --color-subtle: #94a3b8;
+  /* Backgrounds under white text (the base colours stay for marks and tints). */
+  --color-primary-strong: #c2410c;
+  --color-danger-strong: #b91c1c;
+  --color-accent-strong: #1d4ed8;
+  --color-secondary-strong: #7e22ce;
+
   --color-primary-50: #fff7ed;
   --color-primary-100: #ffedd5;
   --color-primary-200: #fed7aa;
@@ -72,7 +81,7 @@
   }
 
   .btn-primary {
-    @apply bg-primary hover:bg-primary/90 text-white font-bold py-2 px-4 rounded-md transition-colors active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
+    @apply bg-primary-strong hover:bg-primary-strong text-white font-bold py-2 px-4 rounded-md transition-colors active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
   }
 
   .btn-secondary {

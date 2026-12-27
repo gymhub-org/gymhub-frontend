@@ -25,7 +25,7 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-xs font-bold text-slate-500 tracking-wide mb-3">
+        <p className="text-xs font-bold text-subtle tracking-wide mb-3">
           {t("calendar.create.splitType")}
         </p>
         <div className="grid grid-cols-2 gap-2">
@@ -66,7 +66,7 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+                  <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
                     {t("calendar.create.date")}
                   </p>
                   <EventDatePicker
@@ -78,7 +78,7 @@ const WeeklySplitPanel: React.FC<WeeklySplitPanelProps> = ({
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+                  <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
                     {t("calendar.create.startTime")}
                   </p>
                   <input

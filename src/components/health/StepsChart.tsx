@@ -48,7 +48,7 @@ const StepsChart: React.FC<Props> = ({ data }) => {
       <h3 className="font-bold text-white text-sm tracking-tight mb-0.5">
         {t("health.steps.title")}
       </h3>
-      <p className="text-xs text-slate-500 mb-5">
+      <p className="text-xs text-subtle mb-5">
         {t("health.steps.periodAverage")}:{" "}
         <span className="text-primary font-bold">
           {t("health.steps.perDay", { value: number(Math.round(avgSteps)) })}
@@ -74,13 +74,13 @@ const StepsChart: React.FC<Props> = ({ data }) => {
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               interval={xInterval}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#475569", fontSize: 10 }}
+              tick={{ fill: "#94a3b8", fontSize: 10 }}
               tickFormatter={(v: number) =>
                 v >= 1000 ? `${(v / 1000).toFixed(0)}k` : String(v)
               }

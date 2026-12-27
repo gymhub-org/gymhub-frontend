@@ -29,7 +29,7 @@ const StandardizeMuscleNav: React.FC<{ state: StandardizeState }> = ({
             }}
             className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-bold transition-all ${
               isActive
-                ? "bg-primary text-white"
+                ? "bg-primary-strong text-white"
                 : "text-slate-400 hover:text-white hover:bg-white/5"
             }`}
           >
@@ -41,7 +41,7 @@ const StandardizeMuscleNav: React.FC<{ state: StandardizeState }> = ({
                 <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
               )}
               <span
-                className={`text-xs tabular-nums ${isActive ? "text-white/60" : "text-slate-600"}`}
+                className={`text-xs tabular-nums ${isActive ? "text-white/60" : "text-subtle"}`}
               >
                 {count}
               </span>

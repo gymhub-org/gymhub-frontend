@@ -44,7 +44,7 @@ const Stat: React.FC<{
   delta?: number | null;
 }> = ({ label, value, delta }) => (
   <div>
-    <p className="text-xs font-semibold text-slate-500">{label}</p>
+    <p className="text-xs font-semibold text-subtle">{label}</p>
     <p className="flex items-baseline gap-2 mt-1">
       <span className="text-2xl font-bold text-white tabular-nums">
         {value}
@@ -174,9 +174,7 @@ const EvolutionCard: React.FC<Props> = ({
           className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-3 text-center border border-dashed border-red-500/20 rounded-lg`}
         >
           <AlertCircle size={28} className="text-red-500/50" />
-          <p className="text-slate-500 text-sm">
-            {t("analytics.weight.error")}
-          </p>
+          <p className="text-subtle text-sm">{t("analytics.weight.error")}</p>
           <button
             onClick={weight.retry}
             className="text-xs text-primary hover:underline font-semibold"
@@ -188,8 +186,8 @@ const EvolutionCard: React.FC<Props> = ({
         <div
           className={`${CHART_HEIGHTS.LARGE} flex flex-col items-center justify-center gap-4 text-center border border-dashed border-white/[0.06] rounded-lg`}
         >
-          <TrendingUp size={36} className="text-slate-700" />
-          <p className="text-slate-500 text-sm">
+          <TrendingUp size={36} className="text-subtle" />
+          <p className="text-subtle text-sm">
             {t(
               options.length === 0
                 ? "analytics.weight.noExercises"

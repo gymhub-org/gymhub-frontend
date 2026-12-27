@@ -102,9 +102,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
     return (
       <div role="alert" className={`${CARD} flex items-center gap-3 px-4 py-3`}>
         <AlertCircle size={16} className="text-red-500/60 shrink-0" />
-        <p className="text-xs text-slate-500">
-          {t("exercise.detail.loadError")}
-        </p>
+        <p className="text-xs text-subtle">{t("exercise.detail.loadError")}</p>
         <button
           onClick={() => setAttempt((n) => n + 1)}
           className="ml-auto text-xs text-primary hover:underline font-semibold"
@@ -125,9 +123,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
   const hasSteps = detail.instructions.length > 0;
   const hasSide = rows.length > 0 || hasSteps;
   const emptyLine = (
-    <p className="text-xs text-slate-500">
-      {t("exercise.detail.noInstructions")}
-    </p>
+    <p className="text-xs text-subtle">{t("exercise.detail.noInstructions")}</p>
   );
 
   return (
@@ -153,7 +149,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             </span>
           ))}
           {detail.tracking_type && (
-            <span className="ml-auto flex items-center gap-1 text-xs font-bold text-slate-500 tracking-wide">
+            <span className="ml-auto flex items-center gap-1 text-xs font-bold text-subtle tracking-wide">
               <Timer size={11} />
               {trackingTypeLabel(t, detail.tracking_type)}
             </span>
@@ -193,7 +189,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
                         <Icon size={14} />
                       </div>
                       <div className="min-w-0">
-                        <dt className="text-xs font-bold text-slate-500 tracking-wide">
+                        <dt className="text-xs font-bold text-subtle tracking-wide">
                           {r.label}
                         </dt>
                         <dd className="text-sm font-semibold text-white truncate">
@@ -207,7 +203,7 @@ const ExerciseDetailView: React.FC<{ exerciseId: string }> = ({
             )}
             {hasSteps ? (
               <section>
-                <h4 className="text-xs font-bold text-slate-500 tracking-wide mb-3">
+                <h4 className="text-xs font-bold text-subtle tracking-wide mb-3">
                   {t("exercise.detail.instructions")}
                 </h4>
                 <ol className="space-y-2.5">

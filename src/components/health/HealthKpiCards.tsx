@@ -116,7 +116,7 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
       ? "text-green-400"
       : bad
         ? "text-red-400"
-        : "text-slate-500";
+        : "text-subtle";
     const arrow =
       change > SIGNIFICANT_CHANGE_THRESHOLD
         ? "↑"
@@ -126,7 +126,7 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
     changeEl = (
       <p className={`text-xs font-bold ${colorClass}`}>
         {arrow} {decimal(Math.abs(change), 1)}%{" "}
-        <span className="text-slate-600 font-normal">
+        <span className="text-subtle font-normal">
           {t("health.kpi.vsPrev")}
         </span>
       </p>
@@ -145,11 +145,11 @@ const KpiCard: React.FC<CardDef & { delay: number }> = ({
       >
         {icon}
       </div>
-      <p className="text-xs tracking-wide text-slate-500 font-bold mt-1">
+      <p className="text-xs tracking-wide text-subtle font-bold mt-1">
         {label}
       </p>
       <p className="text-2xl font-bold text-white leading-none">{value}</p>
-      {subValue && <p className="text-xs text-slate-500">{subValue}</p>}
+      {subValue && <p className="text-xs text-subtle">{subValue}</p>}
       {changeEl}
     </motion.div>
   );

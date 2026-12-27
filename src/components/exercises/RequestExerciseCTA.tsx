@@ -45,7 +45,7 @@ const RequestExerciseCTA: React.FC = () => {
             <h3 className="text-sm font-bold text-white tracking-tighter">
               {t("exercises.cta.title")}
             </h3>
-            <p className="text-xs text-slate-500 leading-snug mt-0.5">
+            <p className="text-xs text-subtle leading-snug mt-0.5">
               {t("exercises.cta.body")}
             </p>
           </div>

@@ -21,7 +21,7 @@ const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex items-center gap-2 text-xs font-bold text-slate-600 tracking-wide hover:text-slate-400 transition-colors"
+        className="flex items-center gap-2 text-xs font-bold text-subtle tracking-wide hover:text-slate-400 transition-colors"
       >
         <motion.span
           animate={{ rotate: open ? 90 : 0 }}

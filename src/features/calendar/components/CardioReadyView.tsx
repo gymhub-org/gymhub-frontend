@@ -70,7 +70,7 @@ const CardioReadyView: React.FC<Props> = ({
                 {isSelected ? (
                   <CheckSquare size={14} />
                 ) : (
-                  <Square size={14} className="text-slate-600" />
+                  <Square size={14} className="text-subtle" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
@@ -78,7 +78,7 @@ const CardioReadyView: React.FC<Props> = ({
                   <span className="text-xs font-bold text-white">
                     {w.activity_name}
                   </span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-subtle">
                     {date(parseWorkoutTime(w.start_time), "d MMM")}
                   </span>
                 </div>

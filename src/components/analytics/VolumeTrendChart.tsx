@@ -84,7 +84,7 @@ const VolumeTrendChart: React.FC<Props> = ({
         />
       )}
       {hasLegacy && hasLoad && (
-        <p className="text-xs text-slate-600 -mt-4 mb-4">
+        <p className="text-xs text-subtle -mt-4 mb-4">
           {t("analytics.volume.legacyNote")}
         </p>
       )}
@@ -94,7 +94,7 @@ const VolumeTrendChart: React.FC<Props> = ({
           <SkeletonChartArea height={h} />
         ) : data.length === 0 ? (
           <div
-            className={`${h} flex items-center justify-center text-slate-600 text-sm`}
+            className={`${h} flex items-center justify-center text-subtle text-sm`}
           >
             {t("analytics.volume.empty")}
           </div>

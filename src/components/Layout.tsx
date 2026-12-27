@@ -84,7 +84,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                     className="w-8 h-8 rounded-md border border-white/10"
                   />
                 ) : (
-                  <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center font-bold text-sm">
+                  <div className="w-8 h-8 bg-primary-strong rounded-md flex items-center justify-center font-bold text-sm">
                     {user?.name?.charAt(0) || "U"}
                   </div>
                 )}
@@ -116,7 +116,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         {aiHealthy && location.pathname !== "/settings" && (
           <button
             onClick={() => setChatOpen(true)}
-            className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-primary rounded-lg shadow-lg flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform md:bottom-8 md:right-8"
+            className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-primary-strong rounded-lg shadow-lg flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform md:bottom-8 md:right-8"
             aria-label={t("layout.openAssistant")}
           >
             <MessageCircle size={20} />

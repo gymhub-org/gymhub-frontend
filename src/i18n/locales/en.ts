@@ -234,6 +234,7 @@ const messages: Partial<Record<MessageKey, string>> = {
 
   // Shared
   "common.loading": "Loading…",
+  "onboarding.step": "Go to step {n}",
   "common.close": "Close",
   "common.delete": "Delete",
   "common.edit": "Edit",

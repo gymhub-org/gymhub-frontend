@@ -67,11 +67,11 @@ const GoogleCalendarSection: React.FC = () => {
           <h3 className="text-sm font-bold text-white tracking-tighter">
             Google Calendar
           </h3>
-          <p className="text-xs text-slate-500 leading-snug mt-0.5">
+          <p className="text-xs text-subtle leading-snug mt-0.5">
             {t("settings.calendar.description")}
           </p>
           {(needsAccess || !user?.has_calendar) && (
-            <p className="text-xs text-slate-600 leading-snug mt-0.5">
+            <p className="text-xs text-subtle leading-snug mt-0.5">
               {t("settings.calendar.withoutIt")}
             </p>
           )}
@@ -104,7 +104,7 @@ const GoogleCalendarSection: React.FC = () => {
               </div>
             ) : (
               <div className="relative">
-                <p className="text-xs font-bold text-slate-600 tracking-wide mb-1.5">
+                <p className="text-xs font-bold text-subtle tracking-wide mb-1.5">
                   {t("settings.calendar.active")}
                 </p>
                 {loadingCalendars ? (
@@ -125,9 +125,9 @@ const GoogleCalendarSection: React.FC = () => {
                           : t("settings.calendar.select")}
                       </span>
                       {isCalendarListOpen ? (
-                        <ChevronUp size={14} className="text-slate-500" />
+                        <ChevronUp size={14} className="text-subtle" />
                       ) : (
-                        <ChevronDown size={14} className="text-slate-500" />
+                        <ChevronDown size={14} className="text-subtle" />
                       )}
                     </button>
 

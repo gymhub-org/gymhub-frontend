@@ -52,7 +52,7 @@ const TimeEditView: React.FC<TimeEditViewProps> = ({
 
       {muscleGroups.length > 0 && (
         <div className="space-y-3">
-          <p className="text-xs font-bold text-slate-600 tracking-wide">
+          <p className="text-xs font-bold text-subtle tracking-wide">
             {t("calendar.day.muscleGroups")}
           </p>
           {muscleGroups.map((mg) => (

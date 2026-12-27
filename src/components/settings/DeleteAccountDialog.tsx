@@ -111,7 +111,7 @@ const DeleteAccountDialog: React.FC<Props> = ({
             <button
               onClick={remove}
               disabled={deleting || typed.trim() !== word}
-              className="flex-1 py-2.5 rounded-md bg-danger text-white font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+              className="flex-1 py-2.5 rounded-md bg-danger-strong text-white font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {t("data.delete.confirm")}
             </button>

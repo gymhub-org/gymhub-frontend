@@ -63,7 +63,7 @@ const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         <button
           onClick={onClose}
           aria-label={t("common.close")}
-          className="md:hidden text-slate-600 hover:text-slate-300 transition-colors"
+          className="md:hidden text-subtle hover:text-slate-300 transition-colors"
         >
           <X size={18} />
         </button>
@@ -84,7 +84,7 @@ const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               `flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 text-sm font-semibold group ${
                 isActive
                   ? "bg-primary/10 text-primary"
-                  : "text-slate-500 hover:text-slate-200 hover:bg-white/[0.04]"
+                  : "text-subtle hover:text-slate-200 hover:bg-white/[0.04]"
               }`
             }
           >
@@ -94,7 +94,7 @@ const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                   className={`w-8 h-8 rounded-md flex items-center justify-center transition-all duration-200 ${
                     isActive
                       ? "bg-primary/15 text-primary"
-                      : "text-slate-600 group-hover:text-slate-300"
+                      : "text-subtle group-hover:text-slate-300"
                   }`}
                 >
                   {item.icon}
@@ -130,7 +130,7 @@ const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               className="w-9 h-9 rounded-md border border-white/10 shrink-0"
             />
           ) : (
-            <div className="w-9 h-9 bg-primary rounded-md flex items-center justify-center font-bold text-sm shrink-0">
+            <div className="w-9 h-9 bg-primary-strong rounded-md flex items-center justify-center font-bold text-sm shrink-0">
               {user?.name?.charAt(0) || "U"}
             </div>
           )}
@@ -138,11 +138,11 @@ const SidebarContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             <p className="text-xs font-bold text-white truncate">
               {user?.name}
             </p>
-            <p className="text-xs text-slate-500 truncate">{user?.email}</p>
+            <p className="text-xs text-subtle truncate">{user?.email}</p>
           </div>
           <Settings
             size={13}
-            className="text-slate-600 group-hover:text-primary transition-colors shrink-0"
+            className="text-subtle group-hover:text-primary transition-colors shrink-0"
           />
         </NavLink>
         <p className="text-center text-xs text-slate-400 font-mono mt-2 tracking-wide">

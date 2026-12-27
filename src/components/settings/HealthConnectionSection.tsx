@@ -25,7 +25,7 @@ type Load =
   | { state: "ready"; status: HealthConnectionStatus };
 
 const primaryBtn =
-  "w-full flex items-center justify-center gap-2 bg-accent text-white py-2.5 rounded-md font-bold text-xs tracking-wide hover:bg-accent/90 transition-all disabled:opacity-40";
+  "w-full flex items-center justify-center gap-2 bg-accent-strong text-white py-2.5 rounded-md font-bold text-xs tracking-wide hover:bg-accent-strong transition-all disabled:opacity-40";
 
 const HealthConnectionSection: React.FC = () => {
   const { t } = useT();
@@ -97,14 +97,14 @@ const HealthConnectionSection: React.FC = () => {
   return (
     <section className="glass-card p-5 flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 bg-accent/10 text-accent rounded-md flex items-center justify-center border border-accent/20 shrink-0">
+        <div className="w-9 h-9 bg-accent/10 text-blue-300 rounded-md flex items-center justify-center border border-accent/20 shrink-0">
           <Watch size={18} />
         </div>
         <div className="min-w-0">
           <h3 className="text-sm font-bold text-white tracking-tighter">
             Google Health
           </h3>
-          <p className="text-xs text-slate-500 leading-snug mt-0.5">
+          <p className="text-xs text-subtle leading-snug mt-0.5">
             {t("settings.healthConn.subtitle")}
           </p>
         </div>
@@ -141,13 +141,13 @@ const HealthConnectionSection: React.FC = () => {
       {status && !connected && (
         <>
           <div className="w-full py-4 px-3 text-center bg-white/[0.01] rounded-md border border-dashed border-white/5">
-            <p className="text-xs font-bold text-slate-600 tracking-wide">
+            <p className="text-xs font-bold text-subtle tracking-wide">
               {status.reconnect_required
                 ? t("settings.healthConn.reconnectTitle")
                 : t("settings.healthConn.none")}
             </p>
             {status.reconnect_required && (
-              <p className="text-xs text-slate-500 mt-2 normal-case tracking-normal">
+              <p className="text-xs text-subtle mt-2 normal-case tracking-normal">
                 {t("settings.healthConn.reconnectBody")}
               </p>
             )}
@@ -168,7 +168,7 @@ const HealthConnectionSection: React.FC = () => {
       {status && connected && (
         <>
           <div className="w-full p-3 bg-accent/5 rounded-md border border-accent/10 flex items-center gap-3">
-            <div className="w-8 h-8 bg-accent/20 text-accent rounded-md flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 bg-accent/20 text-blue-300 rounded-md flex items-center justify-center shrink-0">
               {needsScopes ? (
                 <AlertCircle size={16} />
               ) : (
@@ -212,7 +212,7 @@ const HealthConnectionSection: React.FC = () => {
           )}
 
           {!needsScopes && !status.has_location_scope && (
-            <p className="text-xs text-slate-500 leading-snug">
+            <p className="text-xs text-subtle leading-snug">
               {t("settings.healthConn.noLocation")}{" "}
               <button
                 onClick={handleConnect}
@@ -228,7 +228,7 @@ const HealthConnectionSection: React.FC = () => {
             message={t("settings.healthConn.confirmDisconnect")}
             onConfirm={handleDisconnect}
             busy={busy}
-            triggerClassName="w-full flex items-center justify-center gap-2 bg-danger/10 text-danger border border-danger/20 py-2.5 rounded-md font-bold text-xs tracking-wide hover:bg-danger hover:text-white transition-all"
+            triggerClassName="w-full flex items-center justify-center gap-2 bg-danger/10 text-red-300 border border-danger/20 py-2.5 rounded-md font-bold text-xs tracking-wide hover:bg-danger hover:text-white transition-all"
           >
             <Trash2 size={13} />
             {t("settings.healthConn.unlink")}

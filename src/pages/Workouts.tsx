@@ -38,14 +38,14 @@ const SectionHeader: React.FC<{
       {icon}
       <span
         className={`text-xs font-bold tracking-wide ${
-          accent ? "text-primary/70" : "text-slate-500"
+          accent ? "text-primary/70" : "text-subtle"
         }`}
       >
         {label}
       </span>
       <span
         className={`text-xs font-bold tabular-nums px-1.5 py-0.5 rounded-md ${
-          accent ? "bg-primary/15 text-primary" : "bg-white/5 text-slate-500"
+          accent ? "bg-primary/15 text-primary" : "bg-white/5 text-subtle"
         }`}
       >
         {count}
@@ -124,7 +124,7 @@ const Workouts: React.FC = () => {
         <h1 className="text-4xl font-bold text-white tracking-tight">
           {t("nav.workouts")}
         </h1>
-        <p className="text-slate-500 text-xs font-medium mt-2">
+        <p className="text-subtle text-xs font-medium mt-2">
           {t("workouts.subtitle")}
         </p>
       </div>
@@ -136,7 +136,7 @@ const Workouts: React.FC = () => {
             className={`flex items-center gap-2 px-3 py-1.5 rounded-md border text-xs font-bold tracking-wide transition-all ${
               showFilters || activeFilters > 0
                 ? "bg-primary/10 border-primary/30 text-primary"
-                : "bg-white/[0.03] border-white/8 text-slate-500 hover:text-white"
+                : "bg-white/[0.03] border-white/8 text-subtle hover:text-white"
             }`}
           >
             <Filter size={11} />
@@ -150,7 +150,7 @@ const Workouts: React.FC = () => {
           {!showFilters && activeFilters > 0 && (
             <button
               onClick={clearFilters}
-              className="flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.03] border border-white/8 text-xs text-slate-500 hover:text-white"
+              className="flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.03] border border-white/8 text-xs text-subtle hover:text-white"
             >
               <X size={9} /> {t("workouts.clear")}
             </button>
@@ -174,7 +174,7 @@ const Workouts: React.FC = () => {
             </p>
           )}
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wide text-slate-500">
+            <span className="text-xs font-bold tracking-wide text-subtle">
               {t("calendar.legend.withHealth")}
             </span>
             <button
@@ -194,7 +194,7 @@ const Workouts: React.FC = () => {
           {muscles.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold tracking-wide text-slate-500">
+                <span className="text-xs font-bold tracking-wide text-subtle">
                   {t("workouts.byMuscle")}
                 </span>
                 {selectedMuscles.length > 1 && (
@@ -205,8 +205,8 @@ const Workouts: React.FC = () => {
                         onClick={() => setMuscleFilterMode(mode)}
                         className={`px-2 py-0.5 rounded-md text-xs font-bold tracking-wide transition-all ${
                           muscleFilterMode === mode
-                            ? "bg-primary text-white"
-                            : "text-slate-500 hover:text-white"
+                            ? "bg-primary-strong text-white"
+                            : "text-subtle hover:text-white"
                         }`}
                       >
                         {mode === "or"
@@ -233,7 +233,7 @@ const Workouts: React.FC = () => {
                       className={`px-2.5 py-1 rounded-md text-xs font-bold border transition-all ${
                         active
                           ? "bg-primary/15 border-primary/40 text-primary"
-                          : "bg-white/[0.03] border-white/8 text-slate-500 hover:text-white hover:border-white/20"
+                          : "bg-white/[0.03] border-white/8 text-subtle hover:text-white hover:border-white/20"
                       }`}
                     >
                       {displayName(m)}
@@ -257,13 +257,13 @@ const Workouts: React.FC = () => {
           <ErrorState onRetry={fetchWorkouts} />
         ) : workouts.length === 0 && !hasRange ? (
           <div className="glass-card py-20 text-center">
-            <div className="w-16 h-16 bg-white/[0.03] rounded-lg flex items-center justify-center mx-auto mb-6 text-slate-600">
+            <div className="w-16 h-16 bg-white/[0.03] rounded-lg flex items-center justify-center mx-auto mb-6 text-subtle">
               <Dumbbell size={32} />
             </div>
             <h3 className="text-xl font-bold text-white tracking-tight mb-2">
               {t("workouts.emptyTitle")}
             </h3>
-            <p className="text-slate-500 text-sm max-w-xs mx-auto mb-6">
+            <p className="text-subtle text-sm max-w-xs mx-auto mb-6">
               {t("workouts.emptyBody")}
             </p>
             <button
@@ -278,13 +278,13 @@ const Workouts: React.FC = () => {
             {/* ── Filter empty state ── */}
             {upcoming.length === 0 && history.length === 0 && (
               <div className="glass-card py-16 text-center">
-                <div className="w-12 h-12 bg-white/[0.03] rounded-lg flex items-center justify-center mx-auto mb-4 text-slate-600">
+                <div className="w-12 h-12 bg-white/[0.03] rounded-lg flex items-center justify-center mx-auto mb-4 text-subtle">
                   <Filter size={22} />
                 </div>
                 <h3 className="text-base font-bold text-white tracking-tight mb-1">
                   {t("workouts.noResults")}
                 </h3>
-                <p className="text-slate-500 text-xs mb-5">
+                <p className="text-subtle text-xs mb-5">
                   {t("workouts.noMatch")}
                 </p>
                 <button
@@ -317,7 +317,7 @@ const Workouts: React.FC = () => {
             {history.length > 0 && (
               <div className="space-y-3">
                 <SectionHeader
-                  icon={<History size={11} className="text-slate-500" />}
+                  icon={<History size={11} className="text-subtle" />}
                   label={t("nav.history")}
                   count={history.length}
                 />
@@ -344,7 +344,7 @@ const Workouts: React.FC = () => {
                     >
                       <ChevronLeft size={18} />
                     </button>
-                    <span className="text-xs font-medium text-slate-500">
+                    <span className="text-xs font-medium text-subtle">
                       {t("workouts.page", {
                         current: currentPage,
                         total: totalPages,

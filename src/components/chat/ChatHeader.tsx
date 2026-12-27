@@ -48,7 +48,7 @@ const ChatHeader: React.FC<Props> = ({
                   ? "text-red-400"
                   : usage.used >= usage.limit - 1
                     ? "text-amber-400"
-                    : "text-slate-500"
+                    : "text-subtle"
               }`}
             >
               <span className="text-xs text-white/50">
@@ -56,9 +56,7 @@ const ChatHeader: React.FC<Props> = ({
               </span>
             </p>
           ) : (
-            <p className="text-slate-500 text-xs mt-0.5">
-              {t("chat.subtitle")}
-            </p>
+            <p className="text-subtle text-xs mt-0.5">{t("chat.subtitle")}</p>
           )}
         </div>
       </div>
@@ -69,7 +67,7 @@ const ChatHeader: React.FC<Props> = ({
             className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors ${
               memoryOpen
                 ? "text-primary bg-primary/15"
-                : "text-slate-500 hover:text-primary hover:bg-white/8"
+                : "text-subtle hover:text-primary hover:bg-white/8"
             }`}
             aria-label={t("chat.memory.aria")}
             title={t("chat.memory.title")}
@@ -83,7 +81,7 @@ const ChatHeader: React.FC<Props> = ({
             message={t("chat.clearConfirm")}
             onConfirm={onClear}
             triggerLabel={t("chat.clear")}
-            triggerClassName="w-8 h-8 rounded-md flex items-center justify-center text-slate-500 hover:text-red-400 hover:bg-white/8 transition-colors"
+            triggerClassName="w-8 h-8 rounded-md flex items-center justify-center text-subtle hover:text-red-400 hover:bg-white/8 transition-colors"
           >
             <Trash2 size={15} />
           </ConfirmButton>

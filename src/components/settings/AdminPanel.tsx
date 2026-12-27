@@ -59,7 +59,7 @@ const AdminPanel: React.FC = () => {
         <span className="relative flex items-center">
           <Inbox size={11} />
           {pendingCount > 0 && (
-            <span className="absolute -top-1 -right-2 w-3 h-3 bg-danger text-white rounded-full text-xs font-bold flex items-center justify-center leading-none">
+            <span className="absolute -top-1 -right-2 w-3 h-3 bg-danger-strong text-white rounded-full text-xs font-bold flex items-center justify-center leading-none">
               {pendingCount > 9 ? "9+" : pendingCount}
             </span>
           )}
@@ -82,14 +82,14 @@ const AdminPanel: React.FC = () => {
     <section className="glass-card p-5 flex flex-col gap-4">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 bg-danger/10 text-danger rounded-md flex items-center justify-center border border-danger/20 shrink-0">
+        <div className="w-9 h-9 bg-danger/10 text-red-300 rounded-md flex items-center justify-center border border-danger/20 shrink-0">
           <Shield size={18} />
         </div>
         <div>
           <h3 className="text-sm font-bold text-white tracking-tighter">
             {t("admin.title")}
           </h3>
-          <p className="text-xs text-slate-500 leading-snug mt-0.5">
+          <p className="text-xs text-subtle leading-snug mt-0.5">
             {t("admin.subtitle")}
           </p>
         </div>
@@ -103,8 +103,8 @@ const AdminPanel: React.FC = () => {
             onClick={() => setActiveTab(tab.id)}
             className={`shrink-0 flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-bold tracking-wide whitespace-nowrap transition-all ${
               activeTab === tab.id
-                ? "bg-primary text-white shadow-lg "
-                : "text-slate-500 hover:text-slate-300"
+                ? "bg-primary-strong text-white shadow-lg "
+                : "text-subtle hover:text-slate-300"
             }`}
           >
             {tab.icon}

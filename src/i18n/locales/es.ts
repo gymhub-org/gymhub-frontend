@@ -245,6 +245,7 @@ const messages = {
 
   // Shared
   "common.loading": "Cargando…",
+  "onboarding.step": "Ir al paso {n}",
   "common.close": "Cerrar",
   "common.delete": "Eliminar",
   "common.edit": "Editar",

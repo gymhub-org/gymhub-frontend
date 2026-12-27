@@ -66,7 +66,7 @@ const Login: React.FC = () => {
           <h1 className="text-5xl font-bold text-white tracking-tighter mb-4">
             Gym<span className="text-primary">Hub</span>
           </h1>
-          <p className="text-slate-500 font-bold text-xs tracking-[0.4em] text-center">
+          <p className="text-subtle font-bold text-xs tracking-[0.4em] text-center">
             {t("login.tagline")}
           </p>
         </div>
@@ -75,7 +75,7 @@ const Login: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            className="mb-8 p-4 bg-danger/10 border border-danger/20 rounded-lg text-danger text-xs font-bold tracking-wide text-center"
+            className="mb-8 p-4 bg-danger/10 border border-danger/20 rounded-lg text-red-300 text-xs font-bold tracking-wide text-center"
           >
             {error}
           </motion.div>
@@ -103,7 +103,7 @@ const Login: React.FC = () => {
         <div className="mt-12 pt-10 border-t border-white/5">
           <div className="flex flex-col gap-4">
             {features.map((f, i) => (
-              <div key={i} className="flex items-center gap-3 text-slate-500">
+              <div key={i} className="flex items-center gap-3 text-subtle">
                 <div className="text-primary">{f.icon}</div>
                 <span className="text-xs font-bold tracking-wide">
                   {f.text}
@@ -115,20 +115,20 @@ const Login: React.FC = () => {
       </motion.div>
 
       <div className="absolute bottom-8 flex flex-col items-center gap-2 pointer-events-none">
-        <span className="text-xs font-bold text-slate-700 tracking-[0.5em]">
+        <span className="text-xs font-bold text-subtle tracking-[0.5em]">
           {t("login.protocol")}
         </span>
         <div className="flex gap-4 pointer-events-auto">
           <a
             href="/privacy"
-            className="text-xs font-bold text-slate-600 tracking-wide hover:text-slate-400 transition-colors"
+            className="text-xs font-bold text-subtle tracking-wide hover:text-slate-400 transition-colors"
           >
             {t("login.privacy")}
           </a>
-          <span className="text-slate-700 text-xs">•</span>
+          <span className="text-subtle text-xs">•</span>
           <a
             href="/terms"
-            className="text-xs font-bold text-slate-600 tracking-wide hover:text-slate-400 transition-colors"
+            className="text-xs font-bold text-subtle tracking-wide hover:text-slate-400 transition-colors"
           >
             {t("login.terms")}
           </a>
