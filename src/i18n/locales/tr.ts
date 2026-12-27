@@ -465,6 +465,15 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.emptyTitle": "Yüklenmeyi bekleyen kardiyo aktivitesi yok",
   "calendar.cardio.emptyBody":
     "Tüm sağlık aktivitelerinin Google Takvim'de zaten bir etkinliği var veya kayıtlı kardiyo aktiviten yok.",
+  "calendar.pending.title": "Google Health'ten içe aktar",
+  "calendar.pending.period": "Dönem",
+  "calendar.pending.lastDays": "Son {n} gün",
+  "calendar.pending.empty": "Bu dönemde içe aktarılacak aktivite yok",
+  "calendar.pending.confirm": "{n} aktiviteyi içe aktar",
+  "calendar.pending.done": "{n} aktivite içe aktarıldı",
+  "calendar.pending.skipped":
+    "{n} aktivite artık beklemiyordu, içe aktarılmadı",
+  "calendar.pending.error": "Aktiviteler içe aktarılamadı",
   "calendar.syncDone": "Senkronizasyon tamamlandı",
   "calendar.cardio.uploaded": "Yüklenen",
   "calendar.cardio.failed": "Başarısız",

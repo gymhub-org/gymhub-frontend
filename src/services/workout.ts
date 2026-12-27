@@ -52,6 +52,8 @@ export interface CreatedHealthActivity {
 export interface HealthCreateMissingResponse extends SyncResponseBase {
   created: number;
   created_activities: CreatedHealthActivity[];
+  /** Chosen ids that were not pending any more. */
+  skipped_ids?: string[];
 }
 
 const SYNC_OUTCOMES = new Set<SyncOutcome>([
@@ -125,6 +127,14 @@ function validateCreateResponse(
     throw invalidSyncResponse(correlationId);
   }
   return value as unknown as HealthCreateMissingResponse;
+}
+
+/** An item of `GET /workouts/health-pending`. */
+export interface PendingActivity {
+  log_id: string;
+  activity_name: string;
+  start_time: string;
+  duration_min: number;
 }
 
 export interface ExerciseSet {
@@ -294,13 +304,22 @@ const rawWorkoutService = {
   syncHealthCreate: async (
     correlationId: string,
     days: number = 30,
+    externalIds?: string[],
   ): Promise<HealthCreateMissingResponse> => {
     const response = await api.post<unknown>(
       `/workouts/sync-health-create-missing?days=${days}`,
-      undefined,
+      externalIds ? { external_ids: externalIds } : undefined,
       { headers: { "X-Correlation-ID": correlationId } },
     );
     return validateCreateResponse(response.data, correlationId);
+  },
+  getHealthPending: async (days: number): Promise<PendingActivity[]> => {
+    const response = await api.get<PendingActivity[]>(
+      "/workouts/health-pending",
+      { params: { days } },
+    );
+    if (!Array.isArray(response.data)) throw new Error();
+    return response.data;
   },
   getRoute: async (
     workoutId: string,

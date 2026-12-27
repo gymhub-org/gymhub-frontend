@@ -17,6 +17,7 @@ vi.mock("../services/workout", () => ({
     syncAllFromCalendar: vi.fn(),
     syncHealthBulk: vi.fn(),
     syncHealthCreate: vi.fn(),
+    getHealthPending: vi.fn(),
     deleteWorkout: vi.fn(),
     createWorkout: vi.fn(),
     updateWorkout: vi.fn(),
@@ -139,16 +140,7 @@ describe("Calendar sync orchestration", () => {
       correlation_id: id,
       issues: [],
     }));
-    vi.mocked(workoutService.syncHealthCreate).mockImplementation(
-      async (id) => ({
-        created: 0,
-        created_activities: [],
-        failed: 0,
-        outcome: "no_data",
-        correlation_id: id,
-        issues: [],
-      }),
-    );
+    vi.mocked(workoutService.getHealthPending).mockResolvedValue([]);
   });
 
   it("shares one correlation ID, preserves step order, and ignores duplicate clicks", async () => {
@@ -167,15 +159,16 @@ describe("Calendar sync orchestration", () => {
     firstStep.resolve({ message: "ok" });
 
     await waitFor(() =>
-      expect(workoutService.syncHealthCreate).toHaveBeenCalledTimes(1),
+      expect(workoutService.getHealthPending).toHaveBeenCalledTimes(1),
     );
     const correlationIds = [
       vi.mocked(workoutService.syncAllFromCalendar).mock.calls[0][0],
       vi.mocked(workoutService.syncHealthBulk).mock.calls[0][0],
-      vi.mocked(workoutService.syncHealthCreate).mock.calls[0][0],
     ];
     expect(new Set(correlationIds).size).toBe(1);
     expect(addToast).toHaveBeenCalledTimes(1);
+    // New activities are offered to choose from, never created by the sync.
+    expect(workoutService.syncHealthCreate).not.toHaveBeenCalled();
   });
 
   it("builds the success toast from the counts, not the backend text, and logs nothing", async () => {

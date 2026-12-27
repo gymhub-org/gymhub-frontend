@@ -9,6 +9,7 @@ import CreateEventModal, {
   EventPayload,
 } from "../features/calendar/components/CreateEventModal";
 import DayDetailModal from "../features/calendar/components/DayDetailModal";
+import ImportActivitiesDialog from "../features/calendar/components/ImportActivitiesDialog";
 import CardioUploadModal from "../features/calendar/components/CardioUploadModal";
 import { useCalendarSync } from "../features/calendar/api/useCalendarSync";
 import { useCalendarWorkouts } from "../features/calendar/api/useCalendarWorkouts";
@@ -28,7 +29,11 @@ const Calendar: React.FC = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const { workouts, loading, error, fetchWorkouts } =
     useCalendarWorkouts(currentDate);
-  const { isSyncing, syncPhase, handleSync } = useCalendarSync(fetchWorkouts);
+  const [isImporting, setIsImporting] = useState(false);
+  const { isSyncing, syncPhase, handleSync } = useCalendarSync(
+    fetchWorkouts,
+    () => setIsImporting(true),
+  );
   const {
     selectedDayDate,
     setSelectedDayDate,
@@ -132,6 +137,7 @@ const Calendar: React.FC = () => {
         onNext={() => setCurrentDate(addMonths(currentDate, 1))}
         onToday={() => setCurrentDate(new Date())}
         onSync={handleSync}
+        onImport={() => setIsImporting(true)}
         onCreateEvent={() => setIsCreatingEvent(true)}
         onUploadCardio={() => setIsUploadingCardio(true)}
       />
@@ -159,6 +165,16 @@ const Calendar: React.FC = () => {
         onClose={() => setIsCreatingEvent(false)}
         onSubmit={handleCreateEvent}
       />
+
+      {isImporting && (
+        <ImportActivitiesDialog
+          onClose={() => setIsImporting(false)}
+          onImported={() => {
+            setIsImporting(false);
+            void fetchWorkouts();
+          }}
+        />
+      )}
 
       <CardioUploadModal
         isOpen={isUploadingCardio}

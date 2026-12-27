@@ -11,12 +11,7 @@ import {
   type SyncDiagnostic,
 } from "../../../services/syncDiagnostics";
 
-type SyncResult = Awaited<
-  ReturnType<
-    | typeof workoutService.syncHealthBulk
-    | typeof workoutService.syncHealthCreate
-  >
->;
+type SyncResult = Awaited<ReturnType<typeof workoutService.syncHealthBulk>>;
 
 /** The issues of a partial health sync as diagnostics (a generic one when it lists none). */
 function partialDiagnostics(result: SyncResult): SyncDiagnostic[] {
@@ -40,12 +35,15 @@ function partialDiagnostics(result: SyncResult): SyncDiagnostic[] {
 
 /**
  * The calendar "sync" button: pull Google Calendar events, attach health data
- * to existing workouts, create workouts for new health activities, reload the
+ * to existing workouts, check for new health activities (offered, never created
+ * here), reload the
  * list, then toast the outcome. One sync at a time; a result that arrives after
  * unmount or after a newer sync is dropped.
  */
 export function useCalendarSync(
   fetchWorkouts: (options?: { propagateError?: boolean }) => Promise<Workout[]>,
+  /** New health activities are waiting for the person to choose them. */
+  onPending?: () => void,
 ) {
   const { t } = useT();
   const { addToast } = useToast();
@@ -71,9 +69,7 @@ export function useCalendarSync(
     let bulkResult: Awaited<
       ReturnType<typeof workoutService.syncHealthBulk>
     > | null = null;
-    let createResult: Awaited<
-      ReturnType<typeof workoutService.syncHealthCreate>
-    > | null = null;
+    let hasPending = false;
     setIsSyncing(true);
     try {
       // Step 1: pull calendar events into DB
@@ -93,15 +89,13 @@ export function useCalendarSync(
       } catch (syncError) {
         diagnostics.push(normalizeSyncError(syncError, correlationId));
       }
-      // Step 3: create standalone workouts for health activities not yet in DB
+      // Step 3: nothing is created on its own; new activities are offered.
       setSyncPhase(t("calendar.phase.newActivities"));
       try {
-        createResult = await workoutService.syncHealthCreate(correlationId);
-        if (createResult.outcome === "partial") {
-          diagnostics.push(...partialDiagnostics(createResult));
-        }
-      } catch (syncError) {
-        diagnostics.push(normalizeSyncError(syncError, correlationId));
+        hasPending = (await workoutService.getHealthPending(30)).length > 0;
+      } catch {
+        // Without health consent or connection there is nothing to offer; the
+        // previous step already reported a real failure.
       }
       try {
         await fetchWorkouts({ propagateError: true });
@@ -116,10 +110,10 @@ export function useCalendarSync(
       } else {
         // Built from the counts, in the UI language (not the backend's text).
         const displayMsg =
-          healthSyncSummary(bulkResult, createResult, t) ||
-          t("calendar.syncDone");
+          healthSyncSummary(bulkResult, null, t) || t("calendar.syncDone");
         addToast(displayMsg, "success");
       }
+      if (hasPending) onPending?.();
     } catch (uiError) {
       if (mounted.current && syncSequence.current === operationId) {
         const diagnostic = normalizeSyncError(uiError, correlationId);

@@ -459,6 +459,15 @@ const messages: Partial<Record<MessageKey, string>> = {
   "calendar.cardio.emptyTitle": "No cardio activities pending upload",
   "calendar.cardio.emptyBody":
     "All your health activities already have a Google Calendar event, or you have no cardio activities logged.",
+  "calendar.pending.title": "Import from Google Health",
+  "calendar.pending.period": "Period",
+  "calendar.pending.lastDays": "Last {n} days",
+  "calendar.pending.empty": "No activities to import in this period",
+  "calendar.pending.confirm": "Import {n}",
+  "calendar.pending.done": "{n} activities imported",
+  "calendar.pending.skipped":
+    "{n} were no longer pending and were not imported",
+  "calendar.pending.error": "The activities could not be imported",
   "calendar.syncDone": "Sync completed",
   "calendar.cardio.uploaded": "Uploaded",
   "calendar.cardio.failed": "Failed",
