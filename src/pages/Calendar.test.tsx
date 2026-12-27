@@ -416,4 +416,25 @@ describe("Calendar sync orchestration", () => {
     expect(addToast).not.toHaveBeenCalledWith(expect.any(String), "success");
     expect(workoutService.getWorkouts).toHaveBeenCalledTimes(3);
   });
+
+  it("asks about new activities only after the unread lines are closed", async () => {
+    vi.mocked(workoutService.syncAllFromCalendar).mockResolvedValue({
+      message: "ok",
+      unread_lines: [{ date: "2026-07-16", line: "Press ??" }],
+    });
+    vi.mocked(workoutService.getHealthPending).mockResolvedValue([
+      {
+        log_id: "a",
+        activity_name: "Run",
+        start_time: "2026-07-16T09:00:00",
+        duration_min: 30,
+      },
+    ]);
+    render(<Calendar />, { wrapper: MemoryRouter });
+    fireEvent.click(screen.getByTestId("sync"));
+    await screen.findByText("Press ??");
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    await screen.findByText("Importar de Google Health");
+  });
 });

@@ -188,7 +188,8 @@ const Calendar: React.FC = () => {
       />
 
       <UnreadLines lines={unreadLines} onClose={dismissUnreadLines} />
-      {isImporting && (
+      {/* After the unread lines: two dialogs never open on top of each other. */}
+      {isImporting && unreadLines.length === 0 && (
         <ImportActivitiesDialog
           onClose={() => setIsImporting(false)}
           onImported={() => {
