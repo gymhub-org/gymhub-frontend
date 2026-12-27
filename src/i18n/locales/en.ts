@@ -269,6 +269,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.evolution.volume": "Volume",
   "analytics.evolution.share": "Share of total volume",
   "analytics.evolution.best": "Best",
+  "analytics.evolution.record": "Best of the period",
   "analytics.evolution.average": "Average",
   "analytics.evolution.change": "First to last",
   "analytics.evolution.sessionsCount": "{count} sessions",

@@ -280,6 +280,7 @@ const messages = {
   "analytics.evolution.volume": "Volumen",
   "analytics.evolution.share": "Peso en el volumen total",
   "analytics.evolution.best": "Mejor marca",
+  "analytics.evolution.record": "Récord del periodo",
   "analytics.evolution.average": "Media",
   "analytics.evolution.change": "De la primera a la última",
   "analytics.evolution.sessionsCount": "{count} sesiones",

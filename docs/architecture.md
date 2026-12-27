@@ -88,3 +88,4 @@ endpoints of `gymhub-ai`. Project-wide docs: <https://github.com/gymhub-org/.git
 Key libraries: TanStack Query (server state), Recharts v3 (charts), Framer Motion (animations), Tailwind CSS v4, Lucide React (icons).
 
 - `components/analytics/ExerciseDistribution.tsx`: most trained exercises of the period (`GET /analytics/frequency`).
+- `components/RecordDate.tsx`: date of a record, linking to `/calendar?date=yyyy-MM-dd` (opens that day).

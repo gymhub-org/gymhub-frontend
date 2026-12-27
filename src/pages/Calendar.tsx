@@ -21,11 +21,15 @@ import {
 } from "../features/calendar/domain/monthGrid";
 import ErrorState from "../components/ui/ErrorState";
 import { useT } from "../i18n/I18nContext";
+import { useSearchParams } from "react-router-dom";
+import { parseDayParam } from "../features/calendar/domain/dayParam";
 
 const Calendar: React.FC = () => {
   const { t } = useT();
   const { addToast } = useToast();
-  const [currentDate, setCurrentDate] = useState(new Date());
+  const [params] = useSearchParams();
+  const [linkedDay] = useState(() => parseDayParam(params.get("date")));
+  const [currentDate, setCurrentDate] = useState(() => linkedDay ?? new Date());
   const { workouts, loading, error, fetchWorkouts } =
     useCalendarWorkouts(currentDate);
   const { isSyncing, syncPhase, handleSync } = useCalendarSync(fetchWorkouts);
@@ -36,7 +40,7 @@ const Calendar: React.FC = () => {
     setIsCreatingEvent,
     isUploadingCardio,
     setIsUploadingCardio,
-  } = useCalendarModals();
+  } = useCalendarModals(linkedDay);
 
   const workoutsByDay = useMemo(() => groupByDay(workouts), [workouts]);
 

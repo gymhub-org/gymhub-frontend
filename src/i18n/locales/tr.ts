@@ -274,6 +274,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "analytics.evolution.volume": "Hacim",
   "analytics.evolution.share": "Toplam hacimdeki pay",
   "analytics.evolution.best": "En iyi",
+  "analytics.evolution.record": "Dönemin rekoru",
   "analytics.evolution.average": "Ortalama",
   "analytics.evolution.change": "İlkten sona",
   "analytics.evolution.sessionsCount": "{count} antrenman",
