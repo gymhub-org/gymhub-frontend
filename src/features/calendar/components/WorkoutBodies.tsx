@@ -42,7 +42,7 @@ export const HealthStats: React.FC<{
       <div className={`bg-accent/10 border border-accent/20 ${p} text-center`}>
         <Flame size={sz} className="text-accent mx-auto mb-1" />
         <p className={`${num} font-bold text-white`}>{data.calories}</p>
-        <p className={`${lbl} text-accent`}>kcal</p>
+        <p className={`${lbl} text-blue-400`}>kcal</p>
       </div>
       <div
         className={`bg-red-500/10 border border-red-500/20 ${p} text-center`}

@@ -195,7 +195,7 @@ const AdminRequestsPanel: React.FC = () => {
                         value={rejectReason}
                         onChange={(e) => setRejectReason(e.target.value)}
                         placeholder={t("admin.reasonPlaceholder")}
-                        className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-600 focus:outline-none focus:border-danger/40 transition-colors"
+                        className="w-full px-2.5 py-1.5 bg-white/[0.03] border border-white/10 rounded-md text-white text-xs placeholder-slate-400 focus:outline-none focus:border-danger/40 transition-colors"
                       />
                       <div className="flex gap-1.5">
                         <button

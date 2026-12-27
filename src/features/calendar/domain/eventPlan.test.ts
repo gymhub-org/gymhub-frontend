@@ -63,6 +63,19 @@ describe("eventBuilders", () => {
     expect(buildWeeklyEvents(4, {}, translateEs)).toHaveLength(4);
   });
 
+  it("never drops a muscle the catalog renamed or lacks", () => {
+    const muscles = [...new Set(SPLITS[3].flatMap((d) => d.muscles))]
+      .filter((name) => name !== "antebrazo")
+      .map((name, i) => ({
+        id: `m${i}`,
+        name: name === "biceps" ? "biceps braquial" : name,
+      }));
+
+    const [first] = buildWeeklyEvents(3, {}, translateEs, muscles);
+
+    expect(first.title).toBe("Espalda - Biceps - Antebrazo");
+  });
+
   it("titles each day with the stored muscle names, so it can be imported back", () => {
     const catalog = [
       "pecho",
