@@ -38,7 +38,7 @@ function setup(opts: {
   /** The user signed in without granting Calendar. */
   noAccess?: boolean;
   /** Email of the account the Calendar consent comes back with. */
-  consentEmail?: string;
+  otherAccount?: boolean;
 }) {
   let hasCalendar = opts.hasCalendar ?? false;
   let calendars = [
@@ -62,16 +62,14 @@ function setup(opts: {
           status: 200,
           data: { access_token: "t", token_type: "bearer", user: user() },
         };
-      case "/auth/google":
+      case "/auth/calendar":
+        if (opts.otherAccount)
+          return {
+            status: 409,
+            data: { code: "GOOGLE_ACCOUNT_MISMATCH", detail: "no" },
+          };
         granted = true;
-        return {
-          status: 200,
-          data: {
-            access_token: "t2",
-            token_type: "bearer",
-            user: { ...user(), email: opts.consentEmail ?? user().email },
-          },
-        };
+        return { status: 200, data: user() };
       case "/auth/logout":
         return { status: 200, data: {} };
       case "/auth/me":
@@ -236,9 +234,11 @@ describe("Settings calendar section without Calendar access", () => {
       scope: CALENDAR_SCOPES,
       loginHint: "ana@example.com",
     });
-    expect(http.requests.find((r) => r.url === "/auth/google")?.body).toEqual({
-      code: "code-1",
-    });
+    expect(http.requests.find((r) => r.url === "/auth/calendar")?.body).toEqual(
+      {
+        code: "code-1",
+      },
+    );
   });
 
   it("sends nothing when the user leaves a permission unchecked", async () => {
@@ -247,21 +247,19 @@ describe("Settings calendar section without Calendar access", () => {
     fireEvent.click(await connect());
 
     await screen.findByText(/Faltan permisos de Calendar/);
-    expect(http.requests.some((r) => r.url === "/auth/google")).toBe(false);
+    expect(http.requests.some((r) => r.url === "/auth/calendar")).toBe(false);
   });
 
-  it("ends the session when another Google account answers", async () => {
+  it("keeps the session and says so when another Google account answers", async () => {
     consent();
     const http = setup({
       noAccess: true,
       hasCalendar: false,
-      consentEmail: "other@example.com",
+      otherAccount: true,
     });
     fireEvent.click(await connect());
 
-    await screen.findByText(/otra cuenta de Google/);
-    await waitFor(() =>
-      expect(http.requests.some((r) => r.url === "/auth/logout")).toBe(true),
-    );
+    await screen.findByText(/no es la cuenta de Google/);
+    expect(http.requests.some((r) => r.url === "/auth/logout")).toBe(false);
   });
 });

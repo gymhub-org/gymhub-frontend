@@ -16,7 +16,7 @@ import { workoutService, type GoogleCalendar } from "../../../services/workout";
  * the locally remembered calendar when the server has none selected.
  */
 export function useGoogleCalendars() {
-  const { user, login, logout, refreshUser } = useAuth();
+  const { user, refreshUser } = useAuth();
   const { addToast } = useToast();
   const { t } = useT();
   const [calendars, setCalendars] = useState<GoogleCalendar[]>([]);
@@ -81,10 +81,7 @@ export function useGoogleCalendars() {
     addToast(t("settings.calendar.created"), "success");
   };
 
-  /**
-   * Asks Google for the Calendar scopes and hands the code to the API. The code exchange
-   * is the sign-in endpoint, so an answer for another account ends the session.
-   */
+  /** Asks Google for the Calendar scopes and hands the code to the API. */
   const connect = () => {
     if (!user) return;
     // Nothing is awaited before requestGoogleCode: the popup needs the click.
@@ -95,22 +92,24 @@ export function useGoogleCalendars() {
           addToast(t("settings.calendar.accessMissing"), "error");
           return;
         }
-        const session = await authService.loginWithGoogle(code);
-        if (session.user.email !== user.email) {
-          addToast(t("settings.calendar.wrongAccount"), "error", 10000);
-          await logout();
-          return;
-        }
-        login(session.access_token, session.user);
+        await authService.connectCalendar(code);
+        await refreshUser();
         await reload();
       })
       .catch((err) => {
         if (err instanceof GoogleAuthError && err.dismissed) return;
+        const refused = err.response?.data?.code;
+        if (refused === "GOOGLE_ACCOUNT_MISMATCH") {
+          addToast(t("settings.calendar.wrongAccount"), "error", 10000);
+          return;
+        }
         addToast(
           t(
-            err instanceof GoogleAuthError && err.popupBlocked
-              ? "login.popupBlocked"
-              : "settings.calendar.connectError",
+            refused === "CALENDAR_SCOPE_MISSING"
+              ? "settings.calendar.accessMissing"
+              : err instanceof GoogleAuthError && err.popupBlocked
+                ? "login.popupBlocked"
+                : "settings.calendar.connectError",
           ),
           "error",
         );

@@ -45,7 +45,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.calendar.accessMissing":
     "Takvim izinleri eksik. Tekrar bağlanın ve hepsini kabul edin.",
   "settings.calendar.wrongAccount":
-    "Farklı bir Google hesabı seçtiğiniz için oturumunuz kapatıldı. Tekrar giriş yapın.",
+    "Bu, oturum açtığınız Google hesabı değil. Aynı hesapla bağlanın.",
   "settings.calendar.connectError": "Google Takvim bağlanamadı",
 
   "language.label": "Dil",

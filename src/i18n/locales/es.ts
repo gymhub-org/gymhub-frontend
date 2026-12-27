@@ -45,7 +45,7 @@ const messages = {
   "settings.calendar.accessMissing":
     "Faltan permisos de Calendar. Vuelve a conectar y acéptalos todos.",
   "settings.calendar.wrongAccount":
-    "Elegiste otra cuenta de Google y se cerró tu sesión. Vuelve a entrar.",
+    "Esa no es la cuenta de Google con la que iniciaste sesión. Conecta con la misma.",
   "settings.calendar.connectError": "No se pudo conectar Google Calendar",
 
   "language.label": "Idioma",

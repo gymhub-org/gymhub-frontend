@@ -30,6 +30,11 @@ export const authService = {
     const response = await api.post<AuthResponse>("/auth/google", { code });
     return response.data;
   },
+  /** Grants Calendar to the signed-in user; the API refuses another Google account. */
+  connectCalendar: async (code: string): Promise<User> => {
+    const response = await api.post<User>("/auth/calendar", { code });
+    return response.data;
+  },
   refreshSession: async (): Promise<AuthResponse> => {
     const response = await api.post<AuthResponse>("/auth/refresh");
     return response.data;

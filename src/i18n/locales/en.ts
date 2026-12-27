@@ -41,7 +41,7 @@ const messages: Partial<Record<MessageKey, string>> = {
   "settings.calendar.accessMissing":
     "Calendar permissions are missing. Connect again and accept all of them.",
   "settings.calendar.wrongAccount":
-    "You chose a different Google account, so your session was closed. Sign in again.",
+    "That is not the Google account you signed in with. Connect with the same one.",
   "settings.calendar.connectError": "Could not connect Google Calendar",
 
   "language.label": "Language",
