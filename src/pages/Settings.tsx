@@ -7,6 +7,7 @@ import HealthConnectionSection from "../components/settings/HealthConnectionSect
 import AdminPanel from "../components/settings/AdminPanel";
 import ExerciseRequestSection from "../components/settings/ExerciseRequestSection";
 import FeedbackSection from "../components/settings/FeedbackSection";
+import DataSection from "../components/settings/DataSection";
 import LanguageSection from "../components/settings/LanguageSection";
 
 const Settings: React.FC = () => {
@@ -39,6 +40,8 @@ const Settings: React.FC = () => {
 
       {/* Feedback — non-root only */}
       {user?.is_root !== 1 && <FeedbackSection />}
+
+      <DataSection />
 
       {/* Admin panel — root only */}
       {user?.is_root === 1 && <AdminPanel />}

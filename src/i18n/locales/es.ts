@@ -21,6 +21,53 @@ const messages = {
   "nav.exercises": "Ejercicios",
   "nav.health": "Salud",
 
+  "data.title": "Tus datos",
+  "data.export.text": "Todo lo que guardamos de ti, en un archivo JSON.",
+  "data.export.action": "Descargar mis datos",
+  "data.export.error": "No se pudieron descargar tus datos",
+  "data.calendar.text":
+    "Dejar de sincronizar con Google Calendar. Los eventos siguen en tu calendario.",
+  "data.calendar.action": "Desconectar Google Calendar",
+  "data.calendar.confirm": "¿Desconectar Google Calendar?",
+  "data.calendar.done": "Google Calendar desconectado",
+  "data.calendar.error": "No se pudo desconectar Google Calendar",
+  "data.health.text":
+    "Desconectar Google Health y borrar lo importado. Los entrenamientos y el peso se conservan.",
+  "data.health.action": "Borrar datos de Google Health",
+  "data.health.confirm": "¿Borrar los datos importados? No se puede deshacer.",
+  "data.health.done": "Datos de Google Health borrados",
+  "data.health.error": "No se pudieron borrar los datos de salud",
+  "data.stillListed":
+    "Google puede seguir mostrando el acceso. Puedes quitarlo en los permisos de tu cuenta de Google.",
+  "data.sessions.text":
+    "Cerrar sesión en todos tus dispositivos, también en este.",
+  "data.sessions.action": "Cerrar todas las sesiones",
+  "data.sessions.confirm": "¿Cerrar la sesión en todos los dispositivos?",
+  "data.sessions.error": "No se pudieron cerrar las sesiones",
+  "data.delete.text": "Eliminar tu cuenta y tus datos.",
+  "data.delete.action": "Eliminar cuenta",
+  "data.delete.title": "Eliminar tu cuenta",
+  "data.delete.goes":
+    "Se eliminan tu cuenta, entrenamientos, registros de peso, datos de salud, conversaciones, memorias y permisos, y se desconecta Google. No se puede deshacer.",
+  "data.delete.stays":
+    "Los eventos de tu Google Calendar se quedan salvo que pidas borrarlos, el catálogo de ejercicios compartido no cambia y las copias de seguridad guardan los datos hasta que rotan.",
+  "data.delete.exportFirst": "Descargar mis datos antes",
+  "data.delete.events":
+    "Borrar también los eventos que GymHub creó en mi calendario",
+  "data.delete.word": "ELIMINAR",
+  "data.delete.type": "Escribe {word} para confirmar",
+  "data.delete.confirm": "Eliminar mi cuenta",
+  "data.delete.error": "No se pudo eliminar la cuenta",
+  "data.delete.left":
+    "Tu cuenta se eliminó, pero {count} eventos siguen en tu calendario. Bórralos a mano.",
+  "data.delete.leave": "Salir",
+  "data.calendarHealth.label":
+    "Escribir mis métricas de salud en los eventos de Calendar",
+  "data.calendarHealth.remove": "Quitar de eventos anteriores",
+  "data.calendarHealth.found": "Hay métricas en {count} eventos. ¿Quitarlas?",
+  "data.calendarHealth.none": "Ningún evento tiene métricas de salud",
+  "data.calendarHealth.cleaned": "Métricas quitadas de tus eventos",
+  "data.calendarHealth.error": "No se pudo completar la acción",
   "settings.title": "Ajustes",
   "settings.subtitle": "Configuración de cuenta e integraciones",
   "settings.admin": "Administrador",

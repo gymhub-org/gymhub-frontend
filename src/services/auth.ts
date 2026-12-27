@@ -13,6 +13,8 @@ export interface User {
   /** True for users with legacy tokens only, who must reconnect through Google Health. */
   health_reconnect_required: boolean;
   height_cm?: number | null;
+  /** Write health figures into Calendar events; off by default. */
+  calendar_health_metrics?: boolean;
   /** Chosen language; null until the user picks one. */
   locale?: Locale | null;
 }

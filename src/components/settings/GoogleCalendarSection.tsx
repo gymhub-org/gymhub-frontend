@@ -14,6 +14,7 @@ import { useToast } from "../../context/ToastContext";
 import { workoutService } from "../../services/workout";
 import { useT } from "../../i18n/I18nContext";
 import { SkeletonBlock } from "../ui/Skeleton";
+import CalendarHealthMetrics from "./CalendarHealthMetrics";
 import CreateCalendarForm from "./CreateCalendarForm";
 import { useGoogleCalendars } from "./hooks/useGoogleCalendars";
 
@@ -164,6 +165,7 @@ const GoogleCalendarSection: React.FC = () => {
         <RefreshCw size={13} className={isSyncing ? "animate-spin" : ""} />
         {t("settings.calendar.syncHistory")}
       </button>
+      {user?.has_calendar && <CalendarHealthMetrics />}
     </section>
   );
 };
