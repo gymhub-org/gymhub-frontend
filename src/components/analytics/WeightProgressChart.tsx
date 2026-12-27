@@ -42,7 +42,7 @@ const WeightProgressChart: React.FC<Props> = ({
       className={`${compact ? CHART_HEIGHTS.COMPACT : CHART_HEIGHTS.LARGE} w-full`}
     >
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data}>
+        <LineChart data={data} margin={{ right: compact ? 18 : 5 }}>
           <CartesianGrid
             strokeDasharray="5 5"
             stroke="rgba(255,255,255,0.04)"
