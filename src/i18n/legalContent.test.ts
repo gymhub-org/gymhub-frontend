@@ -28,6 +28,17 @@ describe.each(LOCALE_DEFINITIONS.map((d) => d.code))(
       expect(text(locale, "privacy")).toContain(name),
     );
 
+    it("delete assistant messages after 12 months", () => {
+      // Section 9 of the privacy policy is the retention one.
+      const retention = JSON.stringify(
+        legalDocument(locale, "privacy").sections[8],
+      );
+      expect(retention).toMatch(/12 (months|meses|ay)\b/);
+      expect(retention).not.toMatch(
+        /no automatic expiry|no caducan|sona erme yoktur/i,
+      );
+    });
+
     it("state no prevailing language", () => {
       for (const kind of ["privacy", "terms"] as const) {
         expect(JSON.stringify(legalDocument(locale, kind))).not.toMatch(
