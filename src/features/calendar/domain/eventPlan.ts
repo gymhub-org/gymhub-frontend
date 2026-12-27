@@ -109,6 +109,8 @@ export function validateSingleForm(
   return null;
 }
 
+const capitalize = (n: string) => n.charAt(0).toUpperCase() + n.slice(1);
+
 export function buildSingleEventTitle(
   muscles: Muscle[],
   selectedIds: string[],
@@ -116,7 +118,7 @@ export function buildSingleEventTitle(
   return selectedIds
     .map((id) => muscles.find((m) => m.id === id)?.name ?? "")
     .filter(Boolean)
-    .map((n) => n.charAt(0).toUpperCase() + n.slice(1))
+    .map(capitalize)
     .join(" - ");
 }
 
@@ -142,13 +144,17 @@ export function buildWeeklyEvents(
   return SPLITS[splitType].map((day, i) => {
     const date = assignments[i]?.date ?? daysFromNow(i + 1);
     const time = assignments[i]?.time ?? DEFAULT_EVENT_TIME;
-    const ids = day.muscles
-      .map((name) => muscles.find((m) => m.name.toLowerCase() === name)?.id)
-      .filter((id): id is string => !!id);
+    const found = day.muscles.map((name) =>
+      muscles.find((m) => m.name.toLowerCase() === name),
+    );
+    // A group the catalog renamed or lacks keeps its preset name: none is dropped.
+    const title = found.some(Boolean)
+      ? day.muscles.map((name, j) => capitalize(found[j]?.name ?? name))
+      : [];
     const end = assignments[i]?.end;
     return {
       // Without the catalog the translated label is all there is.
-      title: buildSingleEventTitle(muscles, ids) || t(day.labelKey),
+      title: title.join(" - ") || t(day.labelKey),
       ...buildEventTimes(date, time),
       ...(end ? { end: toBackendIso(date, end) } : {}),
     };
